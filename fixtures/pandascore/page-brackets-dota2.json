@@ -1,0 +1,1724 @@
+[
+  {
+    "id": 1847966,
+    "name": "Grand Final: TBD vs TBD",
+    "status": "not_started",
+    "results": [],
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "begin_at": "2026-12-13T15:00:00Z",
+    "detailed_stats": true,
+    "end_at": null,
+    "forfeit": false,
+    "winner_id": null,
+    "winner_type": "Team",
+    "slug": "2026-12-13-01ae4056-ed5f-4ffd-a1ec-7bb6898eb494",
+    "games": [
+      {
+        "complete": false,
+        "id": 742439,
+        "position": 1,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "winner": {
+          "id": null,
+          "type": "Team"
+        },
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1847966,
+        "winner_type": "Team"
+      },
+      {
+        "complete": false,
+        "id": 742440,
+        "position": 2,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "winner": {
+          "id": null,
+          "type": "Team"
+        },
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1847966,
+        "winner_type": "Team"
+      },
+      {
+        "complete": false,
+        "id": 742441,
+        "position": 3,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "winner": {
+          "id": null,
+          "type": "Team"
+        },
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1847966,
+        "winner_type": "Team"
+      },
+      {
+        "complete": false,
+        "id": 742442,
+        "position": 4,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "winner": {
+          "id": null,
+          "type": "Team"
+        },
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1847966,
+        "winner_type": "Team"
+      },
+      {
+        "complete": false,
+        "id": 742443,
+        "position": 5,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "winner": {
+          "id": null,
+          "type": "Team"
+        },
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1847966,
+        "winner_type": "Team"
+      }
+    ],
+    "draw": false,
+    "modified_at": "2026-12-01T13:23:15Z",
+    "tournament_id": 22557,
+    "match_type": "best_of",
+    "number_of_games": 5,
+    "scheduled_at": "2026-12-13T15:00:00Z",
+    "opponents": [],
+    "previous_matches": [
+      {
+        "type": "winner",
+        "match_id": 1847946
+      },
+      {
+        "type": "winner",
+        "match_id": 1847962
+      }
+    ],
+    "original_scheduled_at": "2026-12-13T15:00:00Z",
+    "game_advantage": null,
+    "streams_list": [
+      {
+        "main": false,
+        "language": "uk",
+        "embed_url": "https://player.twitch.tv/?channel=dota2_maincast",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/dota2_maincast"
+      },
+      {
+        "main": false,
+        "language": "es",
+        "embed_url": "https://player.twitch.tv/?channel=americaesportsdota2",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/americaesportsdota2"
+      },
+      {
+        "main": false,
+        "language": "ru",
+        "embed_url": "https://player.twitch.tv/?channel=dota2_paragon_ru",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/dota2_paragon_ru"
+      },
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=esl_dota2",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/esl_dota2"
+      }
+    ]
+  },
+  {
+    "id": 1847962,
+    "name": "Lower Bracket Final: TBD vs TBD",
+    "status": "not_started",
+    "results": [],
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "begin_at": "2026-12-13T11:00:00Z",
+    "detailed_stats": true,
+    "end_at": null,
+    "forfeit": false,
+    "winner_id": null,
+    "winner_type": "Team",
+    "slug": "2026-12-13-4bea87d0-f98a-461d-9ba0-a3370ebfa53a",
+    "games": [
+      {
+        "complete": false,
+        "id": 742436,
+        "position": 1,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "winner": {
+          "id": null,
+          "type": "Team"
+        },
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1847962,
+        "winner_type": "Team"
+      },
+      {
+        "complete": false,
+        "id": 742437,
+        "position": 2,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "winner": {
+          "id": null,
+          "type": "Team"
+        },
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1847962,
+        "winner_type": "Team"
+      },
+      {
+        "complete": false,
+        "id": 742438,
+        "position": 3,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "winner": {
+          "id": null,
+          "type": "Team"
+        },
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1847962,
+        "winner_type": "Team"
+      }
+    ],
+    "draw": false,
+    "modified_at": "2026-12-01T13:23:15Z",
+    "tournament_id": 22557,
+    "match_type": "best_of",
+    "number_of_games": 3,
+    "scheduled_at": "2026-12-13T11:00:00Z",
+    "opponents": [],
+    "previous_matches": [
+      {
+        "type": "loser",
+        "match_id": 1847946
+      },
+      {
+        "type": "winner",
+        "match_id": 1847947
+      }
+    ],
+    "original_scheduled_at": "2026-12-13T11:00:00Z",
+    "game_advantage": null,
+    "streams_list": [
+      {
+        "main": false,
+        "language": "uk",
+        "embed_url": "https://player.twitch.tv/?channel=dota2_maincast",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/dota2_maincast"
+      },
+      {
+        "main": false,
+        "language": "es",
+        "embed_url": "https://player.twitch.tv/?channel=americaesportsdota2",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/americaesportsdota2"
+      },
+      {
+        "main": false,
+        "language": "ru",
+        "embed_url": "https://player.twitch.tv/?channel=dota2_paragon_ru",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/dota2_paragon_ru"
+      },
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=esl_dota2",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/esl_dota2"
+      }
+    ]
+  },
+  {
+    "id": 1847947,
+    "name": "Lower Bracket Semifinal: TBD vs TBD",
+    "status": "not_started",
+    "results": [],
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "begin_at": "2026-12-12T18:00:00Z",
+    "detailed_stats": true,
+    "end_at": null,
+    "forfeit": false,
+    "winner_id": null,
+    "winner_type": "Team",
+    "slug": "2026-12-12-824ecfb3-d86e-4609-bb29-3278fb6ee7c1",
+    "games": [
+      {
+        "complete": false,
+        "id": 742430,
+        "position": 1,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "winner": {
+          "id": null,
+          "type": "Team"
+        },
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1847947,
+        "winner_type": "Team"
+      },
+      {
+        "complete": false,
+        "id": 742431,
+        "position": 2,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "winner": {
+          "id": null,
+          "type": "Team"
+        },
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1847947,
+        "winner_type": "Team"
+      },
+      {
+        "complete": false,
+        "id": 742432,
+        "position": 3,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "winner": {
+          "id": null,
+          "type": "Team"
+        },
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1847947,
+        "winner_type": "Team"
+      }
+    ],
+    "draw": false,
+    "modified_at": "2026-12-01T13:23:14Z",
+    "tournament_id": 22557,
+    "match_type": "best_of",
+    "number_of_games": 3,
+    "scheduled_at": "2026-12-12T18:00:00Z",
+    "opponents": [],
+    "previous_matches": [
+      {
+        "type": "winner",
+        "match_id": 1847944
+      },
+      {
+        "type": "winner",
+        "match_id": 1847945
+      }
+    ],
+    "original_scheduled_at": "2026-12-12T18:00:00Z",
+    "game_advantage": null,
+    "streams_list": [
+      {
+        "main": false,
+        "language": "uk",
+        "embed_url": "https://player.twitch.tv/?channel=dota2_maincast",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/dota2_maincast"
+      },
+      {
+        "main": false,
+        "language": "es",
+        "embed_url": "https://player.twitch.tv/?channel=americaesportsdota2",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/americaesportsdota2"
+      },
+      {
+        "main": false,
+        "language": "ru",
+        "embed_url": "https://player.twitch.tv/?channel=dota2_paragon_ru",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/dota2_paragon_ru"
+      },
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=esl_dota2",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/esl_dota2"
+      }
+    ]
+  },
+  {
+    "id": 1847946,
+    "name": "Upper Bracket Final: TBD vs TBD",
+    "status": "not_started",
+    "results": [],
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "begin_at": "2026-12-12T14:30:00Z",
+    "detailed_stats": true,
+    "end_at": null,
+    "forfeit": false,
+    "winner_id": null,
+    "winner_type": "Team",
+    "slug": "2026-12-12-bcf2dc3c-781f-4818-bb5e-d4ce24cba4e5",
+    "games": [
+      {
+        "complete": false,
+        "id": 742427,
+        "position": 1,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "winner": {
+          "id": null,
+          "type": "Team"
+        },
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1847946,
+        "winner_type": "Team"
+      },
+      {
+        "complete": false,
+        "id": 742428,
+        "position": 2,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "winner": {
+          "id": null,
+          "type": "Team"
+        },
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1847946,
+        "winner_type": "Team"
+      },
+      {
+        "complete": false,
+        "id": 742429,
+        "position": 3,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "winner": {
+          "id": null,
+          "type": "Team"
+        },
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1847946,
+        "winner_type": "Team"
+      }
+    ],
+    "draw": false,
+    "modified_at": "2026-12-01T13:23:14Z",
+    "tournament_id": 22557,
+    "match_type": "best_of",
+    "number_of_games": 3,
+    "scheduled_at": "2026-12-12T14:30:00Z",
+    "opponents": [],
+    "previous_matches": [
+      {
+        "type": "winner",
+        "match_id": 1847941
+      },
+      {
+        "type": "winner",
+        "match_id": 1847940
+      }
+    ],
+    "original_scheduled_at": "2026-12-12T14:30:00Z",
+    "game_advantage": null,
+    "streams_list": [
+      {
+        "main": false,
+        "language": "uk",
+        "embed_url": "https://player.twitch.tv/?channel=dota2_maincast",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/dota2_maincast"
+      },
+      {
+        "main": false,
+        "language": "es",
+        "embed_url": "https://player.twitch.tv/?channel=americaesportsdota2",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/americaesportsdota2"
+      },
+      {
+        "main": false,
+        "language": "ru",
+        "embed_url": "https://player.twitch.tv/?channel=dota2_paragon_ru",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/dota2_paragon_ru"
+      },
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=esl_dota2",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/esl_dota2"
+      }
+    ]
+  },
+  {
+    "id": 1847945,
+    "name": "Lower Bracket Quarterfinal 2: TBD vs TBD",
+    "status": "not_started",
+    "results": [],
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "begin_at": "2026-12-12T11:00:00Z",
+    "detailed_stats": true,
+    "end_at": null,
+    "forfeit": false,
+    "winner_id": null,
+    "winner_type": "Team",
+    "slug": "2026-12-12-70f3062e-71df-4d4b-a4e1-440cfd0d0ada",
+    "games": [
+      {
+        "complete": false,
+        "id": 742424,
+        "position": 1,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "winner": {
+          "id": null,
+          "type": "Team"
+        },
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1847945,
+        "winner_type": "Team"
+      },
+      {
+        "complete": false,
+        "id": 742425,
+        "position": 2,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "winner": {
+          "id": null,
+          "type": "Team"
+        },
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1847945,
+        "winner_type": "Team"
+      },
+      {
+        "complete": false,
+        "id": 742426,
+        "position": 3,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "winner": {
+          "id": null,
+          "type": "Team"
+        },
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1847945,
+        "winner_type": "Team"
+      }
+    ],
+    "draw": false,
+    "modified_at": "2026-12-01T13:23:14Z",
+    "tournament_id": 22557,
+    "match_type": "best_of",
+    "number_of_games": 3,
+    "scheduled_at": "2026-12-12T11:00:00Z",
+    "opponents": [],
+    "previous_matches": [
+      {
+        "type": "loser",
+        "match_id": 1847940
+      },
+      {
+        "type": "winner",
+        "match_id": 1847943
+      }
+    ],
+    "original_scheduled_at": "2026-12-12T11:00:00Z",
+    "game_advantage": null,
+    "streams_list": [
+      {
+        "main": false,
+        "language": "uk",
+        "embed_url": "https://player.twitch.tv/?channel=dota2_maincast",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/dota2_maincast"
+      },
+      {
+        "main": false,
+        "language": "es",
+        "embed_url": "https://player.twitch.tv/?channel=americaesportsdota2",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/americaesportsdota2"
+      },
+      {
+        "main": false,
+        "language": "ru",
+        "embed_url": "https://player.twitch.tv/?channel=dota2_paragon_ru",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/dota2_paragon_ru"
+      },
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=esl_dota2",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/esl_dota2"
+      }
+    ]
+  },
+  {
+    "id": 1847944,
+    "name": "Lower Bracket Quarterfinal 1: TBD vs TBD",
+    "status": "not_started",
+    "results": [],
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "begin_at": "2026-12-11T18:00:00Z",
+    "detailed_stats": true,
+    "end_at": null,
+    "forfeit": false,
+    "winner_id": null,
+    "winner_type": "Team",
+    "slug": "2026-12-11-a611eae9-a372-4476-a673-4e17f00faf7c",
+    "games": [
+      {
+        "complete": false,
+        "id": 742421,
+        "position": 1,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "winner": {
+          "id": null,
+          "type": "Team"
+        },
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1847944,
+        "winner_type": "Team"
+      },
+      {
+        "complete": false,
+        "id": 742422,
+        "position": 2,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "winner": {
+          "id": null,
+          "type": "Team"
+        },
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1847944,
+        "winner_type": "Team"
+      },
+      {
+        "complete": false,
+        "id": 742423,
+        "position": 3,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "winner": {
+          "id": null,
+          "type": "Team"
+        },
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1847944,
+        "winner_type": "Team"
+      }
+    ],
+    "draw": false,
+    "modified_at": "2026-12-01T13:23:14Z",
+    "tournament_id": 22557,
+    "match_type": "best_of",
+    "number_of_games": 3,
+    "scheduled_at": "2026-12-11T18:00:00Z",
+    "opponents": [],
+    "previous_matches": [
+      {
+        "type": "winner",
+        "match_id": 1847942
+      },
+      {
+        "type": "loser",
+        "match_id": 1847941
+      }
+    ],
+    "original_scheduled_at": "2026-12-11T18:00:00Z",
+    "game_advantage": null,
+    "streams_list": [
+      {
+        "main": false,
+        "language": "uk",
+        "embed_url": "https://player.twitch.tv/?channel=dota2_maincast",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/dota2_maincast"
+      },
+      {
+        "main": false,
+        "language": "es",
+        "embed_url": "https://player.twitch.tv/?channel=americaesportsdota2",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/americaesportsdota2"
+      },
+      {
+        "main": false,
+        "language": "ru",
+        "embed_url": "https://player.twitch.tv/?channel=dota2_paragon_ru",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/dota2_paragon_ru"
+      },
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=esl_dota2",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/esl_dota2"
+      }
+    ]
+  },
+  {
+    "id": 1847943,
+    "name": "Lower Bracket Round 1 Match 2: TBD vs TBD",
+    "status": "not_started",
+    "results": [],
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "begin_at": "2026-12-11T14:30:00Z",
+    "detailed_stats": true,
+    "end_at": null,
+    "forfeit": false,
+    "winner_id": null,
+    "winner_type": "Team",
+    "slug": "2026-12-11-bb3d0136-3406-4950-a651-7979793bff71",
+    "games": [
+      {
+        "complete": false,
+        "id": 742418,
+        "position": 1,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "winner": {
+          "id": null,
+          "type": "Team"
+        },
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1847943,
+        "winner_type": "Team"
+      },
+      {
+        "complete": false,
+        "id": 742419,
+        "position": 2,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "winner": {
+          "id": null,
+          "type": "Team"
+        },
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1847943,
+        "winner_type": "Team"
+      },
+      {
+        "complete": false,
+        "id": 742420,
+        "position": 3,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "winner": {
+          "id": null,
+          "type": "Team"
+        },
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1847943,
+        "winner_type": "Team"
+      }
+    ],
+    "draw": false,
+    "modified_at": "2026-12-01T13:23:14Z",
+    "tournament_id": 22557,
+    "match_type": "best_of",
+    "number_of_games": 3,
+    "scheduled_at": "2026-12-11T14:30:00Z",
+    "opponents": [],
+    "previous_matches": [
+      {
+        "type": "loser",
+        "match_id": 1847938
+      },
+      {
+        "type": "loser",
+        "match_id": 1847939
+      }
+    ],
+    "original_scheduled_at": "2026-12-11T14:30:00Z",
+    "game_advantage": null,
+    "streams_list": [
+      {
+        "main": false,
+        "language": "uk",
+        "embed_url": "https://player.twitch.tv/?channel=dota2_maincast",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/dota2_maincast"
+      },
+      {
+        "main": false,
+        "language": "es",
+        "embed_url": "https://player.twitch.tv/?channel=americaesportsdota2",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/americaesportsdota2"
+      },
+      {
+        "main": false,
+        "language": "ru",
+        "embed_url": "https://player.twitch.tv/?channel=dota2_paragon_ru",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/dota2_paragon_ru"
+      },
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=esl_dota2",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/esl_dota2"
+      }
+    ]
+  },
+  {
+    "id": 1847942,
+    "name": "Lower Bracket Round 1 Match 1: TBD vs TBD",
+    "status": "not_started",
+    "results": [],
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "begin_at": "2026-12-11T11:00:00Z",
+    "detailed_stats": true,
+    "end_at": null,
+    "forfeit": false,
+    "winner_id": null,
+    "winner_type": "Team",
+    "slug": "2026-12-11-66e2575b-b901-47f9-aded-2150b607d1dd",
+    "games": [
+      {
+        "complete": false,
+        "id": 742415,
+        "position": 1,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "winner": {
+          "id": null,
+          "type": "Team"
+        },
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1847942,
+        "winner_type": "Team"
+      },
+      {
+        "complete": false,
+        "id": 742416,
+        "position": 2,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "winner": {
+          "id": null,
+          "type": "Team"
+        },
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1847942,
+        "winner_type": "Team"
+      },
+      {
+        "complete": false,
+        "id": 742417,
+        "position": 3,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "winner": {
+          "id": null,
+          "type": "Team"
+        },
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1847942,
+        "winner_type": "Team"
+      }
+    ],
+    "draw": false,
+    "modified_at": "2026-12-01T13:23:15Z",
+    "tournament_id": 22557,
+    "match_type": "best_of",
+    "number_of_games": 3,
+    "scheduled_at": "2026-12-11T11:00:00Z",
+    "opponents": [],
+    "previous_matches": [
+      {
+        "type": "loser",
+        "match_id": 1847936
+      },
+      {
+        "type": "loser",
+        "match_id": 1847937
+      }
+    ],
+    "original_scheduled_at": "2026-12-11T11:00:00Z",
+    "game_advantage": null,
+    "streams_list": [
+      {
+        "main": false,
+        "language": "uk",
+        "embed_url": "https://player.twitch.tv/?channel=dota2_maincast",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/dota2_maincast"
+      },
+      {
+        "main": false,
+        "language": "es",
+        "embed_url": "https://player.twitch.tv/?channel=americaesportsdota2",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/americaesportsdota2"
+      },
+      {
+        "main": false,
+        "language": "ru",
+        "embed_url": "https://player.twitch.tv/?channel=dota2_paragon_ru",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/dota2_paragon_ru"
+      },
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=esl_dota2",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/esl_dota2"
+      }
+    ]
+  },
+  {
+    "id": 1847941,
+    "name": "Upper Bracket Semifinal 2: TBD vs TBD",
+    "status": "not_started",
+    "results": [],
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "begin_at": "2026-12-10T18:00:00Z",
+    "detailed_stats": true,
+    "end_at": null,
+    "forfeit": false,
+    "winner_id": null,
+    "winner_type": "Team",
+    "slug": "2026-12-10-08355f73-5c91-4e88-989f-085dcff1a9d4",
+    "games": [
+      {
+        "complete": false,
+        "id": 742412,
+        "position": 1,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "winner": {
+          "id": null,
+          "type": "Team"
+        },
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1847941,
+        "winner_type": "Team"
+      },
+      {
+        "complete": false,
+        "id": 742413,
+        "position": 2,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "winner": {
+          "id": null,
+          "type": "Team"
+        },
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1847941,
+        "winner_type": "Team"
+      },
+      {
+        "complete": false,
+        "id": 742414,
+        "position": 3,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "winner": {
+          "id": null,
+          "type": "Team"
+        },
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1847941,
+        "winner_type": "Team"
+      }
+    ],
+    "draw": false,
+    "modified_at": "2026-12-01T13:23:14Z",
+    "tournament_id": 22557,
+    "match_type": "best_of",
+    "number_of_games": 3,
+    "scheduled_at": "2026-12-10T18:00:00Z",
+    "opponents": [],
+    "previous_matches": [
+      {
+        "type": "winner",
+        "match_id": 1847938
+      },
+      {
+        "type": "winner",
+        "match_id": 1847939
+      }
+    ],
+    "original_scheduled_at": "2026-12-10T18:00:00Z",
+    "game_advantage": null,
+    "streams_list": [
+      {
+        "main": false,
+        "language": "uk",
+        "embed_url": "https://player.twitch.tv/?channel=dota2_maincast",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/dota2_maincast"
+      },
+      {
+        "main": false,
+        "language": "es",
+        "embed_url": "https://player.twitch.tv/?channel=americaesportsdota2",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/americaesportsdota2"
+      },
+      {
+        "main": false,
+        "language": "ru",
+        "embed_url": "https://player.twitch.tv/?channel=dota2_paragon_ru",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/dota2_paragon_ru"
+      },
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=esl_dota2",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/esl_dota2"
+      }
+    ]
+  },
+  {
+    "id": 1847940,
+    "name": "Upper Bracket Semifinal 1: TBD vs TBD",
+    "status": "not_started",
+    "results": [],
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "begin_at": "2026-12-10T14:30:00Z",
+    "detailed_stats": true,
+    "end_at": null,
+    "forfeit": false,
+    "winner_id": null,
+    "winner_type": "Team",
+    "slug": "2026-12-10-812fbb42-6322-4084-b7ed-072a7d082850",
+    "games": [
+      {
+        "complete": false,
+        "id": 742409,
+        "position": 1,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "winner": {
+          "id": null,
+          "type": "Team"
+        },
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1847940,
+        "winner_type": "Team"
+      },
+      {
+        "complete": false,
+        "id": 742410,
+        "position": 2,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "winner": {
+          "id": null,
+          "type": "Team"
+        },
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1847940,
+        "winner_type": "Team"
+      },
+      {
+        "complete": false,
+        "id": 742411,
+        "position": 3,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "winner": {
+          "id": null,
+          "type": "Team"
+        },
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1847940,
+        "winner_type": "Team"
+      }
+    ],
+    "draw": false,
+    "modified_at": "2026-12-01T13:23:14Z",
+    "tournament_id": 22557,
+    "match_type": "best_of",
+    "number_of_games": 3,
+    "scheduled_at": "2026-12-10T14:30:00Z",
+    "opponents": [],
+    "previous_matches": [
+      {
+        "type": "winner",
+        "match_id": 1847937
+      },
+      {
+        "type": "winner",
+        "match_id": 1847936
+      }
+    ],
+    "original_scheduled_at": "2026-12-10T14:30:00Z",
+    "game_advantage": null,
+    "streams_list": [
+      {
+        "main": false,
+        "language": "uk",
+        "embed_url": "https://player.twitch.tv/?channel=dota2_maincast",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/dota2_maincast"
+      },
+      {
+        "main": false,
+        "language": "es",
+        "embed_url": "https://player.twitch.tv/?channel=americaesportsdota2",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/americaesportsdota2"
+      },
+      {
+        "main": false,
+        "language": "ru",
+        "embed_url": "https://player.twitch.tv/?channel=dota2_paragon_ru",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/dota2_paragon_ru"
+      },
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=esl_dota2",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/esl_dota2"
+      }
+    ]
+  },
+  {
+    "id": 1847939,
+    "name": "Upper Bracket Quarterfinal 4: TBD vs TBD",
+    "status": "not_started",
+    "results": [],
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "begin_at": "2026-12-10T11:00:00Z",
+    "detailed_stats": true,
+    "end_at": null,
+    "forfeit": false,
+    "winner_id": null,
+    "winner_type": "Team",
+    "slug": "2026-12-09-3ad4c1b9-c44d-46a5-8858-9637072dc717",
+    "games": [
+      {
+        "complete": false,
+        "id": 742406,
+        "position": 1,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "winner": {
+          "id": null,
+          "type": "Team"
+        },
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1847939,
+        "winner_type": "Team"
+      },
+      {
+        "complete": false,
+        "id": 742407,
+        "position": 2,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "winner": {
+          "id": null,
+          "type": "Team"
+        },
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1847939,
+        "winner_type": "Team"
+      },
+      {
+        "complete": false,
+        "id": 742408,
+        "position": 3,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "winner": {
+          "id": null,
+          "type": "Team"
+        },
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1847939,
+        "winner_type": "Team"
+      }
+    ],
+    "draw": false,
+    "modified_at": "2026-12-01T13:23:15Z",
+    "tournament_id": 22557,
+    "match_type": "best_of",
+    "number_of_games": 3,
+    "scheduled_at": "2026-12-10T11:00:00Z",
+    "opponents": [],
+    "previous_matches": [],
+    "original_scheduled_at": "2026-12-10T11:00:00Z",
+    "game_advantage": null,
+    "streams_list": [
+      {
+        "main": false,
+        "language": "uk",
+        "embed_url": "https://player.twitch.tv/?channel=dota2_maincast",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/dota2_maincast"
+      },
+      {
+        "main": false,
+        "language": "es",
+        "embed_url": "https://player.twitch.tv/?channel=americaesportsdota2",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/americaesportsdota2"
+      },
+      {
+        "main": false,
+        "language": "ru",
+        "embed_url": "https://player.twitch.tv/?channel=dota2_paragon_ru",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/dota2_paragon_ru"
+      },
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=esl_dota2",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/esl_dota2"
+      }
+    ]
+  },
+  {
+    "id": 1847938,
+    "name": "Upper Bracket Quarterfinal 3: TBD vs TBD",
+    "status": "not_started",
+    "results": [],
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "begin_at": "2026-12-09T18:00:00Z",
+    "detailed_stats": true,
+    "end_at": null,
+    "forfeit": false,
+    "winner_id": null,
+    "winner_type": "Team",
+    "slug": "2026-12-09-023542d3-f56b-4b5a-8298-b5a13f31ad39",
+    "games": [
+      {
+        "complete": false,
+        "id": 742403,
+        "position": 1,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "winner": {
+          "id": null,
+          "type": "Team"
+        },
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1847938,
+        "winner_type": "Team"
+      },
+      {
+        "complete": false,
+        "id": 742404,
+        "position": 2,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "winner": {
+          "id": null,
+          "type": "Team"
+        },
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1847938,
+        "winner_type": "Team"
+      },
+      {
+        "complete": false,
+        "id": 742405,
+        "position": 3,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "winner": {
+          "id": null,
+          "type": "Team"
+        },
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1847938,
+        "winner_type": "Team"
+      }
+    ],
+    "draw": false,
+    "modified_at": "2026-12-01T13:23:15Z",
+    "tournament_id": 22557,
+    "match_type": "best_of",
+    "number_of_games": 3,
+    "scheduled_at": "2026-12-09T18:00:00Z",
+    "opponents": [],
+    "previous_matches": [],
+    "original_scheduled_at": "2026-12-09T18:00:00Z",
+    "game_advantage": null,
+    "streams_list": [
+      {
+        "main": false,
+        "language": "uk",
+        "embed_url": "https://player.twitch.tv/?channel=dota2_maincast",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/dota2_maincast"
+      },
+      {
+        "main": false,
+        "language": "es",
+        "embed_url": "https://player.twitch.tv/?channel=americaesportsdota2",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/americaesportsdota2"
+      },
+      {
+        "main": false,
+        "language": "ru",
+        "embed_url": "https://player.twitch.tv/?channel=dota2_paragon_ru",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/dota2_paragon_ru"
+      },
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=esl_dota2",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/esl_dota2"
+      }
+    ]
+  },
+  {
+    "id": 1847937,
+    "name": "Upper Bracket Quarterfinal 2: TBD vs TBD",
+    "status": "not_started",
+    "results": [],
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "begin_at": "2026-12-09T14:30:00Z",
+    "detailed_stats": true,
+    "end_at": null,
+    "forfeit": false,
+    "winner_id": null,
+    "winner_type": "Team",
+    "slug": "2026-12-09-95ef60eb-ea81-4539-89bb-183301e593cf",
+    "games": [
+      {
+        "complete": false,
+        "id": 742400,
+        "position": 1,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "winner": {
+          "id": null,
+          "type": "Team"
+        },
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1847937,
+        "winner_type": "Team"
+      },
+      {
+        "complete": false,
+        "id": 742401,
+        "position": 2,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "winner": {
+          "id": null,
+          "type": "Team"
+        },
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1847937,
+        "winner_type": "Team"
+      },
+      {
+        "complete": false,
+        "id": 742402,
+        "position": 3,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "winner": {
+          "id": null,
+          "type": "Team"
+        },
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1847937,
+        "winner_type": "Team"
+      }
+    ],
+    "draw": false,
+    "modified_at": "2026-12-01T13:23:14Z",
+    "tournament_id": 22557,
+    "match_type": "best_of",
+    "number_of_games": 3,
+    "scheduled_at": "2026-12-09T14:30:00Z",
+    "opponents": [],
+    "previous_matches": [],
+    "original_scheduled_at": "2026-12-09T14:30:00Z",
+    "game_advantage": null,
+    "streams_list": [
+      {
+        "main": false,
+        "language": "uk",
+        "embed_url": "https://player.twitch.tv/?channel=dota2_maincast",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/dota2_maincast"
+      },
+      {
+        "main": false,
+        "language": "es",
+        "embed_url": "https://player.twitch.tv/?channel=americaesportsdota2",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/americaesportsdota2"
+      },
+      {
+        "main": false,
+        "language": "ru",
+        "embed_url": "https://player.twitch.tv/?channel=dota2_paragon_ru",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/dota2_paragon_ru"
+      },
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=esl_dota2",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/esl_dota2"
+      }
+    ]
+  },
+  {
+    "id": 1847936,
+    "name": "Upper Bracket Quarterfinal 1: TBD vs TBD",
+    "status": "not_started",
+    "results": [],
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "begin_at": "2026-12-09T11:00:00Z",
+    "detailed_stats": true,
+    "end_at": null,
+    "forfeit": false,
+    "winner_id": null,
+    "winner_type": "Team",
+    "slug": "2026-12-09-a9fc2b29-b48a-49be-b102-6c53e24a9bf2",
+    "games": [
+      {
+        "complete": false,
+        "id": 742397,
+        "position": 1,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "winner": {
+          "id": null,
+          "type": "Team"
+        },
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1847936,
+        "winner_type": "Team"
+      },
+      {
+        "complete": false,
+        "id": 742398,
+        "position": 2,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "winner": {
+          "id": null,
+          "type": "Team"
+        },
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1847936,
+        "winner_type": "Team"
+      },
+      {
+        "complete": false,
+        "id": 742399,
+        "position": 3,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "winner": {
+          "id": null,
+          "type": "Team"
+        },
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1847936,
+        "winner_type": "Team"
+      }
+    ],
+    "draw": false,
+    "modified_at": "2026-12-01T13:23:14Z",
+    "tournament_id": 22557,
+    "match_type": "best_of",
+    "number_of_games": 3,
+    "scheduled_at": "2026-12-09T11:00:00Z",
+    "opponents": [],
+    "previous_matches": [],
+    "original_scheduled_at": "2026-12-09T11:00:00Z",
+    "game_advantage": null,
+    "streams_list": [
+      {
+        "main": false,
+        "language": "uk",
+        "embed_url": "https://player.twitch.tv/?channel=dota2_maincast",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/dota2_maincast"
+      },
+      {
+        "main": false,
+        "language": "es",
+        "embed_url": "https://player.twitch.tv/?channel=americaesportsdota2",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/americaesportsdota2"
+      },
+      {
+        "main": false,
+        "language": "ru",
+        "embed_url": "https://player.twitch.tv/?channel=dota2_paragon_ru",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/dota2_paragon_ru"
+      },
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=esl_dota2",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/esl_dota2"
+      }
+    ]
+  }
+]

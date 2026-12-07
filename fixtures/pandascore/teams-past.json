@@ -1,0 +1,4286 @@
+[
+  {
+    "game_advantage": null,
+    "videogame_version": null,
+    "rescheduled": true,
+    "scheduled_at": "2026-12-05T22:40:00Z",
+    "league_id": 4304,
+    "serie": {
+      "id": 11239,
+      "name": "Kickoff Classic",
+      "year": 2027,
+      "begin_at": "2026-12-03T23:00:00Z",
+      "end_at": "2026-12-15T22:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "cod-mw-call-of-duty-league-kickoff-classic-2027",
+      "modified_at": "2026-12-03T15:03:39Z",
+      "league_id": 4304,
+      "season": null,
+      "full_name": "Kickoff Classic 2027"
+    },
+    "slug": "omit-brooklyn-2026-12-05",
+    "tournament": {
+      "id": 22535,
+      "name": "Group C",
+      "type": "online",
+      "country": null,
+      "begin_at": "2026-12-04T19:00:00Z",
+      "detailed_stats": true,
+      "end_at": "2026-12-08T05:00:00Z",
+      "winner_id": 130157,
+      "winner_type": "Team",
+      "slug": "cod-mw-call-of-duty-league-kickoff-classic-2027-group-c",
+      "region": "NA",
+      "serie_id": 11239,
+      "modified_at": "2026-12-05T23:25:50Z",
+      "league_id": 4304,
+      "prizepool": null,
+      "tier": "a",
+      "has_bracket": true,
+      "live_supported": false
+    },
+    "modified_at": "2026-12-06T00:23:29Z",
+    "winner": {
+      "id": 135970,
+      "name": "Vancouver Surge",
+      "location": "US",
+      "slug": "vancouver-surge",
+      "modified_at": "2026-11-27T13:22:42Z",
+      "acronym": "VAN",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/135970/150px_seattle_surgelogo_square.png",
+      "dark_mode_image_url": null
+    },
+    "streams_list": [
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://www.youtube.com/embed/I9_zEoVfrOo",
+        "official": true,
+        "raw_url": "https://www.youtube.com/watch?v=I9_zEoVfrOo"
+      }
+    ],
+    "status": "finished",
+    "games": [
+      {
+        "complete": true,
+        "id": 10021,
+        "position": 1,
+        "status": "finished",
+        "length": 626,
+        "finished": true,
+        "begin_at": "2026-12-05T22:44:15Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-05T22:54:42Z",
+        "forfeit": false,
+        "match_id": 1834885,
+        "winner_type": "Team",
+        "winner": {
+          "id": 137630,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 10022,
+        "position": 2,
+        "status": "finished",
+        "length": 888,
+        "finished": true,
+        "begin_at": "2026-12-05T22:58:12Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-05T23:13:01Z",
+        "forfeit": false,
+        "match_id": 1834885,
+        "winner_type": "Team",
+        "winner": {
+          "id": 137630,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 10023,
+        "position": 3,
+        "status": "finished",
+        "length": 976,
+        "finished": true,
+        "begin_at": "2026-12-05T23:21:32Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-05T23:37:48Z",
+        "forfeit": false,
+        "match_id": 1834885,
+        "winner_type": "Team",
+        "winner": {
+          "id": 135970,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 10024,
+        "position": 4,
+        "status": "finished",
+        "length": 383,
+        "finished": true,
+        "begin_at": "2026-12-05T23:43:43Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-05T23:50:06Z",
+        "forfeit": false,
+        "match_id": 1834885,
+        "winner_type": "Team",
+        "winner": {
+          "id": 135970,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 10025,
+        "position": 5,
+        "status": "finished",
+        "length": 1028,
+        "finished": true,
+        "begin_at": "2026-12-05T23:59:31Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-06T00:16:39Z",
+        "forfeit": false,
+        "match_id": 1834885,
+        "winner_type": "Team",
+        "winner": {
+          "id": 135970,
+          "type": "Team"
+        }
+      }
+    ],
+    "begin_at": "2026-12-05T22:44:15Z",
+    "results": [
+      {
+        "team_id": 137630,
+        "score": 2
+      },
+      {
+        "team_id": 135970,
+        "score": 3
+      }
+    ],
+    "serie_id": 11239,
+    "draw": false,
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "id": 1834885,
+    "name": "Elimination match: OMiT Brooklyn vs VAN",
+    "videogame": {
+      "id": 23,
+      "name": "Call of Duty",
+      "slug": "cod-mw"
+    },
+    "detailed_stats": true,
+    "winner_type": "Team",
+    "videogame_title": {
+      "id": 20,
+      "name": "Call of Duty: Modern Warfare 4",
+      "slug": "cod-mw-4",
+      "videogame_id": 23
+    },
+    "forfeit": false,
+    "winner_id": 135970,
+    "tournament_id": 22535,
+    "number_of_games": 5,
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 137630,
+          "name": "OMiT Brooklyn",
+          "location": "US",
+          "slug": "omit-brooklyn",
+          "modified_at": "2026-12-04T01:36:16Z",
+          "acronym": null,
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/137630/o_mi_t_brooklyn_lightmode.png",
+          "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/137630/o_mi_t_brooklyn_darkmode.png"
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 135970,
+          "name": "Vancouver Surge",
+          "location": "US",
+          "slug": "vancouver-surge",
+          "modified_at": "2026-11-27T13:22:42Z",
+          "acronym": "VAN",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/135970/150px_seattle_surgelogo_square.png",
+          "dark_mode_image_url": null
+        }
+      }
+    ],
+    "original_scheduled_at": "2026-12-05T22:00:00Z",
+    "league": {
+      "id": 4304,
+      "name": "Call of Duty League",
+      "url": "https://callofdutyleague.com/en-us/",
+      "slug": "cod-mw-call-of-duty-league",
+      "modified_at": "2024-04-17T20:37:01Z",
+      "image_url": "https://cdn-api.pandascore.co/images/league/image/4304/cdl_2024_lightmode-png"
+    },
+    "end_at": "2026-12-06T00:16:39Z",
+    "match_type": "best_of"
+  },
+  {
+    "game_advantage": null,
+    "videogame_version": null,
+    "rescheduled": true,
+    "scheduled_at": "2026-12-05T21:00:00Z",
+    "league_id": 4304,
+    "serie": {
+      "id": 11239,
+      "name": "Kickoff Classic",
+      "year": 2027,
+      "begin_at": "2026-12-03T23:00:00Z",
+      "end_at": "2026-12-15T22:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "cod-mw-call-of-duty-league-kickoff-classic-2027",
+      "modified_at": "2026-12-03T15:03:39Z",
+      "league_id": 4304,
+      "season": null,
+      "full_name": "Kickoff Classic 2027"
+    },
+    "slug": "cloud9-new-york-2026-12-05",
+    "tournament": {
+      "id": 22534,
+      "name": "Group B",
+      "type": "online",
+      "country": null,
+      "begin_at": "2026-12-04T09:00:00Z",
+      "detailed_stats": true,
+      "end_at": "2026-12-06T23:00:00Z",
+      "winner_id": 137601,
+      "winner_type": "Team",
+      "slug": "cod-mw-call-of-duty-league-kickoff-classic-2027-group-b",
+      "region": "NA",
+      "serie_id": 11239,
+      "modified_at": "2026-12-06T08:22:50Z",
+      "league_id": 4304,
+      "prizepool": null,
+      "tier": "a",
+      "has_bracket": true,
+      "live_supported": false
+    },
+    "modified_at": "2026-12-05T22:11:14Z",
+    "winner": {
+      "id": 137601,
+      "name": "Toronto KOI",
+      "location": "CA",
+      "slug": "toronto-koi",
+      "modified_at": "2026-11-27T13:18:45Z",
+      "acronym": "TOR",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/137601/600px_toronto_koi_full_allmode.png",
+      "dark_mode_image_url": null
+    },
+    "streams_list": [
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://www.youtube.com/embed/ysLaUVk2oxc",
+        "official": true,
+        "raw_url": "https://www.youtube.com/watch?v=ysLaUVk2oxc"
+      }
+    ],
+    "status": "finished",
+    "games": [
+      {
+        "complete": true,
+        "id": 9991,
+        "position": 1,
+        "status": "finished",
+        "length": 470,
+        "finished": true,
+        "begin_at": "2026-12-05T20:59:18Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-05T21:07:09Z",
+        "forfeit": false,
+        "match_id": 1834879,
+        "winner_type": "Team",
+        "winner": {
+          "id": 135904,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 9992,
+        "position": 2,
+        "status": "finished",
+        "length": 734,
+        "finished": true,
+        "begin_at": "2026-12-05T21:12:55Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-05T21:25:09Z",
+        "forfeit": false,
+        "match_id": 1834879,
+        "winner_type": "Team",
+        "winner": {
+          "id": 137601,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 9993,
+        "position": 3,
+        "status": "finished",
+        "length": 643,
+        "finished": true,
+        "begin_at": "2026-12-05T21:32:07Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-05T21:42:51Z",
+        "forfeit": false,
+        "match_id": 1834879,
+        "winner_type": "Team",
+        "winner": {
+          "id": 137601,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 9994,
+        "position": 4,
+        "status": "finished",
+        "length": 557,
+        "finished": true,
+        "begin_at": "2026-12-05T21:57:32Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-05T22:06:50Z",
+        "forfeit": false,
+        "match_id": 1834879,
+        "winner_type": "Team",
+        "winner": {
+          "id": 137601,
+          "type": "Team"
+        }
+      }
+    ],
+    "begin_at": "2026-12-05T20:59:18Z",
+    "results": [
+      {
+        "team_id": 137601,
+        "score": 3
+      },
+      {
+        "team_id": 135904,
+        "score": 1
+      }
+    ],
+    "serie_id": 11239,
+    "draw": false,
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "id": 1834879,
+    "name": "Winners match: TOR vs C9.NY",
+    "videogame": {
+      "id": 23,
+      "name": "Call of Duty",
+      "slug": "cod-mw"
+    },
+    "detailed_stats": true,
+    "winner_type": "Team",
+    "videogame_title": {
+      "id": 20,
+      "name": "Call of Duty: Modern Warfare 4",
+      "slug": "cod-mw-4",
+      "videogame_id": 23
+    },
+    "forfeit": false,
+    "winner_id": 137601,
+    "tournament_id": 22534,
+    "number_of_games": 5,
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 137601,
+          "name": "Toronto KOI",
+          "location": "CA",
+          "slug": "toronto-koi",
+          "modified_at": "2026-11-27T13:18:45Z",
+          "acronym": "TOR",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/137601/600px_toronto_koi_full_allmode.png",
+          "dark_mode_image_url": null
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 135904,
+          "name": "Cloud9 New York",
+          "location": "US",
+          "slug": "cloud-9-new-york",
+          "modified_at": "2026-11-27T13:18:44Z",
+          "acronym": "C9.NY",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/135904/800px_cloud9_new_york_darkmode.png",
+          "dark_mode_image_url": null
+        }
+      }
+    ],
+    "original_scheduled_at": "2026-12-05T20:30:00Z",
+    "league": {
+      "id": 4304,
+      "name": "Call of Duty League",
+      "url": "https://callofdutyleague.com/en-us/",
+      "slug": "cod-mw-call-of-duty-league",
+      "modified_at": "2024-04-17T20:37:01Z",
+      "image_url": "https://cdn-api.pandascore.co/images/league/image/4304/cdl_2024_lightmode-png"
+    },
+    "end_at": "2026-12-05T22:06:49Z",
+    "match_type": "best_of"
+  },
+  {
+    "game_advantage": null,
+    "videogame_version": null,
+    "rescheduled": true,
+    "scheduled_at": "2026-12-04T23:55:00Z",
+    "league_id": 4304,
+    "serie": {
+      "id": 11239,
+      "name": "Kickoff Classic",
+      "year": 2027,
+      "begin_at": "2026-12-03T23:00:00Z",
+      "end_at": "2026-12-15T22:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "cod-mw-call-of-duty-league-kickoff-classic-2027",
+      "modified_at": "2026-12-03T15:03:39Z",
+      "league_id": 4304,
+      "season": null,
+      "full_name": "Kickoff Classic 2027"
+    },
+    "slug": "riyadh-falcons-vs-vancouver-surge-2026-12-04",
+    "tournament": {
+      "id": 22535,
+      "name": "Group C",
+      "type": "online",
+      "country": null,
+      "begin_at": "2026-12-04T19:00:00Z",
+      "detailed_stats": true,
+      "end_at": "2026-12-08T05:00:00Z",
+      "winner_id": 130157,
+      "winner_type": "Team",
+      "slug": "cod-mw-call-of-duty-league-kickoff-classic-2027-group-c",
+      "region": "NA",
+      "serie_id": 11239,
+      "modified_at": "2026-12-05T23:25:50Z",
+      "league_id": 4304,
+      "prizepool": null,
+      "tier": "a",
+      "has_bracket": true,
+      "live_supported": false
+    },
+    "modified_at": "2026-12-05T05:10:13Z",
+    "winner": {
+      "id": 137362,
+      "name": "Riyadh Falcons",
+      "location": "SA",
+      "slug": "riyadh-falcons",
+      "modified_at": "2026-11-27T13:22:43Z",
+      "acronym": "RIYF",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/137362/riyadh_falconslogo_square.png",
+      "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/137362/riyadh_falconslogo_square.png"
+    },
+    "streams_list": [
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://www.youtube.com/embed/p707JkI6Ois",
+        "official": true,
+        "raw_url": "https://www.youtube.com/watch?v=p707JkI6Ois"
+      }
+    ],
+    "status": "finished",
+    "games": [
+      {
+        "complete": true,
+        "id": 10011,
+        "position": 1,
+        "status": "finished",
+        "length": 484,
+        "finished": true,
+        "begin_at": "2026-12-04T23:55:54Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-05T00:03:59Z",
+        "forfeit": false,
+        "match_id": 1834883,
+        "winner_type": "Team",
+        "winner": {
+          "id": 137362,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 10012,
+        "position": 2,
+        "status": "finished",
+        "length": 655,
+        "finished": true,
+        "begin_at": "2026-12-05T00:12:05Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-05T00:23:01Z",
+        "forfeit": false,
+        "match_id": 1834883,
+        "winner_type": "Team",
+        "winner": {
+          "id": 137362,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 10013,
+        "position": 3,
+        "status": "finished",
+        "length": 797,
+        "finished": true,
+        "begin_at": "2026-12-05T00:29:35Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-05T00:42:53Z",
+        "forfeit": false,
+        "match_id": 1834883,
+        "winner_type": "Team",
+        "winner": {
+          "id": 137362,
+          "type": "Team"
+        }
+      }
+    ],
+    "begin_at": "2026-12-04T23:55:54Z",
+    "results": [
+      {
+        "team_id": 137362,
+        "score": 3
+      },
+      {
+        "team_id": 135970,
+        "score": 0
+      }
+    ],
+    "serie_id": 11239,
+    "draw": false,
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "id": 1834883,
+    "name": "RIYF vs VAN",
+    "videogame": {
+      "id": 23,
+      "name": "Call of Duty",
+      "slug": "cod-mw"
+    },
+    "detailed_stats": true,
+    "winner_type": "Team",
+    "videogame_title": {
+      "id": 20,
+      "name": "Call of Duty: Modern Warfare 4",
+      "slug": "cod-mw-4",
+      "videogame_id": 23
+    },
+    "forfeit": false,
+    "winner_id": 137362,
+    "tournament_id": 22535,
+    "number_of_games": 5,
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 137362,
+          "name": "Riyadh Falcons",
+          "location": "SA",
+          "slug": "riyadh-falcons",
+          "modified_at": "2026-11-27T13:22:43Z",
+          "acronym": "RIYF",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/137362/riyadh_falconslogo_square.png",
+          "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/137362/riyadh_falconslogo_square.png"
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 135970,
+          "name": "Vancouver Surge",
+          "location": "US",
+          "slug": "vancouver-surge",
+          "modified_at": "2026-11-27T13:22:42Z",
+          "acronym": "VAN",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/135970/150px_seattle_surgelogo_square.png",
+          "dark_mode_image_url": null
+        }
+      }
+    ],
+    "original_scheduled_at": "2026-12-04T22:00:00Z",
+    "league": {
+      "id": 4304,
+      "name": "Call of Duty League",
+      "url": "https://callofdutyleague.com/en-us/",
+      "slug": "cod-mw-call-of-duty-league",
+      "modified_at": "2024-04-17T20:37:01Z",
+      "image_url": "https://cdn-api.pandascore.co/images/league/image/4304/cdl_2024_lightmode-png"
+    },
+    "end_at": "2026-12-05T00:42:52Z",
+    "match_type": "best_of"
+  },
+  {
+    "game_advantage": null,
+    "videogame_version": null,
+    "rescheduled": true,
+    "scheduled_at": "2026-12-04T21:55:00Z",
+    "league_id": 4304,
+    "serie": {
+      "id": 11239,
+      "name": "Kickoff Classic",
+      "year": 2027,
+      "begin_at": "2026-12-03T23:00:00Z",
+      "end_at": "2026-12-15T22:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "cod-mw-call-of-duty-league-kickoff-classic-2027",
+      "modified_at": "2026-12-03T15:03:39Z",
+      "league_id": 4304,
+      "season": null,
+      "full_name": "Kickoff Classic 2027"
+    },
+    "slug": "cloud9-new-york-vs-m80-boston-2026-12-04",
+    "tournament": {
+      "id": 22534,
+      "name": "Group B",
+      "type": "online",
+      "country": null,
+      "begin_at": "2026-12-04T09:00:00Z",
+      "detailed_stats": true,
+      "end_at": "2026-12-06T23:00:00Z",
+      "winner_id": 137601,
+      "winner_type": "Team",
+      "slug": "cod-mw-call-of-duty-league-kickoff-classic-2027-group-b",
+      "region": "NA",
+      "serie_id": 11239,
+      "modified_at": "2026-12-06T08:22:50Z",
+      "league_id": 4304,
+      "prizepool": null,
+      "tier": "a",
+      "has_bracket": true,
+      "live_supported": false
+    },
+    "modified_at": "2026-12-04T22:57:28Z",
+    "winner": {
+      "id": 135904,
+      "name": "Cloud9 New York",
+      "location": "US",
+      "slug": "cloud-9-new-york",
+      "modified_at": "2026-11-27T13:18:44Z",
+      "acronym": "C9.NY",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/135904/800px_cloud9_new_york_darkmode.png",
+      "dark_mode_image_url": null
+    },
+    "streams_list": [
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://www.youtube.com/embed/NyAACbHPJ8E",
+        "official": true,
+        "raw_url": "https://www.youtube.com/watch?v=NyAACbHPJ8E"
+      }
+    ],
+    "status": "finished",
+    "games": [
+      {
+        "complete": true,
+        "id": 9986,
+        "position": 1,
+        "status": "finished",
+        "length": 649,
+        "finished": true,
+        "begin_at": "2026-12-04T21:54:43Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-04T22:05:32Z",
+        "forfeit": false,
+        "match_id": 1834878,
+        "winner_type": "Team",
+        "winner": {
+          "id": 135904,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 9987,
+        "position": 2,
+        "status": "finished",
+        "length": 720,
+        "finished": true,
+        "begin_at": "2026-12-04T22:10:19Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-04T22:22:20Z",
+        "forfeit": false,
+        "match_id": 1834878,
+        "winner_type": "Team",
+        "winner": {
+          "id": 135904,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 9988,
+        "position": 3,
+        "status": "finished",
+        "length": 694,
+        "finished": true,
+        "begin_at": "2026-12-04T22:29:07Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-04T22:40:41Z",
+        "forfeit": false,
+        "match_id": 1834878,
+        "winner_type": "Team",
+        "winner": {
+          "id": 139464,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 9989,
+        "position": 4,
+        "status": "finished",
+        "length": 605,
+        "finished": true,
+        "begin_at": "2026-12-04T22:44:36Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-04T22:54:41Z",
+        "forfeit": false,
+        "match_id": 1834878,
+        "winner_type": "Team",
+        "winner": {
+          "id": 135904,
+          "type": "Team"
+        }
+      }
+    ],
+    "begin_at": "2026-12-04T21:54:42Z",
+    "results": [
+      {
+        "team_id": 135904,
+        "score": 3
+      },
+      {
+        "team_id": 139464,
+        "score": 1
+      }
+    ],
+    "serie_id": 11239,
+    "draw": false,
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "id": 1834878,
+    "name": "C9.NY vs M80",
+    "videogame": {
+      "id": 23,
+      "name": "Call of Duty",
+      "slug": "cod-mw"
+    },
+    "detailed_stats": true,
+    "winner_type": "Team",
+    "videogame_title": {
+      "id": 20,
+      "name": "Call of Duty: Modern Warfare 4",
+      "slug": "cod-mw-4",
+      "videogame_id": 23
+    },
+    "forfeit": false,
+    "winner_id": 135904,
+    "tournament_id": 22534,
+    "number_of_games": 5,
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 135904,
+          "name": "Cloud9 New York",
+          "location": "US",
+          "slug": "cloud-9-new-york",
+          "modified_at": "2026-11-27T13:18:44Z",
+          "acronym": "C9.NY",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/135904/800px_cloud9_new_york_darkmode.png",
+          "dark_mode_image_url": null
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 139464,
+          "name": "M80 Boston",
+          "location": "US",
+          "slug": "m80-boston",
+          "modified_at": "2026-11-27T13:18:45Z",
+          "acronym": "M80",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/139464/600px_m80_boston_lightmode.png",
+          "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/139464/600px_m80_boston_darkmode.png"
+        }
+      }
+    ],
+    "original_scheduled_at": "2026-12-04T20:30:00Z",
+    "league": {
+      "id": 4304,
+      "name": "Call of Duty League",
+      "url": "https://callofdutyleague.com/en-us/",
+      "slug": "cod-mw-call-of-duty-league",
+      "modified_at": "2024-04-17T20:37:01Z",
+      "image_url": "https://cdn-api.pandascore.co/images/league/image/4304/cdl_2024_lightmode-png"
+    },
+    "end_at": "2026-12-04T22:54:41Z",
+    "match_type": "best_of"
+  },
+  {
+    "game_advantage": null,
+    "videogame_version": null,
+    "rescheduled": true,
+    "scheduled_at": "2026-11-08T21:50:00Z",
+    "league_id": 5577,
+    "serie": {
+      "id": 11150,
+      "name": "",
+      "year": 2027,
+      "begin_at": "2026-11-05T23:00:00Z",
+      "end_at": "2026-11-09T00:55:00Z",
+      "winner_id": 137601,
+      "winner_type": "Team",
+      "slug": "cod-mw-monster-launch-invitational-2027",
+      "modified_at": "2026-11-09T14:04:02Z",
+      "league_id": 5577,
+      "season": null,
+      "full_name": "2027"
+    },
+    "slug": "cloud9-new-york-2026-11-08",
+    "tournament": {
+      "id": 22323,
+      "name": "Playoffs",
+      "type": "online",
+      "country": null,
+      "begin_at": "2026-11-07T16:00:00Z",
+      "detailed_stats": true,
+      "end_at": "2026-11-09T00:55:00Z",
+      "winner_id": 137601,
+      "winner_type": "Team",
+      "slug": "cod-mw-monster-launch-invitational-2027-playoffs",
+      "region": "NA",
+      "serie_id": 11150,
+      "modified_at": "2026-11-09T14:04:02Z",
+      "league_id": 5577,
+      "prizepool": "100000 United States Dollar",
+      "tier": "s",
+      "has_bracket": true,
+      "live_supported": false
+    },
+    "modified_at": "2026-11-13T15:03:58Z",
+    "winner": {
+      "id": 137632,
+      "name": "Paris Gentle Mates",
+      "location": "FR",
+      "slug": "paris-gentle-mates",
+      "modified_at": "2026-11-27T13:07:24Z",
+      "acronym": "PAR",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/137632/paris_gentle_mates_allmode.png",
+      "dark_mode_image_url": null
+    },
+    "streams_list": [
+      {
+        "main": false,
+        "language": "en",
+        "embed_url": "https://www.youtube.com/embed/-TgT3Nngnso",
+        "official": false,
+        "raw_url": "https://www.youtube.com/watch?v=-TgT3Nngnso"
+      },
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=callofduty_esports",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/callofduty_esports"
+      }
+    ],
+    "status": "finished",
+    "games": [
+      {
+        "complete": true,
+        "id": 9944,
+        "position": 1,
+        "status": "finished",
+        "length": 484,
+        "finished": true,
+        "begin_at": "2026-11-08T21:52:54Z",
+        "detailed_stats": true,
+        "end_at": "2026-11-08T22:00:58Z",
+        "forfeit": false,
+        "match_id": 1776506,
+        "winner_type": "Team",
+        "winner": {
+          "id": 137632,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 9945,
+        "position": 2,
+        "status": "finished",
+        "length": 839,
+        "finished": true,
+        "begin_at": "2026-11-08T22:04:40Z",
+        "detailed_stats": true,
+        "end_at": "2026-11-08T22:18:40Z",
+        "forfeit": false,
+        "match_id": 1776506,
+        "winner_type": "Team",
+        "winner": {
+          "id": 135904,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 9946,
+        "position": 3,
+        "status": "finished",
+        "length": 752,
+        "finished": true,
+        "begin_at": "2026-11-08T22:21:46Z",
+        "detailed_stats": true,
+        "end_at": "2026-11-08T22:34:19Z",
+        "forfeit": false,
+        "match_id": 1776506,
+        "winner_type": "Team",
+        "winner": {
+          "id": 137632,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 9947,
+        "position": 4,
+        "status": "finished",
+        "length": 521,
+        "finished": true,
+        "begin_at": "2026-11-08T22:39:39Z",
+        "detailed_stats": true,
+        "end_at": "2026-11-08T22:48:20Z",
+        "forfeit": false,
+        "match_id": 1776506,
+        "winner_type": "Team",
+        "winner": {
+          "id": 137632,
+          "type": "Team"
+        }
+      }
+    ],
+    "begin_at": "2026-11-08T21:52:54Z",
+    "results": [
+      {
+        "team_id": 137632,
+        "score": 3
+      },
+      {
+        "team_id": 135904,
+        "score": 1
+      }
+    ],
+    "serie_id": 11150,
+    "draw": false,
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "id": 1776506,
+    "name": "Lower bracket final: PAR vs C9.NY",
+    "videogame": {
+      "id": 23,
+      "name": "Call of Duty",
+      "slug": "cod-mw"
+    },
+    "detailed_stats": true,
+    "winner_type": "Team",
+    "videogame_title": {
+      "id": 20,
+      "name": "Call of Duty: Modern Warfare 4",
+      "slug": "cod-mw-4",
+      "videogame_id": 23
+    },
+    "forfeit": false,
+    "winner_id": 137632,
+    "tournament_id": 22323,
+    "number_of_games": 5,
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 137632,
+          "name": "Paris Gentle Mates",
+          "location": "FR",
+          "slug": "paris-gentle-mates",
+          "modified_at": "2026-11-27T13:07:24Z",
+          "acronym": "PAR",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/137632/paris_gentle_mates_allmode.png",
+          "dark_mode_image_url": null
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 135904,
+          "name": "Cloud9 New York",
+          "location": "US",
+          "slug": "cloud-9-new-york",
+          "modified_at": "2026-11-27T13:18:44Z",
+          "acronym": "C9.NY",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/135904/800px_cloud9_new_york_darkmode.png",
+          "dark_mode_image_url": null
+        }
+      }
+    ],
+    "original_scheduled_at": "2026-11-08T18:30:00Z",
+    "league": {
+      "id": 5577,
+      "name": "Monster Launch Invitational",
+      "url": null,
+      "slug": "cod-mw-monster-launch-invitational",
+      "modified_at": "2026-10-26T11:56:36Z",
+      "image_url": null
+    },
+    "end_at": "2026-11-08T22:48:20Z",
+    "match_type": "best_of"
+  },
+  {
+    "game_advantage": null,
+    "videogame_version": null,
+    "rescheduled": true,
+    "scheduled_at": "2026-11-08T18:15:00Z",
+    "league_id": 5577,
+    "serie": {
+      "id": 11150,
+      "name": "",
+      "year": 2027,
+      "begin_at": "2026-11-05T23:00:00Z",
+      "end_at": "2026-11-09T00:55:00Z",
+      "winner_id": 137601,
+      "winner_type": "Team",
+      "slug": "cod-mw-monster-launch-invitational-2027",
+      "modified_at": "2026-11-09T14:04:02Z",
+      "league_id": 5577,
+      "season": null,
+      "full_name": "2027"
+    },
+    "slug": "optic-texas-2026-11-08",
+    "tournament": {
+      "id": 22323,
+      "name": "Playoffs",
+      "type": "online",
+      "country": null,
+      "begin_at": "2026-11-07T16:00:00Z",
+      "detailed_stats": true,
+      "end_at": "2026-11-09T00:55:00Z",
+      "winner_id": 137601,
+      "winner_type": "Team",
+      "slug": "cod-mw-monster-launch-invitational-2027-playoffs",
+      "region": "NA",
+      "serie_id": 11150,
+      "modified_at": "2026-11-09T14:04:02Z",
+      "league_id": 5577,
+      "prizepool": "100000 United States Dollar",
+      "tier": "s",
+      "has_bracket": true,
+      "live_supported": false
+    },
+    "modified_at": "2026-11-13T15:01:32Z",
+    "winner": {
+      "id": 135904,
+      "name": "Cloud9 New York",
+      "location": "US",
+      "slug": "cloud-9-new-york",
+      "modified_at": "2026-11-27T13:18:44Z",
+      "acronym": "C9.NY",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/135904/800px_cloud9_new_york_darkmode.png",
+      "dark_mode_image_url": null
+    },
+    "streams_list": [
+      {
+        "main": false,
+        "language": "en",
+        "embed_url": "https://www.youtube.com/embed/-TgT3Nngnso",
+        "official": false,
+        "raw_url": "https://www.youtube.com/watch?v=-TgT3Nngnso"
+      },
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=callofduty_esports",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/callofduty_esports"
+      }
+    ],
+    "status": "finished",
+    "games": [
+      {
+        "complete": true,
+        "id": 9939,
+        "position": 1,
+        "status": "finished",
+        "length": 628,
+        "finished": true,
+        "begin_at": "2026-11-08T18:16:30Z",
+        "detailed_stats": true,
+        "end_at": "2026-11-08T18:26:59Z",
+        "forfeit": false,
+        "match_id": 1776505,
+        "winner_type": "Team",
+        "winner": {
+          "id": 130157,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 9940,
+        "position": 2,
+        "status": "finished",
+        "length": 1241,
+        "finished": true,
+        "begin_at": "2026-11-08T18:41:56Z",
+        "detailed_stats": true,
+        "end_at": "2026-11-08T19:02:38Z",
+        "forfeit": false,
+        "match_id": 1776505,
+        "winner_type": "Team",
+        "winner": {
+          "id": 135904,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 9941,
+        "position": 3,
+        "status": "finished",
+        "length": 715,
+        "finished": true,
+        "begin_at": "2026-11-08T19:08:39Z",
+        "detailed_stats": true,
+        "end_at": "2026-11-08T19:20:35Z",
+        "forfeit": false,
+        "match_id": 1776505,
+        "winner_type": "Team",
+        "winner": {
+          "id": 135904,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 9942,
+        "position": 4,
+        "status": "finished",
+        "length": 1172,
+        "finished": true,
+        "begin_at": "2026-11-08T19:28:46Z",
+        "detailed_stats": true,
+        "end_at": "2026-11-08T19:48:18Z",
+        "forfeit": false,
+        "match_id": 1776505,
+        "winner_type": "Team",
+        "winner": {
+          "id": 135904,
+          "type": "Team"
+        }
+      }
+    ],
+    "begin_at": "2026-11-08T18:16:30Z",
+    "results": [
+      {
+        "team_id": 135904,
+        "score": 3
+      },
+      {
+        "team_id": 130157,
+        "score": 1
+      }
+    ],
+    "serie_id": 11150,
+    "draw": false,
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "id": 1776505,
+    "name": "Lower bracket semifinal: C9.NY vs TEX",
+    "videogame": {
+      "id": 23,
+      "name": "Call of Duty",
+      "slug": "cod-mw"
+    },
+    "detailed_stats": true,
+    "winner_type": "Team",
+    "videogame_title": {
+      "id": 20,
+      "name": "Call of Duty: Modern Warfare 4",
+      "slug": "cod-mw-4",
+      "videogame_id": 23
+    },
+    "forfeit": false,
+    "winner_id": 135904,
+    "tournament_id": 22323,
+    "number_of_games": 5,
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 135904,
+          "name": "Cloud9 New York",
+          "location": "US",
+          "slug": "cloud-9-new-york",
+          "modified_at": "2026-11-27T13:18:44Z",
+          "acronym": "C9.NY",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/135904/800px_cloud9_new_york_darkmode.png",
+          "dark_mode_image_url": null
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 130157,
+          "name": "OpTic Texas",
+          "location": "US",
+          "slug": "optic-texas",
+          "modified_at": "2026-11-27T13:22:42Z",
+          "acronym": "TEX",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/130157/800px_op_tic_texas_lightmode.png",
+          "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/130157/800px_op_tic_texas_darkmode.png"
+        }
+      }
+    ],
+    "original_scheduled_at": "2026-11-08T17:00:00Z",
+    "league": {
+      "id": 5577,
+      "name": "Monster Launch Invitational",
+      "url": null,
+      "slug": "cod-mw-monster-launch-invitational",
+      "modified_at": "2026-10-26T11:56:36Z",
+      "image_url": null
+    },
+    "end_at": "2026-11-08T19:48:18Z",
+    "match_type": "best_of"
+  },
+  {
+    "game_advantage": null,
+    "videogame_version": null,
+    "rescheduled": true,
+    "scheduled_at": "2026-11-08T00:00:00Z",
+    "league_id": 5577,
+    "serie": {
+      "id": 11150,
+      "name": "",
+      "year": 2027,
+      "begin_at": "2026-11-05T23:00:00Z",
+      "end_at": "2026-11-09T00:55:00Z",
+      "winner_id": 137601,
+      "winner_type": "Team",
+      "slug": "cod-mw-monster-launch-invitational-2027",
+      "modified_at": "2026-11-09T14:04:02Z",
+      "league_id": 5577,
+      "season": null,
+      "full_name": "2027"
+    },
+    "slug": "faze-vegas-2026-11-08",
+    "tournament": {
+      "id": 22323,
+      "name": "Playoffs",
+      "type": "online",
+      "country": null,
+      "begin_at": "2026-11-07T16:00:00Z",
+      "detailed_stats": true,
+      "end_at": "2026-11-09T00:55:00Z",
+      "winner_id": 137601,
+      "winner_type": "Team",
+      "slug": "cod-mw-monster-launch-invitational-2027-playoffs",
+      "region": "NA",
+      "serie_id": 11150,
+      "modified_at": "2026-11-09T14:04:02Z",
+      "league_id": 5577,
+      "prizepool": "100000 United States Dollar",
+      "tier": "s",
+      "has_bracket": true,
+      "live_supported": false
+    },
+    "modified_at": "2026-11-13T15:00:48Z",
+    "winner": {
+      "id": 135904,
+      "name": "Cloud9 New York",
+      "location": "US",
+      "slug": "cloud-9-new-york",
+      "modified_at": "2026-11-27T13:18:44Z",
+      "acronym": "C9.NY",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/135904/800px_cloud9_new_york_darkmode.png",
+      "dark_mode_image_url": null
+    },
+    "streams_list": [
+      {
+        "main": false,
+        "language": "en",
+        "embed_url": null,
+        "official": false,
+        "raw_url": "https://www.youtube.com/@CODLeague/live"
+      },
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=callofduty",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/callofduty"
+      }
+    ],
+    "status": "finished",
+    "games": [
+      {
+        "complete": true,
+        "id": 9929,
+        "position": 1,
+        "status": "finished",
+        "length": 771,
+        "finished": true,
+        "begin_at": "2026-11-07T23:54:54Z",
+        "detailed_stats": true,
+        "end_at": "2026-11-08T00:07:46Z",
+        "forfeit": false,
+        "match_id": 1776503,
+        "winner_type": "Team",
+        "winner": {
+          "id": 135904,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 9930,
+        "position": 2,
+        "status": "finished",
+        "length": 986,
+        "finished": true,
+        "begin_at": "2026-11-08T00:10:45Z",
+        "detailed_stats": true,
+        "end_at": "2026-11-08T00:27:11Z",
+        "forfeit": false,
+        "match_id": 1776503,
+        "winner_type": "Team",
+        "winner": {
+          "id": 137602,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 9931,
+        "position": 3,
+        "status": "finished",
+        "length": 1073,
+        "finished": true,
+        "begin_at": "2026-11-08T00:33:49Z",
+        "detailed_stats": true,
+        "end_at": "2026-11-08T00:51:43Z",
+        "forfeit": false,
+        "match_id": 1776503,
+        "winner_type": "Team",
+        "winner": {
+          "id": 137602,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 9932,
+        "position": 4,
+        "status": "finished",
+        "length": 555,
+        "finished": true,
+        "begin_at": "2026-11-08T00:57:16Z",
+        "detailed_stats": true,
+        "end_at": "2026-11-08T01:06:32Z",
+        "forfeit": false,
+        "match_id": 1776503,
+        "winner_type": "Team",
+        "winner": {
+          "id": 135904,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 9933,
+        "position": 5,
+        "status": "finished",
+        "length": 689,
+        "finished": true,
+        "begin_at": "2026-11-08T01:06:39Z",
+        "detailed_stats": true,
+        "end_at": "2026-11-08T01:18:08Z",
+        "forfeit": false,
+        "match_id": 1776503,
+        "winner_type": "Team",
+        "winner": {
+          "id": 135904,
+          "type": "Team"
+        }
+      }
+    ],
+    "begin_at": "2026-11-07T23:54:54Z",
+    "results": [
+      {
+        "team_id": 137602,
+        "score": 2
+      },
+      {
+        "team_id": 135904,
+        "score": 3
+      }
+    ],
+    "serie_id": 11150,
+    "draw": false,
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "id": 1776503,
+    "name": "Lower bracket quarterfinal 1: FAZE.V vs C9.NY",
+    "videogame": {
+      "id": 23,
+      "name": "Call of Duty",
+      "slug": "cod-mw"
+    },
+    "detailed_stats": true,
+    "winner_type": "Team",
+    "videogame_title": {
+      "id": 20,
+      "name": "Call of Duty: Modern Warfare 4",
+      "slug": "cod-mw-4",
+      "videogame_id": 23
+    },
+    "forfeit": false,
+    "winner_id": 135904,
+    "tournament_id": 22323,
+    "number_of_games": 5,
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 137602,
+          "name": "FaZe Vegas",
+          "location": "US",
+          "slug": "faze-vegas",
+          "modified_at": "2026-11-27T13:24:58Z",
+          "acronym": "FAZE.V",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/137602/800px_fa_ze_vegas_lightmode.png",
+          "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/137602/800px_fa_ze_vegas_darkmode.png"
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 135904,
+          "name": "Cloud9 New York",
+          "location": "US",
+          "slug": "cloud-9-new-york",
+          "modified_at": "2026-11-27T13:18:44Z",
+          "acronym": "C9.NY",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/135904/800px_cloud9_new_york_darkmode.png",
+          "dark_mode_image_url": null
+        }
+      }
+    ],
+    "original_scheduled_at": "2026-11-07T19:00:00Z",
+    "league": {
+      "id": 5577,
+      "name": "Monster Launch Invitational",
+      "url": null,
+      "slug": "cod-mw-monster-launch-invitational",
+      "modified_at": "2026-10-26T11:56:36Z",
+      "image_url": null
+    },
+    "end_at": "2026-11-08T01:18:08Z",
+    "match_type": "best_of"
+  },
+  {
+    "game_advantage": null,
+    "videogame_version": null,
+    "rescheduled": true,
+    "scheduled_at": "2026-11-07T22:00:00Z",
+    "league_id": 5577,
+    "serie": {
+      "id": 11150,
+      "name": "",
+      "year": 2027,
+      "begin_at": "2026-11-05T23:00:00Z",
+      "end_at": "2026-11-09T00:55:00Z",
+      "winner_id": 137601,
+      "winner_type": "Team",
+      "slug": "cod-mw-monster-launch-invitational-2027",
+      "modified_at": "2026-11-09T14:04:02Z",
+      "league_id": 5577,
+      "season": null,
+      "full_name": "2027"
+    },
+    "slug": "cloud9-new-york-2026-11-07",
+    "tournament": {
+      "id": 22323,
+      "name": "Playoffs",
+      "type": "online",
+      "country": null,
+      "begin_at": "2026-11-07T16:00:00Z",
+      "detailed_stats": true,
+      "end_at": "2026-11-09T00:55:00Z",
+      "winner_id": 137601,
+      "winner_type": "Team",
+      "slug": "cod-mw-monster-launch-invitational-2027-playoffs",
+      "region": "NA",
+      "serie_id": 11150,
+      "modified_at": "2026-11-09T14:04:02Z",
+      "league_id": 5577,
+      "prizepool": "100000 United States Dollar",
+      "tier": "s",
+      "has_bracket": true,
+      "live_supported": false
+    },
+    "modified_at": "2026-11-13T14:57:21Z",
+    "winner": {
+      "id": 135904,
+      "name": "Cloud9 New York",
+      "location": "US",
+      "slug": "cloud-9-new-york",
+      "modified_at": "2026-11-27T13:18:44Z",
+      "acronym": "C9.NY",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/135904/800px_cloud9_new_york_darkmode.png",
+      "dark_mode_image_url": null
+    },
+    "streams_list": [
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=callofduty",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/callofduty"
+      }
+    ],
+    "status": "finished",
+    "games": [
+      {
+        "complete": true,
+        "id": 9919,
+        "position": 1,
+        "status": "finished",
+        "length": 589,
+        "finished": true,
+        "begin_at": "2026-11-07T21:56:42Z",
+        "detailed_stats": true,
+        "end_at": "2026-11-07T22:06:31Z",
+        "forfeit": false,
+        "match_id": 1776497,
+        "winner_type": "Team",
+        "winner": {
+          "id": 135904,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 9920,
+        "position": 2,
+        "status": "finished",
+        "length": 969,
+        "finished": true,
+        "begin_at": "2026-11-07T22:15:27Z",
+        "detailed_stats": true,
+        "end_at": "2026-11-07T22:31:37Z",
+        "forfeit": false,
+        "match_id": 1776497,
+        "winner_type": "Team",
+        "winner": {
+          "id": 137362,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 9921,
+        "position": 3,
+        "status": "finished",
+        "length": 694,
+        "finished": true,
+        "begin_at": "2026-11-07T22:37:10Z",
+        "detailed_stats": true,
+        "end_at": "2026-11-07T22:48:45Z",
+        "forfeit": false,
+        "match_id": 1776497,
+        "winner_type": "Team",
+        "winner": {
+          "id": 135904,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 9922,
+        "position": 4,
+        "status": "finished",
+        "length": 828,
+        "finished": true,
+        "begin_at": "2026-11-07T22:53:00Z",
+        "detailed_stats": true,
+        "end_at": "2026-11-07T23:06:48Z",
+        "forfeit": false,
+        "match_id": 1776497,
+        "winner_type": "Team",
+        "winner": {
+          "id": 135904,
+          "type": "Team"
+        }
+      }
+    ],
+    "begin_at": "2026-11-07T21:56:42Z",
+    "results": [
+      {
+        "team_id": 135904,
+        "score": 3
+      },
+      {
+        "team_id": 137362,
+        "score": 1
+      }
+    ],
+    "serie_id": 11150,
+    "draw": false,
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "id": 1776497,
+    "name": "Lower bracket round 1 match 1: C9.NY vs RIYF",
+    "videogame": {
+      "id": 23,
+      "name": "Call of Duty",
+      "slug": "cod-mw"
+    },
+    "detailed_stats": true,
+    "winner_type": "Team",
+    "videogame_title": {
+      "id": 20,
+      "name": "Call of Duty: Modern Warfare 4",
+      "slug": "cod-mw-4",
+      "videogame_id": 23
+    },
+    "forfeit": false,
+    "winner_id": 135904,
+    "tournament_id": 22323,
+    "number_of_games": 5,
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 135904,
+          "name": "Cloud9 New York",
+          "location": "US",
+          "slug": "cloud-9-new-york",
+          "modified_at": "2026-11-27T13:18:44Z",
+          "acronym": "C9.NY",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/135904/800px_cloud9_new_york_darkmode.png",
+          "dark_mode_image_url": null
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 137362,
+          "name": "Riyadh Falcons",
+          "location": "SA",
+          "slug": "riyadh-falcons",
+          "modified_at": "2026-11-27T13:22:43Z",
+          "acronym": "RIYF",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/137362/riyadh_falconslogo_square.png",
+          "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/137362/riyadh_falconslogo_square.png"
+        }
+      }
+    ],
+    "original_scheduled_at": "2026-11-07T17:30:00Z",
+    "league": {
+      "id": 5577,
+      "name": "Monster Launch Invitational",
+      "url": null,
+      "slug": "cod-mw-monster-launch-invitational",
+      "modified_at": "2026-10-26T11:56:36Z",
+      "image_url": null
+    },
+    "end_at": "2026-11-07T23:06:48Z",
+    "match_type": "best_of"
+  },
+  {
+    "game_advantage": null,
+    "videogame_version": null,
+    "rescheduled": true,
+    "scheduled_at": "2026-11-07T19:10:00Z",
+    "league_id": 5577,
+    "serie": {
+      "id": 11150,
+      "name": "",
+      "year": 2027,
+      "begin_at": "2026-11-05T23:00:00Z",
+      "end_at": "2026-11-09T00:55:00Z",
+      "winner_id": 137601,
+      "winner_type": "Team",
+      "slug": "cod-mw-monster-launch-invitational-2027",
+      "modified_at": "2026-11-09T14:04:02Z",
+      "league_id": 5577,
+      "season": null,
+      "full_name": "2027"
+    },
+    "slug": "2026-11-07-ec68a9fe-5d22-4ff7-96fe-52d2f0253ad1",
+    "tournament": {
+      "id": 22323,
+      "name": "Playoffs",
+      "type": "online",
+      "country": null,
+      "begin_at": "2026-11-07T16:00:00Z",
+      "detailed_stats": true,
+      "end_at": "2026-11-09T00:55:00Z",
+      "winner_id": 137601,
+      "winner_type": "Team",
+      "slug": "cod-mw-monster-launch-invitational-2027-playoffs",
+      "region": "NA",
+      "serie_id": 11150,
+      "modified_at": "2026-11-09T14:04:02Z",
+      "league_id": 5577,
+      "prizepool": "100000 United States Dollar",
+      "tier": "s",
+      "has_bracket": true,
+      "live_supported": false
+    },
+    "modified_at": "2026-11-13T14:34:16Z",
+    "winner": {
+      "id": 130157,
+      "name": "OpTic Texas",
+      "location": "US",
+      "slug": "optic-texas",
+      "modified_at": "2026-11-27T13:22:42Z",
+      "acronym": "TEX",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/130157/800px_op_tic_texas_lightmode.png",
+      "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/130157/800px_op_tic_texas_darkmode.png"
+    },
+    "streams_list": [
+      {
+        "main": false,
+        "language": "en",
+        "embed_url": "https://www.youtube.com/embed/Phj8TjSwLlQ",
+        "official": false,
+        "raw_url": "https://www.youtube.com/watch?v=Phj8TjSwLlQ"
+      },
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=callofduty_esports",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/callofduty_esports"
+      }
+    ],
+    "status": "finished",
+    "games": [
+      {
+        "complete": true,
+        "id": 9884,
+        "position": 1,
+        "status": "finished",
+        "length": 555,
+        "finished": true,
+        "begin_at": "2026-11-07T19:11:33Z",
+        "detailed_stats": true,
+        "end_at": "2026-11-07T19:20:49Z",
+        "forfeit": false,
+        "match_id": 1776489,
+        "winner_type": "Team",
+        "winner": {
+          "id": 130157,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 9885,
+        "position": 2,
+        "status": "finished",
+        "length": 1063,
+        "finished": true,
+        "begin_at": "2026-11-07T19:23:26Z",
+        "detailed_stats": true,
+        "end_at": "2026-11-07T19:41:09Z",
+        "forfeit": false,
+        "match_id": 1776489,
+        "winner_type": "Team",
+        "winner": {
+          "id": 130157,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 9886,
+        "position": 3,
+        "status": "finished",
+        "length": 781,
+        "finished": true,
+        "begin_at": "2026-11-07T19:44:32Z",
+        "detailed_stats": true,
+        "end_at": "2026-11-07T19:57:34Z",
+        "forfeit": false,
+        "match_id": 1776489,
+        "winner_type": "Team",
+        "winner": {
+          "id": 130157,
+          "type": "Team"
+        }
+      }
+    ],
+    "begin_at": "2026-11-07T19:11:33Z",
+    "results": [
+      {
+        "team_id": 130157,
+        "score": 3
+      },
+      {
+        "team_id": 135904,
+        "score": 0
+      }
+    ],
+    "serie_id": 11150,
+    "draw": false,
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "id": 1776489,
+    "name": "Upper bracket quarterfinal 1: TEX vs C9.NY",
+    "videogame": {
+      "id": 23,
+      "name": "Call of Duty",
+      "slug": "cod-mw"
+    },
+    "detailed_stats": true,
+    "winner_type": "Team",
+    "videogame_title": {
+      "id": 20,
+      "name": "Call of Duty: Modern Warfare 4",
+      "slug": "cod-mw-4",
+      "videogame_id": 23
+    },
+    "forfeit": false,
+    "winner_id": 130157,
+    "tournament_id": 22323,
+    "number_of_games": 5,
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 130157,
+          "name": "OpTic Texas",
+          "location": "US",
+          "slug": "optic-texas",
+          "modified_at": "2026-11-27T13:22:42Z",
+          "acronym": "TEX",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/130157/800px_op_tic_texas_lightmode.png",
+          "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/130157/800px_op_tic_texas_darkmode.png"
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 135904,
+          "name": "Cloud9 New York",
+          "location": "US",
+          "slug": "cloud-9-new-york",
+          "modified_at": "2026-11-27T13:18:44Z",
+          "acronym": "C9.NY",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/135904/800px_cloud9_new_york_darkmode.png",
+          "dark_mode_image_url": null
+        }
+      }
+    ],
+    "original_scheduled_at": "2026-11-07T16:00:00Z",
+    "league": {
+      "id": 5577,
+      "name": "Monster Launch Invitational",
+      "url": null,
+      "slug": "cod-mw-monster-launch-invitational",
+      "modified_at": "2026-10-26T11:56:36Z",
+      "image_url": null
+    },
+    "end_at": "2026-11-07T19:57:33Z",
+    "match_type": "best_of"
+  },
+  {
+    "game_advantage": null,
+    "videogame_version": null,
+    "rescheduled": true,
+    "scheduled_at": "2026-11-07T00:30:00Z",
+    "league_id": 5577,
+    "serie": {
+      "id": 11150,
+      "name": "",
+      "year": 2027,
+      "begin_at": "2026-11-05T23:00:00Z",
+      "end_at": "2026-11-09T00:55:00Z",
+      "winner_id": 137601,
+      "winner_type": "Team",
+      "slug": "cod-mw-monster-launch-invitational-2027",
+      "modified_at": "2026-11-09T14:04:02Z",
+      "league_id": 5577,
+      "season": null,
+      "full_name": "2027"
+    },
+    "slug": "los-angeles-thieves-2026-11-07",
+    "tournament": {
+      "id": 22306,
+      "name": "Group D",
+      "type": "online",
+      "country": null,
+      "begin_at": "2026-11-06T18:00:00Z",
+      "detailed_stats": true,
+      "end_at": "2026-11-07T02:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "cod-mw-monster-launch-invitational-2027-group-d",
+      "region": "NA",
+      "serie_id": 11150,
+      "modified_at": "2026-11-09T14:04:02Z",
+      "league_id": 5577,
+      "prizepool": null,
+      "tier": "s",
+      "has_bracket": false,
+      "live_supported": false
+    },
+    "modified_at": "2026-11-13T14:19:03Z",
+    "winner": {
+      "id": 135904,
+      "name": "Cloud9 New York",
+      "location": "US",
+      "slug": "cloud-9-new-york",
+      "modified_at": "2026-11-27T13:18:44Z",
+      "acronym": "C9.NY",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/135904/800px_cloud9_new_york_darkmode.png",
+      "dark_mode_image_url": null
+    },
+    "streams_list": [
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://www.youtube.com/embed/bpyGtp3eHuo",
+        "official": true,
+        "raw_url": "https://www.youtube.com/watch?v=bpyGtp3eHuo"
+      }
+    ],
+    "status": "finished",
+    "games": [
+      {
+        "complete": true,
+        "id": 9879,
+        "position": 1,
+        "status": "finished",
+        "length": 889,
+        "finished": true,
+        "begin_at": "2026-11-07T00:31:44Z",
+        "detailed_stats": true,
+        "end_at": "2026-11-07T00:46:33Z",
+        "forfeit": false,
+        "match_id": 1776483,
+        "winner_type": "Team",
+        "winner": {
+          "id": 128027,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 9880,
+        "position": 2,
+        "status": "finished",
+        "length": 862,
+        "finished": true,
+        "begin_at": "2026-11-07T00:56:09Z",
+        "detailed_stats": true,
+        "end_at": "2026-11-07T01:10:32Z",
+        "forfeit": false,
+        "match_id": 1776483,
+        "winner_type": "Team",
+        "winner": {
+          "id": 135904,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 9881,
+        "position": 3,
+        "status": "finished",
+        "length": 737,
+        "finished": true,
+        "begin_at": "2026-11-07T01:14:48Z",
+        "detailed_stats": true,
+        "end_at": "2026-11-07T01:27:05Z",
+        "forfeit": false,
+        "match_id": 1776483,
+        "winner_type": "Team",
+        "winner": {
+          "id": 135904,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 9882,
+        "position": 4,
+        "status": "finished",
+        "length": 616,
+        "finished": true,
+        "begin_at": "2026-11-07T01:29:49Z",
+        "detailed_stats": true,
+        "end_at": "2026-11-07T01:40:05Z",
+        "forfeit": false,
+        "match_id": 1776483,
+        "winner_type": "Team",
+        "winner": {
+          "id": 128027,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 9883,
+        "position": 5,
+        "status": "finished",
+        "length": 655,
+        "finished": true,
+        "begin_at": "2026-11-07T01:42:36Z",
+        "detailed_stats": true,
+        "end_at": "2026-11-07T01:53:32Z",
+        "forfeit": false,
+        "match_id": 1776483,
+        "winner_type": "Team",
+        "winner": {
+          "id": 135904,
+          "type": "Team"
+        }
+      }
+    ],
+    "begin_at": "2026-11-07T00:31:44Z",
+    "results": [
+      {
+        "team_id": 128027,
+        "score": 2
+      },
+      {
+        "team_id": 135904,
+        "score": 3
+      }
+    ],
+    "serie_id": 11150,
+    "draw": false,
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "id": 1776483,
+    "name": "Decider Match: LAT vs C9.NY",
+    "videogame": {
+      "id": 23,
+      "name": "Call of Duty",
+      "slug": "cod-mw"
+    },
+    "detailed_stats": true,
+    "winner_type": "Team",
+    "videogame_title": {
+      "id": 20,
+      "name": "Call of Duty: Modern Warfare 4",
+      "slug": "cod-mw-4",
+      "videogame_id": 23
+    },
+    "forfeit": false,
+    "winner_id": 135904,
+    "tournament_id": 22306,
+    "number_of_games": 5,
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 128027,
+          "name": "Los Angeles Thieves",
+          "location": "US",
+          "slug": "los-angeles-thieves",
+          "modified_at": "2026-11-27T13:24:57Z",
+          "acronym": "LAT",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/128027/ezgif_739ed47f52e2588f.png",
+          "dark_mode_image_url": null
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 135904,
+          "name": "Cloud9 New York",
+          "location": "US",
+          "slug": "cloud-9-new-york",
+          "modified_at": "2026-11-27T13:18:44Z",
+          "acronym": "C9.NY",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/135904/800px_cloud9_new_york_darkmode.png",
+          "dark_mode_image_url": null
+        }
+      }
+    ],
+    "original_scheduled_at": "2026-11-06T19:00:00Z",
+    "league": {
+      "id": 5577,
+      "name": "Monster Launch Invitational",
+      "url": null,
+      "slug": "cod-mw-monster-launch-invitational",
+      "modified_at": "2026-10-26T11:56:36Z",
+      "image_url": null
+    },
+    "end_at": "2026-11-07T01:53:31Z",
+    "match_type": "best_of"
+  },
+  {
+    "game_advantage": null,
+    "videogame_version": null,
+    "rescheduled": true,
+    "scheduled_at": "2026-11-06T23:30:00Z",
+    "league_id": 5577,
+    "serie": {
+      "id": 11150,
+      "name": "",
+      "year": 2027,
+      "begin_at": "2026-11-05T23:00:00Z",
+      "end_at": "2026-11-09T00:55:00Z",
+      "winner_id": 137601,
+      "winner_type": "Team",
+      "slug": "cod-mw-monster-launch-invitational-2027",
+      "modified_at": "2026-11-09T14:04:02Z",
+      "league_id": 5577,
+      "season": null,
+      "full_name": "2027"
+    },
+    "slug": "vancouver-surge-2026-11-06",
+    "tournament": {
+      "id": 22305,
+      "name": "Group C",
+      "type": "online",
+      "country": null,
+      "begin_at": "2026-11-06T18:00:00Z",
+      "detailed_stats": true,
+      "end_at": "2026-11-07T02:39:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "cod-mw-monster-launch-invitational-2027-group-c",
+      "region": "NA",
+      "serie_id": 11150,
+      "modified_at": "2026-11-09T14:04:02Z",
+      "league_id": 5577,
+      "prizepool": null,
+      "tier": "s",
+      "has_bracket": false,
+      "live_supported": false
+    },
+    "modified_at": "2026-11-13T13:53:00Z",
+    "winner": {
+      "id": 138264,
+      "name": "Telluride Bush Gaming",
+      "location": "US",
+      "slug": "telluride-bush-gaming",
+      "modified_at": "2026-11-06T13:32:13Z",
+      "acronym": "BUSH",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/138264/telluride_bush_gaming_lightmode.png",
+      "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/138264/telluride_bush_gaming_lightmode.png"
+    },
+    "streams_list": [
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=callofduty_esports",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/callofduty_esports"
+      }
+    ],
+    "status": "finished",
+    "games": [
+      {
+        "complete": true,
+        "id": 9849,
+        "position": 1,
+        "status": "finished",
+        "length": 486,
+        "finished": true,
+        "begin_at": "2026-11-06T23:22:14Z",
+        "detailed_stats": true,
+        "end_at": "2026-11-06T23:30:20Z",
+        "forfeit": false,
+        "match_id": 1776477,
+        "winner_type": "Team",
+        "winner": {
+          "id": 138264,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 9850,
+        "position": 2,
+        "status": "finished",
+        "length": 702,
+        "finished": true,
+        "begin_at": "2026-11-06T23:37:52Z",
+        "detailed_stats": true,
+        "end_at": "2026-11-06T23:49:35Z",
+        "forfeit": false,
+        "match_id": 1776477,
+        "winner_type": "Team",
+        "winner": {
+          "id": 138264,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 9851,
+        "position": 3,
+        "status": "finished",
+        "length": 808,
+        "finished": true,
+        "begin_at": "2026-11-07T00:01:02Z",
+        "detailed_stats": true,
+        "end_at": "2026-11-07T00:14:31Z",
+        "forfeit": false,
+        "match_id": 1776477,
+        "winner_type": "Team",
+        "winner": {
+          "id": 135970,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 9852,
+        "position": 4,
+        "status": "finished",
+        "length": 639,
+        "finished": true,
+        "begin_at": "2026-11-07T00:16:39Z",
+        "detailed_stats": true,
+        "end_at": "2026-11-07T00:27:19Z",
+        "forfeit": false,
+        "match_id": 1776477,
+        "winner_type": "Team",
+        "winner": {
+          "id": 135970,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 9853,
+        "position": 5,
+        "status": "finished",
+        "length": 967,
+        "finished": true,
+        "begin_at": "2026-11-07T00:29:35Z",
+        "detailed_stats": true,
+        "end_at": "2026-11-07T00:45:42Z",
+        "forfeit": false,
+        "match_id": 1776477,
+        "winner_type": "Team",
+        "winner": {
+          "id": 138264,
+          "type": "Team"
+        }
+      }
+    ],
+    "begin_at": "2026-11-06T23:22:14Z",
+    "results": [
+      {
+        "team_id": 135970,
+        "score": 2
+      },
+      {
+        "team_id": 138264,
+        "score": 3
+      }
+    ],
+    "serie_id": 11150,
+    "draw": false,
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "id": 1776477,
+    "name": "Elimination Match: VAN vs BUSH",
+    "videogame": {
+      "id": 23,
+      "name": "Call of Duty",
+      "slug": "cod-mw"
+    },
+    "detailed_stats": true,
+    "winner_type": "Team",
+    "videogame_title": {
+      "id": 20,
+      "name": "Call of Duty: Modern Warfare 4",
+      "slug": "cod-mw-4",
+      "videogame_id": 23
+    },
+    "forfeit": false,
+    "winner_id": 138264,
+    "tournament_id": 22305,
+    "number_of_games": 5,
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 135970,
+          "name": "Vancouver Surge",
+          "location": "US",
+          "slug": "vancouver-surge",
+          "modified_at": "2026-11-27T13:22:42Z",
+          "acronym": "VAN",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/135970/150px_seattle_surgelogo_square.png",
+          "dark_mode_image_url": null
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 138264,
+          "name": "Telluride Bush Gaming",
+          "location": "US",
+          "slug": "telluride-bush-gaming",
+          "modified_at": "2026-11-06T13:32:13Z",
+          "acronym": "BUSH",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/138264/telluride_bush_gaming_lightmode.png",
+          "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/138264/telluride_bush_gaming_lightmode.png"
+        }
+      }
+    ],
+    "original_scheduled_at": "2026-11-06T17:30:00Z",
+    "league": {
+      "id": 5577,
+      "name": "Monster Launch Invitational",
+      "url": null,
+      "slug": "cod-mw-monster-launch-invitational",
+      "modified_at": "2026-10-26T11:56:36Z",
+      "image_url": null
+    },
+    "end_at": "2026-11-07T00:45:42Z",
+    "match_type": "best_of"
+  },
+  {
+    "game_advantage": null,
+    "videogame_version": null,
+    "rescheduled": true,
+    "scheduled_at": "2026-11-06T22:30:00Z",
+    "league_id": 5577,
+    "serie": {
+      "id": 11150,
+      "name": "",
+      "year": 2027,
+      "begin_at": "2026-11-05T23:00:00Z",
+      "end_at": "2026-11-09T00:55:00Z",
+      "winner_id": 137601,
+      "winner_type": "Team",
+      "slug": "cod-mw-monster-launch-invitational-2027",
+      "modified_at": "2026-11-09T14:04:02Z",
+      "league_id": 5577,
+      "season": null,
+      "full_name": "2027"
+    },
+    "slug": "cloud9-new-york-2026-11-06",
+    "tournament": {
+      "id": 22306,
+      "name": "Group D",
+      "type": "online",
+      "country": null,
+      "begin_at": "2026-11-06T18:00:00Z",
+      "detailed_stats": true,
+      "end_at": "2026-11-07T02:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "cod-mw-monster-launch-invitational-2027-group-d",
+      "region": "NA",
+      "serie_id": 11150,
+      "modified_at": "2026-11-09T14:04:02Z",
+      "league_id": 5577,
+      "prizepool": null,
+      "tier": "s",
+      "has_bracket": false,
+      "live_supported": false
+    },
+    "modified_at": "2026-11-13T14:17:25Z",
+    "winner": {
+      "id": 135904,
+      "name": "Cloud9 New York",
+      "location": "US",
+      "slug": "cloud-9-new-york",
+      "modified_at": "2026-11-27T13:18:44Z",
+      "acronym": "C9.NY",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/135904/800px_cloud9_new_york_darkmode.png",
+      "dark_mode_image_url": null
+    },
+    "streams_list": [
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://www.youtube.com/embed/bpyGtp3eHuo",
+        "official": true,
+        "raw_url": "https://www.youtube.com/watch?v=bpyGtp3eHuo"
+      }
+    ],
+    "status": "finished",
+    "games": [
+      {
+        "complete": true,
+        "id": 9844,
+        "position": 1,
+        "status": "finished",
+        "length": 605,
+        "finished": true,
+        "begin_at": "2026-11-06T22:35:44Z",
+        "detailed_stats": true,
+        "end_at": "2026-11-06T22:45:50Z",
+        "forfeit": false,
+        "match_id": 1776476,
+        "winner_type": "Team",
+        "winner": {
+          "id": 137630,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 9845,
+        "position": 2,
+        "status": "finished",
+        "length": 1134,
+        "finished": true,
+        "begin_at": "2026-11-06T22:50:53Z",
+        "detailed_stats": true,
+        "end_at": "2026-11-06T23:09:47Z",
+        "forfeit": false,
+        "match_id": 1776476,
+        "winner_type": "Team",
+        "winner": {
+          "id": 137630,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 9846,
+        "position": 3,
+        "status": "finished",
+        "length": 775,
+        "finished": true,
+        "begin_at": "2026-11-06T23:12:47Z",
+        "detailed_stats": true,
+        "end_at": "2026-11-06T23:25:43Z",
+        "forfeit": false,
+        "match_id": 1776476,
+        "winner_type": "Team",
+        "winner": {
+          "id": 135904,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 9847,
+        "position": 4,
+        "status": "finished",
+        "length": 536,
+        "finished": true,
+        "begin_at": "2026-11-06T23:29:53Z",
+        "detailed_stats": true,
+        "end_at": "2026-11-06T23:38:49Z",
+        "forfeit": false,
+        "match_id": 1776476,
+        "winner_type": "Team",
+        "winner": {
+          "id": 135904,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 9848,
+        "position": 5,
+        "status": "finished",
+        "length": 2044,
+        "finished": true,
+        "begin_at": "2026-11-06T23:51:01Z",
+        "detailed_stats": true,
+        "end_at": "2026-11-07T00:25:06Z",
+        "forfeit": false,
+        "match_id": 1776476,
+        "winner_type": "Team",
+        "winner": {
+          "id": 135904,
+          "type": "Team"
+        }
+      }
+    ],
+    "begin_at": "2026-11-06T22:35:44Z",
+    "results": [
+      {
+        "team_id": 135904,
+        "score": 3
+      },
+      {
+        "team_id": 137630,
+        "score": 2
+      }
+    ],
+    "serie_id": 11150,
+    "draw": false,
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "id": 1776476,
+    "name": "Elimination Match: C9.NY vs OMiT Brooklyn",
+    "videogame": {
+      "id": 23,
+      "name": "Call of Duty",
+      "slug": "cod-mw"
+    },
+    "detailed_stats": true,
+    "winner_type": "Team",
+    "videogame_title": {
+      "id": 20,
+      "name": "Call of Duty: Modern Warfare 4",
+      "slug": "cod-mw-4",
+      "videogame_id": 23
+    },
+    "forfeit": false,
+    "winner_id": 135904,
+    "tournament_id": 22306,
+    "number_of_games": 5,
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 135904,
+          "name": "Cloud9 New York",
+          "location": "US",
+          "slug": "cloud-9-new-york",
+          "modified_at": "2026-11-27T13:18:44Z",
+          "acronym": "C9.NY",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/135904/800px_cloud9_new_york_darkmode.png",
+          "dark_mode_image_url": null
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 137630,
+          "name": "OMiT Brooklyn",
+          "location": "US",
+          "slug": "omit-brooklyn",
+          "modified_at": "2026-12-04T01:36:16Z",
+          "acronym": null,
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/137630/o_mi_t_brooklyn_lightmode.png",
+          "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/137630/o_mi_t_brooklyn_darkmode.png"
+        }
+      }
+    ],
+    "original_scheduled_at": "2026-11-06T17:30:00Z",
+    "league": {
+      "id": 5577,
+      "name": "Monster Launch Invitational",
+      "url": null,
+      "slug": "cod-mw-monster-launch-invitational",
+      "modified_at": "2026-10-26T11:56:36Z",
+      "image_url": null
+    },
+    "end_at": "2026-11-07T00:25:05Z",
+    "match_type": "best_of"
+  },
+  {
+    "game_advantage": null,
+    "videogame_version": null,
+    "rescheduled": true,
+    "scheduled_at": "2026-11-06T20:30:00Z",
+    "league_id": 5577,
+    "serie": {
+      "id": 11150,
+      "name": "",
+      "year": 2027,
+      "begin_at": "2026-11-05T23:00:00Z",
+      "end_at": "2026-11-09T00:55:00Z",
+      "winner_id": 137601,
+      "winner_type": "Team",
+      "slug": "cod-mw-monster-launch-invitational-2027",
+      "modified_at": "2026-11-09T14:04:02Z",
+      "league_id": 5577,
+      "season": null,
+      "full_name": "2027"
+    },
+    "slug": "paris-gentle-mates-vs-cloud9-new-york-2026-11-06",
+    "tournament": {
+      "id": 22306,
+      "name": "Group D",
+      "type": "online",
+      "country": null,
+      "begin_at": "2026-11-06T18:00:00Z",
+      "detailed_stats": true,
+      "end_at": "2026-11-07T02:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "cod-mw-monster-launch-invitational-2027-group-d",
+      "region": "NA",
+      "serie_id": 11150,
+      "modified_at": "2026-11-09T14:04:02Z",
+      "league_id": 5577,
+      "prizepool": null,
+      "tier": "s",
+      "has_bracket": false,
+      "live_supported": false
+    },
+    "modified_at": "2026-11-13T14:10:52Z",
+    "winner": {
+      "id": 137632,
+      "name": "Paris Gentle Mates",
+      "location": "FR",
+      "slug": "paris-gentle-mates",
+      "modified_at": "2026-11-27T13:07:24Z",
+      "acronym": "PAR",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/137632/paris_gentle_mates_allmode.png",
+      "dark_mode_image_url": null
+    },
+    "streams_list": [
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://www.youtube.com/embed/-sadNflVqmY",
+        "official": true,
+        "raw_url": "https://www.youtube.com/watch?v=-sadNflVqmY"
+      }
+    ],
+    "status": "finished",
+    "games": [
+      {
+        "complete": true,
+        "id": 9799,
+        "position": 1,
+        "status": "finished",
+        "length": 574,
+        "finished": true,
+        "begin_at": "2026-11-06T20:28:11Z",
+        "detailed_stats": true,
+        "end_at": "2026-11-06T20:37:46Z",
+        "forfeit": false,
+        "match_id": 1774502,
+        "winner_type": "Team",
+        "winner": {
+          "id": 137632,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 9800,
+        "position": 2,
+        "status": "finished",
+        "length": 839,
+        "finished": true,
+        "begin_at": "2026-11-06T20:41:27Z",
+        "detailed_stats": true,
+        "end_at": "2026-11-06T20:55:27Z",
+        "forfeit": false,
+        "match_id": 1774502,
+        "winner_type": "Team",
+        "winner": {
+          "id": 137632,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 9801,
+        "position": 3,
+        "status": "finished",
+        "length": 603,
+        "finished": true,
+        "begin_at": "2026-11-06T20:59:59Z",
+        "detailed_stats": true,
+        "end_at": "2026-11-06T21:10:03Z",
+        "forfeit": false,
+        "match_id": 1774502,
+        "winner_type": "Team",
+        "winner": {
+          "id": 137632,
+          "type": "Team"
+        }
+      }
+    ],
+    "begin_at": "2026-11-06T20:28:11Z",
+    "results": [
+      {
+        "team_id": 137632,
+        "score": 3
+      },
+      {
+        "team_id": 135904,
+        "score": 0
+      }
+    ],
+    "serie_id": 11150,
+    "draw": false,
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "id": 1774502,
+    "name": "PAR vs C9.NY",
+    "videogame": {
+      "id": 23,
+      "name": "Call of Duty",
+      "slug": "cod-mw"
+    },
+    "detailed_stats": true,
+    "winner_type": "Team",
+    "videogame_title": {
+      "id": 20,
+      "name": "Call of Duty: Modern Warfare 4",
+      "slug": "cod-mw-4",
+      "videogame_id": 23
+    },
+    "forfeit": false,
+    "winner_id": 137632,
+    "tournament_id": 22306,
+    "number_of_games": 5,
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 137632,
+          "name": "Paris Gentle Mates",
+          "location": "FR",
+          "slug": "paris-gentle-mates",
+          "modified_at": "2026-11-27T13:07:24Z",
+          "acronym": "PAR",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/137632/paris_gentle_mates_allmode.png",
+          "dark_mode_image_url": null
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 135904,
+          "name": "Cloud9 New York",
+          "location": "US",
+          "slug": "cloud-9-new-york",
+          "modified_at": "2026-11-27T13:18:44Z",
+          "acronym": "C9.NY",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/135904/800px_cloud9_new_york_darkmode.png",
+          "dark_mode_image_url": null
+        }
+      }
+    ],
+    "original_scheduled_at": "2026-11-06T16:00:00Z",
+    "league": {
+      "id": 5577,
+      "name": "Monster Launch Invitational",
+      "url": null,
+      "slug": "cod-mw-monster-launch-invitational",
+      "modified_at": "2026-10-26T11:56:36Z",
+      "image_url": null
+    },
+    "end_at": "2026-11-06T21:10:02Z",
+    "match_type": "best_of"
+  },
+  {
+    "game_advantage": null,
+    "videogame_version": null,
+    "rescheduled": true,
+    "scheduled_at": "2026-11-06T19:30:00Z",
+    "league_id": 5577,
+    "serie": {
+      "id": 11150,
+      "name": "",
+      "year": 2027,
+      "begin_at": "2026-11-05T23:00:00Z",
+      "end_at": "2026-11-09T00:55:00Z",
+      "winner_id": 137601,
+      "winner_type": "Team",
+      "slug": "cod-mw-monster-launch-invitational-2027",
+      "modified_at": "2026-11-09T14:04:02Z",
+      "league_id": 5577,
+      "season": null,
+      "full_name": "2027"
+    },
+    "slug": "miami-heretics-vs-vancouver-surge-2026-11-06",
+    "tournament": {
+      "id": 22305,
+      "name": "Group C",
+      "type": "online",
+      "country": null,
+      "begin_at": "2026-11-06T18:00:00Z",
+      "detailed_stats": true,
+      "end_at": "2026-11-07T02:39:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "cod-mw-monster-launch-invitational-2027-group-c",
+      "region": "NA",
+      "serie_id": 11150,
+      "modified_at": "2026-11-09T14:04:02Z",
+      "league_id": 5577,
+      "prizepool": null,
+      "tier": "s",
+      "has_bracket": false,
+      "live_supported": false
+    },
+    "modified_at": "2026-11-13T13:43:35Z",
+    "winner": {
+      "id": 133927,
+      "name": "Miami Heretics",
+      "location": "US",
+      "slug": "miami-heretics",
+      "modified_at": "2026-11-27T13:07:22Z",
+      "acronym": "MH",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/133927/800px_miami_heretics_logo.svg.png",
+      "dark_mode_image_url": null
+    },
+    "streams_list": [
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://www.youtube.com/embed/bpyGtp3eHuo",
+        "official": true,
+        "raw_url": "https://www.youtube.com/watch?v=bpyGtp3eHuo"
+      }
+    ],
+    "status": "finished",
+    "games": [
+      {
+        "complete": true,
+        "id": 9769,
+        "position": 1,
+        "status": "finished",
+        "length": 567,
+        "finished": true,
+        "begin_at": "2026-11-06T19:35:59Z",
+        "detailed_stats": true,
+        "end_at": "2026-11-06T19:45:27Z",
+        "forfeit": false,
+        "match_id": 1774491,
+        "winner_type": "Team",
+        "winner": {
+          "id": 133927,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 9770,
+        "position": 2,
+        "status": "finished",
+        "length": 939,
+        "finished": true,
+        "begin_at": "2026-11-06T19:46:58Z",
+        "detailed_stats": true,
+        "end_at": "2026-11-06T20:02:38Z",
+        "forfeit": false,
+        "match_id": 1774491,
+        "winner_type": "Team",
+        "winner": {
+          "id": 133927,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 9771,
+        "position": 3,
+        "status": "finished",
+        "length": 894,
+        "finished": true,
+        "begin_at": "2026-11-06T20:06:23Z",
+        "detailed_stats": true,
+        "end_at": "2026-11-06T20:21:18Z",
+        "forfeit": false,
+        "match_id": 1774491,
+        "winner_type": "Team",
+        "winner": {
+          "id": 135970,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 9772,
+        "position": 4,
+        "status": "finished",
+        "length": 576,
+        "finished": true,
+        "begin_at": "2026-11-06T20:23:44Z",
+        "detailed_stats": true,
+        "end_at": "2026-11-06T20:33:20Z",
+        "forfeit": false,
+        "match_id": 1774491,
+        "winner_type": "Team",
+        "winner": {
+          "id": 133927,
+          "type": "Team"
+        }
+      }
+    ],
+    "begin_at": "2026-11-06T19:35:59Z",
+    "results": [
+      {
+        "team_id": 133927,
+        "score": 3
+      },
+      {
+        "team_id": 135970,
+        "score": 1
+      }
+    ],
+    "serie_id": 11150,
+    "draw": false,
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "id": 1774491,
+    "name": "MH vs VAN",
+    "videogame": {
+      "id": 23,
+      "name": "Call of Duty",
+      "slug": "cod-mw"
+    },
+    "detailed_stats": true,
+    "winner_type": "Team",
+    "videogame_title": {
+      "id": 20,
+      "name": "Call of Duty: Modern Warfare 4",
+      "slug": "cod-mw-4",
+      "videogame_id": 23
+    },
+    "forfeit": false,
+    "winner_id": 133927,
+    "tournament_id": 22305,
+    "number_of_games": 5,
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 133927,
+          "name": "Miami Heretics",
+          "location": "US",
+          "slug": "miami-heretics",
+          "modified_at": "2026-11-27T13:07:22Z",
+          "acronym": "MH",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/133927/800px_miami_heretics_logo.svg.png",
+          "dark_mode_image_url": null
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 135970,
+          "name": "Vancouver Surge",
+          "location": "US",
+          "slug": "vancouver-surge",
+          "modified_at": "2026-11-27T13:22:42Z",
+          "acronym": "VAN",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/135970/150px_seattle_surgelogo_square.png",
+          "dark_mode_image_url": null
+        }
+      }
+    ],
+    "original_scheduled_at": "2026-11-06T16:00:00Z",
+    "league": {
+      "id": 5577,
+      "name": "Monster Launch Invitational",
+      "url": null,
+      "slug": "cod-mw-monster-launch-invitational",
+      "modified_at": "2026-10-26T11:56:36Z",
+      "image_url": null
+    },
+    "end_at": "2026-11-06T20:33:20Z",
+    "match_type": "best_of"
+  },
+  {
+    "game_advantage": null,
+    "videogame_version": null,
+    "rescheduled": true,
+    "scheduled_at": "2026-08-06T19:30:00Z",
+    "league_id": 5283,
+    "serie": {
+      "id": 10834,
+      "name": "",
+      "year": 2026,
+      "begin_at": "2026-08-04T22:00:00Z",
+      "end_at": "2026-08-09T21:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "cod-mw-esports-world-cup-2026",
+      "modified_at": "2026-07-28T13:35:14Z",
+      "league_id": 5283,
+      "season": null,
+      "full_name": "2026"
+    },
+    "slug": "vancouver-surge-2026-08-06",
+    "tournament": {
+      "id": 21568,
+      "name": "Group B",
+      "type": "offline",
+      "country": "FR",
+      "begin_at": "2026-08-05T18:00:00Z",
+      "detailed_stats": true,
+      "end_at": "2026-08-07T18:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "cod-mw-esports-world-cup-2026-group-b",
+      "region": "WEU",
+      "serie_id": 10834,
+      "modified_at": "2026-08-08T06:33:12Z",
+      "league_id": 5283,
+      "prizepool": null,
+      "tier": "s",
+      "has_bracket": true,
+      "live_supported": false
+    },
+    "modified_at": "2026-08-11T06:42:49Z",
+    "winner": {
+      "id": 138267,
+      "name": "Project Notorious",
+      "location": "US",
+      "slug": "project-notorious",
+      "modified_at": "2026-10-07T10:18:02Z",
+      "acronym": "PN",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/138267/316px_project_notorious_lightmode.png",
+      "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/138267/316px_project_notorious_darkmode.png"
+    },
+    "streams_list": [
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://www.youtube.com/embed/OnD13trhrYQ",
+        "official": true,
+        "raw_url": "https://www.youtube.com/watch?v=OnD13trhrYQ"
+      }
+    ],
+    "status": "finished",
+    "games": [
+      {
+        "complete": true,
+        "id": 9629,
+        "position": 1,
+        "status": "finished",
+        "length": 448,
+        "finished": true,
+        "begin_at": "2026-08-06T19:31:41Z",
+        "detailed_stats": true,
+        "end_at": "2026-08-06T19:39:10Z",
+        "forfeit": false,
+        "match_id": 1609939,
+        "winner_type": "Team",
+        "winner": {
+          "id": 138267,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 9630,
+        "position": 2,
+        "status": "finished",
+        "length": 664,
+        "finished": true,
+        "begin_at": "2026-08-06T19:42:46Z",
+        "detailed_stats": true,
+        "end_at": "2026-08-06T19:53:50Z",
+        "forfeit": false,
+        "match_id": 1609939,
+        "winner_type": "Team",
+        "winner": {
+          "id": 138267,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 9631,
+        "position": 3,
+        "status": "finished",
+        "length": 758,
+        "finished": true,
+        "begin_at": "2026-08-06T20:02:00Z",
+        "detailed_stats": true,
+        "end_at": "2026-08-06T20:14:39Z",
+        "forfeit": false,
+        "match_id": 1609939,
+        "winner_type": "Team",
+        "winner": {
+          "id": 135970,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 9632,
+        "position": 4,
+        "status": "finished",
+        "length": 616,
+        "finished": true,
+        "begin_at": "2026-08-06T20:17:21Z",
+        "detailed_stats": true,
+        "end_at": "2026-08-06T20:27:38Z",
+        "forfeit": false,
+        "match_id": 1609939,
+        "winner_type": "Team",
+        "winner": {
+          "id": 138267,
+          "type": "Team"
+        }
+      }
+    ],
+    "begin_at": "2026-08-06T19:31:41Z",
+    "results": [
+      {
+        "team_id": 135970,
+        "score": 1
+      },
+      {
+        "team_id": 138267,
+        "score": 3
+      }
+    ],
+    "serie_id": 10834,
+    "draw": false,
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "id": 1609939,
+    "name": "Lower bracket quarterfinal 2: VAN vs PN",
+    "videogame": {
+      "id": 23,
+      "name": "Call of Duty",
+      "slug": "cod-mw"
+    },
+    "detailed_stats": true,
+    "winner_type": "Team",
+    "videogame_title": {
+      "id": 18,
+      "name": "Call of Duty: Black Ops 7",
+      "slug": "cod-bo-7",
+      "videogame_id": 23
+    },
+    "forfeit": false,
+    "winner_id": 138267,
+    "tournament_id": 21568,
+    "number_of_games": 5,
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 135970,
+          "name": "Vancouver Surge",
+          "location": "US",
+          "slug": "vancouver-surge",
+          "modified_at": "2026-11-27T13:22:42Z",
+          "acronym": "VAN",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/135970/150px_seattle_surgelogo_square.png",
+          "dark_mode_image_url": null
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 138267,
+          "name": "Project Notorious",
+          "location": "US",
+          "slug": "project-notorious",
+          "modified_at": "2026-10-07T10:18:02Z",
+          "acronym": "PN",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/138267/316px_project_notorious_lightmode.png",
+          "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/138267/316px_project_notorious_darkmode.png"
+        }
+      }
+    ],
+    "original_scheduled_at": "2026-08-06T18:00:00Z",
+    "league": {
+      "id": 5283,
+      "name": "Esports World Cup",
+      "url": null,
+      "slug": "cod-mw-esports-world-cup",
+      "modified_at": "2024-08-09T13:28:00Z",
+      "image_url": "https://cdn-api.pandascore.co/images/league/image/5283/600px-esports_world_cup_2024_lightmode-png"
+    },
+    "end_at": "2026-08-06T20:27:37Z",
+    "match_type": "best_of"
+  },
+  {
+    "game_advantage": null,
+    "videogame_version": null,
+    "rescheduled": false,
+    "scheduled_at": "2026-08-06T13:00:00Z",
+    "league_id": 5283,
+    "serie": {
+      "id": 10834,
+      "name": "",
+      "year": 2026,
+      "begin_at": "2026-08-04T22:00:00Z",
+      "end_at": "2026-08-09T21:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "cod-mw-esports-world-cup-2026",
+      "modified_at": "2026-07-28T13:35:14Z",
+      "league_id": 5283,
+      "season": null,
+      "full_name": "2026"
+    },
+    "slug": "team-heretics-vs-vancouver-surge-2026-08-06",
+    "tournament": {
+      "id": 21568,
+      "name": "Group B",
+      "type": "offline",
+      "country": "FR",
+      "begin_at": "2026-08-05T18:00:00Z",
+      "detailed_stats": true,
+      "end_at": "2026-08-07T18:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "cod-mw-esports-world-cup-2026-group-b",
+      "region": "WEU",
+      "serie_id": 10834,
+      "modified_at": "2026-08-08T06:33:12Z",
+      "league_id": 5283,
+      "prizepool": null,
+      "tier": "s",
+      "has_bracket": true,
+      "live_supported": false
+    },
+    "modified_at": "2026-08-11T06:45:35Z",
+    "winner": {
+      "id": 135377,
+      "name": "Team Heretics",
+      "location": "ES",
+      "slug": "team-heretics-cod-mw",
+      "modified_at": "2026-08-07T18:54:09Z",
+      "acronym": "HTCS",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/135377/team_hereticslogo_square.png",
+      "dark_mode_image_url": null
+    },
+    "streams_list": [
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://www.youtube.com/embed/YjDOClXZDm8",
+        "official": true,
+        "raw_url": "https://www.youtube.com/watch?v=YjDOClXZDm8"
+      }
+    ],
+    "status": "finished",
+    "games": [
+      {
+        "complete": true,
+        "id": 9609,
+        "position": 1,
+        "status": "finished",
+        "length": 713,
+        "finished": true,
+        "begin_at": "2026-08-06T13:06:21Z",
+        "detailed_stats": true,
+        "end_at": "2026-08-06T13:18:15Z",
+        "forfeit": false,
+        "match_id": 1609935,
+        "winner_type": "Team",
+        "winner": {
+          "id": 135377,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 9610,
+        "position": 2,
+        "status": "finished",
+        "length": 793,
+        "finished": true,
+        "begin_at": "2026-08-06T13:22:15Z",
+        "detailed_stats": true,
+        "end_at": "2026-08-06T13:35:29Z",
+        "forfeit": false,
+        "match_id": 1609935,
+        "winner_type": "Team",
+        "winner": {
+          "id": 135377,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 9611,
+        "position": 3,
+        "status": "finished",
+        "length": 688,
+        "finished": true,
+        "begin_at": "2026-08-06T13:42:15Z",
+        "detailed_stats": true,
+        "end_at": "2026-08-06T13:53:44Z",
+        "forfeit": false,
+        "match_id": 1609935,
+        "winner_type": "Team",
+        "winner": {
+          "id": 135377,
+          "type": "Team"
+        }
+      }
+    ],
+    "begin_at": "2026-08-06T13:06:21Z",
+    "results": [
+      {
+        "team_id": 135377,
+        "score": 3
+      },
+      {
+        "team_id": 135970,
+        "score": 0
+      }
+    ],
+    "serie_id": 10834,
+    "draw": false,
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "id": 1609935,
+    "name": "Upper bracket quarterfinal 4: HTCS vs VAN",
+    "videogame": {
+      "id": 23,
+      "name": "Call of Duty",
+      "slug": "cod-mw"
+    },
+    "detailed_stats": true,
+    "winner_type": "Team",
+    "videogame_title": {
+      "id": 18,
+      "name": "Call of Duty: Black Ops 7",
+      "slug": "cod-bo-7",
+      "videogame_id": 23
+    },
+    "forfeit": false,
+    "winner_id": 135377,
+    "tournament_id": 21568,
+    "number_of_games": 5,
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 135377,
+          "name": "Team Heretics",
+          "location": "ES",
+          "slug": "team-heretics-cod-mw",
+          "modified_at": "2026-08-07T18:54:09Z",
+          "acronym": "HTCS",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/135377/team_hereticslogo_square.png",
+          "dark_mode_image_url": null
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 135970,
+          "name": "Vancouver Surge",
+          "location": "US",
+          "slug": "vancouver-surge",
+          "modified_at": "2026-11-27T13:22:42Z",
+          "acronym": "VAN",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/135970/150px_seattle_surgelogo_square.png",
+          "dark_mode_image_url": null
+        }
+      }
+    ],
+    "original_scheduled_at": "2026-08-06T13:00:00Z",
+    "league": {
+      "id": 5283,
+      "name": "Esports World Cup",
+      "url": null,
+      "slug": "cod-mw-esports-world-cup",
+      "modified_at": "2024-08-09T13:28:00Z",
+      "image_url": "https://cdn-api.pandascore.co/images/league/image/5283/600px-esports_world_cup_2024_lightmode-png"
+    },
+    "end_at": "2026-08-06T13:53:43Z",
+    "match_type": "best_of"
+  },
+  {
+    "game_advantage": null,
+    "videogame_version": null,
+    "rescheduled": false,
+    "scheduled_at": "2026-06-26T16:30:00Z",
+    "league_id": 4304,
+    "serie": {
+      "id": 10734,
+      "name": "Stage 4 Major",
+      "year": 2026,
+      "begin_at": "2026-06-26T12:00:00Z",
+      "end_at": "2026-06-28T19:27:00Z",
+      "winner_id": 130157,
+      "winner_type": "Team",
+      "slug": "cod-mw-call-of-duty-league-stage-4-major-2026",
+      "modified_at": "2026-06-29T09:03:08Z",
+      "league_id": 4304,
+      "season": null,
+      "full_name": "Stage 4 Major 2026"
+    },
+    "slug": "paris-gentle-mates-vs-cloud9-new-york-2026-06-26",
+    "tournament": {
+      "id": 21282,
+      "name": "Playoffs",
+      "type": "offline",
+      "country": "FR",
+      "begin_at": "2026-06-26T12:00:00Z",
+      "detailed_stats": true,
+      "end_at": "2026-06-28T19:27:00Z",
+      "winner_id": 130157,
+      "winner_type": "Team",
+      "slug": "cod-mw-call-of-duty-league-stage-4-major-2026-playoffs",
+      "region": "WEU",
+      "serie_id": 10734,
+      "modified_at": "2026-06-29T09:03:08Z",
+      "league_id": 4304,
+      "prizepool": "365000 United States Dollar",
+      "tier": "s",
+      "has_bracket": true,
+      "live_supported": false
+    },
+    "modified_at": "2026-06-26T17:47:00Z",
+    "winner": {
+      "id": 137632,
+      "name": "Paris Gentle Mates",
+      "location": "FR",
+      "slug": "paris-gentle-mates",
+      "modified_at": "2026-11-27T13:07:24Z",
+      "acronym": "PAR",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/137632/paris_gentle_mates_allmode.png",
+      "dark_mode_image_url": null
+    },
+    "streams_list": [
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://www.youtube.com/embed/nUO4XFjwVC0",
+        "official": true,
+        "raw_url": "https://www.youtube.com/watch?v=nUO4XFjwVC0"
+      }
+    ],
+    "status": "finished",
+    "games": [
+      {
+        "complete": true,
+        "id": 9425,
+        "position": 1,
+        "status": "finished",
+        "length": 450,
+        "finished": true,
+        "begin_at": "2026-06-26T16:37:09Z",
+        "detailed_stats": true,
+        "end_at": "2026-06-26T16:44:40Z",
+        "forfeit": false,
+        "match_id": 1551718,
+        "winner_type": "Team",
+        "winner": {
+          "id": 137632,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 9426,
+        "position": 2,
+        "status": "finished",
+        "length": 997,
+        "finished": true,
+        "begin_at": "2026-06-26T16:50:13Z",
+        "detailed_stats": true,
+        "end_at": "2026-06-26T17:06:51Z",
+        "forfeit": false,
+        "match_id": 1551718,
+        "winner_type": "Team",
+        "winner": {
+          "id": 137632,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 9427,
+        "position": 3,
+        "status": "finished",
+        "length": 722,
+        "finished": true,
+        "begin_at": "2026-06-26T17:14:05Z",
+        "detailed_stats": true,
+        "end_at": "2026-06-26T17:26:08Z",
+        "forfeit": false,
+        "match_id": 1551718,
+        "winner_type": "Team",
+        "winner": {
+          "id": 137632,
+          "type": "Team"
+        }
+      }
+    ],
+    "begin_at": "2026-06-26T16:37:09Z",
+    "results": [
+      {
+        "team_id": 137632,
+        "score": 3
+      },
+      {
+        "team_id": 135904,
+        "score": 0
+      }
+    ],
+    "serie_id": 10734,
+    "draw": false,
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "id": 1551718,
+    "name": "Lower bracket round 1 match 2: PAR vs C9.NY",
+    "videogame": {
+      "id": 23,
+      "name": "Call of Duty",
+      "slug": "cod-mw"
+    },
+    "detailed_stats": true,
+    "winner_type": "Team",
+    "videogame_title": {
+      "id": 18,
+      "name": "Call of Duty: Black Ops 7",
+      "slug": "cod-bo-7",
+      "videogame_id": 23
+    },
+    "forfeit": false,
+    "winner_id": 137632,
+    "tournament_id": 21282,
+    "number_of_games": 5,
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 137632,
+          "name": "Paris Gentle Mates",
+          "location": "FR",
+          "slug": "paris-gentle-mates",
+          "modified_at": "2026-11-27T13:07:24Z",
+          "acronym": "PAR",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/137632/paris_gentle_mates_allmode.png",
+          "dark_mode_image_url": null
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 135904,
+          "name": "Cloud9 New York",
+          "location": "US",
+          "slug": "cloud-9-new-york",
+          "modified_at": "2026-11-27T13:18:44Z",
+          "acronym": "C9.NY",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/135904/800px_cloud9_new_york_darkmode.png",
+          "dark_mode_image_url": null
+        }
+      }
+    ],
+    "original_scheduled_at": "2026-06-26T16:30:00Z",
+    "league": {
+      "id": 4304,
+      "name": "Call of Duty League",
+      "url": "https://callofdutyleague.com/en-us/",
+      "slug": "cod-mw-call-of-duty-league",
+      "modified_at": "2024-04-17T20:37:01Z",
+      "image_url": "https://cdn-api.pandascore.co/images/league/image/4304/cdl_2024_lightmode-png"
+    },
+    "end_at": "2026-06-26T17:26:07Z",
+    "match_type": "best_of"
+  },
+  {
+    "game_advantage": null,
+    "videogame_version": null,
+    "rescheduled": true,
+    "scheduled_at": "2026-06-26T15:20:00Z",
+    "league_id": 4304,
+    "serie": {
+      "id": 10734,
+      "name": "Stage 4 Major",
+      "year": 2026,
+      "begin_at": "2026-06-26T12:00:00Z",
+      "end_at": "2026-06-28T19:27:00Z",
+      "winner_id": 130157,
+      "winner_type": "Team",
+      "slug": "cod-mw-call-of-duty-league-stage-4-major-2026",
+      "modified_at": "2026-06-29T09:03:08Z",
+      "league_id": 4304,
+      "season": null,
+      "full_name": "Stage 4 Major 2026"
+    },
+    "slug": "boston-breach-vs-vancouver-surge-2026-06-26",
+    "tournament": {
+      "id": 21282,
+      "name": "Playoffs",
+      "type": "offline",
+      "country": "FR",
+      "begin_at": "2026-06-26T12:00:00Z",
+      "detailed_stats": true,
+      "end_at": "2026-06-28T19:27:00Z",
+      "winner_id": 130157,
+      "winner_type": "Team",
+      "slug": "cod-mw-call-of-duty-league-stage-4-major-2026-playoffs",
+      "region": "WEU",
+      "serie_id": 10734,
+      "modified_at": "2026-06-29T09:03:08Z",
+      "league_id": 4304,
+      "prizepool": "365000 United States Dollar",
+      "tier": "s",
+      "has_bracket": true,
+      "live_supported": false
+    },
+    "modified_at": "2026-06-26T18:54:33Z",
+    "winner": {
+      "id": 130158,
+      "name": "Boston Breach",
+      "location": "US",
+      "slug": "boston-cdl",
+      "modified_at": "2026-10-26T13:13:17Z",
+      "acronym": "BOS",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/130158/632px_boston_breach_lightmode.png",
+      "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/130158/632px_boston_breach_darkmode.png"
+    },
+    "streams_list": [
+      {
+        "main": false,
+        "language": "en",
+        "embed_url": "https://www.youtube.com/embed/1rK3Lqenvy4",
+        "official": true,
+        "raw_url": "https://www.youtube.com/watch?v=1rK3Lqenvy4"
+      },
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=CallofDuty",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/CallofDuty"
+      }
+    ],
+    "status": "finished",
+    "games": [
+      {
+        "complete": true,
+        "id": 9435,
+        "position": 1,
+        "status": "finished",
+        "length": 618,
+        "finished": true,
+        "begin_at": "2026-06-26T15:20:08Z",
+        "detailed_stats": true,
+        "end_at": "2026-06-26T15:30:26Z",
+        "forfeit": false,
+        "match_id": 1551720,
+        "winner_type": "Team",
+        "winner": {
+          "id": 130158,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 9436,
+        "position": 2,
+        "status": "finished",
+        "length": 675,
+        "finished": true,
+        "begin_at": "2026-06-26T15:33:41Z",
+        "detailed_stats": true,
+        "end_at": "2026-06-26T15:44:56Z",
+        "forfeit": false,
+        "match_id": 1551720,
+        "winner_type": "Team",
+        "winner": {
+          "id": 130158,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 9437,
+        "position": 3,
+        "status": "finished",
+        "length": 775,
+        "finished": true,
+        "begin_at": "2026-06-26T15:54:45Z",
+        "detailed_stats": true,
+        "end_at": "2026-06-26T16:07:41Z",
+        "forfeit": false,
+        "match_id": 1551720,
+        "winner_type": "Team",
+        "winner": {
+          "id": 135970,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 9438,
+        "position": 4,
+        "status": "finished",
+        "length": 659,
+        "finished": true,
+        "begin_at": "2026-06-26T16:09:50Z",
+        "detailed_stats": true,
+        "end_at": "2026-06-26T16:20:49Z",
+        "forfeit": false,
+        "match_id": 1551720,
+        "winner_type": "Team",
+        "winner": {
+          "id": 135970,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 9439,
+        "position": 5,
+        "status": "finished",
+        "length": 592,
+        "finished": true,
+        "begin_at": "2026-06-26T16:27:53Z",
+        "detailed_stats": true,
+        "end_at": "2026-06-26T16:37:46Z",
+        "forfeit": false,
+        "match_id": 1551720,
+        "winner_type": "Team",
+        "winner": {
+          "id": 130158,
+          "type": "Team"
+        }
+      }
+    ],
+    "begin_at": "2026-06-26T15:20:07Z",
+    "results": [
+      {
+        "team_id": 130158,
+        "score": 3
+      },
+      {
+        "team_id": 135970,
+        "score": 2
+      }
+    ],
+    "serie_id": 10734,
+    "draw": false,
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "id": 1551720,
+    "name": "Lower bracket round 1 match 4: BOS vs VAN",
+    "videogame": {
+      "id": 23,
+      "name": "Call of Duty",
+      "slug": "cod-mw"
+    },
+    "detailed_stats": true,
+    "winner_type": "Team",
+    "videogame_title": {
+      "id": 18,
+      "name": "Call of Duty: Black Ops 7",
+      "slug": "cod-bo-7",
+      "videogame_id": 23
+    },
+    "forfeit": false,
+    "winner_id": 130158,
+    "tournament_id": 21282,
+    "number_of_games": 5,
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 130158,
+          "name": "Boston Breach",
+          "location": "US",
+          "slug": "boston-cdl",
+          "modified_at": "2026-10-26T13:13:17Z",
+          "acronym": "BOS",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/130158/632px_boston_breach_lightmode.png",
+          "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/130158/632px_boston_breach_darkmode.png"
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 135970,
+          "name": "Vancouver Surge",
+          "location": "US",
+          "slug": "vancouver-surge",
+          "modified_at": "2026-11-27T13:22:42Z",
+          "acronym": "VAN",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/135970/150px_seattle_surgelogo_square.png",
+          "dark_mode_image_url": null
+        }
+      }
+    ],
+    "original_scheduled_at": "2026-06-26T15:00:00Z",
+    "league": {
+      "id": 4304,
+      "name": "Call of Duty League",
+      "url": "https://callofdutyleague.com/en-us/",
+      "slug": "cod-mw-call-of-duty-league",
+      "modified_at": "2024-04-17T20:37:01Z",
+      "image_url": "https://cdn-api.pandascore.co/images/league/image/4304/cdl_2024_lightmode-png"
+    },
+    "end_at": "2026-06-26T16:37:45Z",
+    "match_type": "best_of"
+  },
+  {
+    "game_advantage": null,
+    "videogame_version": null,
+    "rescheduled": true,
+    "scheduled_at": "2026-06-21T19:00:00Z",
+    "league_id": 4304,
+    "serie": {
+      "id": 10618,
+      "name": "Stage 4 Major Qualifiers",
+      "year": 2026,
+      "begin_at": "2026-05-28T18:00:00Z",
+      "end_at": "2026-06-21T22:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "cod-mw-call-of-duty-league-stage-4-major-qualifiers-2026",
+      "modified_at": "2026-05-18T07:05:40Z",
+      "league_id": 4304,
+      "season": null,
+      "full_name": "Stage 4 Major Qualifiers 2026"
+    },
+    "slug": "vancouver-surge-vs-miami-heretics-2026-06-20",
+    "tournament": {
+      "id": 21032,
+      "name": "Qualifier",
+      "type": "online",
+      "country": null,
+      "begin_at": "2026-05-28T18:00:00Z",
+      "detailed_stats": true,
+      "end_at": "2026-06-21T22:33:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "cod-mw-call-of-duty-league-stage-4-major-qualifiers-2026-qualifier",
+      "region": "WEU",
+      "serie_id": 10618,
+      "modified_at": "2026-06-22T06:13:18Z",
+      "league_id": 4304,
+      "prizepool": null,
+      "tier": "s",
+      "has_bracket": false,
+      "live_supported": false
+    },
+    "modified_at": "2026-06-21T19:50:20Z",
+    "winner": {
+      "id": 135970,
+      "name": "Vancouver Surge",
+      "location": "US",
+      "slug": "vancouver-surge",
+      "modified_at": "2026-11-27T13:22:42Z",
+      "acronym": "VAN",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/135970/150px_seattle_surgelogo_square.png",
+      "dark_mode_image_url": null
+    },
+    "streams_list": [
+      {
+        "main": false,
+        "language": "en",
+        "embed_url": "https://www.youtube.com/embed/EQ8qOwiNAYk",
+        "official": false,
+        "raw_url": "https://www.youtube.com/watch?v=EQ8qOwiNAYk"
+      },
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=CallofDuty",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/CallofDuty"
+      }
+    ],
+    "status": "finished",
+    "games": [
+      {
+        "complete": true,
+        "id": 9291,
+        "position": 1,
+        "status": "finished",
+        "length": 707,
+        "finished": true,
+        "begin_at": "2026-06-21T19:01:47Z",
+        "detailed_stats": true,
+        "end_at": "2026-06-21T19:13:34Z",
+        "forfeit": false,
+        "match_id": 1497533,
+        "winner_type": "Team",
+        "winner": {
+          "id": 135970,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 9292,
+        "position": 2,
+        "status": "finished",
+        "length": 778,
+        "finished": true,
+        "begin_at": "2026-06-21T19:18:59Z",
+        "detailed_stats": true,
+        "end_at": "2026-06-21T19:31:58Z",
+        "forfeit": false,
+        "match_id": 1497533,
+        "winner_type": "Team",
+        "winner": {
+          "id": 135970,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 9293,
+        "position": 3,
+        "status": "finished",
+        "length": 616,
+        "finished": true,
+        "begin_at": "2026-06-21T19:39:25Z",
+        "detailed_stats": true,
+        "end_at": "2026-06-21T19:49:42Z",
+        "forfeit": false,
+        "match_id": 1497533,
+        "winner_type": "Team",
+        "winner": {
+          "id": 135970,
+          "type": "Team"
+        }
+      }
+    ],
+    "begin_at": "2026-06-21T19:01:46Z",
+    "results": [
+      {
+        "team_id": 135970,
+        "score": 3
+      },
+      {
+        "team_id": 133927,
+        "score": 0
+      }
+    ],
+    "serie_id": 10618,
+    "draw": false,
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "id": 1497533,
+    "name": "VAN vs MH",
+    "videogame": {
+      "id": 23,
+      "name": "Call of Duty",
+      "slug": "cod-mw"
+    },
+    "detailed_stats": true,
+    "winner_type": "Team",
+    "videogame_title": {
+      "id": 18,
+      "name": "Call of Duty: Black Ops 7",
+      "slug": "cod-bo-7",
+      "videogame_id": 23
+    },
+    "forfeit": false,
+    "winner_id": 135970,
+    "tournament_id": 21032,
+    "number_of_games": 5,
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 135970,
+          "name": "Vancouver Surge",
+          "location": "US",
+          "slug": "vancouver-surge",
+          "modified_at": "2026-11-27T13:22:42Z",
+          "acronym": "VAN",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/135970/150px_seattle_surgelogo_square.png",
+          "dark_mode_image_url": null
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 133927,
+          "name": "Miami Heretics",
+          "location": "US",
+          "slug": "miami-heretics",
+          "modified_at": "2026-11-27T13:07:22Z",
+          "acronym": "MH",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/133927/800px_miami_heretics_logo.svg.png",
+          "dark_mode_image_url": null
+        }
+      }
+    ],
+    "original_scheduled_at": "2026-06-20T18:00:00Z",
+    "league": {
+      "id": 4304,
+      "name": "Call of Duty League",
+      "url": "https://callofdutyleague.com/en-us/",
+      "slug": "cod-mw-call-of-duty-league",
+      "modified_at": "2024-04-17T20:37:01Z",
+      "image_url": "https://cdn-api.pandascore.co/images/league/image/4304/cdl_2024_lightmode-png"
+    },
+    "end_at": "2026-06-21T19:49:41Z",
+    "match_type": "best_of"
+  },
+  {
+    "game_advantage": null,
+    "videogame_version": null,
+    "rescheduled": true,
+    "scheduled_at": "2026-06-20T20:30:00Z",
+    "league_id": 4304,
+    "serie": {
+      "id": 10618,
+      "name": "Stage 4 Major Qualifiers",
+      "year": 2026,
+      "begin_at": "2026-05-28T18:00:00Z",
+      "end_at": "2026-06-21T22:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "cod-mw-call-of-duty-league-stage-4-major-qualifiers-2026",
+      "modified_at": "2026-05-18T07:05:40Z",
+      "league_id": 4304,
+      "season": null,
+      "full_name": "Stage 4 Major Qualifiers 2026"
+    },
+    "slug": "vancouver-surge-vs-los-angeles-thieves-2026-06-19",
+    "tournament": {
+      "id": 21032,
+      "name": "Qualifier",
+      "type": "online",
+      "country": null,
+      "begin_at": "2026-05-28T18:00:00Z",
+      "detailed_stats": true,
+      "end_at": "2026-06-21T22:33:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "cod-mw-call-of-duty-league-stage-4-major-qualifiers-2026-qualifier",
+      "region": "WEU",
+      "serie_id": 10618,
+      "modified_at": "2026-06-22T06:13:18Z",
+      "league_id": 4304,
+      "prizepool": null,
+      "tier": "s",
+      "has_bracket": false,
+      "live_supported": false
+    },
+    "modified_at": "2026-06-20T21:17:15Z",
+    "winner": {
+      "id": 128027,
+      "name": "Los Angeles Thieves",
+      "location": "US",
+      "slug": "los-angeles-thieves",
+      "modified_at": "2026-11-27T13:24:57Z",
+      "acronym": "LAT",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/128027/ezgif_739ed47f52e2588f.png",
+      "dark_mode_image_url": null
+    },
+    "streams_list": [
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://www.youtube.com/embed/dNZKDgdbhHc",
+        "official": true,
+        "raw_url": "https://www.youtube.com/watch?v=dNZKDgdbhHc"
+      }
+    ],
+    "status": "finished",
+    "games": [
+      {
+        "complete": true,
+        "id": 9276,
+        "position": 1,
+        "status": "finished",
+        "length": 574,
+        "finished": true,
+        "begin_at": "2026-06-20T20:25:30Z",
+        "detailed_stats": true,
+        "end_at": "2026-06-20T20:35:05Z",
+        "forfeit": false,
+        "match_id": 1497530,
+        "winner_type": "Team",
+        "winner": {
+          "id": 128027,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 9277,
+        "position": 2,
+        "status": "finished",
+        "length": 1043,
+        "finished": true,
+        "begin_at": "2026-06-20T20:39:50Z",
+        "detailed_stats": true,
+        "end_at": "2026-06-20T20:57:14Z",
+        "forfeit": false,
+        "match_id": 1497530,
+        "winner_type": "Team",
+        "winner": {
+          "id": 128027,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 9278,
+        "position": 3,
+        "status": "finished",
+        "length": 637,
+        "finished": true,
+        "begin_at": "2026-06-20T21:05:53Z",
+        "detailed_stats": true,
+        "end_at": "2026-06-20T21:16:30Z",
+        "forfeit": false,
+        "match_id": 1497530,
+        "winner_type": "Team",
+        "winner": {
+          "id": 128027,
+          "type": "Team"
+        }
+      }
+    ],
+    "begin_at": "2026-06-20T20:25:30Z",
+    "results": [
+      {
+        "team_id": 135970,
+        "score": 0
+      },
+      {
+        "team_id": 128027,
+        "score": 3
+      }
+    ],
+    "serie_id": 10618,
+    "draw": false,
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "id": 1497530,
+    "name": "VAN vs LAT",
+    "videogame": {
+      "id": 23,
+      "name": "Call of Duty",
+      "slug": "cod-mw"
+    },
+    "detailed_stats": true,
+    "winner_type": "Team",
+    "videogame_title": {
+      "id": 18,
+      "name": "Call of Duty: Black Ops 7",
+      "slug": "cod-bo-7",
+      "videogame_id": 23
+    },
+    "forfeit": false,
+    "winner_id": 128027,
+    "tournament_id": 21032,
+    "number_of_games": 5,
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 135970,
+          "name": "Vancouver Surge",
+          "location": "US",
+          "slug": "vancouver-surge",
+          "modified_at": "2026-11-27T13:22:42Z",
+          "acronym": "VAN",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/135970/150px_seattle_surgelogo_square.png",
+          "dark_mode_image_url": null
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 128027,
+          "name": "Los Angeles Thieves",
+          "location": "US",
+          "slug": "los-angeles-thieves",
+          "modified_at": "2026-11-27T13:24:57Z",
+          "acronym": "LAT",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/128027/ezgif_739ed47f52e2588f.png",
+          "dark_mode_image_url": null
+        }
+      }
+    ],
+    "original_scheduled_at": "2026-06-19T19:30:00Z",
+    "league": {
+      "id": 4304,
+      "name": "Call of Duty League",
+      "url": "https://callofdutyleague.com/en-us/",
+      "slug": "cod-mw-call-of-duty-league",
+      "modified_at": "2024-04-17T20:37:01Z",
+      "image_url": "https://cdn-api.pandascore.co/images/league/image/4304/cdl_2024_lightmode-png"
+    },
+    "end_at": "2026-06-20T21:16:30Z",
+    "match_type": "best_of"
+  }
+]

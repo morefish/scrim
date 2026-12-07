@@ -1,0 +1,11 @@
+# Secrets. Never commit.
+.env*
+!.env.example
+!.env*.example
+
+node_modules/
+.next/
+
+# build output
+next-env.d.ts
+*.tsbuildinfo

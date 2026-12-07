@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scrim · Up next</title>
+
+<!-- The site's stylesheet, unchanged. -->
+<link rel="stylesheet" href="site/globals.css">
+
+<style>
+/* 1. Plumbing only. The site gets the typeface and --font from next/font. A plain page has to declare them. */
+@font-face{font-family:"Archivo";src:url(assets/fonts/archivo-latin.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-style:normal;font-display:swap}
+:root{--font:"Archivo"}
+
+/* 2. New: the "Up next" card. Goes in globals.css after the "featured live match" block.
+   It is the live card (.hero.wash) with one modifier. "up" is the word the schedule rows already use for a match still to come. */
+.hero.up{--wash:22%;min-height:388px;align-content:space-between}   /* as tall as a live card with its game pills; the quieter glow of .next */
+.hero .big.time{font-size:64px;letter-spacing:-.03em;white-space:nowrap}   /* the start time where the score will be, as on the match page (.mhead .big.time) */
+.uptag{font-weight:600;font-size:14px;color:var(--t2);white-space:nowrap}   /* sits where .livetag sits: no red, no dot, no capitals */
+.uptag b{font-weight:700;color:var(--tx)}
+@media (max-width:720px){
+  .hero.up{min-height:0}
+  .hero .big.time{font-size:32px}
+  .uptag{font-size:13px}
+}
+</style>
+</head>
+<body>
+
+<!-- Icons. The site draws these from components/icons.tsx, which was not in the review bundle. These stand in for them. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4.2-4.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></g></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6.5 9.5 5.5 5.5 5.5-5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="wrap top" data-od-id="site-header">
+  <a class="brand" href="#home" aria-label="Scrim, home">scr<span class="i">ı</span>m</a>
+  <div class="searchbox">
+    <label class="search">
+      <svg width="18" height="18"><use href="#i-search"/></svg>
+      <input type="search" placeholder="Search teams, players, events" aria-label="Search teams, players, events" autocomplete="off">
+      <kbd>/</kbd>
+    </label>
+  </div>
+  <div class="tools">
+    <button class="sw" type="button" role="switch" aria-checked="false" aria-label="Hide scores" title="Hide scores, for watching later"><i></i><b>Hide scores</b></button>
+    <button class="ib" type="button" aria-label="Switch to light theme"><svg width="20" height="20"><use href="#i-sun"/></svg></button>
+  </div>
+</header>
+
+<nav class="games" aria-label="Games" data-od-id="game-tabs">
+  <div class="wrap">
+    <div class="tabs">
+      <button class="tab" type="button" aria-pressed="true">All games</button>
+      <button class="tab" type="button" aria-pressed="false">CS2</button>
+      <button class="tab" type="button" aria-pressed="false">LoL</button>
+      <button class="tab" type="button" aria-pressed="false">Dota 2</button>
+      <button class="tab" type="button" aria-pressed="false">Valorant</button>
+      <button class="tab" type="button" aria-pressed="false">Call of Duty</button>
+      <button class="tab" type="button" aria-pressed="false">Overwatch</button>
+      <button class="tab" type="button" aria-pressed="false">Rocket League</button>
+      <button class="tab" type="button" aria-pressed="false">R6 Siege</button>
+      <button class="tab" type="button" aria-pressed="false">MLBB</button>
+      <button class="tab" type="button" aria-pressed="false">King of Glory</button>
+      <button class="tab tab-more" type="button">More<svg width="14" height="14"><use href="#i-down"/></svg></button>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <div class="wrap page">
+    <div class="col">
+
+      <!-- ============ The Live now slot, with nothing live ============ -->
+      <section class="s-live" data-od-id="up-next-section">
+        <div class="sec-h">
+          <h2 data-od-id="up-next-heading">Up next</h2>
+          <span class="note">Nothing live right now · updated 9:40 PM</span>
+        </div>
+
+        <article class="hero wash up" style="--c1:#E4D701;--c2:#808A9A" data-od-id="up-next-card">
+          <a class="mlink" href="#match" aria-label="Open Natus Vincere vs Team Liquid, tomorrow at 3:00 AM"></a>
+          <img class="ghost g0" src="assets/logos/natus-vincere.svg" alt="">
+          <img class="ghost g1" src="assets/logos/team-liquid.png" alt="">
+          <header class="hero-top">
+            <span class="ev">
+              <span class="tag">Dota 2</span>
+              <span class="ev-n">DreamLeague Season 30 2026</span>
+              <span class="dim">Group Stage</span>
+            </span>
+            <span class="uptag num" data-od-id="up-next-countdown">Starts <b>in 5h 20m</b></span>
+          </header>
+          <div class="duel" role="group" aria-label="Natus Vincere against Team Liquid, tomorrow at 3:00 AM">
+            <div class="side">
+              <span class="lg"><img src="assets/logos/natus-vincere.svg" alt=""></span>
+              <h3>Natus Vincere<button class="starbtn" type="button" aria-pressed="false" aria-label="Follow Natus Vincere"><svg width="15" height="15"><use href="#i-star"/></svg></button></h3>
+            </div>
+            <div class="mid">
+              <div class="big time num" data-od-id="up-next-time">3:00 AM</div>
+              <p><span>Tomorrow</span><span>Best of 3</span></p>
+            </div>
+            <div class="side">
+              <span class="lg"><img src="assets/logos/team-liquid.png" alt=""></span>
+              <h3>Team Liquid<button class="starbtn" type="button" aria-pressed="false" aria-label="Follow Team Liquid"><svg width="15" height="15"><use href="#i-star"/></svg></button></h3>
+            </div>
+          </div>
+          <footer class="hero-bot">
+            <span class="dim">Official stream · Twitch · English</span>
+            <span class="acts"><a class="btn" href="#match" data-od-id="up-next-details">Match details</a></span>
+          </footer>
+        </article>
+      </section>
+
+      <!-- ============ Schedule: as in screenshot 01 ============ -->
+      <section class="s-sched sched" data-od-id="schedule">
+        <div class="sec-h">
+          <h2>Schedule</h2>
+          <div class="days" role="group" aria-label="Day">
+            <button class="day" type="button" aria-pressed="false">Sat 5</button>
+            <button class="day" type="button" aria-pressed="true">Today</button>
+            <button class="day" type="button" aria-pressed="false">Mon 7</button>
+            <button class="day" type="button" aria-pressed="false">Tue 8</button>
+            <button class="day" type="button" aria-pressed="false">Wed 9</button>
+          </div>
+          <button class="sw" type="button" role="switch" aria-checked="false"><i></i>Lower tiers</button>
+        </div>
+
+        <div class="grp card" data-od-id="event-ocs-world-finals">
+          <header class="grp-h">
+            <span class="lg ini">OC</span>
+            <div class="grp-n"><b><a class="nlink" href="#event">OCS World Finals 2026</a></b><span>Overwatch · Playoffs · S-tier</span></div>
+            <button class="starbtn" type="button" aria-pressed="false" aria-label="Follow OCS World Finals 2026"><svg width="15" height="15"><use href="#i-star"/></svg></button>
+          </header>
+          <div class="row fin">
+            <a class="mlink" href="#match" aria-label="Open T1 vs ZETA DIVISION"></a>
+            <span class="when num">Final</span>
+            <span class="t t0"><span class="nm">T1</span><span class="lg"><img src="assets/logos/t1.png" alt=""></span></span>
+            <span class="sc"><b class="s0">4</b><i>–</i><b class="s1 lose">3</b></span>
+            <span class="t t1 lose"><span class="lg"><img src="assets/logos/zeta-division.png" alt=""></span><span class="nm">ZETA DIVISION</span></span>
+            <span class="meta">First to 4</span>
+          </div>
+        </div>
+
+        <div class="grp card" data-od-id="event-pgl-major">
+          <header class="grp-h">
+            <span class="lg"><img src="assets/logos/pgl.png" alt=""></span>
+            <div class="grp-n"><b><a class="nlink" href="#event">PGL Major Singapore 2026</a></b><span>CS2 · Stage 3 · S-tier</span></div>
+            <button class="starbtn" type="button" aria-pressed="false" aria-label="Follow PGL Major Singapore 2026"><svg width="15" height="15"><use href="#i-star"/></svg></button>
+          </header>
+          <div class="row fin">
+            <a class="mlink" href="#match" aria-label="Open Natus Vincere vs Aurora Gaming"></a>
+            <span class="when num">Final</span>
+            <span class="t t0"><span class="nm">Natus Vincere</span><span class="lg"><img src="assets/logos/natus-vincere.svg" alt=""></span></span>
+            <span class="sc"><b class="s0">2</b><i>–</i><b class="s1 lose">0</b></span>
+            <span class="t t1 lose"><span class="lg"><img src="assets/logos/aurora-gaming.png" alt=""></span><span class="nm">Aurora Gaming</span></span>
+            <span class="meta">Best of 3</span>
+          </div>
+          <div class="row fin">
+            <a class="mlink" href="#match" aria-label="Open MOUZ vs Spirit"></a>
+            <span class="when num">Final</span>
+            <span class="t t0 lose"><span class="nm">MOUZ</span><span class="lg"><img src="assets/logos/mouz.png" alt=""></span></span>
+            <span class="sc"><b class="s0 lose">1</b><i>–</i><b class="s1">2</b></span>
+            <span class="t t1"><span class="lg"><img src="assets/logos/spirit.png" alt=""></span><span class="nm">Spirit</span></span>
+            <span class="meta">Best of 3</span>
+          </div>
+        </div>
+
+        <div class="grp card" data-od-id="event-dreamleague">
+          <header class="grp-h">
+            <span class="lg ini">DR</span>
+            <div class="grp-n"><b><a class="nlink" href="#event">DreamLeague Season 30 2026</a></b><span>Dota 2 · Group Stage · S-tier</span></div>
+            <button class="starbtn" type="button" aria-pressed="false" aria-label="Follow DreamLeague Season 30 2026"><svg width="15" height="15"><use href="#i-star"/></svg></button>
+          </header>
+          <div class="row fin">
+            <a class="mlink" href="#match" aria-label="Open DO KONCA vs HULIGANI"></a>
+            <span class="when num">Final</span>
+            <span class="t t0"><span class="nm">DO KONCA</span><span class="lg"><img src="assets/logos/do-konca.png" alt=""></span></span>
+            <span class="sc"><b class="s0">2</b><i>–</i><b class="s1 lose">0</b></span>
+            <span class="t t1 lose"><span class="lg"><img src="assets/logos/huligani.png" alt=""></span><span class="nm">HULIGANI</span></span>
+            <span class="meta">Best of 3</span>
+          </div>
+          <div class="row fin">
+            <a class="mlink" href="#match" aria-label="Open Yellow Submarine vs Team Lynx"></a>
+            <span class="when num">Final</span>
+            <span class="t t0"><span class="nm">Yellow Submarine</span><span class="lg"><img src="assets/logos/yellow-submarine.png" alt=""></span></span>
+            <span class="sc"><b class="s0">2</b><i>–</i><b class="s1 lose">1</b></span>
+            <span class="t t1 lose"><span class="lg"><img src="assets/logos/team-lynx.png" alt=""></span><span class="nm">Team Lynx</span></span>
+            <span class="meta">Best of 3</span>
+          </div>
+          <div class="row fin">
+            <a class="mlink" href="#match" aria-label="Open GamerLegion vs Inner Circle x Insanity"></a>
+            <span class="when num">Final</span>
+            <span class="t t0"><span class="nm">GamerLegion</span><span class="lg"><img src="assets/logos/gamerlegion.png" alt=""></span></span>
+            <span class="sc"><b class="s0">2</b><i>–</i><b class="s1 lose">0</b></span>
+            <span class="t t1 lose"><span class="lg"><img src="assets/logos/inner-circle-x-insanity.png" alt=""></span><span class="nm">Inner Circle x Insanity</span></span>
+            <span class="meta">Best of 3</span>
+          </div>
+          <div class="row fin">
+            <a class="mlink" href="#match" aria-label="Open Team Spirit vs LEGION"></a>
+            <span class="when num">Final</span>
+            <span class="t t0"><span class="nm">Team Spirit</span><span class="lg"><img src="assets/logos/team-spirit.png" alt=""></span></span>
+            <span class="sc"><b class="s0">2</b><i>–</i><b class="s1 lose">0</b></span>
+            <span class="t t1 lose"><span class="lg"><img src="assets/logos/legion.png" alt=""></span><span class="nm">LEGION</span></span>
+            <span class="meta">Best of 3</span>
+          </div>
+          <div class="row fin">
+            <a class="mlink" href="#match" aria-label="Open LGD Gaming vs CyberHero"></a>
+            <span class="when num">Final</span>
+            <span class="t t0 lose"><span class="nm">LGD Gaming</span><span class="lg"><img src="assets/logos/lgd-gaming.png" alt=""></span></span>
+            <span class="sc"><b class="s0 lose">0</b><i>–</i><b class="s1">2</b></span>
+            <span class="t t1"><span class="lg"><img src="assets/logos/cyberhero.png" alt=""></span><span class="nm">CyberHero</span></span>
+            <span class="meta">Best of 3</span>
+          </div>
+          <div class="row fin">
+            <a class="mlink" href="#match" aria-label="Open Team Resilience vs Froglings"></a>
+            <span class="when num">Final</span>
+            <span class="t t0 lose"><span class="nm">Team Resilience</span><span class="lg"><img src="assets/logos/team-resilience.png" alt=""></span></span>
+            <span class="sc"><b class="s0 lose">0</b><i>–</i><b class="s1">2</b></span>
+            <span class="t t1"><span class="lg ini">FR</span><span class="nm">Froglings</span></span>
+            <span class="meta">Best of 3</span>
+          </div>
+          <button class="more" type="button">Show all 12 matches</button>
+        </div>
+
+        <div class="grp card" data-od-id="event-call-of-duty-league">
+          <header class="grp-h">
+            <span class="lg"><img src="assets/logos/call-of-duty-league.png" alt=""></span>
+            <div class="grp-n"><b><a class="nlink" href="#event">Call of Duty League Kickoff Classic 2027</a></b><span>Call of Duty · 4 groups · A-tier</span></div>
+            <button class="starbtn" type="button" aria-pressed="false" aria-label="Follow Call of Duty League Kickoff Classic 2027"><svg width="15" height="15"><use href="#i-star"/></svg></button>
+          </header>
+          <div class="row fin">
+            <a class="mlink" href="#match" aria-label="Open Paris Gentle Mates vs Huntsmen"></a>
+            <span class="when num">Final</span>
+            <span class="t t0"><span class="nm">Paris Gentle Mates</span><span class="lg"><img src="assets/logos/paris-gentle-mates.png" alt=""></span></span>
+            <span class="sc"><b class="s0">3</b><i>–</i><b class="s1 lose">0</b></span>
+            <span class="t t1 lose"><span class="lg"><img src="assets/logos/huntsmen.png" alt=""></span><span class="nm">Huntsmen</span></span>
+            <span class="meta">Group A · Best of 5</span>
+          </div>
+          <div class="row fin">
+            <a class="mlink" href="#match" aria-label="Open Cloud9 New York vs M80 Boston"></a>
+            <span class="when num">Final</span>
+            <span class="t t0 lose"><span class="nm">Cloud9 New York</span><span class="lg"><img src="assets/logos/cloud9-new-york.png" alt=""></span></span>
+            <span class="sc"><b class="s0 lose">2</b><i>–</i><b class="s1">3</b></span>
+            <span class="t t1"><span class="lg"><img src="assets/logos/m80-boston.png" alt=""></span><span class="nm">M80 Boston</span></span>
+            <span class="meta">Group B · Best of 5</span>
+          </div>
+          <div class="row fin">
+            <a class="mlink" href="#match" aria-label="Open Riyadh Falcons vs Vancouver Surge"></a>
+            <span class="when num">Final</span>
+            <span class="t t0 lose"><span class="nm">Riyadh Falcons</span><span class="lg"><img src="assets/logos/riyadh-falcons.png" alt=""></span></span>
+            <span class="sc"><b class="s0 lose">2</b><i>–</i><b class="s1">3</b></span>
+            <span class="t t1"><span class="lg"><img src="assets/logos/vancouver-surge.png" alt=""></span><span class="nm">Vancouver Surge</span></span>
+            <span class="meta">Group C · Best of 5</span>
+          </div>
+          <div class="row fin">
+            <a class="mlink" href="#match" aria-label="Open Los Angeles Thieves vs Gentle Green"></a>
+            <span class="when num">Final</span>
+            <span class="t t0"><span class="nm">Los Angeles Thieves</span><span class="lg"><img src="assets/logos/los-angeles-thieves.png" alt=""></span></span>
+            <span class="sc"><b class="s0">3</b><i>–</i><b class="s1 lose">0</b></span>
+            <span class="t t1 lose"><span class="lg"><img src="assets/logos/gentle-green.png" alt=""></span><span class="nm">Gentle Green</span></span>
+            <span class="meta">Group D · Best of 5</span>
+          </div>
+        </div>
+
+        <div class="grp card" data-od-id="event-arena-of-valor">
+          <header class="grp-h">
+            <span class="lg"><img src="assets/logos/arena-of-valor.png" alt=""></span>
+            <div class="grp-n"><b><a class="nlink" href="#event">Arena of Valor International Championship 2026</a></b><span>King of Glory · Group Stage · B-tier</span></div>
+            <button class="starbtn" type="button" aria-pressed="false" aria-label="Follow Arena of Valor International Championship 2026"><svg width="15" height="15"><use href="#i-star"/></svg></button>
+          </header>
+          <div class="row fin">
+            <a class="mlink" href="#match" aria-label="Open FULL SENSE vs Tenacity"></a>
+            <span class="when num">Final</span>
+            <span class="t t0"><span class="nm">FULL SENSE</span><span class="lg"><img src="assets/logos/full-sense.png" alt=""></span></span>
+            <span class="sc"><b class="s0">2</b><i>–</i><b class="s1 lose">0</b></span>
+            <span class="t t1 lose"><span class="lg"><img src="assets/logos/tenacity.png" alt=""></span><span class="nm">Tenacity</span></span>
+            <span class="meta">Best of 3</span>
+          </div>
+          <div class="row fin">
+            <a class="mlink" href="#match" aria-label="Open Deep Cross Gaming vs BOX Gaming"></a>
+            <span class="when num">Final</span>
+            <span class="t t0 lose"><span class="nm">Deep Cross Gaming</span><span class="lg"><img src="assets/logos/deep-cross-gaming.png" alt=""></span></span>
+            <span class="sc"><b class="s0 lose">0</b><i>–</i><b class="s1">2</b></span>
+            <span class="t t1"><span class="lg"><img src="assets/logos/box-gaming.png" alt=""></span><span class="nm">BOX Gaming</span></span>
+            <span class="meta">Best of 3</span>
+          </div>
+          <div class="row fin">
+            <a class="mlink" href="#match" aria-label="Open BanMei Gaming vs SOLYX ESPORTS"></a>
+            <span class="when num">Final</span>
+            <span class="t t0"><span class="nm">BanMei Gaming</span><span class="lg"><img src="assets/logos/banmei-gaming.png" alt=""></span></span>
+            <span class="sc"><b class="s0">2</b><i>–</i><b class="s1 lose">0</b></span>
+            <span class="t t1 lose"><span class="lg"><img src="assets/logos/solyx-esports.png" alt=""></span><span class="nm">SOLYX ESPORTS</span></span>
+            <span class="meta">Best of 3</span>
+          </div>
+        </div>
+
+        <div class="grp card" data-od-id="event-shanghai-masters">
+          <header class="grp-h">
+            <span class="lg ini">ES</span>
+            <div class="grp-n"><b><a class="nlink" href="#event">Esports Shanghai Masters 2026</a></b><span>Valorant · Playoffs · B-tier</span></div>
+            <button class="starbtn" type="button" aria-pressed="false" aria-label="Follow Esports Shanghai Masters 2026"><svg width="15" height="15"><use href="#i-star"/></svg></button>
+          </header>
+          <div class="row fin">
+            <a class="mlink" href="#match" aria-label="Open Fnatic vs Bilibili Gaming"></a>
+            <span class="when num">Final</span>
+            <span class="t t0"><span class="nm">Fnatic</span><span class="lg"><img src="assets/logos/fnatic.png" alt=""></span></span>
+            <span class="sc"><b class="s0">3</b><i>–</i><b class="s1 lose">2</b></span>
+            <span class="t t1 lose"><span class="lg"><img src="assets/logos/bilibili-gaming.png" alt=""></span><span class="nm">Bilibili Gaming</span></span>
+            <span class="meta">Best of 5</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ Side column: as in screenshot 01 ============ -->
+    <aside class="rail">
+      <section class="s-teams card" data-od-id="your-teams">
+        <header class="card-h"><h2>Your teams</h2></header>
+        <p class="quiet">Follow a team and its next match is pinned here. Its matches, and then its game, move to the top of the page.</p>
+        <button class="more pickbtn" type="button">Choose teams and games</button>
+        <div class="pick">
+          <h3 class="res-h">Put these games first</h3>
+          <div class="chips">
+            <button class="chip" type="button" aria-pressed="false" aria-label="Follow CS2"><svg width="14" height="14"><use href="#i-star"/></svg>CS2</button>
+            <button class="chip" type="button" aria-pressed="false" aria-label="Follow LoL"><svg width="14" height="14"><use href="#i-star"/></svg>LoL</button>
+            <button class="chip" type="button" aria-pressed="false" aria-label="Follow Dota 2"><svg width="14" height="14"><use href="#i-star"/></svg>Dota 2</button>
+            <button class="chip" type="button" aria-pressed="false" aria-label="Follow Valorant"><svg width="14" height="14"><use href="#i-star"/></svg>Valorant</button>
+            <button class="chip" type="button" aria-pressed="false" aria-label="Follow Call of Duty"><svg width="14" height="14"><use href="#i-star"/></svg>Call of Duty</button>
+            <button class="chip" type="button" aria-pressed="false" aria-label="Follow Overwatch"><svg width="14" height="14"><use href="#i-star"/></svg>Overwatch</button>
+            <button class="chip" type="button">More games<svg width="14" height="14"><use href="#i-down"/></svg></button>
+          </div>
+          <p class="quiet hint">Looking for another team, a player, or an event? Search for it at the top of the page.</p>
+        </div>
+      </section>
+
+      <section class="s-events card" data-od-id="big-events">
+        <header class="card-h"><h2>Big events</h2><span>On now</span></header>
+        <div class="erow">
+          <a class="mlink" href="#event" aria-label="Open PGL Major Singapore 2026"></a>
+          <span class="lg"><img src="assets/logos/pgl.png" alt=""></span>
+          <span class="einfo"><b>PGL Major Singapore 2026</b><span>CS2 · S-tier · Playoffs from Thu, Dec 10</span><span>Nov 23 – Dec 13 · In person, Asia</span></span>
+          <button class="starbtn" type="button" aria-pressed="false" aria-label="Follow PGL Major Singapore 2026"><svg width="15" height="15"><use href="#i-star"/></svg></button>
+        </div>
+        <div class="erow">
+          <a class="mlink" href="#event" aria-label="Open DreamLeague Season 30 2026"></a>
+          <span class="lg ini">DR</span>
+          <span class="einfo"><b>DreamLeague Season 30 2026</b><span>Dota 2 · S-tier · Group Stage</span><span>Dec 1 – 13 · Online, Western Europe</span></span>
+          <button class="starbtn" type="button" aria-pressed="false" aria-label="Follow DreamLeague Season 30 2026"><svg width="15" height="15"><use href="#i-star"/></svg></button>
+        </div>
+        <div class="erow">
+          <a class="mlink" href="#event" aria-label="Open Call of Duty League Kickoff Classic 2027"></a>
+          <span class="lg"><img src="assets/logos/call-of-duty-league.png" alt=""></span>
+          <span class="einfo"><b>Call of Duty League Kickoff Classic 2027</b><span>Call of Duty · A-tier · Group C</span><span>Dec 3 – 15 · Online, North America</span></span>
+          <button class="starbtn" type="button" aria-pressed="false" aria-label="Follow Call of Duty League Kickoff Classic 2027"><svg width="15" height="15"><use href="#i-star"/></svg></button>
+        </div>
+        <div class="erow">
+          <a class="mlink" href="#event" aria-label="Open Arena of Valor International Championship 2026"></a>
+          <span class="lg"><img src="assets/logos/arena-of-valor.png" alt=""></span>
+          <span class="einfo"><b>Arena of Valor International Championship 2026</b><span>King of Glory · B-tier · Group Stage</span><span>Dec 2 – 27 · In person, Asia</span></span>
+          <button class="starbtn" type="button" aria-pressed="false" aria-label="Follow Arena of Valor International Championship 2026"><svg width="15" height="15"><use href="#i-star"/></svg></button>
+        </div>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<footer class="foot" data-od-id="site-footer">
+  <div class="wrap"><span>Scores can run a few minutes behind the broadcast.</span><span>Source: PandaScore</span></div>
+</footer>
+
+</body>
+</html>

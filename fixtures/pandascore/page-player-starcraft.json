@@ -1,0 +1,20 @@
+{
+  "active": true,
+  "id": 43052,
+  "name": "SHIN",
+  "role": null,
+  "slug": "ragnarok",
+  "modified_at": "2026-11-18T07:26:17Z",
+  "birthday": "1996-09-03",
+  "first_name": "Shin",
+  "last_name": "Hee-bum",
+  "nationality": "KR",
+  "age": 30,
+  "image_url": "https://cdn-api.pandascore.co/images/player/image/43052/600px_ax_ragnaro_k.png",
+  "current_videogame": {
+    "id": 29,
+    "name": "StarCraft 2",
+    "slug": "starcraft-2"
+  },
+  "current_team": null
+}

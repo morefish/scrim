@@ -1,0 +1,70 @@
+{
+  "id": 11243,
+  "name": "",
+  "year": 2026,
+  "begin_at": "2026-12-01T23:00:00Z",
+  "end_at": "2026-12-13T21:00:00Z",
+  "winner_id": null,
+  "winner_type": "Team",
+  "slug": "dreamleague-30-2026",
+  "modified_at": "2026-12-01T13:19:49Z",
+  "videogame": {
+    "id": 4,
+    "name": "Dota 2",
+    "slug": "dota-2"
+  },
+  "league_id": 4125,
+  "league": {
+    "id": 4125,
+    "name": "DreamLeague",
+    "url": null,
+    "slug": "dreamleague",
+    "modified_at": "2019-03-05T11:02:02Z",
+    "image_url": null
+  },
+  "tournaments": [
+    {
+      "id": 22545,
+      "name": "Group Stage",
+      "type": "online",
+      "country": null,
+      "begin_at": "2026-12-02T11:00:00Z",
+      "detailed_stats": true,
+      "end_at": "2026-12-08T23:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "dreamleague-30-2026-group-stage",
+      "region": "WEU",
+      "serie_id": 11243,
+      "modified_at": "2026-12-02T10:24:17Z",
+      "league_id": 4125,
+      "prizepool": null,
+      "tier": "s",
+      "has_bracket": false,
+      "live_supported": false
+    },
+    {
+      "id": 22557,
+      "name": "Playoffs",
+      "type": "online",
+      "country": null,
+      "begin_at": "2026-12-09T11:00:00Z",
+      "detailed_stats": true,
+      "end_at": "2026-12-13T21:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "dreamleague-30-2026-playoffs",
+      "region": "EEU",
+      "serie_id": 11243,
+      "modified_at": "2026-12-01T13:21:25Z",
+      "league_id": 4125,
+      "prizepool": "750000 United States Dollar",
+      "tier": "s",
+      "has_bracket": true,
+      "live_supported": true
+    }
+  ],
+  "season": "30",
+  "videogame_title": null,
+  "full_name": "Season 30 2026"
+}

@@ -1,0 +1,5563 @@
+[
+  {
+    "game_advantage": null,
+    "videogame_version": null,
+    "rescheduled": false,
+    "scheduled_at": "2026-12-02T11:00:00Z",
+    "league_id": 4125,
+    "serie": {
+      "id": 11243,
+      "name": "",
+      "year": 2026,
+      "begin_at": "2026-12-01T23:00:00Z",
+      "end_at": "2026-12-13T21:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "dreamleague-30-2026",
+      "modified_at": "2026-12-01T13:19:49Z",
+      "league_id": 4125,
+      "season": "30",
+      "full_name": "Season 30 2026"
+    },
+    "slug": "do-konca-vs-legion-2026-12-02",
+    "tournament": {
+      "id": 22545,
+      "name": "Group Stage",
+      "type": "online",
+      "country": null,
+      "begin_at": "2026-12-02T11:00:00Z",
+      "detailed_stats": true,
+      "end_at": "2026-12-08T23:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "dreamleague-30-2026-group-stage",
+      "region": "WEU",
+      "serie_id": 11243,
+      "modified_at": "2026-12-02T10:24:17Z",
+      "league_id": 4125,
+      "prizepool": null,
+      "tier": "s",
+      "has_bracket": false,
+      "live_supported": false
+    },
+    "modified_at": "2026-12-02T13:23:44Z",
+    "winner": {
+      "id": 139547,
+      "name": "DO KONCA",
+      "location": "",
+      "slug": "do-konca",
+      "modified_at": "2026-12-01T12:59:15Z",
+      "acronym": "KONCA",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/139547/800px_do_konca_allmode.png",
+      "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/139547/800px_do_konca_allmode.png"
+    },
+    "streams_list": [
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=esl_dota2ember",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/esl_dota2ember"
+      }
+    ],
+    "status": "finished",
+    "games": [
+      {
+        "complete": true,
+        "id": 742184,
+        "position": 1,
+        "status": "finished",
+        "length": 2319,
+        "finished": true,
+        "begin_at": "2026-12-02T10:56:17Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-02T11:51:09Z",
+        "forfeit": false,
+        "match_id": 1847841,
+        "winner_type": "Team",
+        "winner": {
+          "id": 139547,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 742185,
+        "position": 2,
+        "status": "finished",
+        "length": 2232,
+        "finished": true,
+        "begin_at": "2026-12-02T12:07:05Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-02T12:59:35Z",
+        "forfeit": false,
+        "match_id": 1847841,
+        "winner_type": "Team",
+        "winner": {
+          "id": 139547,
+          "type": "Team"
+        }
+      }
+    ],
+    "begin_at": "2026-12-02T10:56:14Z",
+    "results": [
+      {
+        "team_id": 139547,
+        "score": 2
+      },
+      {
+        "team_id": 139340,
+        "score": 0
+      }
+    ],
+    "serie_id": 11243,
+    "draw": false,
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "id": 1847841,
+    "name": "Round 1: KONCA vs LEGION",
+    "videogame": {
+      "id": 4,
+      "name": "Dota 2",
+      "slug": "dota-2"
+    },
+    "detailed_stats": true,
+    "winner_type": "Team",
+    "videogame_title": null,
+    "forfeit": false,
+    "winner_id": 139547,
+    "tournament_id": 22545,
+    "number_of_games": 3,
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 139547,
+          "name": "DO KONCA",
+          "location": "",
+          "slug": "do-konca",
+          "modified_at": "2026-12-01T12:59:15Z",
+          "acronym": "KONCA",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/139547/800px_do_konca_allmode.png",
+          "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/139547/800px_do_konca_allmode.png"
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 139340,
+          "name": "LEGION",
+          "location": "",
+          "slug": "legion-dota-2",
+          "modified_at": "2026-12-01T12:59:15Z",
+          "acronym": null,
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/139340/652px_legion_dota2_allmode.png",
+          "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/139340/652px_legion_dota2_allmode.png"
+        }
+      }
+    ],
+    "original_scheduled_at": "2026-12-02T11:00:00Z",
+    "league": {
+      "id": 4125,
+      "name": "DreamLeague",
+      "url": null,
+      "slug": "dreamleague",
+      "modified_at": "2019-03-05T11:02:02Z",
+      "image_url": null
+    },
+    "end_at": "2026-12-02T12:59:35Z",
+    "match_type": "best_of"
+  },
+  {
+    "game_advantage": null,
+    "videogame_version": null,
+    "rescheduled": false,
+    "scheduled_at": "2026-12-02T11:00:00Z",
+    "league_id": 4125,
+    "serie": {
+      "id": 11243,
+      "name": "",
+      "year": 2026,
+      "begin_at": "2026-12-01T23:00:00Z",
+      "end_at": "2026-12-13T21:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "dreamleague-30-2026",
+      "modified_at": "2026-12-01T13:19:49Z",
+      "league_id": 4125,
+      "season": "30",
+      "full_name": "Season 30 2026"
+    },
+    "slug": "lgd-gaming-vs-team-resilience-2026-12-02",
+    "tournament": {
+      "id": 22545,
+      "name": "Group Stage",
+      "type": "online",
+      "country": null,
+      "begin_at": "2026-12-02T11:00:00Z",
+      "detailed_stats": true,
+      "end_at": "2026-12-08T23:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "dreamleague-30-2026-group-stage",
+      "region": "WEU",
+      "serie_id": 11243,
+      "modified_at": "2026-12-02T10:24:17Z",
+      "league_id": 4125,
+      "prizepool": null,
+      "tier": "s",
+      "has_bracket": false,
+      "live_supported": false
+    },
+    "modified_at": "2026-12-02T14:43:31Z",
+    "winner": {
+      "id": 1657,
+      "name": "LGD Gaming",
+      "location": "CN",
+      "slug": "lgd-gaming-dota-2",
+      "modified_at": "2026-12-01T12:59:20Z",
+      "acronym": "LGD",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/1657/600px_lgd_gaming_dec_2019_allmode.png",
+      "dark_mode_image_url": null
+    },
+    "streams_list": [
+      {
+        "main": false,
+        "language": "ru",
+        "embed_url": "https://player.twitch.tv/?channel=dota2_paragon_ru3",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/dota2_paragon_ru3"
+      },
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=esl_dota2storm",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/esl_dota2storm"
+      }
+    ],
+    "status": "finished",
+    "games": [
+      {
+        "complete": true,
+        "id": 742187,
+        "position": 1,
+        "status": "finished",
+        "length": 1980,
+        "finished": true,
+        "begin_at": "2026-12-02T10:56:30Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-02T11:45:57Z",
+        "forfeit": false,
+        "match_id": 1847842,
+        "winner_type": "Team",
+        "winner": {
+          "id": 1657,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 742188,
+        "position": 2,
+        "status": "finished",
+        "length": 2955,
+        "finished": true,
+        "begin_at": "2026-12-02T12:01:50Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-02T13:03:36Z",
+        "forfeit": false,
+        "match_id": 1847842,
+        "winner_type": "Team",
+        "winner": {
+          "id": 138494,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 742189,
+        "position": 3,
+        "status": "finished",
+        "length": 2529,
+        "finished": true,
+        "begin_at": "2026-12-02T13:19:45Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-02T14:16:27Z",
+        "forfeit": false,
+        "match_id": 1847842,
+        "winner_type": "Team",
+        "winner": {
+          "id": 1657,
+          "type": "Team"
+        }
+      }
+    ],
+    "begin_at": "2026-12-02T10:56:29Z",
+    "results": [
+      {
+        "team_id": 1657,
+        "score": 2
+      },
+      {
+        "team_id": 138494,
+        "score": 1
+      }
+    ],
+    "serie_id": 11243,
+    "draw": false,
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "id": 1847842,
+    "name": "Round 1: LGD vs TR",
+    "videogame": {
+      "id": 4,
+      "name": "Dota 2",
+      "slug": "dota-2"
+    },
+    "detailed_stats": true,
+    "winner_type": "Team",
+    "videogame_title": null,
+    "forfeit": false,
+    "winner_id": 1657,
+    "tournament_id": 22545,
+    "number_of_games": 3,
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 1657,
+          "name": "LGD Gaming",
+          "location": "CN",
+          "slug": "lgd-gaming-dota-2",
+          "modified_at": "2026-12-01T12:59:20Z",
+          "acronym": "LGD",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/1657/600px_lgd_gaming_dec_2019_allmode.png",
+          "dark_mode_image_url": null
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 138494,
+          "name": "Team Resilience",
+          "location": "CN",
+          "slug": "team-resilience",
+          "modified_at": "2026-12-01T12:59:21Z",
+          "acronym": "TR",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/138494/800px_team_resilience__dota2__lightmode.png",
+          "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/138494/800px_team_resilience__dota2__darkmode.png"
+        }
+      }
+    ],
+    "original_scheduled_at": "2026-12-02T11:00:00Z",
+    "league": {
+      "id": 4125,
+      "name": "DreamLeague",
+      "url": null,
+      "slug": "dreamleague",
+      "modified_at": "2019-03-05T11:02:02Z",
+      "image_url": null
+    },
+    "end_at": "2026-12-02T14:16:27Z",
+    "match_type": "best_of"
+  },
+  {
+    "game_advantage": null,
+    "videogame_version": null,
+    "rescheduled": false,
+    "scheduled_at": "2026-12-02T11:00:00Z",
+    "league_id": 4125,
+    "serie": {
+      "id": 11243,
+      "name": "",
+      "year": 2026,
+      "begin_at": "2026-12-01T23:00:00Z",
+      "end_at": "2026-12-13T21:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "dreamleague-30-2026",
+      "modified_at": "2026-12-01T13:19:49Z",
+      "league_id": 4125,
+      "season": "30",
+      "full_name": "Season 30 2026"
+    },
+    "slug": "xtreme-gaming-vs-team-nemesis-2026-12-02",
+    "tournament": {
+      "id": 22545,
+      "name": "Group Stage",
+      "type": "online",
+      "country": null,
+      "begin_at": "2026-12-02T11:00:00Z",
+      "detailed_stats": true,
+      "end_at": "2026-12-08T23:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "dreamleague-30-2026-group-stage",
+      "region": "WEU",
+      "serie_id": 11243,
+      "modified_at": "2026-12-02T10:24:17Z",
+      "league_id": 4125,
+      "prizepool": null,
+      "tier": "s",
+      "has_bracket": false,
+      "live_supported": false
+    },
+    "modified_at": "2026-12-02T15:13:43Z",
+    "winner": {
+      "id": 136650,
+      "name": "Team Nemesis",
+      "location": "PH",
+      "slug": "team-nemesis",
+      "modified_at": "2026-12-01T12:59:13Z",
+      "acronym": "Nem",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/136650/159px_team_nem_lightmode.png",
+      "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/136650/285px_team_nem_darkmode.png"
+    },
+    "streams_list": [
+      {
+        "main": false,
+        "language": "ru",
+        "embed_url": "https://player.twitch.tv/?channel=dota2_paragon_ru2",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/dota2_paragon_ru2"
+      },
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=esl_dota2",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/esl_dota2"
+      }
+    ],
+    "status": "finished",
+    "games": [
+      {
+        "complete": true,
+        "id": 742181,
+        "position": 1,
+        "status": "finished",
+        "length": 3409,
+        "finished": true,
+        "begin_at": "2026-12-02T10:56:45Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-02T12:08:58Z",
+        "forfeit": false,
+        "match_id": 1847840,
+        "winner_type": "Team",
+        "winner": {
+          "id": 136650,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 742182,
+        "position": 2,
+        "status": "finished",
+        "length": 2666,
+        "finished": true,
+        "begin_at": "2026-12-02T12:24:41Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-02T13:25:18Z",
+        "forfeit": false,
+        "match_id": 1847840,
+        "winner_type": "Team",
+        "winner": {
+          "id": 128329,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 742183,
+        "position": 3,
+        "status": "finished",
+        "length": 2790,
+        "finished": true,
+        "begin_at": "2026-12-02T13:40:58Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-02T14:42:53Z",
+        "forfeit": false,
+        "match_id": 1847840,
+        "winner_type": "Team",
+        "winner": {
+          "id": 136650,
+          "type": "Team"
+        }
+      }
+    ],
+    "begin_at": "2026-12-02T10:56:43Z",
+    "results": [
+      {
+        "team_id": 128329,
+        "score": 1
+      },
+      {
+        "team_id": 136650,
+        "score": 2
+      }
+    ],
+    "serie_id": 11243,
+    "draw": false,
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "id": 1847840,
+    "name": "Round 1: Xtreme vs Nem",
+    "videogame": {
+      "id": 4,
+      "name": "Dota 2",
+      "slug": "dota-2"
+    },
+    "detailed_stats": true,
+    "winner_type": "Team",
+    "videogame_title": null,
+    "forfeit": false,
+    "winner_id": 136650,
+    "tournament_id": 22545,
+    "number_of_games": 3,
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 128329,
+          "name": "Xtreme Gaming",
+          "location": "CN",
+          "slug": "xtreme-gaming",
+          "modified_at": "2026-12-01T12:59:12Z",
+          "acronym": "Xtreme",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/128329/t72899.png",
+          "dark_mode_image_url": null
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 136650,
+          "name": "Team Nemesis",
+          "location": "PH",
+          "slug": "team-nemesis",
+          "modified_at": "2026-12-01T12:59:13Z",
+          "acronym": "Nem",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/136650/159px_team_nem_lightmode.png",
+          "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/136650/285px_team_nem_darkmode.png"
+        }
+      }
+    ],
+    "original_scheduled_at": "2026-12-02T11:00:00Z",
+    "league": {
+      "id": 4125,
+      "name": "DreamLeague",
+      "url": null,
+      "slug": "dreamleague",
+      "modified_at": "2019-03-05T11:02:02Z",
+      "image_url": null
+    },
+    "end_at": "2026-12-02T14:42:53Z",
+    "match_type": "best_of"
+  },
+  {
+    "game_advantage": null,
+    "videogame_version": null,
+    "rescheduled": false,
+    "scheduled_at": "2026-12-02T11:00:00Z",
+    "league_id": 4125,
+    "serie": {
+      "id": 11243,
+      "name": "",
+      "year": 2026,
+      "begin_at": "2026-12-01T23:00:00Z",
+      "end_at": "2026-12-13T21:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "dreamleague-30-2026",
+      "modified_at": "2026-12-01T13:19:49Z",
+      "league_id": 4125,
+      "season": "30",
+      "full_name": "Season 30 2026"
+    },
+    "slug": "team-yandex-vs-huligani-2026-12-02",
+    "tournament": {
+      "id": 22545,
+      "name": "Group Stage",
+      "type": "online",
+      "country": null,
+      "begin_at": "2026-12-02T11:00:00Z",
+      "detailed_stats": true,
+      "end_at": "2026-12-08T23:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "dreamleague-30-2026-group-stage",
+      "region": "WEU",
+      "serie_id": 11243,
+      "modified_at": "2026-12-02T10:24:17Z",
+      "league_id": 4125,
+      "prizepool": null,
+      "tier": "s",
+      "has_bracket": false,
+      "live_supported": false
+    },
+    "modified_at": "2026-12-02T14:13:37Z",
+    "winner": {
+      "id": 137073,
+      "name": "Team Yandex",
+      "location": "RU",
+      "slug": "team-yandex",
+      "modified_at": "2026-12-01T13:29:10Z",
+      "acronym": "TY",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/137073/249px_team_yandex_allmode.png",
+      "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/137073/176px_team_yandex_darkmode.png"
+    },
+    "streams_list": [
+      {
+        "main": false,
+        "language": "ru",
+        "embed_url": "https://player.twitch.tv/?channel=dota2_paragon_ru4",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/dota2_paragon_ru4"
+      },
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=esl_dota2earth",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/esl_dota2earth"
+      }
+    ],
+    "status": "finished",
+    "games": [
+      {
+        "complete": true,
+        "id": 742190,
+        "position": 1,
+        "status": "finished",
+        "length": 3198,
+        "finished": true,
+        "begin_at": "2026-12-02T10:57:15Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-02T12:07:53Z",
+        "forfeit": false,
+        "match_id": 1847843,
+        "winner_type": "Team",
+        "winner": {
+          "id": 137073,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 742191,
+        "position": 2,
+        "status": "finished",
+        "length": 3909,
+        "finished": true,
+        "begin_at": "2026-12-02T12:22:38Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-02T13:46:20Z",
+        "forfeit": false,
+        "match_id": 1847843,
+        "winner_type": "Team",
+        "winner": {
+          "id": 137073,
+          "type": "Team"
+        }
+      }
+    ],
+    "begin_at": "2026-12-02T10:57:13Z",
+    "results": [
+      {
+        "team_id": 137073,
+        "score": 2
+      },
+      {
+        "team_id": 138842,
+        "score": 0
+      }
+    ],
+    "serie_id": 11243,
+    "draw": false,
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "id": 1847843,
+    "name": "Round 1: TY vs HULIGANI",
+    "videogame": {
+      "id": 4,
+      "name": "Dota 2",
+      "slug": "dota-2"
+    },
+    "detailed_stats": true,
+    "winner_type": "Team",
+    "videogame_title": null,
+    "forfeit": false,
+    "winner_id": 137073,
+    "tournament_id": 22545,
+    "number_of_games": 3,
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 137073,
+          "name": "Team Yandex",
+          "location": "RU",
+          "slug": "team-yandex",
+          "modified_at": "2026-12-01T13:29:10Z",
+          "acronym": "TY",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/137073/249px_team_yandex_allmode.png",
+          "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/137073/176px_team_yandex_darkmode.png"
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 138842,
+          "name": "HULIGANI",
+          "location": "",
+          "slug": "huligani",
+          "modified_at": "2026-12-01T12:59:23Z",
+          "acronym": null,
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/138842/800px_huligani_lightmode.png",
+          "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/138842/800px_huligani_darkmode.png"
+        }
+      }
+    ],
+    "original_scheduled_at": "2026-12-02T11:00:00Z",
+    "league": {
+      "id": 4125,
+      "name": "DreamLeague",
+      "url": null,
+      "slug": "dreamleague",
+      "modified_at": "2019-03-05T11:02:02Z",
+      "image_url": null
+    },
+    "end_at": "2026-12-02T13:46:20Z",
+    "match_type": "best_of"
+  },
+  {
+    "game_advantage": null,
+    "videogame_version": null,
+    "rescheduled": false,
+    "scheduled_at": "2026-12-02T14:30:00Z",
+    "league_id": 4125,
+    "serie": {
+      "id": 11243,
+      "name": "",
+      "year": 2026,
+      "begin_at": "2026-12-01T23:00:00Z",
+      "end_at": "2026-12-13T21:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "dreamleague-30-2026",
+      "modified_at": "2026-12-01T13:19:49Z",
+      "league_id": 4125,
+      "season": "30",
+      "full_name": "Season 30 2026"
+    },
+    "slug": "gamerlegion-vs-rise-2026-12-02",
+    "tournament": {
+      "id": 22545,
+      "name": "Group Stage",
+      "type": "online",
+      "country": null,
+      "begin_at": "2026-12-02T11:00:00Z",
+      "detailed_stats": true,
+      "end_at": "2026-12-08T23:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "dreamleague-30-2026-group-stage",
+      "region": "WEU",
+      "serie_id": 11243,
+      "modified_at": "2026-12-02T10:24:17Z",
+      "league_id": 4125,
+      "prizepool": null,
+      "tier": "s",
+      "has_bracket": false,
+      "live_supported": false
+    },
+    "modified_at": "2026-12-02T18:33:36Z",
+    "winner": {
+      "id": 139671,
+      "name": "RISE",
+      "location": "MY",
+      "slug": "rise-dota-2",
+      "modified_at": "2026-12-01T19:33:09Z",
+      "acronym": "RISE",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/139671/rise_dota_lightmode.png",
+      "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/139671/rise_dota_darkmode.png"
+    },
+    "streams_list": [
+      {
+        "main": false,
+        "language": "ru",
+        "embed_url": "https://player.twitch.tv/?channel=dota2_paragon_ru",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/dota2_paragon_ru"
+      },
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=esl_dota2ember",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/esl_dota2ember"
+      }
+    ],
+    "status": "finished",
+    "games": [
+      {
+        "complete": true,
+        "id": 742196,
+        "position": 1,
+        "status": "finished",
+        "length": 3324,
+        "finished": true,
+        "begin_at": "2026-12-02T14:28:09Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-02T15:36:51Z",
+        "forfeit": false,
+        "match_id": 1847845,
+        "winner_type": "Team",
+        "winner": {
+          "id": 137588,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 742197,
+        "position": 2,
+        "status": "finished",
+        "length": 2207,
+        "finished": true,
+        "begin_at": "2026-12-02T15:52:01Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-02T16:45:33Z",
+        "forfeit": false,
+        "match_id": 1847845,
+        "winner_type": "Team",
+        "winner": {
+          "id": 139671,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 742198,
+        "position": 3,
+        "status": "finished",
+        "length": 2295,
+        "finished": true,
+        "begin_at": "2026-12-02T17:00:55Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-02T17:57:21Z",
+        "forfeit": false,
+        "match_id": 1847845,
+        "winner_type": "Team",
+        "winner": {
+          "id": 139671,
+          "type": "Team"
+        }
+      }
+    ],
+    "begin_at": "2026-12-02T14:25:52Z",
+    "results": [
+      {
+        "team_id": 137588,
+        "score": 1
+      },
+      {
+        "team_id": 139671,
+        "score": 2
+      }
+    ],
+    "serie_id": 11243,
+    "draw": false,
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "id": 1847845,
+    "name": "Round 1: GL vs RISE",
+    "videogame": {
+      "id": 4,
+      "name": "Dota 2",
+      "slug": "dota-2"
+    },
+    "detailed_stats": true,
+    "winner_type": "Team",
+    "videogame_title": null,
+    "forfeit": false,
+    "winner_id": 139671,
+    "tournament_id": 22545,
+    "number_of_games": 3,
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 137588,
+          "name": "GamerLegion",
+          "location": "US",
+          "slug": "gamerlegion-dota-2",
+          "modified_at": "2026-12-01T12:59:30Z",
+          "acronym": "GL",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/137588/591px_gamer_legion_2026_allmode.png",
+          "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/137588/591px_gamer_legion_2026_allmode.png"
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 139671,
+          "name": "RISE",
+          "location": "MY",
+          "slug": "rise-dota-2",
+          "modified_at": "2026-12-01T19:33:09Z",
+          "acronym": "RISE",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/139671/rise_dota_lightmode.png",
+          "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/139671/rise_dota_darkmode.png"
+        }
+      }
+    ],
+    "original_scheduled_at": "2026-12-02T14:30:00Z",
+    "league": {
+      "id": 4125,
+      "name": "DreamLeague",
+      "url": null,
+      "slug": "dreamleague",
+      "modified_at": "2019-03-05T11:02:02Z",
+      "image_url": null
+    },
+    "end_at": "2026-12-02T17:57:21Z",
+    "match_type": "best_of"
+  },
+  {
+    "game_advantage": null,
+    "videogame_version": null,
+    "rescheduled": false,
+    "scheduled_at": "2026-12-02T14:30:00Z",
+    "league_id": 4125,
+    "serie": {
+      "id": 11243,
+      "name": "",
+      "year": 2026,
+      "begin_at": "2026-12-01T23:00:00Z",
+      "end_at": "2026-12-13T21:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "dreamleague-30-2026",
+      "modified_at": "2026-12-01T13:19:49Z",
+      "league_id": 4125,
+      "season": "30",
+      "full_name": "Season 30 2026"
+    },
+    "slug": "1w-team-vs-froglings-2026-12-02",
+    "tournament": {
+      "id": 22545,
+      "name": "Group Stage",
+      "type": "online",
+      "country": null,
+      "begin_at": "2026-12-02T11:00:00Z",
+      "detailed_stats": true,
+      "end_at": "2026-12-08T23:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "dreamleague-30-2026-group-stage",
+      "region": "WEU",
+      "serie_id": 11243,
+      "modified_at": "2026-12-02T10:24:17Z",
+      "league_id": 4125,
+      "prizepool": null,
+      "tier": "s",
+      "has_bracket": false,
+      "live_supported": false
+    },
+    "modified_at": "2026-12-02T19:23:50Z",
+    "winner": {
+      "id": 134536,
+      "name": "1w Team",
+      "location": "RU",
+      "slug": "1win-dota-2",
+      "modified_at": "2026-12-01T12:59:36Z",
+      "acronym": "1W",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/134536/800px_1win_team_2024_allmode.png",
+      "dark_mode_image_url": null
+    },
+    "streams_list": [
+      {
+        "main": false,
+        "language": "ru",
+        "embed_url": "https://player.twitch.tv/?channel=dota2_paragon_ru4",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/dota2_paragon_ru4"
+      },
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=esl_dota2earth",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/esl_dota2earth"
+      }
+    ],
+    "status": "finished",
+    "games": [
+      {
+        "complete": true,
+        "id": 742202,
+        "position": 1,
+        "status": "finished",
+        "length": 5259,
+        "finished": true,
+        "begin_at": "2026-12-02T14:28:04Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-02T16:26:45Z",
+        "forfeit": false,
+        "match_id": 1847847,
+        "winner_type": "Team",
+        "winner": {
+          "id": 134536,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 742203,
+        "position": 2,
+        "status": "finished",
+        "length": 3176,
+        "finished": true,
+        "begin_at": "2026-12-02T16:42:59Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-02T17:58:14Z",
+        "forfeit": false,
+        "match_id": 1847847,
+        "winner_type": "Team",
+        "winner": {
+          "id": 139517,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 742204,
+        "position": 3,
+        "status": "finished",
+        "length": 2078,
+        "finished": true,
+        "begin_at": "2026-12-02T18:08:58Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-02T19:01:30Z",
+        "forfeit": false,
+        "match_id": 1847847,
+        "winner_type": "Team",
+        "winner": {
+          "id": 134536,
+          "type": "Team"
+        }
+      }
+    ],
+    "begin_at": "2026-12-02T14:28:03Z",
+    "results": [
+      {
+        "team_id": 134536,
+        "score": 2
+      },
+      {
+        "team_id": 139517,
+        "score": 1
+      }
+    ],
+    "serie_id": 11243,
+    "draw": false,
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "id": 1847847,
+    "name": "Round 1: 1W vs Froglings",
+    "videogame": {
+      "id": 4,
+      "name": "Dota 2",
+      "slug": "dota-2"
+    },
+    "detailed_stats": true,
+    "winner_type": "Team",
+    "videogame_title": null,
+    "forfeit": false,
+    "winner_id": 134536,
+    "tournament_id": 22545,
+    "number_of_games": 3,
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 134536,
+          "name": "1w Team",
+          "location": "RU",
+          "slug": "1win-dota-2",
+          "modified_at": "2026-12-01T12:59:36Z",
+          "acronym": "1W",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/134536/800px_1win_team_2024_allmode.png",
+          "dark_mode_image_url": null
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 139517,
+          "name": "Froglings",
+          "location": "",
+          "slug": "froglings",
+          "modified_at": "2026-12-01T12:59:37Z",
+          "acronym": null,
+          "image_url": null,
+          "dark_mode_image_url": null
+        }
+      }
+    ],
+    "original_scheduled_at": "2026-12-02T14:30:00Z",
+    "league": {
+      "id": 4125,
+      "name": "DreamLeague",
+      "url": null,
+      "slug": "dreamleague",
+      "modified_at": "2019-03-05T11:02:02Z",
+      "image_url": null
+    },
+    "end_at": "2026-12-02T19:01:30Z",
+    "match_type": "best_of"
+  },
+  {
+    "game_advantage": null,
+    "videogame_version": null,
+    "rescheduled": true,
+    "scheduled_at": "2026-12-02T14:40:00Z",
+    "league_id": 4125,
+    "serie": {
+      "id": 11243,
+      "name": "",
+      "year": 2026,
+      "begin_at": "2026-12-01T23:00:00Z",
+      "end_at": "2026-12-13T21:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "dreamleague-30-2026",
+      "modified_at": "2026-12-01T13:19:49Z",
+      "league_id": 4125,
+      "season": "30",
+      "full_name": "Season 30 2026"
+    },
+    "slug": "team-spirit-vs-inner-circle-x-insanity-2026-12-02",
+    "tournament": {
+      "id": 22545,
+      "name": "Group Stage",
+      "type": "online",
+      "country": null,
+      "begin_at": "2026-12-02T11:00:00Z",
+      "detailed_stats": true,
+      "end_at": "2026-12-08T23:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "dreamleague-30-2026-group-stage",
+      "region": "WEU",
+      "serie_id": 11243,
+      "modified_at": "2026-12-02T10:24:17Z",
+      "league_id": 4125,
+      "prizepool": null,
+      "tier": "s",
+      "has_bracket": false,
+      "live_supported": false
+    },
+    "modified_at": "2026-12-02T16:53:37Z",
+    "winner": {
+      "id": 1669,
+      "name": "Team Spirit",
+      "location": "RU",
+      "slug": "team-spirit",
+      "modified_at": "2026-12-01T12:59:33Z",
+      "acronym": "TS",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/1669/153px_team_spirit_2022_lightmode.png",
+      "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/1669/153px_team_spirit_2022_darkmode.png"
+    },
+    "streams_list": [
+      {
+        "main": false,
+        "language": "ru",
+        "embed_url": "https://player.twitch.tv/?channel=dota2_paragon_ru3",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/dota2_paragon_ru3"
+      },
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=esl_dota2storm",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/esl_dota2storm"
+      }
+    ],
+    "status": "finished",
+    "games": [
+      {
+        "complete": true,
+        "id": 742199,
+        "position": 1,
+        "status": "finished",
+        "length": 1923,
+        "finished": true,
+        "begin_at": "2026-12-02T14:47:02Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-02T15:31:21Z",
+        "forfeit": false,
+        "match_id": 1847846,
+        "winner_type": "Team",
+        "winner": {
+          "id": 1669,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 742200,
+        "position": 2,
+        "status": "finished",
+        "length": 1889,
+        "finished": true,
+        "begin_at": "2026-12-02T15:46:33Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-02T16:31:41Z",
+        "forfeit": false,
+        "match_id": 1847846,
+        "winner_type": "Team",
+        "winner": {
+          "id": 1669,
+          "type": "Team"
+        }
+      }
+    ],
+    "begin_at": "2026-12-02T14:47:00Z",
+    "results": [
+      {
+        "team_id": 1669,
+        "score": 2
+      },
+      {
+        "team_id": 137417,
+        "score": 0
+      }
+    ],
+    "serie_id": 11243,
+    "draw": false,
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "id": 1847846,
+    "name": "Round 1: TS vs ICxI",
+    "videogame": {
+      "id": 4,
+      "name": "Dota 2",
+      "slug": "dota-2"
+    },
+    "detailed_stats": true,
+    "winner_type": "Team",
+    "videogame_title": null,
+    "forfeit": false,
+    "winner_id": 1669,
+    "tournament_id": 22545,
+    "number_of_games": 3,
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 1669,
+          "name": "Team Spirit",
+          "location": "RU",
+          "slug": "team-spirit",
+          "modified_at": "2026-12-01T12:59:33Z",
+          "acronym": "TS",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/1669/153px_team_spirit_2022_lightmode.png",
+          "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/1669/153px_team_spirit_2022_darkmode.png"
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 137417,
+          "name": "Inner Circle x Insanity",
+          "location": "GB",
+          "slug": "inner-circle",
+          "modified_at": "2026-12-01T12:59:35Z",
+          "acronym": "ICxI",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/137417/600px_inner_circle_2025_allmode.png",
+          "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/137417/600px_inner_circle_2025_allmode.png"
+        }
+      }
+    ],
+    "original_scheduled_at": "2026-12-02T14:30:00Z",
+    "league": {
+      "id": 4125,
+      "name": "DreamLeague",
+      "url": null,
+      "slug": "dreamleague",
+      "modified_at": "2019-03-05T11:02:02Z",
+      "image_url": null
+    },
+    "end_at": "2026-12-02T16:31:41Z",
+    "match_type": "best_of"
+  },
+  {
+    "game_advantage": null,
+    "videogame_version": null,
+    "rescheduled": true,
+    "scheduled_at": "2026-12-02T15:10:00Z",
+    "league_id": 4125,
+    "serie": {
+      "id": 11243,
+      "name": "",
+      "year": 2026,
+      "begin_at": "2026-12-01T23:00:00Z",
+      "end_at": "2026-12-13T21:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "dreamleague-30-2026",
+      "modified_at": "2026-12-01T13:19:49Z",
+      "league_id": 4125,
+      "season": "30",
+      "full_name": "Season 30 2026"
+    },
+    "slug": "og-vs-team-tidebound-2026-12-02",
+    "tournament": {
+      "id": 22545,
+      "name": "Group Stage",
+      "type": "online",
+      "country": null,
+      "begin_at": "2026-12-02T11:00:00Z",
+      "detailed_stats": true,
+      "end_at": "2026-12-08T23:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "dreamleague-30-2026-group-stage",
+      "region": "WEU",
+      "serie_id": 11243,
+      "modified_at": "2026-12-02T10:24:17Z",
+      "league_id": 4125,
+      "prizepool": null,
+      "tier": "s",
+      "has_bracket": false,
+      "live_supported": false
+    },
+    "modified_at": "2026-12-02T17:35:33Z",
+    "winner": {
+      "id": 1654,
+      "name": "OG",
+      "location": null,
+      "slug": "og",
+      "modified_at": "2026-12-01T12:59:27Z",
+      "acronym": "OG",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/1654/438px_og_2026_allmode.png",
+      "dark_mode_image_url": null
+    },
+    "streams_list": [
+      {
+        "main": false,
+        "language": "ru",
+        "embed_url": "https://player.twitch.tv/?channel=dota2_paragon_ru2",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/dota2_paragon_ru2"
+      },
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=esl_dota2",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/esl_dota2"
+      }
+    ],
+    "status": "finished",
+    "games": [
+      {
+        "complete": true,
+        "id": 742193,
+        "position": 1,
+        "status": "finished",
+        "length": 2291,
+        "finished": true,
+        "begin_at": "2026-12-02T15:08:49Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-02T16:06:00Z",
+        "forfeit": false,
+        "match_id": 1847844,
+        "winner_type": "Team",
+        "winner": {
+          "id": 1654,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 742194,
+        "position": 2,
+        "status": "finished",
+        "length": 1815,
+        "finished": true,
+        "begin_at": "2026-12-02T16:23:49Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-02T17:06:51Z",
+        "forfeit": false,
+        "match_id": 1847844,
+        "winner_type": "Team",
+        "winner": {
+          "id": 1654,
+          "type": "Team"
+        }
+      }
+    ],
+    "begin_at": "2026-12-02T15:08:47Z",
+    "results": [
+      {
+        "team_id": 1654,
+        "score": 2
+      },
+      {
+        "team_id": 136140,
+        "score": 0
+      }
+    ],
+    "serie_id": 11243,
+    "draw": false,
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "id": 1847844,
+    "name": "Round 1: OG vs TT",
+    "videogame": {
+      "id": 4,
+      "name": "Dota 2",
+      "slug": "dota-2"
+    },
+    "detailed_stats": true,
+    "winner_type": "Team",
+    "videogame_title": null,
+    "forfeit": false,
+    "winner_id": 1654,
+    "tournament_id": 22545,
+    "number_of_games": 3,
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 1654,
+          "name": "OG",
+          "location": null,
+          "slug": "og",
+          "modified_at": "2026-12-01T12:59:27Z",
+          "acronym": "OG",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/1654/438px_og_2026_allmode.png",
+          "dark_mode_image_url": null
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 136140,
+          "name": "Team Tidebound",
+          "location": "CN",
+          "slug": "team-tidebound",
+          "modified_at": "2026-12-01T12:59:29Z",
+          "acronym": "TT",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/136140/1121px_team_tidebound_allmode.png",
+          "dark_mode_image_url": null
+        }
+      }
+    ],
+    "original_scheduled_at": "2026-12-02T14:30:00Z",
+    "league": {
+      "id": 4125,
+      "name": "DreamLeague",
+      "url": null,
+      "slug": "dreamleague",
+      "modified_at": "2019-03-05T11:02:02Z",
+      "image_url": null
+    },
+    "end_at": "2026-12-02T17:06:51Z",
+    "match_type": "best_of"
+  },
+  {
+    "game_advantage": null,
+    "videogame_version": null,
+    "rescheduled": false,
+    "scheduled_at": "2026-12-02T18:00:00Z",
+    "league_id": 4125,
+    "serie": {
+      "id": 11243,
+      "name": "",
+      "year": 2026,
+      "begin_at": "2026-12-01T23:00:00Z",
+      "end_at": "2026-12-13T21:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "dreamleague-30-2026",
+      "modified_at": "2026-12-01T13:19:49Z",
+      "league_id": 4125,
+      "season": "30",
+      "full_name": "Season 30 2026"
+    },
+    "slug": "team-liquid-vs-cyberhero-2026-12-02",
+    "tournament": {
+      "id": 22545,
+      "name": "Group Stage",
+      "type": "online",
+      "country": null,
+      "begin_at": "2026-12-02T11:00:00Z",
+      "detailed_stats": true,
+      "end_at": "2026-12-08T23:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "dreamleague-30-2026-group-stage",
+      "region": "WEU",
+      "serie_id": 11243,
+      "modified_at": "2026-12-02T10:24:17Z",
+      "league_id": 4125,
+      "prizepool": null,
+      "tier": "s",
+      "has_bracket": false,
+      "live_supported": false
+    },
+    "modified_at": "2026-12-02T20:23:47Z",
+    "winner": {
+      "id": 1647,
+      "name": "Team Liquid",
+      "location": "NL",
+      "slug": "team-liquid",
+      "modified_at": "2026-12-01T12:59:48Z",
+      "acronym": "Liquid",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/1647/527px_team_liquid_2023_lightmode.png",
+      "dark_mode_image_url": null
+    },
+    "streams_list": [
+      {
+        "main": false,
+        "language": "ru",
+        "embed_url": "https://player.twitch.tv/?channel=dota2_paragon_ru3",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/dota2_paragon_ru3"
+      },
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=esl_dota2storm",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/esl_dota2storm"
+      }
+    ],
+    "status": "finished",
+    "games": [
+      {
+        "complete": true,
+        "id": 742211,
+        "position": 1,
+        "status": "finished",
+        "length": 1656,
+        "finished": true,
+        "begin_at": "2026-12-02T17:55:31Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-02T18:36:12Z",
+        "forfeit": false,
+        "match_id": 1847850,
+        "winner_type": "Team",
+        "winner": {
+          "id": 1647,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 742212,
+        "position": 2,
+        "status": "finished",
+        "length": 2213,
+        "finished": true,
+        "begin_at": "2026-12-02T18:51:23Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-02T19:42:40Z",
+        "forfeit": false,
+        "match_id": 1847850,
+        "winner_type": "Team",
+        "winner": {
+          "id": 1647,
+          "type": "Team"
+        }
+      }
+    ],
+    "begin_at": "2026-12-02T17:55:29Z",
+    "results": [
+      {
+        "team_id": 1647,
+        "score": 2
+      },
+      {
+        "team_id": 139339,
+        "score": 0
+      }
+    ],
+    "serie_id": 11243,
+    "draw": false,
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "id": 1847850,
+    "name": "Round 1: Liquid vs CH",
+    "videogame": {
+      "id": 4,
+      "name": "Dota 2",
+      "slug": "dota-2"
+    },
+    "detailed_stats": true,
+    "winner_type": "Team",
+    "videogame_title": null,
+    "forfeit": false,
+    "winner_id": 1647,
+    "tournament_id": 22545,
+    "number_of_games": 3,
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 1647,
+          "name": "Team Liquid",
+          "location": "NL",
+          "slug": "team-liquid",
+          "modified_at": "2026-12-01T12:59:48Z",
+          "acronym": "Liquid",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/1647/527px_team_liquid_2023_lightmode.png",
+          "dark_mode_image_url": null
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 139339,
+          "name": "CyberHero",
+          "location": "RU",
+          "slug": "cyberhero",
+          "modified_at": "2026-12-01T12:59:50Z",
+          "acronym": "CH",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/139339/cyber_hero_2025_lightmode.png",
+          "dark_mode_image_url": null
+        }
+      }
+    ],
+    "original_scheduled_at": "2026-12-02T18:00:00Z",
+    "league": {
+      "id": 4125,
+      "name": "DreamLeague",
+      "url": null,
+      "slug": "dreamleague",
+      "modified_at": "2019-03-05T11:02:02Z",
+      "image_url": null
+    },
+    "end_at": "2026-12-02T19:42:39Z",
+    "match_type": "best_of"
+  },
+  {
+    "game_advantage": null,
+    "videogame_version": null,
+    "rescheduled": false,
+    "scheduled_at": "2026-12-02T18:00:00Z",
+    "league_id": 4125,
+    "serie": {
+      "id": 11243,
+      "name": "",
+      "year": 2026,
+      "begin_at": "2026-12-01T23:00:00Z",
+      "end_at": "2026-12-13T21:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "dreamleague-30-2026",
+      "modified_at": "2026-12-01T13:19:49Z",
+      "league_id": 4125,
+      "season": "30",
+      "full_name": "Season 30 2026"
+    },
+    "slug": "natus-vincere-vs-yellow-submarine-2026-12-02",
+    "tournament": {
+      "id": 22545,
+      "name": "Group Stage",
+      "type": "online",
+      "country": null,
+      "begin_at": "2026-12-02T11:00:00Z",
+      "detailed_stats": true,
+      "end_at": "2026-12-08T23:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "dreamleague-30-2026-group-stage",
+      "region": "WEU",
+      "serie_id": 11243,
+      "modified_at": "2026-12-02T10:24:17Z",
+      "league_id": 4125,
+      "prizepool": null,
+      "tier": "s",
+      "has_bracket": false,
+      "live_supported": false
+    },
+    "modified_at": "2026-12-02T20:23:48Z",
+    "winner": {
+      "id": 1699,
+      "name": "Natus Vincere",
+      "location": "UA",
+      "slug": "natus-vincere",
+      "modified_at": "2026-12-01T12:59:40Z",
+      "acronym": "Na`Vi",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/1699/Na_vi_logo.png",
+      "dark_mode_image_url": null
+    },
+    "streams_list": [
+      {
+        "main": false,
+        "language": "ru",
+        "embed_url": "https://player.twitch.tv/?channel=dota2_paragon_ru2",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/dota2_paragon_ru2"
+      },
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=esl_dota2",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/esl_dota2"
+      }
+    ],
+    "status": "finished",
+    "games": [
+      {
+        "complete": true,
+        "id": 742205,
+        "position": 1,
+        "status": "finished",
+        "length": 2223,
+        "finished": true,
+        "begin_at": "2026-12-02T17:56:25Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-02T18:46:05Z",
+        "forfeit": false,
+        "match_id": 1847848,
+        "winner_type": "Team",
+        "winner": {
+          "id": 1699,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 742206,
+        "position": 2,
+        "status": "finished",
+        "length": 2362,
+        "finished": true,
+        "begin_at": "2026-12-02T19:02:36Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-02T19:55:05Z",
+        "forfeit": false,
+        "match_id": 1847848,
+        "winner_type": "Team",
+        "winner": {
+          "id": 1699,
+          "type": "Team"
+        }
+      }
+    ],
+    "begin_at": "2026-12-02T17:56:23Z",
+    "results": [
+      {
+        "team_id": 1699,
+        "score": 2
+      },
+      {
+        "team_id": 1931,
+        "score": 0
+      }
+    ],
+    "serie_id": 11243,
+    "draw": false,
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "id": 1847848,
+    "name": "Round 1: Na`Vi vs YeS",
+    "videogame": {
+      "id": 4,
+      "name": "Dota 2",
+      "slug": "dota-2"
+    },
+    "detailed_stats": true,
+    "winner_type": "Team",
+    "videogame_title": null,
+    "forfeit": false,
+    "winner_id": 1699,
+    "tournament_id": 22545,
+    "number_of_games": 3,
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 1699,
+          "name": "Natus Vincere",
+          "location": "UA",
+          "slug": "natus-vincere",
+          "modified_at": "2026-12-01T12:59:40Z",
+          "acronym": "Na`Vi",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/1699/Na_vi_logo.png",
+          "dark_mode_image_url": null
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 1931,
+          "name": "Yellow Submarine",
+          "location": "RU",
+          "slug": "yellow-submarine",
+          "modified_at": "2026-12-01T12:59:42Z",
+          "acronym": "YeS",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/1931/800px_yellow_submarine_2025_allmode.png",
+          "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/1931/800px_yellow_submarine_2025_allmode.png"
+        }
+      }
+    ],
+    "original_scheduled_at": "2026-12-02T18:00:00Z",
+    "league": {
+      "id": 4125,
+      "name": "DreamLeague",
+      "url": null,
+      "slug": "dreamleague",
+      "modified_at": "2019-03-05T11:02:02Z",
+      "image_url": null
+    },
+    "end_at": "2026-12-02T19:55:04Z",
+    "match_type": "best_of"
+  },
+  {
+    "game_advantage": null,
+    "videogame_version": null,
+    "rescheduled": true,
+    "scheduled_at": "2026-12-02T18:30:00Z",
+    "league_id": 4125,
+    "serie": {
+      "id": 11243,
+      "name": "",
+      "year": 2026,
+      "begin_at": "2026-12-01T23:00:00Z",
+      "end_at": "2026-12-13T21:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "dreamleague-30-2026",
+      "modified_at": "2026-12-01T13:19:49Z",
+      "league_id": 4125,
+      "season": "30",
+      "full_name": "Season 30 2026"
+    },
+    "slug": "parivision-vs-team-lynx-2026-12-02",
+    "tournament": {
+      "id": 22545,
+      "name": "Group Stage",
+      "type": "online",
+      "country": null,
+      "begin_at": "2026-12-02T11:00:00Z",
+      "detailed_stats": true,
+      "end_at": "2026-12-08T23:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "dreamleague-30-2026-group-stage",
+      "region": "WEU",
+      "serie_id": 11243,
+      "modified_at": "2026-12-02T10:24:17Z",
+      "league_id": 4125,
+      "prizepool": null,
+      "tier": "s",
+      "has_bracket": false,
+      "live_supported": false
+    },
+    "modified_at": "2026-12-02T21:13:33Z",
+    "winner": {
+      "id": 135712,
+      "name": "PARIVISION",
+      "location": "RU",
+      "slug": "parivision-dota-2",
+      "modified_at": "2026-12-01T12:59:44Z",
+      "acronym": "PARI",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/135712/250px_parivision_allmode.png",
+      "dark_mode_image_url": null
+    },
+    "streams_list": [
+      {
+        "main": false,
+        "language": "ru",
+        "embed_url": "https://player.twitch.tv/?channel=dota2_paragon_ru",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/dota2_paragon_ru"
+      },
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=esl_dota2ember",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/esl_dota2ember"
+      }
+    ],
+    "status": "finished",
+    "games": [
+      {
+        "complete": true,
+        "id": 742208,
+        "position": 1,
+        "status": "finished",
+        "length": 2367,
+        "finished": true,
+        "begin_at": "2026-12-02T18:24:16Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-02T19:35:29Z",
+        "forfeit": false,
+        "match_id": 1847849,
+        "winner_type": "Team",
+        "winner": {
+          "id": 135712,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 742209,
+        "position": 2,
+        "status": "finished",
+        "length": 2291,
+        "finished": true,
+        "begin_at": "2026-12-02T19:50:39Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-02T20:42:30Z",
+        "forfeit": false,
+        "match_id": 1847849,
+        "winner_type": "Team",
+        "winner": {
+          "id": 135712,
+          "type": "Team"
+        }
+      }
+    ],
+    "begin_at": "2026-12-02T18:24:13Z",
+    "results": [
+      {
+        "team_id": 135712,
+        "score": 2
+      },
+      {
+        "team_id": 136531,
+        "score": 0
+      }
+    ],
+    "serie_id": 11243,
+    "draw": false,
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "id": 1847849,
+    "name": "Round 1: PARI vs LYNX",
+    "videogame": {
+      "id": 4,
+      "name": "Dota 2",
+      "slug": "dota-2"
+    },
+    "detailed_stats": true,
+    "winner_type": "Team",
+    "videogame_title": null,
+    "forfeit": false,
+    "winner_id": 135712,
+    "tournament_id": 22545,
+    "number_of_games": 3,
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 135712,
+          "name": "PARIVISION",
+          "location": "RU",
+          "slug": "parivision-dota-2",
+          "modified_at": "2026-12-01T12:59:44Z",
+          "acronym": "PARI",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/135712/250px_parivision_allmode.png",
+          "dark_mode_image_url": null
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 136531,
+          "name": "Team Lynx",
+          "location": "UA",
+          "slug": "team-lynx",
+          "modified_at": "2026-12-01T12:59:45Z",
+          "acronym": "LYNX",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/136531/109px_team_lynx_lightmode.png",
+          "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/136531/109px_team_lynx_darkmode.png"
+        }
+      }
+    ],
+    "original_scheduled_at": "2026-12-02T18:00:00Z",
+    "league": {
+      "id": 4125,
+      "name": "DreamLeague",
+      "url": null,
+      "slug": "dreamleague",
+      "modified_at": "2019-03-05T11:02:02Z",
+      "image_url": null
+    },
+    "end_at": "2026-12-02T20:42:30Z",
+    "match_type": "best_of"
+  },
+  {
+    "game_advantage": null,
+    "videogame_version": null,
+    "rescheduled": true,
+    "scheduled_at": "2026-12-02T19:20:00Z",
+    "league_id": 4125,
+    "serie": {
+      "id": 11243,
+      "name": "",
+      "year": 2026,
+      "begin_at": "2026-12-01T23:00:00Z",
+      "end_at": "2026-12-13T21:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "dreamleague-30-2026",
+      "modified_at": "2026-12-01T13:19:49Z",
+      "league_id": 4125,
+      "season": "30",
+      "full_name": "Season 30 2026"
+    },
+    "slug": "aurora-vs-playtime-2026-12-02",
+    "tournament": {
+      "id": 22545,
+      "name": "Group Stage",
+      "type": "online",
+      "country": null,
+      "begin_at": "2026-12-02T11:00:00Z",
+      "detailed_stats": true,
+      "end_at": "2026-12-08T23:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "dreamleague-30-2026-group-stage",
+      "region": "WEU",
+      "serie_id": 11243,
+      "modified_at": "2026-12-02T10:24:17Z",
+      "league_id": 4125,
+      "prizepool": null,
+      "tier": "s",
+      "has_bracket": false,
+      "live_supported": false
+    },
+    "modified_at": "2026-12-03T00:13:40Z",
+    "winner": {
+      "id": 137885,
+      "name": "PlayTime",
+      "location": "",
+      "slug": "playtime",
+      "modified_at": "2026-12-01T12:59:53Z",
+      "acronym": null,
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/137885/585px_play_time_allmode.png",
+      "dark_mode_image_url": null
+    },
+    "streams_list": [
+      {
+        "main": false,
+        "language": "ru",
+        "embed_url": "https://player.twitch.tv/?channel=dota2_paragon_ru4",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/dota2_paragon_ru4"
+      },
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=esl_dota2earth",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/esl_dota2earth"
+      }
+    ],
+    "status": "finished",
+    "games": [
+      {
+        "complete": true,
+        "id": 742214,
+        "position": 1,
+        "status": "finished",
+        "length": 3616,
+        "finished": true,
+        "begin_at": "2026-12-02T19:26:27Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-02T20:41:34Z",
+        "forfeit": false,
+        "match_id": 1847851,
+        "winner_type": "Team",
+        "winner": {
+          "id": 137885,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 742215,
+        "position": 2,
+        "status": "finished",
+        "length": 2519,
+        "finished": true,
+        "begin_at": "2026-12-02T20:56:32Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-02T21:53:17Z",
+        "forfeit": false,
+        "match_id": 1847851,
+        "winner_type": "Team",
+        "winner": {
+          "id": 133882,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 742216,
+        "position": 3,
+        "status": "finished",
+        "length": 3783,
+        "finished": true,
+        "begin_at": "2026-12-02T22:08:44Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-02T23:25:28Z",
+        "forfeit": false,
+        "match_id": 1847851,
+        "winner_type": "Team",
+        "winner": {
+          "id": 137885,
+          "type": "Team"
+        }
+      }
+    ],
+    "begin_at": "2026-12-02T19:26:25Z",
+    "results": [
+      {
+        "team_id": 133882,
+        "score": 1
+      },
+      {
+        "team_id": 137885,
+        "score": 2
+      }
+    ],
+    "serie_id": 11243,
+    "draw": false,
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "id": 1847851,
+    "name": "Round 1: AUR vs PlayTime",
+    "videogame": {
+      "id": 4,
+      "name": "Dota 2",
+      "slug": "dota-2"
+    },
+    "detailed_stats": true,
+    "winner_type": "Team",
+    "videogame_title": null,
+    "forfeit": false,
+    "winner_id": 137885,
+    "tournament_id": 22545,
+    "number_of_games": 3,
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 133882,
+          "name": "Aurora",
+          "location": "RS",
+          "slug": "aurora-dota-2",
+          "modified_at": "2026-12-01T12:59:52Z",
+          "acronym": "AUR",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/133882/600px_aurora_gaming_2025_allmode.png",
+          "dark_mode_image_url": null
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 137885,
+          "name": "PlayTime",
+          "location": "",
+          "slug": "playtime",
+          "modified_at": "2026-12-01T12:59:53Z",
+          "acronym": null,
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/137885/585px_play_time_allmode.png",
+          "dark_mode_image_url": null
+        }
+      }
+    ],
+    "original_scheduled_at": "2026-12-02T18:00:00Z",
+    "league": {
+      "id": 4125,
+      "name": "DreamLeague",
+      "url": null,
+      "slug": "dreamleague",
+      "modified_at": "2019-03-05T11:02:02Z",
+      "image_url": null
+    },
+    "end_at": "2026-12-02T23:25:28Z",
+    "match_type": "best_of"
+  },
+  {
+    "game_advantage": null,
+    "videogame_version": null,
+    "rescheduled": false,
+    "scheduled_at": "2026-12-03T11:00:00Z",
+    "league_id": 4125,
+    "serie": {
+      "id": 11243,
+      "name": "",
+      "year": 2026,
+      "begin_at": "2026-12-01T23:00:00Z",
+      "end_at": "2026-12-13T21:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "dreamleague-30-2026",
+      "modified_at": "2026-12-01T13:19:49Z",
+      "league_id": 4125,
+      "season": "30",
+      "full_name": "Season 30 2026"
+    },
+    "slug": "2026-12-03-97570122-4236-478e-ad15-a542b214da50",
+    "tournament": {
+      "id": 22545,
+      "name": "Group Stage",
+      "type": "online",
+      "country": null,
+      "begin_at": "2026-12-02T11:00:00Z",
+      "detailed_stats": true,
+      "end_at": "2026-12-08T23:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "dreamleague-30-2026-group-stage",
+      "region": "WEU",
+      "serie_id": 11243,
+      "modified_at": "2026-12-02T10:24:17Z",
+      "league_id": 4125,
+      "prizepool": null,
+      "tier": "s",
+      "has_bracket": false,
+      "live_supported": false
+    },
+    "modified_at": "2026-12-03T13:23:53Z",
+    "winner": {
+      "id": 135712,
+      "name": "PARIVISION",
+      "location": "RU",
+      "slug": "parivision-dota-2",
+      "modified_at": "2026-12-01T12:59:44Z",
+      "acronym": "PARI",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/135712/250px_parivision_allmode.png",
+      "dark_mode_image_url": null
+    },
+    "streams_list": [
+      {
+        "main": false,
+        "language": "ru",
+        "embed_url": "https://player.twitch.tv/?channel=dota2_paragon_ru2",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/dota2_paragon_ru2"
+      },
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=esl_dota2ember",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/esl_dota2ember"
+      }
+    ],
+    "status": "finished",
+    "games": [
+      {
+        "complete": true,
+        "id": 742226,
+        "position": 1,
+        "status": "finished",
+        "length": 2129,
+        "finished": true,
+        "begin_at": "2026-12-03T10:56:02Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-03T11:49:25Z",
+        "forfeit": false,
+        "match_id": 1847879,
+        "winner_type": "Team",
+        "winner": {
+          "id": 135712,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 742227,
+        "position": 2,
+        "status": "finished",
+        "length": 2271,
+        "finished": true,
+        "begin_at": "2026-12-03T12:04:35Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-03T12:58:28Z",
+        "forfeit": false,
+        "match_id": 1847879,
+        "winner_type": "Team",
+        "winner": {
+          "id": 135712,
+          "type": "Team"
+        }
+      }
+    ],
+    "begin_at": "2026-12-03T10:56:00Z",
+    "results": [
+      {
+        "team_id": 135712,
+        "score": 2
+      },
+      {
+        "team_id": 139671,
+        "score": 0
+      }
+    ],
+    "serie_id": 11243,
+    "draw": false,
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "id": 1847879,
+    "name": "Round 2: PARI vs RISE",
+    "videogame": {
+      "id": 4,
+      "name": "Dota 2",
+      "slug": "dota-2"
+    },
+    "detailed_stats": true,
+    "winner_type": "Team",
+    "videogame_title": null,
+    "forfeit": false,
+    "winner_id": 135712,
+    "tournament_id": 22545,
+    "number_of_games": 3,
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 135712,
+          "name": "PARIVISION",
+          "location": "RU",
+          "slug": "parivision-dota-2",
+          "modified_at": "2026-12-01T12:59:44Z",
+          "acronym": "PARI",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/135712/250px_parivision_allmode.png",
+          "dark_mode_image_url": null
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 139671,
+          "name": "RISE",
+          "location": "MY",
+          "slug": "rise-dota-2",
+          "modified_at": "2026-12-01T19:33:09Z",
+          "acronym": "RISE",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/139671/rise_dota_lightmode.png",
+          "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/139671/rise_dota_darkmode.png"
+        }
+      }
+    ],
+    "original_scheduled_at": "2026-12-03T11:00:00Z",
+    "league": {
+      "id": 4125,
+      "name": "DreamLeague",
+      "url": null,
+      "slug": "dreamleague",
+      "modified_at": "2019-03-05T11:02:02Z",
+      "image_url": null
+    },
+    "end_at": "2026-12-03T12:58:27Z",
+    "match_type": "best_of"
+  },
+  {
+    "game_advantage": null,
+    "videogame_version": null,
+    "rescheduled": false,
+    "scheduled_at": "2026-12-03T11:00:00Z",
+    "league_id": 4125,
+    "serie": {
+      "id": 11243,
+      "name": "",
+      "year": 2026,
+      "begin_at": "2026-12-01T23:00:00Z",
+      "end_at": "2026-12-13T21:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "dreamleague-30-2026",
+      "modified_at": "2026-12-01T13:19:49Z",
+      "league_id": 4125,
+      "season": "30",
+      "full_name": "Season 30 2026"
+    },
+    "slug": "2026-12-03-43965e63-1e12-44f1-8012-3f9acd6a49c1",
+    "tournament": {
+      "id": 22545,
+      "name": "Group Stage",
+      "type": "online",
+      "country": null,
+      "begin_at": "2026-12-02T11:00:00Z",
+      "detailed_stats": true,
+      "end_at": "2026-12-08T23:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "dreamleague-30-2026-group-stage",
+      "region": "WEU",
+      "serie_id": 11243,
+      "modified_at": "2026-12-02T10:24:17Z",
+      "league_id": 4125,
+      "prizepool": null,
+      "tier": "s",
+      "has_bracket": false,
+      "live_supported": false
+    },
+    "modified_at": "2026-12-03T13:23:54Z",
+    "winner": {
+      "id": 1669,
+      "name": "Team Spirit",
+      "location": "RU",
+      "slug": "team-spirit",
+      "modified_at": "2026-12-01T12:59:33Z",
+      "acronym": "TS",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/1669/153px_team_spirit_2022_lightmode.png",
+      "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/1669/153px_team_spirit_2022_darkmode.png"
+    },
+    "streams_list": [
+      {
+        "main": false,
+        "language": "ru",
+        "embed_url": "https://player.twitch.tv/?channel=dota2_paragon_ru3",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/dota2_paragon_ru3"
+      },
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=esl_dota2storm",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/esl_dota2storm"
+      }
+    ],
+    "status": "finished",
+    "games": [
+      {
+        "complete": true,
+        "id": 742217,
+        "position": 1,
+        "status": "finished",
+        "length": 2610,
+        "finished": true,
+        "begin_at": "2026-12-03T10:56:12Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-03T11:55:02Z",
+        "forfeit": false,
+        "match_id": 1847876,
+        "winner_type": "Team",
+        "winner": {
+          "id": 1669,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 742218,
+        "position": 2,
+        "status": "finished",
+        "length": 1831,
+        "finished": true,
+        "begin_at": "2026-12-03T12:12:59Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-03T12:55:28Z",
+        "forfeit": false,
+        "match_id": 1847876,
+        "winner_type": "Team",
+        "winner": {
+          "id": 1669,
+          "type": "Team"
+        }
+      }
+    ],
+    "begin_at": "2026-12-03T10:56:10Z",
+    "results": [
+      {
+        "team_id": 1669,
+        "score": 2
+      },
+      {
+        "team_id": 136650,
+        "score": 0
+      }
+    ],
+    "serie_id": 11243,
+    "draw": false,
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "id": 1847876,
+    "name": "Round 2: TS vs Nem",
+    "videogame": {
+      "id": 4,
+      "name": "Dota 2",
+      "slug": "dota-2"
+    },
+    "detailed_stats": true,
+    "winner_type": "Team",
+    "videogame_title": null,
+    "forfeit": false,
+    "winner_id": 1669,
+    "tournament_id": 22545,
+    "number_of_games": 3,
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 1669,
+          "name": "Team Spirit",
+          "location": "RU",
+          "slug": "team-spirit",
+          "modified_at": "2026-12-01T12:59:33Z",
+          "acronym": "TS",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/1669/153px_team_spirit_2022_lightmode.png",
+          "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/1669/153px_team_spirit_2022_darkmode.png"
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 136650,
+          "name": "Team Nemesis",
+          "location": "PH",
+          "slug": "team-nemesis",
+          "modified_at": "2026-12-01T12:59:13Z",
+          "acronym": "Nem",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/136650/159px_team_nem_lightmode.png",
+          "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/136650/285px_team_nem_darkmode.png"
+        }
+      }
+    ],
+    "original_scheduled_at": "2026-12-03T11:00:00Z",
+    "league": {
+      "id": 4125,
+      "name": "DreamLeague",
+      "url": null,
+      "slug": "dreamleague",
+      "modified_at": "2019-03-05T11:02:02Z",
+      "image_url": null
+    },
+    "end_at": "2026-12-03T12:55:28Z",
+    "match_type": "best_of"
+  },
+  {
+    "game_advantage": null,
+    "videogame_version": null,
+    "rescheduled": false,
+    "scheduled_at": "2026-12-03T11:00:00Z",
+    "league_id": 4125,
+    "serie": {
+      "id": 11243,
+      "name": "",
+      "year": 2026,
+      "begin_at": "2026-12-01T23:00:00Z",
+      "end_at": "2026-12-13T21:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "dreamleague-30-2026",
+      "modified_at": "2026-12-01T13:19:49Z",
+      "league_id": 4125,
+      "season": "30",
+      "full_name": "Season 30 2026"
+    },
+    "slug": "2026-12-03-2d81f779-0e16-4ddd-9f6e-8d15d7476059",
+    "tournament": {
+      "id": 22545,
+      "name": "Group Stage",
+      "type": "online",
+      "country": null,
+      "begin_at": "2026-12-02T11:00:00Z",
+      "detailed_stats": true,
+      "end_at": "2026-12-08T23:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "dreamleague-30-2026-group-stage",
+      "region": "WEU",
+      "serie_id": 11243,
+      "modified_at": "2026-12-02T10:24:17Z",
+      "league_id": 4125,
+      "prizepool": null,
+      "tier": "s",
+      "has_bracket": false,
+      "live_supported": false
+    },
+    "modified_at": "2026-12-03T15:44:24Z",
+    "winner": {
+      "id": 1654,
+      "name": "OG",
+      "location": null,
+      "slug": "og",
+      "modified_at": "2026-12-01T12:59:27Z",
+      "acronym": "OG",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/1654/438px_og_2026_allmode.png",
+      "dark_mode_image_url": null
+    },
+    "streams_list": [
+      {
+        "main": false,
+        "language": "ru",
+        "embed_url": "https://player.twitch.tv/?channel=dota2_paragon_ru",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/dota2_paragon_ru"
+      },
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=esl_dota2",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/esl_dota2"
+      }
+    ],
+    "status": "finished",
+    "games": [
+      {
+        "complete": true,
+        "id": 742220,
+        "position": 1,
+        "status": "finished",
+        "length": 5150,
+        "finished": true,
+        "begin_at": "2026-12-03T10:56:47Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-03T12:42:09Z",
+        "forfeit": false,
+        "match_id": 1847877,
+        "winner_type": "Team",
+        "winner": {
+          "id": 139547,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 742221,
+        "position": 2,
+        "status": "finished",
+        "length": 2306,
+        "finished": true,
+        "begin_at": "2026-12-03T12:56:37Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-03T13:51:00Z",
+        "forfeit": false,
+        "match_id": 1847877,
+        "winner_type": "Team",
+        "winner": {
+          "id": 1654,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 742222,
+        "position": 3,
+        "status": "finished",
+        "length": 3467,
+        "finished": true,
+        "begin_at": "2026-12-03T14:07:22Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-03T15:18:29Z",
+        "forfeit": false,
+        "match_id": 1847877,
+        "winner_type": "Team",
+        "winner": {
+          "id": 1654,
+          "type": "Team"
+        }
+      }
+    ],
+    "begin_at": "2026-12-03T10:56:45Z",
+    "results": [
+      {
+        "team_id": 1654,
+        "score": 2
+      },
+      {
+        "team_id": 139547,
+        "score": 1
+      }
+    ],
+    "serie_id": 11243,
+    "draw": false,
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "id": 1847877,
+    "name": "Round 2: OG vs KONCA",
+    "videogame": {
+      "id": 4,
+      "name": "Dota 2",
+      "slug": "dota-2"
+    },
+    "detailed_stats": true,
+    "winner_type": "Team",
+    "videogame_title": null,
+    "forfeit": false,
+    "winner_id": 1654,
+    "tournament_id": 22545,
+    "number_of_games": 3,
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 1654,
+          "name": "OG",
+          "location": null,
+          "slug": "og",
+          "modified_at": "2026-12-01T12:59:27Z",
+          "acronym": "OG",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/1654/438px_og_2026_allmode.png",
+          "dark_mode_image_url": null
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 139547,
+          "name": "DO KONCA",
+          "location": "",
+          "slug": "do-konca",
+          "modified_at": "2026-12-01T12:59:15Z",
+          "acronym": "KONCA",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/139547/800px_do_konca_allmode.png",
+          "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/139547/800px_do_konca_allmode.png"
+        }
+      }
+    ],
+    "original_scheduled_at": "2026-12-03T11:00:00Z",
+    "league": {
+      "id": 4125,
+      "name": "DreamLeague",
+      "url": null,
+      "slug": "dreamleague",
+      "modified_at": "2019-03-05T11:02:02Z",
+      "image_url": null
+    },
+    "end_at": "2026-12-03T15:18:28Z",
+    "match_type": "best_of"
+  },
+  {
+    "game_advantage": null,
+    "videogame_version": null,
+    "rescheduled": false,
+    "scheduled_at": "2026-12-03T11:00:00Z",
+    "league_id": 4125,
+    "serie": {
+      "id": 11243,
+      "name": "",
+      "year": 2026,
+      "begin_at": "2026-12-01T23:00:00Z",
+      "end_at": "2026-12-13T21:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "dreamleague-30-2026",
+      "modified_at": "2026-12-01T13:19:49Z",
+      "league_id": 4125,
+      "season": "30",
+      "full_name": "Season 30 2026"
+    },
+    "slug": "2026-12-03-0d082681-3bf8-420d-b972-1f01f8b5adfd",
+    "tournament": {
+      "id": 22545,
+      "name": "Group Stage",
+      "type": "online",
+      "country": null,
+      "begin_at": "2026-12-02T11:00:00Z",
+      "detailed_stats": true,
+      "end_at": "2026-12-08T23:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "dreamleague-30-2026-group-stage",
+      "region": "WEU",
+      "serie_id": 11243,
+      "modified_at": "2026-12-02T10:24:17Z",
+      "league_id": 4125,
+      "prizepool": null,
+      "tier": "s",
+      "has_bracket": false,
+      "live_supported": false
+    },
+    "modified_at": "2026-12-03T13:33:33Z",
+    "winner": {
+      "id": 128329,
+      "name": "Xtreme Gaming",
+      "location": "CN",
+      "slug": "xtreme-gaming",
+      "modified_at": "2026-12-01T12:59:12Z",
+      "acronym": "Xtreme",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/128329/t72899.png",
+      "dark_mode_image_url": null
+    },
+    "streams_list": [
+      {
+        "main": false,
+        "language": "ru",
+        "embed_url": "https://player.twitch.tv/?channel=dota2_paragon_ru4",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/dota2_paragon_ru4"
+      },
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=esl_dota2earth",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/esl_dota2earth"
+      }
+    ],
+    "status": "finished",
+    "games": [
+      {
+        "complete": true,
+        "id": 742223,
+        "position": 1,
+        "status": "finished",
+        "length": 2495,
+        "finished": true,
+        "begin_at": "2026-12-03T10:58:04Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-03T11:54:03Z",
+        "forfeit": false,
+        "match_id": 1847878,
+        "winner_type": "Team",
+        "winner": {
+          "id": 128329,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 742224,
+        "position": 2,
+        "status": "finished",
+        "length": 2634,
+        "finished": true,
+        "begin_at": "2026-12-03T12:10:33Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-03T13:08:15Z",
+        "forfeit": false,
+        "match_id": 1847878,
+        "winner_type": "Team",
+        "winner": {
+          "id": 128329,
+          "type": "Team"
+        }
+      }
+    ],
+    "begin_at": "2026-12-03T10:58:01Z",
+    "results": [
+      {
+        "team_id": 128329,
+        "score": 2
+      },
+      {
+        "team_id": 137417,
+        "score": 0
+      }
+    ],
+    "serie_id": 11243,
+    "draw": false,
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "id": 1847878,
+    "name": "Round 2: Xtreme vs ICxI",
+    "videogame": {
+      "id": 4,
+      "name": "Dota 2",
+      "slug": "dota-2"
+    },
+    "detailed_stats": true,
+    "winner_type": "Team",
+    "videogame_title": null,
+    "forfeit": false,
+    "winner_id": 128329,
+    "tournament_id": 22545,
+    "number_of_games": 3,
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 128329,
+          "name": "Xtreme Gaming",
+          "location": "CN",
+          "slug": "xtreme-gaming",
+          "modified_at": "2026-12-01T12:59:12Z",
+          "acronym": "Xtreme",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/128329/t72899.png",
+          "dark_mode_image_url": null
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 137417,
+          "name": "Inner Circle x Insanity",
+          "location": "GB",
+          "slug": "inner-circle",
+          "modified_at": "2026-12-01T12:59:35Z",
+          "acronym": "ICxI",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/137417/600px_inner_circle_2025_allmode.png",
+          "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/137417/600px_inner_circle_2025_allmode.png"
+        }
+      }
+    ],
+    "original_scheduled_at": "2026-12-03T11:00:00Z",
+    "league": {
+      "id": 4125,
+      "name": "DreamLeague",
+      "url": null,
+      "slug": "dreamleague",
+      "modified_at": "2019-03-05T11:02:02Z",
+      "image_url": null
+    },
+    "end_at": "2026-12-03T13:08:14Z",
+    "match_type": "best_of"
+  },
+  {
+    "game_advantage": null,
+    "videogame_version": null,
+    "rescheduled": false,
+    "scheduled_at": "2026-12-03T14:30:00Z",
+    "league_id": 4125,
+    "serie": {
+      "id": 11243,
+      "name": "",
+      "year": 2026,
+      "begin_at": "2026-12-01T23:00:00Z",
+      "end_at": "2026-12-13T21:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "dreamleague-30-2026",
+      "modified_at": "2026-12-01T13:19:49Z",
+      "league_id": 4125,
+      "season": "30",
+      "full_name": "Season 30 2026"
+    },
+    "slug": "2026-12-03-cd10b1f4-74a9-4ca9-8b26-9a45836afad2",
+    "tournament": {
+      "id": 22545,
+      "name": "Group Stage",
+      "type": "online",
+      "country": null,
+      "begin_at": "2026-12-02T11:00:00Z",
+      "detailed_stats": true,
+      "end_at": "2026-12-08T23:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "dreamleague-30-2026-group-stage",
+      "region": "WEU",
+      "serie_id": 11243,
+      "modified_at": "2026-12-02T10:24:17Z",
+      "league_id": 4125,
+      "prizepool": null,
+      "tier": "s",
+      "has_bracket": false,
+      "live_supported": false
+    },
+    "modified_at": "2026-12-03T17:13:50Z",
+    "winner": {
+      "id": 137588,
+      "name": "GamerLegion",
+      "location": "US",
+      "slug": "gamerlegion-dota-2",
+      "modified_at": "2026-12-01T12:59:30Z",
+      "acronym": "GL",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/137588/591px_gamer_legion_2026_allmode.png",
+      "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/137588/591px_gamer_legion_2026_allmode.png"
+    },
+    "streams_list": [
+      {
+        "main": false,
+        "language": "ru",
+        "embed_url": "https://player.twitch.tv/?channel=dota2_paragon_ru4",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/dota2_paragon_ru4"
+      },
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=esl_dota2earth",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/esl_dota2earth"
+      }
+    ],
+    "status": "finished",
+    "games": [
+      {
+        "complete": true,
+        "id": 742229,
+        "position": 1,
+        "status": "finished",
+        "length": 2846,
+        "finished": true,
+        "begin_at": "2026-12-03T14:25:38Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-03T15:30:35Z",
+        "forfeit": false,
+        "match_id": 1847880,
+        "winner_type": "Team",
+        "winner": {
+          "id": 137588,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 742230,
+        "position": 2,
+        "status": "finished",
+        "length": 2435,
+        "finished": true,
+        "begin_at": "2026-12-03T15:45:17Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-03T16:41:40Z",
+        "forfeit": false,
+        "match_id": 1847880,
+        "winner_type": "Team",
+        "winner": {
+          "id": 137588,
+          "type": "Team"
+        }
+      }
+    ],
+    "begin_at": "2026-12-03T14:25:34Z",
+    "results": [
+      {
+        "team_id": 137588,
+        "score": 2
+      },
+      {
+        "team_id": 136531,
+        "score": 0
+      }
+    ],
+    "serie_id": 11243,
+    "draw": false,
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "id": 1847880,
+    "name": "Round 2: GL vs LYNX",
+    "videogame": {
+      "id": 4,
+      "name": "Dota 2",
+      "slug": "dota-2"
+    },
+    "detailed_stats": true,
+    "winner_type": "Team",
+    "videogame_title": null,
+    "forfeit": false,
+    "winner_id": 137588,
+    "tournament_id": 22545,
+    "number_of_games": 3,
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 137588,
+          "name": "GamerLegion",
+          "location": "US",
+          "slug": "gamerlegion-dota-2",
+          "modified_at": "2026-12-01T12:59:30Z",
+          "acronym": "GL",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/137588/591px_gamer_legion_2026_allmode.png",
+          "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/137588/591px_gamer_legion_2026_allmode.png"
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 136531,
+          "name": "Team Lynx",
+          "location": "UA",
+          "slug": "team-lynx",
+          "modified_at": "2026-12-01T12:59:45Z",
+          "acronym": "LYNX",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/136531/109px_team_lynx_lightmode.png",
+          "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/136531/109px_team_lynx_darkmode.png"
+        }
+      }
+    ],
+    "original_scheduled_at": "2026-12-03T14:30:00Z",
+    "league": {
+      "id": 4125,
+      "name": "DreamLeague",
+      "url": null,
+      "slug": "dreamleague",
+      "modified_at": "2019-03-05T11:02:02Z",
+      "image_url": null
+    },
+    "end_at": "2026-12-03T16:41:39Z",
+    "match_type": "best_of"
+  },
+  {
+    "game_advantage": null,
+    "videogame_version": null,
+    "rescheduled": false,
+    "scheduled_at": "2026-12-03T14:30:00Z",
+    "league_id": 4125,
+    "serie": {
+      "id": 11243,
+      "name": "",
+      "year": 2026,
+      "begin_at": "2026-12-01T23:00:00Z",
+      "end_at": "2026-12-13T21:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "dreamleague-30-2026",
+      "modified_at": "2026-12-01T13:19:49Z",
+      "league_id": 4125,
+      "season": "30",
+      "full_name": "Season 30 2026"
+    },
+    "slug": "2026-12-03-941583b9-d0fd-4059-84d8-15362f7b3409",
+    "tournament": {
+      "id": 22545,
+      "name": "Group Stage",
+      "type": "online",
+      "country": null,
+      "begin_at": "2026-12-02T11:00:00Z",
+      "detailed_stats": true,
+      "end_at": "2026-12-08T23:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "dreamleague-30-2026-group-stage",
+      "region": "WEU",
+      "serie_id": 11243,
+      "modified_at": "2026-12-02T10:24:17Z",
+      "league_id": 4125,
+      "prizepool": null,
+      "tier": "s",
+      "has_bracket": false,
+      "live_supported": false
+    },
+    "modified_at": "2026-12-03T18:23:53Z",
+    "winner": {
+      "id": 1699,
+      "name": "Natus Vincere",
+      "location": "UA",
+      "slug": "natus-vincere",
+      "modified_at": "2026-12-01T12:59:40Z",
+      "acronym": "Na`Vi",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/1699/Na_vi_logo.png",
+      "dark_mode_image_url": null
+    },
+    "streams_list": [
+      {
+        "main": false,
+        "language": "ru",
+        "embed_url": "https://player.twitch.tv/?channel=dota2_paragon_ru2",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/dota2_paragon_ru2"
+      },
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=esl_dota2ember",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/esl_dota2ember"
+      }
+    ],
+    "status": "finished",
+    "games": [
+      {
+        "complete": true,
+        "id": 742232,
+        "position": 1,
+        "status": "finished",
+        "length": 2440,
+        "finished": true,
+        "begin_at": "2026-12-03T14:26:21Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-03T15:23:50Z",
+        "forfeit": false,
+        "match_id": 1847881,
+        "winner_type": "Team",
+        "winner": {
+          "id": 1699,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 742233,
+        "position": 2,
+        "status": "finished",
+        "length": 2407,
+        "finished": true,
+        "begin_at": "2026-12-03T15:37:39Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-03T16:38:45Z",
+        "forfeit": false,
+        "match_id": 1847881,
+        "winner_type": "Team",
+        "winner": {
+          "id": 134536,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 742234,
+        "position": 3,
+        "status": "finished",
+        "length": 2208,
+        "finished": true,
+        "begin_at": "2026-12-03T16:49:09Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-03T17:43:03Z",
+        "forfeit": false,
+        "match_id": 1847881,
+        "winner_type": "Team",
+        "winner": {
+          "id": 1699,
+          "type": "Team"
+        }
+      }
+    ],
+    "begin_at": "2026-12-03T14:26:19Z",
+    "results": [
+      {
+        "team_id": 1699,
+        "score": 2
+      },
+      {
+        "team_id": 134536,
+        "score": 1
+      }
+    ],
+    "serie_id": 11243,
+    "draw": false,
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "id": 1847881,
+    "name": "Round 2: Na`Vi vs 1W",
+    "videogame": {
+      "id": 4,
+      "name": "Dota 2",
+      "slug": "dota-2"
+    },
+    "detailed_stats": true,
+    "winner_type": "Team",
+    "videogame_title": null,
+    "forfeit": false,
+    "winner_id": 1699,
+    "tournament_id": 22545,
+    "number_of_games": 3,
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 1699,
+          "name": "Natus Vincere",
+          "location": "UA",
+          "slug": "natus-vincere",
+          "modified_at": "2026-12-01T12:59:40Z",
+          "acronym": "Na`Vi",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/1699/Na_vi_logo.png",
+          "dark_mode_image_url": null
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 134536,
+          "name": "1w Team",
+          "location": "RU",
+          "slug": "1win-dota-2",
+          "modified_at": "2026-12-01T12:59:36Z",
+          "acronym": "1W",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/134536/800px_1win_team_2024_allmode.png",
+          "dark_mode_image_url": null
+        }
+      }
+    ],
+    "original_scheduled_at": "2026-12-03T14:30:00Z",
+    "league": {
+      "id": 4125,
+      "name": "DreamLeague",
+      "url": null,
+      "slug": "dreamleague",
+      "modified_at": "2019-03-05T11:02:02Z",
+      "image_url": null
+    },
+    "end_at": "2026-12-03T17:43:03Z",
+    "match_type": "best_of"
+  },
+  {
+    "game_advantage": null,
+    "videogame_version": null,
+    "rescheduled": false,
+    "scheduled_at": "2026-12-03T14:30:00Z",
+    "league_id": 4125,
+    "serie": {
+      "id": 11243,
+      "name": "",
+      "year": 2026,
+      "begin_at": "2026-12-01T23:00:00Z",
+      "end_at": "2026-12-13T21:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "dreamleague-30-2026",
+      "modified_at": "2026-12-01T13:19:49Z",
+      "league_id": 4125,
+      "season": "30",
+      "full_name": "Season 30 2026"
+    },
+    "slug": "2026-12-03-b3688ed6-43ec-41ff-9d3f-d7d89b175efe",
+    "tournament": {
+      "id": 22545,
+      "name": "Group Stage",
+      "type": "online",
+      "country": null,
+      "begin_at": "2026-12-02T11:00:00Z",
+      "detailed_stats": true,
+      "end_at": "2026-12-08T23:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "dreamleague-30-2026-group-stage",
+      "region": "WEU",
+      "serie_id": 11243,
+      "modified_at": "2026-12-02T10:24:17Z",
+      "league_id": 4125,
+      "prizepool": null,
+      "tier": "s",
+      "has_bracket": false,
+      "live_supported": false
+    },
+    "modified_at": "2026-12-03T17:33:43Z",
+    "winner": {
+      "id": 133882,
+      "name": "Aurora",
+      "location": "RS",
+      "slug": "aurora-dota-2",
+      "modified_at": "2026-12-01T12:59:52Z",
+      "acronym": "AUR",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/133882/600px_aurora_gaming_2025_allmode.png",
+      "dark_mode_image_url": null
+    },
+    "streams_list": [
+      {
+        "main": false,
+        "language": "ru",
+        "embed_url": "https://player.twitch.tv/?channel=dota2_paragon_ru3",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/dota2_paragon_ru3"
+      },
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=esl_dota2storm",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/esl_dota2storm"
+      }
+    ],
+    "status": "finished",
+    "games": [
+      {
+        "complete": true,
+        "id": 742238,
+        "position": 1,
+        "status": "finished",
+        "length": 3098,
+        "finished": true,
+        "begin_at": "2026-12-03T14:27:13Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-03T15:34:38Z",
+        "forfeit": false,
+        "match_id": 1847883,
+        "winner_type": "Team",
+        "winner": {
+          "id": 133882,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 742239,
+        "position": 2,
+        "status": "finished",
+        "length": 2813,
+        "finished": true,
+        "begin_at": "2026-12-03T15:52:50Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-03T17:00:23Z",
+        "forfeit": false,
+        "match_id": 1847883,
+        "winner_type": "Team",
+        "winner": {
+          "id": 133882,
+          "type": "Team"
+        }
+      }
+    ],
+    "begin_at": "2026-12-03T14:27:12Z",
+    "results": [
+      {
+        "team_id": 133882,
+        "score": 2
+      },
+      {
+        "team_id": 138842,
+        "score": 0
+      }
+    ],
+    "serie_id": 11243,
+    "draw": false,
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "id": 1847883,
+    "name": "Round 2: AUR vs HULIGANI",
+    "videogame": {
+      "id": 4,
+      "name": "Dota 2",
+      "slug": "dota-2"
+    },
+    "detailed_stats": true,
+    "winner_type": "Team",
+    "videogame_title": null,
+    "forfeit": false,
+    "winner_id": 133882,
+    "tournament_id": 22545,
+    "number_of_games": 3,
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 133882,
+          "name": "Aurora",
+          "location": "RS",
+          "slug": "aurora-dota-2",
+          "modified_at": "2026-12-01T12:59:52Z",
+          "acronym": "AUR",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/133882/600px_aurora_gaming_2025_allmode.png",
+          "dark_mode_image_url": null
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 138842,
+          "name": "HULIGANI",
+          "location": "",
+          "slug": "huligani",
+          "modified_at": "2026-12-01T12:59:23Z",
+          "acronym": null,
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/138842/800px_huligani_lightmode.png",
+          "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/138842/800px_huligani_darkmode.png"
+        }
+      }
+    ],
+    "original_scheduled_at": "2026-12-03T14:30:00Z",
+    "league": {
+      "id": 4125,
+      "name": "DreamLeague",
+      "url": null,
+      "slug": "dreamleague",
+      "modified_at": "2019-03-05T11:02:02Z",
+      "image_url": null
+    },
+    "end_at": "2026-12-03T17:00:23Z",
+    "match_type": "best_of"
+  },
+  {
+    "game_advantage": null,
+    "videogame_version": null,
+    "rescheduled": true,
+    "scheduled_at": "2026-12-03T15:45:00Z",
+    "league_id": 4125,
+    "serie": {
+      "id": 11243,
+      "name": "",
+      "year": 2026,
+      "begin_at": "2026-12-01T23:00:00Z",
+      "end_at": "2026-12-13T21:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "dreamleague-30-2026",
+      "modified_at": "2026-12-01T13:19:49Z",
+      "league_id": 4125,
+      "season": "30",
+      "full_name": "Season 30 2026"
+    },
+    "slug": "2026-12-03-da3c6a94-a06f-46c1-9f77-b627307ce0eb",
+    "tournament": {
+      "id": 22545,
+      "name": "Group Stage",
+      "type": "online",
+      "country": null,
+      "begin_at": "2026-12-02T11:00:00Z",
+      "detailed_stats": true,
+      "end_at": "2026-12-08T23:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "dreamleague-30-2026-group-stage",
+      "region": "WEU",
+      "serie_id": 11243,
+      "modified_at": "2026-12-02T10:24:17Z",
+      "league_id": 4125,
+      "prizepool": null,
+      "tier": "s",
+      "has_bracket": false,
+      "live_supported": false
+    },
+    "modified_at": "2026-12-03T18:43:39Z",
+    "winner": {
+      "id": 1647,
+      "name": "Team Liquid",
+      "location": "NL",
+      "slug": "team-liquid",
+      "modified_at": "2026-12-01T12:59:48Z",
+      "acronym": "Liquid",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/1647/527px_team_liquid_2023_lightmode.png",
+      "dark_mode_image_url": null
+    },
+    "streams_list": [
+      {
+        "main": false,
+        "language": "ru",
+        "embed_url": "https://player.twitch.tv/?channel=dota2_paragon_ru",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/dota2_paragon_ru"
+      },
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=esl_dota2",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/esl_dota2"
+      }
+    ],
+    "status": "finished",
+    "games": [
+      {
+        "complete": true,
+        "id": 742235,
+        "position": 1,
+        "status": "finished",
+        "length": 2216,
+        "finished": true,
+        "begin_at": "2026-12-03T15:38:50Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-03T16:35:19Z",
+        "forfeit": false,
+        "match_id": 1847882,
+        "winner_type": "Team",
+        "winner": {
+          "id": 1647,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 742236,
+        "position": 2,
+        "status": "finished",
+        "length": 3738,
+        "finished": true,
+        "begin_at": "2026-12-03T16:50:13Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-03T18:09:30Z",
+        "forfeit": false,
+        "match_id": 1847882,
+        "winner_type": "Team",
+        "winner": {
+          "id": 1647,
+          "type": "Team"
+        }
+      }
+    ],
+    "begin_at": "2026-12-03T15:38:46Z",
+    "results": [
+      {
+        "team_id": 1647,
+        "score": 2
+      },
+      {
+        "team_id": 1657,
+        "score": 0
+      }
+    ],
+    "serie_id": 11243,
+    "draw": false,
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "id": 1847882,
+    "name": "Round 2: Liquid vs LGD",
+    "videogame": {
+      "id": 4,
+      "name": "Dota 2",
+      "slug": "dota-2"
+    },
+    "detailed_stats": true,
+    "winner_type": "Team",
+    "videogame_title": null,
+    "forfeit": false,
+    "winner_id": 1647,
+    "tournament_id": 22545,
+    "number_of_games": 3,
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 1647,
+          "name": "Team Liquid",
+          "location": "NL",
+          "slug": "team-liquid",
+          "modified_at": "2026-12-01T12:59:48Z",
+          "acronym": "Liquid",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/1647/527px_team_liquid_2023_lightmode.png",
+          "dark_mode_image_url": null
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 1657,
+          "name": "LGD Gaming",
+          "location": "CN",
+          "slug": "lgd-gaming-dota-2",
+          "modified_at": "2026-12-01T12:59:20Z",
+          "acronym": "LGD",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/1657/600px_lgd_gaming_dec_2019_allmode.png",
+          "dark_mode_image_url": null
+        }
+      }
+    ],
+    "original_scheduled_at": "2026-12-03T14:30:00Z",
+    "league": {
+      "id": 4125,
+      "name": "DreamLeague",
+      "url": null,
+      "slug": "dreamleague",
+      "modified_at": "2019-03-05T11:02:02Z",
+      "image_url": null
+    },
+    "end_at": "2026-12-03T18:09:29Z",
+    "match_type": "best_of"
+  },
+  {
+    "game_advantage": null,
+    "videogame_version": null,
+    "rescheduled": false,
+    "scheduled_at": "2026-12-03T18:00:00Z",
+    "league_id": 4125,
+    "serie": {
+      "id": 11243,
+      "name": "",
+      "year": 2026,
+      "begin_at": "2026-12-01T23:00:00Z",
+      "end_at": "2026-12-13T21:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "dreamleague-30-2026",
+      "modified_at": "2026-12-01T13:19:49Z",
+      "league_id": 4125,
+      "season": "30",
+      "full_name": "Season 30 2026"
+    },
+    "slug": "2026-12-03-bc823a04-5571-432d-a175-640d002f876d",
+    "tournament": {
+      "id": 22545,
+      "name": "Group Stage",
+      "type": "online",
+      "country": null,
+      "begin_at": "2026-12-02T11:00:00Z",
+      "detailed_stats": true,
+      "end_at": "2026-12-08T23:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "dreamleague-30-2026-group-stage",
+      "region": "WEU",
+      "serie_id": 11243,
+      "modified_at": "2026-12-02T10:24:17Z",
+      "league_id": 4125,
+      "prizepool": null,
+      "tier": "s",
+      "has_bracket": false,
+      "live_supported": false
+    },
+    "modified_at": "2026-12-03T22:16:48Z",
+    "winner": {
+      "id": 139340,
+      "name": "LEGION",
+      "location": "",
+      "slug": "legion-dota-2",
+      "modified_at": "2026-12-01T12:59:15Z",
+      "acronym": null,
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/139340/652px_legion_dota2_allmode.png",
+      "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/139340/652px_legion_dota2_allmode.png"
+    },
+    "streams_list": [
+      {
+        "main": false,
+        "language": "ru",
+        "embed_url": "https://player.twitch.tv/?channel=dota2_paragon_ru4",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/dota2_paragon_ru4"
+      },
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=esl_dota2earth",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/esl_dota2earth"
+      }
+    ],
+    "status": "finished",
+    "games": [
+      {
+        "complete": true,
+        "id": 742250,
+        "position": 1,
+        "status": "finished",
+        "length": 4035,
+        "finished": true,
+        "begin_at": "2026-12-03T17:55:35Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-03T19:23:57Z",
+        "forfeit": false,
+        "match_id": 1847887,
+        "winner_type": "Team",
+        "winner": {
+          "id": 139340,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 742251,
+        "position": 2,
+        "status": "finished",
+        "length": 1882,
+        "finished": true,
+        "begin_at": "2026-12-03T19:40:41Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-03T20:24:01Z",
+        "forfeit": false,
+        "match_id": 1847887,
+        "winner_type": "Team",
+        "winner": {
+          "id": 136140,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 742252,
+        "position": 3,
+        "status": "finished",
+        "length": 2870,
+        "finished": true,
+        "begin_at": "2026-12-03T20:40:45Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-03T21:44:23Z",
+        "forfeit": false,
+        "match_id": 1847887,
+        "winner_type": "Team",
+        "winner": {
+          "id": 139340,
+          "type": "Team"
+        }
+      }
+    ],
+    "begin_at": "2026-12-03T17:55:33Z",
+    "results": [
+      {
+        "team_id": 139340,
+        "score": 2
+      },
+      {
+        "team_id": 136140,
+        "score": 1
+      }
+    ],
+    "serie_id": 11243,
+    "draw": false,
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "id": 1847887,
+    "name": "Round 2: LEGION vs TT",
+    "videogame": {
+      "id": 4,
+      "name": "Dota 2",
+      "slug": "dota-2"
+    },
+    "detailed_stats": true,
+    "winner_type": "Team",
+    "videogame_title": null,
+    "forfeit": false,
+    "winner_id": 139340,
+    "tournament_id": 22545,
+    "number_of_games": 3,
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 139340,
+          "name": "LEGION",
+          "location": "",
+          "slug": "legion-dota-2",
+          "modified_at": "2026-12-01T12:59:15Z",
+          "acronym": null,
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/139340/652px_legion_dota2_allmode.png",
+          "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/139340/652px_legion_dota2_allmode.png"
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 136140,
+          "name": "Team Tidebound",
+          "location": "CN",
+          "slug": "team-tidebound",
+          "modified_at": "2026-12-01T12:59:29Z",
+          "acronym": "TT",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/136140/1121px_team_tidebound_allmode.png",
+          "dark_mode_image_url": null
+        }
+      }
+    ],
+    "original_scheduled_at": "2026-12-03T18:00:00Z",
+    "league": {
+      "id": 4125,
+      "name": "DreamLeague",
+      "url": null,
+      "slug": "dreamleague",
+      "modified_at": "2019-03-05T11:02:02Z",
+      "image_url": null
+    },
+    "end_at": "2026-12-03T21:44:23Z",
+    "match_type": "best_of"
+  },
+  {
+    "game_advantage": null,
+    "videogame_version": null,
+    "rescheduled": false,
+    "scheduled_at": "2026-12-03T18:00:00Z",
+    "league_id": 4125,
+    "serie": {
+      "id": 11243,
+      "name": "",
+      "year": 2026,
+      "begin_at": "2026-12-01T23:00:00Z",
+      "end_at": "2026-12-13T21:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "dreamleague-30-2026",
+      "modified_at": "2026-12-01T13:19:49Z",
+      "league_id": 4125,
+      "season": "30",
+      "full_name": "Season 30 2026"
+    },
+    "slug": "2026-12-03-d60571f1-8108-4038-b911-9e45c42f571f",
+    "tournament": {
+      "id": 22545,
+      "name": "Group Stage",
+      "type": "online",
+      "country": null,
+      "begin_at": "2026-12-02T11:00:00Z",
+      "detailed_stats": true,
+      "end_at": "2026-12-08T23:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "dreamleague-30-2026-group-stage",
+      "region": "WEU",
+      "serie_id": 11243,
+      "modified_at": "2026-12-02T10:24:17Z",
+      "league_id": 4125,
+      "prizepool": null,
+      "tier": "s",
+      "has_bracket": false,
+      "live_supported": false
+    },
+    "modified_at": "2026-12-03T22:16:53Z",
+    "winner": {
+      "id": 1931,
+      "name": "Yellow Submarine",
+      "location": "RU",
+      "slug": "yellow-submarine",
+      "modified_at": "2026-12-01T12:59:42Z",
+      "acronym": "YeS",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/1931/800px_yellow_submarine_2025_allmode.png",
+      "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/1931/800px_yellow_submarine_2025_allmode.png"
+    },
+    "streams_list": [
+      {
+        "main": false,
+        "language": "ru",
+        "embed_url": "https://player.twitch.tv/?channel=dota2_paragon_ru3",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/dota2_paragon_ru3"
+      },
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=esl_dota2storm",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/esl_dota2storm"
+      }
+    ],
+    "status": "finished",
+    "games": [
+      {
+        "complete": true,
+        "id": 742241,
+        "position": 1,
+        "status": "finished",
+        "length": 2642,
+        "finished": true,
+        "begin_at": "2026-12-03T17:58:06Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-03T20:02:10Z",
+        "forfeit": false,
+        "match_id": 1847884,
+        "winner_type": "Team",
+        "winner": {
+          "id": 1931,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 742242,
+        "position": 2,
+        "status": "finished",
+        "length": 3663,
+        "finished": true,
+        "begin_at": "2026-12-03T20:18:09Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-03T21:37:24Z",
+        "forfeit": false,
+        "match_id": 1847884,
+        "winner_type": "Team",
+        "winner": {
+          "id": 1931,
+          "type": "Team"
+        }
+      }
+    ],
+    "begin_at": "2026-12-03T17:58:04Z",
+    "results": [
+      {
+        "team_id": 139517,
+        "score": 0
+      },
+      {
+        "team_id": 1931,
+        "score": 2
+      }
+    ],
+    "serie_id": 11243,
+    "draw": false,
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "id": 1847884,
+    "name": "Round 2: Froglings vs YeS",
+    "videogame": {
+      "id": 4,
+      "name": "Dota 2",
+      "slug": "dota-2"
+    },
+    "detailed_stats": true,
+    "winner_type": "Team",
+    "videogame_title": null,
+    "forfeit": false,
+    "winner_id": 1931,
+    "tournament_id": 22545,
+    "number_of_games": 3,
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 139517,
+          "name": "Froglings",
+          "location": "",
+          "slug": "froglings",
+          "modified_at": "2026-12-01T12:59:37Z",
+          "acronym": null,
+          "image_url": null,
+          "dark_mode_image_url": null
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 1931,
+          "name": "Yellow Submarine",
+          "location": "RU",
+          "slug": "yellow-submarine",
+          "modified_at": "2026-12-01T12:59:42Z",
+          "acronym": "YeS",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/1931/800px_yellow_submarine_2025_allmode.png",
+          "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/1931/800px_yellow_submarine_2025_allmode.png"
+        }
+      }
+    ],
+    "original_scheduled_at": "2026-12-03T18:00:00Z",
+    "league": {
+      "id": 4125,
+      "name": "DreamLeague",
+      "url": null,
+      "slug": "dreamleague",
+      "modified_at": "2019-03-05T11:02:02Z",
+      "image_url": null
+    },
+    "end_at": "2026-12-03T21:37:23Z",
+    "match_type": "best_of"
+  },
+  {
+    "game_advantage": null,
+    "videogame_version": null,
+    "rescheduled": true,
+    "scheduled_at": "2026-12-03T18:10:00Z",
+    "league_id": 4125,
+    "serie": {
+      "id": 11243,
+      "name": "",
+      "year": 2026,
+      "begin_at": "2026-12-01T23:00:00Z",
+      "end_at": "2026-12-13T21:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "dreamleague-30-2026",
+      "modified_at": "2026-12-01T13:19:49Z",
+      "league_id": 4125,
+      "season": "30",
+      "full_name": "Season 30 2026"
+    },
+    "slug": "2026-12-03-4b73df57-656c-4ab2-9526-ab1eae754eba",
+    "tournament": {
+      "id": 22545,
+      "name": "Group Stage",
+      "type": "online",
+      "country": null,
+      "begin_at": "2026-12-02T11:00:00Z",
+      "detailed_stats": true,
+      "end_at": "2026-12-08T23:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "dreamleague-30-2026-group-stage",
+      "region": "WEU",
+      "serie_id": 11243,
+      "modified_at": "2026-12-02T10:24:17Z",
+      "league_id": 4125,
+      "prizepool": null,
+      "tier": "s",
+      "has_bracket": false,
+      "live_supported": false
+    },
+    "modified_at": "2026-12-03T22:33:31Z",
+    "winner": {
+      "id": 139339,
+      "name": "CyberHero",
+      "location": "RU",
+      "slug": "cyberhero",
+      "modified_at": "2026-12-01T12:59:50Z",
+      "acronym": "CH",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/139339/cyber_hero_2025_lightmode.png",
+      "dark_mode_image_url": null
+    },
+    "streams_list": [
+      {
+        "main": false,
+        "language": "ru",
+        "embed_url": "https://player.twitch.tv/?channel=dota2_paragon_ru",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/dota2_paragon_ru"
+      },
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=esl_dota2ember",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/esl_dota2ember"
+      }
+    ],
+    "status": "finished",
+    "games": [
+      {
+        "complete": true,
+        "id": 742244,
+        "position": 1,
+        "status": "finished",
+        "length": 3070,
+        "finished": true,
+        "begin_at": "2026-12-03T18:08:43Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-03T19:17:08Z",
+        "forfeit": false,
+        "match_id": 1847885,
+        "winner_type": "Team",
+        "winner": {
+          "id": 139339,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 742245,
+        "position": 2,
+        "status": "finished",
+        "length": 2799,
+        "finished": true,
+        "begin_at": "2026-12-03T19:30:33Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-03T20:32:26Z",
+        "forfeit": false,
+        "match_id": 1847885,
+        "winner_type": "Team",
+        "winner": {
+          "id": 138494,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 742246,
+        "position": 3,
+        "status": "finished",
+        "length": 3529,
+        "finished": true,
+        "begin_at": "2026-12-03T20:52:01Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-03T22:04:14Z",
+        "forfeit": false,
+        "match_id": 1847885,
+        "winner_type": "Team",
+        "winner": {
+          "id": 139339,
+          "type": "Team"
+        }
+      }
+    ],
+    "begin_at": "2026-12-03T18:08:41Z",
+    "results": [
+      {
+        "team_id": 138494,
+        "score": 1
+      },
+      {
+        "team_id": 139339,
+        "score": 2
+      }
+    ],
+    "serie_id": 11243,
+    "draw": false,
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "id": 1847885,
+    "name": "Round 2: TR vs CH",
+    "videogame": {
+      "id": 4,
+      "name": "Dota 2",
+      "slug": "dota-2"
+    },
+    "detailed_stats": true,
+    "winner_type": "Team",
+    "videogame_title": null,
+    "forfeit": false,
+    "winner_id": 139339,
+    "tournament_id": 22545,
+    "number_of_games": 3,
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 138494,
+          "name": "Team Resilience",
+          "location": "CN",
+          "slug": "team-resilience",
+          "modified_at": "2026-12-01T12:59:21Z",
+          "acronym": "TR",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/138494/800px_team_resilience__dota2__lightmode.png",
+          "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/138494/800px_team_resilience__dota2__darkmode.png"
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 139339,
+          "name": "CyberHero",
+          "location": "RU",
+          "slug": "cyberhero",
+          "modified_at": "2026-12-01T12:59:50Z",
+          "acronym": "CH",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/139339/cyber_hero_2025_lightmode.png",
+          "dark_mode_image_url": null
+        }
+      }
+    ],
+    "original_scheduled_at": "2026-12-03T18:00:00Z",
+    "league": {
+      "id": 4125,
+      "name": "DreamLeague",
+      "url": null,
+      "slug": "dreamleague",
+      "modified_at": "2019-03-05T11:02:02Z",
+      "image_url": null
+    },
+    "end_at": "2026-12-03T22:04:13Z",
+    "match_type": "best_of"
+  },
+  {
+    "game_advantage": null,
+    "videogame_version": null,
+    "rescheduled": true,
+    "scheduled_at": "2026-12-03T18:30:00Z",
+    "league_id": 4125,
+    "serie": {
+      "id": 11243,
+      "name": "",
+      "year": 2026,
+      "begin_at": "2026-12-01T23:00:00Z",
+      "end_at": "2026-12-13T21:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "dreamleague-30-2026",
+      "modified_at": "2026-12-01T13:19:49Z",
+      "league_id": 4125,
+      "season": "30",
+      "full_name": "Season 30 2026"
+    },
+    "slug": "2026-12-03-dcab4926-b8f1-4714-a81f-ad633bbe0333",
+    "tournament": {
+      "id": 22545,
+      "name": "Group Stage",
+      "type": "online",
+      "country": null,
+      "begin_at": "2026-12-02T11:00:00Z",
+      "detailed_stats": true,
+      "end_at": "2026-12-08T23:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "dreamleague-30-2026-group-stage",
+      "region": "WEU",
+      "serie_id": 11243,
+      "modified_at": "2026-12-02T10:24:17Z",
+      "league_id": 4125,
+      "prizepool": null,
+      "tier": "s",
+      "has_bracket": false,
+      "live_supported": false
+    },
+    "modified_at": "2026-12-03T21:23:42Z",
+    "winner": {
+      "id": 137073,
+      "name": "Team Yandex",
+      "location": "RU",
+      "slug": "team-yandex",
+      "modified_at": "2026-12-01T13:29:10Z",
+      "acronym": "TY",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/137073/249px_team_yandex_allmode.png",
+      "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/137073/176px_team_yandex_darkmode.png"
+    },
+    "streams_list": [
+      {
+        "main": false,
+        "language": "ru",
+        "embed_url": "https://player.twitch.tv/?channel=dota2_paragon_ru2",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/dota2_paragon_ru2"
+      },
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=esl_dota2",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/esl_dota2"
+      }
+    ],
+    "status": "finished",
+    "games": [
+      {
+        "complete": true,
+        "id": 742247,
+        "position": 1,
+        "status": "finished",
+        "length": 2162,
+        "finished": true,
+        "begin_at": "2026-12-03T18:34:48Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-03T19:35:00Z",
+        "forfeit": false,
+        "match_id": 1847886,
+        "winner_type": "Team",
+        "winner": {
+          "id": 137073,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 742248,
+        "position": 2,
+        "status": "finished",
+        "length": 2304,
+        "finished": true,
+        "begin_at": "2026-12-03T19:49:25Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-03T20:42:39Z",
+        "forfeit": false,
+        "match_id": 1847886,
+        "winner_type": "Team",
+        "winner": {
+          "id": 137073,
+          "type": "Team"
+        }
+      }
+    ],
+    "begin_at": "2026-12-03T18:34:46Z",
+    "results": [
+      {
+        "team_id": 137073,
+        "score": 2
+      },
+      {
+        "team_id": 137885,
+        "score": 0
+      }
+    ],
+    "serie_id": 11243,
+    "draw": false,
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "id": 1847886,
+    "name": "Round 2: TY vs PlayTime",
+    "videogame": {
+      "id": 4,
+      "name": "Dota 2",
+      "slug": "dota-2"
+    },
+    "detailed_stats": true,
+    "winner_type": "Team",
+    "videogame_title": null,
+    "forfeit": false,
+    "winner_id": 137073,
+    "tournament_id": 22545,
+    "number_of_games": 3,
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 137073,
+          "name": "Team Yandex",
+          "location": "RU",
+          "slug": "team-yandex",
+          "modified_at": "2026-12-01T13:29:10Z",
+          "acronym": "TY",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/137073/249px_team_yandex_allmode.png",
+          "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/137073/176px_team_yandex_darkmode.png"
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 137885,
+          "name": "PlayTime",
+          "location": "",
+          "slug": "playtime",
+          "modified_at": "2026-12-01T12:59:53Z",
+          "acronym": null,
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/137885/585px_play_time_allmode.png",
+          "dark_mode_image_url": null
+        }
+      }
+    ],
+    "original_scheduled_at": "2026-12-03T18:00:00Z",
+    "league": {
+      "id": 4125,
+      "name": "DreamLeague",
+      "url": null,
+      "slug": "dreamleague",
+      "modified_at": "2019-03-05T11:02:02Z",
+      "image_url": null
+    },
+    "end_at": "2026-12-03T20:42:39Z",
+    "match_type": "best_of"
+  },
+  {
+    "game_advantage": null,
+    "videogame_version": null,
+    "rescheduled": false,
+    "scheduled_at": "2026-12-04T11:00:00Z",
+    "league_id": 4125,
+    "serie": {
+      "id": 11243,
+      "name": "",
+      "year": 2026,
+      "begin_at": "2026-12-01T23:00:00Z",
+      "end_at": "2026-12-13T21:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "dreamleague-30-2026",
+      "modified_at": "2026-12-01T13:19:49Z",
+      "league_id": 4125,
+      "season": "30",
+      "full_name": "Season 30 2026"
+    },
+    "slug": "2026-12-04-aa017163-b88b-408e-a558-c429e01042f4",
+    "tournament": {
+      "id": 22545,
+      "name": "Group Stage",
+      "type": "online",
+      "country": null,
+      "begin_at": "2026-12-02T11:00:00Z",
+      "detailed_stats": true,
+      "end_at": "2026-12-08T23:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "dreamleague-30-2026-group-stage",
+      "region": "WEU",
+      "serie_id": 11243,
+      "modified_at": "2026-12-02T10:24:17Z",
+      "league_id": 4125,
+      "prizepool": null,
+      "tier": "s",
+      "has_bracket": false,
+      "live_supported": false
+    },
+    "modified_at": "2026-12-04T14:43:48Z",
+    "winner": {
+      "id": 133882,
+      "name": "Aurora",
+      "location": "RS",
+      "slug": "aurora-dota-2",
+      "modified_at": "2026-12-01T12:59:52Z",
+      "acronym": "AUR",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/133882/600px_aurora_gaming_2025_allmode.png",
+      "dark_mode_image_url": null
+    },
+    "streams_list": [
+      {
+        "main": false,
+        "language": "ru",
+        "embed_url": "https://player.twitch.tv/?channel=dota2_paragon_ru3",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/dota2_paragon_ru3"
+      },
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=esl_dota2storm",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/esl_dota2storm"
+      }
+    ],
+    "status": "finished",
+    "games": [
+      {
+        "complete": true,
+        "id": 742262,
+        "position": 1,
+        "status": "finished",
+        "length": 2244,
+        "finished": true,
+        "begin_at": "2026-12-04T10:55:47Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-04T11:48:35Z",
+        "forfeit": false,
+        "match_id": 1847891,
+        "winner_type": "Team",
+        "winner": {
+          "id": 139671,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 742263,
+        "position": 2,
+        "status": "finished",
+        "length": 2498,
+        "finished": true,
+        "begin_at": "2026-12-04T12:03:43Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-04T13:01:23Z",
+        "forfeit": false,
+        "match_id": 1847891,
+        "winner_type": "Team",
+        "winner": {
+          "id": 133882,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 742264,
+        "position": 3,
+        "status": "finished",
+        "length": 2518,
+        "finished": true,
+        "begin_at": "2026-12-04T13:16:25Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-04T14:16:34Z",
+        "forfeit": false,
+        "match_id": 1847891,
+        "winner_type": "Team",
+        "winner": {
+          "id": 133882,
+          "type": "Team"
+        }
+      }
+    ],
+    "begin_at": "2026-12-04T10:55:44Z",
+    "results": [
+      {
+        "team_id": 139671,
+        "score": 1
+      },
+      {
+        "team_id": 133882,
+        "score": 2
+      }
+    ],
+    "serie_id": 11243,
+    "draw": false,
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "id": 1847891,
+    "name": "Round 3: RISE vs AUR",
+    "videogame": {
+      "id": 4,
+      "name": "Dota 2",
+      "slug": "dota-2"
+    },
+    "detailed_stats": true,
+    "winner_type": "Team",
+    "videogame_title": null,
+    "forfeit": false,
+    "winner_id": 133882,
+    "tournament_id": 22545,
+    "number_of_games": 3,
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 139671,
+          "name": "RISE",
+          "location": "MY",
+          "slug": "rise-dota-2",
+          "modified_at": "2026-12-01T19:33:09Z",
+          "acronym": "RISE",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/139671/rise_dota_lightmode.png",
+          "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/139671/rise_dota_darkmode.png"
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 133882,
+          "name": "Aurora",
+          "location": "RS",
+          "slug": "aurora-dota-2",
+          "modified_at": "2026-12-01T12:59:52Z",
+          "acronym": "AUR",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/133882/600px_aurora_gaming_2025_allmode.png",
+          "dark_mode_image_url": null
+        }
+      }
+    ],
+    "original_scheduled_at": "2026-12-04T11:00:00Z",
+    "league": {
+      "id": 4125,
+      "name": "DreamLeague",
+      "url": null,
+      "slug": "dreamleague",
+      "modified_at": "2019-03-05T11:02:02Z",
+      "image_url": null
+    },
+    "end_at": "2026-12-04T14:16:34Z",
+    "match_type": "best_of"
+  },
+  {
+    "game_advantage": null,
+    "videogame_version": null,
+    "rescheduled": false,
+    "scheduled_at": "2026-12-04T11:00:00Z",
+    "league_id": 4125,
+    "serie": {
+      "id": 11243,
+      "name": "",
+      "year": 2026,
+      "begin_at": "2026-12-01T23:00:00Z",
+      "end_at": "2026-12-13T21:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "dreamleague-30-2026",
+      "modified_at": "2026-12-01T13:19:49Z",
+      "league_id": 4125,
+      "season": "30",
+      "full_name": "Season 30 2026"
+    },
+    "slug": "2026-12-04-2c6df69f-6bd6-4121-b918-8c2972bb41e6",
+    "tournament": {
+      "id": 22545,
+      "name": "Group Stage",
+      "type": "online",
+      "country": null,
+      "begin_at": "2026-12-02T11:00:00Z",
+      "detailed_stats": true,
+      "end_at": "2026-12-08T23:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "dreamleague-30-2026-group-stage",
+      "region": "WEU",
+      "serie_id": 11243,
+      "modified_at": "2026-12-02T10:24:17Z",
+      "league_id": 4125,
+      "prizepool": null,
+      "tier": "s",
+      "has_bracket": false,
+      "live_supported": false
+    },
+    "modified_at": "2026-12-04T13:13:39Z",
+    "winner": {
+      "id": 138842,
+      "name": "HULIGANI",
+      "location": "",
+      "slug": "huligani",
+      "modified_at": "2026-12-01T12:59:23Z",
+      "acronym": null,
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/138842/800px_huligani_lightmode.png",
+      "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/138842/800px_huligani_darkmode.png"
+    },
+    "streams_list": [
+      {
+        "main": false,
+        "language": "ru",
+        "embed_url": "https://player.twitch.tv/?channel=dota2_paragon_ru4",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/dota2_paragon_ru4"
+      },
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=esl_dota2earth",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/esl_dota2earth"
+      }
+    ],
+    "status": "finished",
+    "games": [
+      {
+        "complete": true,
+        "id": 742253,
+        "position": 1,
+        "status": "finished",
+        "length": 2301,
+        "finished": true,
+        "begin_at": "2026-12-04T10:56:18Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-04T11:49:25Z",
+        "forfeit": false,
+        "match_id": 1847888,
+        "winner_type": "Team",
+        "winner": {
+          "id": 138842,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 742254,
+        "position": 2,
+        "status": "finished",
+        "length": 1926,
+        "finished": true,
+        "begin_at": "2026-12-04T12:05:38Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-04T12:52:37Z",
+        "forfeit": false,
+        "match_id": 1847888,
+        "winner_type": "Team",
+        "winner": {
+          "id": 138842,
+          "type": "Team"
+        }
+      }
+    ],
+    "begin_at": "2026-12-04T10:56:16Z",
+    "results": [
+      {
+        "team_id": 136531,
+        "score": 0
+      },
+      {
+        "team_id": 138842,
+        "score": 2
+      }
+    ],
+    "serie_id": 11243,
+    "draw": false,
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "id": 1847888,
+    "name": "Round 3: LYNX vs HULIGANI",
+    "videogame": {
+      "id": 4,
+      "name": "Dota 2",
+      "slug": "dota-2"
+    },
+    "detailed_stats": true,
+    "winner_type": "Team",
+    "videogame_title": null,
+    "forfeit": false,
+    "winner_id": 138842,
+    "tournament_id": 22545,
+    "number_of_games": 3,
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 136531,
+          "name": "Team Lynx",
+          "location": "UA",
+          "slug": "team-lynx",
+          "modified_at": "2026-12-01T12:59:45Z",
+          "acronym": "LYNX",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/136531/109px_team_lynx_lightmode.png",
+          "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/136531/109px_team_lynx_darkmode.png"
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 138842,
+          "name": "HULIGANI",
+          "location": "",
+          "slug": "huligani",
+          "modified_at": "2026-12-01T12:59:23Z",
+          "acronym": null,
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/138842/800px_huligani_lightmode.png",
+          "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/138842/800px_huligani_darkmode.png"
+        }
+      }
+    ],
+    "original_scheduled_at": "2026-12-04T11:00:00Z",
+    "league": {
+      "id": 4125,
+      "name": "DreamLeague",
+      "url": null,
+      "slug": "dreamleague",
+      "modified_at": "2019-03-05T11:02:02Z",
+      "image_url": null
+    },
+    "end_at": "2026-12-04T12:52:37Z",
+    "match_type": "best_of"
+  },
+  {
+    "game_advantage": null,
+    "videogame_version": null,
+    "rescheduled": false,
+    "scheduled_at": "2026-12-04T11:00:00Z",
+    "league_id": 4125,
+    "serie": {
+      "id": 11243,
+      "name": "",
+      "year": 2026,
+      "begin_at": "2026-12-01T23:00:00Z",
+      "end_at": "2026-12-13T21:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "dreamleague-30-2026",
+      "modified_at": "2026-12-01T13:19:49Z",
+      "league_id": 4125,
+      "season": "30",
+      "full_name": "Season 30 2026"
+    },
+    "slug": "2026-12-04-4d002364-8809-420e-89fc-ec378a6bfeb7",
+    "tournament": {
+      "id": 22545,
+      "name": "Group Stage",
+      "type": "online",
+      "country": null,
+      "begin_at": "2026-12-02T11:00:00Z",
+      "detailed_stats": true,
+      "end_at": "2026-12-08T23:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "dreamleague-30-2026-group-stage",
+      "region": "WEU",
+      "serie_id": 11243,
+      "modified_at": "2026-12-02T10:24:17Z",
+      "league_id": 4125,
+      "prizepool": null,
+      "tier": "s",
+      "has_bracket": false,
+      "live_supported": false
+    },
+    "modified_at": "2026-12-04T13:53:41Z",
+    "winner": {
+      "id": 1699,
+      "name": "Natus Vincere",
+      "location": "UA",
+      "slug": "natus-vincere",
+      "modified_at": "2026-12-01T12:59:40Z",
+      "acronym": "Na`Vi",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/1699/Na_vi_logo.png",
+      "dark_mode_image_url": null
+    },
+    "streams_list": [
+      {
+        "main": false,
+        "language": "ru",
+        "embed_url": "https://player.twitch.tv/?channel=dota2_paragon_ru",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/dota2_paragon_ru"
+      },
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=esl_dota2",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/esl_dota2"
+      }
+    ],
+    "status": "finished",
+    "games": [
+      {
+        "complete": true,
+        "id": 742256,
+        "position": 1,
+        "status": "finished",
+        "length": 3525,
+        "finished": true,
+        "begin_at": "2026-12-04T10:58:35Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-04T12:11:51Z",
+        "forfeit": false,
+        "match_id": 1847889,
+        "winner_type": "Team",
+        "winner": {
+          "id": 1699,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 742257,
+        "position": 2,
+        "status": "finished",
+        "length": 2488,
+        "finished": true,
+        "begin_at": "2026-12-04T12:26:30Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-04T13:25:35Z",
+        "forfeit": false,
+        "match_id": 1847889,
+        "winner_type": "Team",
+        "winner": {
+          "id": 1699,
+          "type": "Team"
+        }
+      }
+    ],
+    "begin_at": "2026-12-04T10:58:33Z",
+    "results": [
+      {
+        "team_id": 1699,
+        "score": 2
+      },
+      {
+        "team_id": 1669,
+        "score": 0
+      }
+    ],
+    "serie_id": 11243,
+    "draw": false,
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "id": 1847889,
+    "name": "Round 3: Na`Vi vs TS",
+    "videogame": {
+      "id": 4,
+      "name": "Dota 2",
+      "slug": "dota-2"
+    },
+    "detailed_stats": true,
+    "winner_type": "Team",
+    "videogame_title": null,
+    "forfeit": false,
+    "winner_id": 1699,
+    "tournament_id": 22545,
+    "number_of_games": 3,
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 1699,
+          "name": "Natus Vincere",
+          "location": "UA",
+          "slug": "natus-vincere",
+          "modified_at": "2026-12-01T12:59:40Z",
+          "acronym": "Na`Vi",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/1699/Na_vi_logo.png",
+          "dark_mode_image_url": null
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 1669,
+          "name": "Team Spirit",
+          "location": "RU",
+          "slug": "team-spirit",
+          "modified_at": "2026-12-01T12:59:33Z",
+          "acronym": "TS",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/1669/153px_team_spirit_2022_lightmode.png",
+          "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/1669/153px_team_spirit_2022_darkmode.png"
+        }
+      }
+    ],
+    "original_scheduled_at": "2026-12-04T11:00:00Z",
+    "league": {
+      "id": 4125,
+      "name": "DreamLeague",
+      "url": null,
+      "slug": "dreamleague",
+      "modified_at": "2019-03-05T11:02:02Z",
+      "image_url": null
+    },
+    "end_at": "2026-12-04T13:25:34Z",
+    "match_type": "best_of"
+  },
+  {
+    "game_advantage": null,
+    "videogame_version": null,
+    "rescheduled": false,
+    "scheduled_at": "2026-12-04T11:00:00Z",
+    "league_id": 4125,
+    "serie": {
+      "id": 11243,
+      "name": "",
+      "year": 2026,
+      "begin_at": "2026-12-01T23:00:00Z",
+      "end_at": "2026-12-13T21:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "dreamleague-30-2026",
+      "modified_at": "2026-12-01T13:19:49Z",
+      "league_id": 4125,
+      "season": "30",
+      "full_name": "Season 30 2026"
+    },
+    "slug": "2026-12-04-912a1aa6-c7ab-49e6-a874-cd1ae3951a97",
+    "tournament": {
+      "id": 22545,
+      "name": "Group Stage",
+      "type": "online",
+      "country": null,
+      "begin_at": "2026-12-02T11:00:00Z",
+      "detailed_stats": true,
+      "end_at": "2026-12-08T23:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "dreamleague-30-2026-group-stage",
+      "region": "WEU",
+      "serie_id": 11243,
+      "modified_at": "2026-12-02T10:24:17Z",
+      "league_id": 4125,
+      "prizepool": null,
+      "tier": "s",
+      "has_bracket": false,
+      "live_supported": false
+    },
+    "modified_at": "2026-12-04T13:03:34Z",
+    "winner": {
+      "id": 128329,
+      "name": "Xtreme Gaming",
+      "location": "CN",
+      "slug": "xtreme-gaming",
+      "modified_at": "2026-12-01T12:59:12Z",
+      "acronym": "Xtreme",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/128329/t72899.png",
+      "dark_mode_image_url": null
+    },
+    "streams_list": [
+      {
+        "main": false,
+        "language": "ru",
+        "embed_url": "https://player.twitch.tv/?channel=dota2_paragon_ru2",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/dota2_paragon_ru2"
+      },
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=esl_dota2ember",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/esl_dota2ember"
+      }
+    ],
+    "status": "finished",
+    "games": [
+      {
+        "complete": true,
+        "id": 742259,
+        "position": 1,
+        "status": "finished",
+        "length": 1506,
+        "finished": true,
+        "begin_at": "2026-12-04T10:58:49Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-04T11:36:00Z",
+        "forfeit": false,
+        "match_id": 1847890,
+        "winner_type": "Team",
+        "winner": {
+          "id": 128329,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 742260,
+        "position": 2,
+        "status": "finished",
+        "length": 2117,
+        "finished": true,
+        "begin_at": "2026-12-04T11:50:35Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-04T12:40:17Z",
+        "forfeit": false,
+        "match_id": 1847890,
+        "winner_type": "Team",
+        "winner": {
+          "id": 128329,
+          "type": "Team"
+        }
+      }
+    ],
+    "begin_at": "2026-12-04T10:58:47Z",
+    "results": [
+      {
+        "team_id": 139547,
+        "score": 0
+      },
+      {
+        "team_id": 128329,
+        "score": 2
+      }
+    ],
+    "serie_id": 11243,
+    "draw": false,
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "id": 1847890,
+    "name": "Round 3: KONCA vs Xtreme",
+    "videogame": {
+      "id": 4,
+      "name": "Dota 2",
+      "slug": "dota-2"
+    },
+    "detailed_stats": true,
+    "winner_type": "Team",
+    "videogame_title": null,
+    "forfeit": false,
+    "winner_id": 128329,
+    "tournament_id": 22545,
+    "number_of_games": 3,
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 139547,
+          "name": "DO KONCA",
+          "location": "",
+          "slug": "do-konca",
+          "modified_at": "2026-12-01T12:59:15Z",
+          "acronym": "KONCA",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/139547/800px_do_konca_allmode.png",
+          "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/139547/800px_do_konca_allmode.png"
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 128329,
+          "name": "Xtreme Gaming",
+          "location": "CN",
+          "slug": "xtreme-gaming",
+          "modified_at": "2026-12-01T12:59:12Z",
+          "acronym": "Xtreme",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/128329/t72899.png",
+          "dark_mode_image_url": null
+        }
+      }
+    ],
+    "original_scheduled_at": "2026-12-04T11:00:00Z",
+    "league": {
+      "id": 4125,
+      "name": "DreamLeague",
+      "url": null,
+      "slug": "dreamleague",
+      "modified_at": "2019-03-05T11:02:02Z",
+      "image_url": null
+    },
+    "end_at": "2026-12-04T12:40:16Z",
+    "match_type": "best_of"
+  },
+  {
+    "game_advantage": null,
+    "videogame_version": null,
+    "rescheduled": false,
+    "scheduled_at": "2026-12-04T14:30:00Z",
+    "league_id": 4125,
+    "serie": {
+      "id": 11243,
+      "name": "",
+      "year": 2026,
+      "begin_at": "2026-12-01T23:00:00Z",
+      "end_at": "2026-12-13T21:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "dreamleague-30-2026",
+      "modified_at": "2026-12-01T13:19:49Z",
+      "league_id": 4125,
+      "season": "30",
+      "full_name": "Season 30 2026"
+    },
+    "slug": "2026-12-04-89458a48-5348-4de8-aedc-1a7c7e009249",
+    "tournament": {
+      "id": 22545,
+      "name": "Group Stage",
+      "type": "online",
+      "country": null,
+      "begin_at": "2026-12-02T11:00:00Z",
+      "detailed_stats": true,
+      "end_at": "2026-12-08T23:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "dreamleague-30-2026-group-stage",
+      "region": "WEU",
+      "serie_id": 11243,
+      "modified_at": "2026-12-02T10:24:17Z",
+      "league_id": 4125,
+      "prizepool": null,
+      "tier": "s",
+      "has_bracket": false,
+      "live_supported": false
+    },
+    "modified_at": "2026-12-04T20:13:31Z",
+    "winner": {
+      "id": 1647,
+      "name": "Team Liquid",
+      "location": "NL",
+      "slug": "team-liquid",
+      "modified_at": "2026-12-01T12:59:48Z",
+      "acronym": "Liquid",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/1647/527px_team_liquid_2023_lightmode.png",
+      "dark_mode_image_url": null
+    },
+    "streams_list": [
+      {
+        "main": false,
+        "language": "ru",
+        "embed_url": "https://player.twitch.tv/?channel=dota2_paragon_ru",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/dota2_paragon_ru"
+      },
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=esl_dota2",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/esl_dota2"
+      }
+    ],
+    "status": "finished",
+    "games": [
+      {
+        "complete": true,
+        "id": 742268,
+        "position": 1,
+        "status": "finished",
+        "length": 3752,
+        "finished": true,
+        "begin_at": "2026-12-04T14:25:53Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-04T15:45:33Z",
+        "forfeit": false,
+        "match_id": 1847893,
+        "winner_type": "Team",
+        "winner": {
+          "id": 1647,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 742269,
+        "position": 2,
+        "status": "finished",
+        "length": 2174,
+        "finished": true,
+        "begin_at": "2026-12-04T16:00:07Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-04T16:53:39Z",
+        "forfeit": false,
+        "match_id": 1847893,
+        "winner_type": "Team",
+        "winner": {
+          "id": 1654,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 742270,
+        "position": 3,
+        "status": "finished",
+        "length": 2584,
+        "finished": true,
+        "begin_at": "2026-12-04T17:06:38Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-04T18:04:50Z",
+        "forfeit": false,
+        "match_id": 1847893,
+        "winner_type": "Team",
+        "winner": {
+          "id": 1647,
+          "type": "Team"
+        }
+      }
+    ],
+    "begin_at": "2026-12-04T14:25:51Z",
+    "results": [
+      {
+        "team_id": 1647,
+        "score": 2
+      },
+      {
+        "team_id": 1654,
+        "score": 1
+      }
+    ],
+    "serie_id": 11243,
+    "draw": false,
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "id": 1847893,
+    "name": "Round 3: Liquid vs OG",
+    "videogame": {
+      "id": 4,
+      "name": "Dota 2",
+      "slug": "dota-2"
+    },
+    "detailed_stats": true,
+    "winner_type": "Team",
+    "videogame_title": null,
+    "forfeit": false,
+    "winner_id": 1647,
+    "tournament_id": 22545,
+    "number_of_games": 3,
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 1647,
+          "name": "Team Liquid",
+          "location": "NL",
+          "slug": "team-liquid",
+          "modified_at": "2026-12-01T12:59:48Z",
+          "acronym": "Liquid",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/1647/527px_team_liquid_2023_lightmode.png",
+          "dark_mode_image_url": null
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 1654,
+          "name": "OG",
+          "location": null,
+          "slug": "og",
+          "modified_at": "2026-12-01T12:59:27Z",
+          "acronym": "OG",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/1654/438px_og_2026_allmode.png",
+          "dark_mode_image_url": null
+        }
+      }
+    ],
+    "original_scheduled_at": "2026-12-04T14:30:00Z",
+    "league": {
+      "id": 4125,
+      "name": "DreamLeague",
+      "url": null,
+      "slug": "dreamleague",
+      "modified_at": "2019-03-05T11:02:02Z",
+      "image_url": null
+    },
+    "end_at": "2026-12-04T18:04:49Z",
+    "match_type": "best_of"
+  },
+  {
+    "game_advantage": null,
+    "videogame_version": null,
+    "rescheduled": false,
+    "scheduled_at": "2026-12-04T14:30:00Z",
+    "league_id": 4125,
+    "serie": {
+      "id": 11243,
+      "name": "",
+      "year": 2026,
+      "begin_at": "2026-12-01T23:00:00Z",
+      "end_at": "2026-12-13T21:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "dreamleague-30-2026",
+      "modified_at": "2026-12-01T13:19:49Z",
+      "league_id": 4125,
+      "season": "30",
+      "full_name": "Season 30 2026"
+    },
+    "slug": "2026-12-04-402a7034-03e6-4b95-b90a-7a96092f476c",
+    "tournament": {
+      "id": 22545,
+      "name": "Group Stage",
+      "type": "online",
+      "country": null,
+      "begin_at": "2026-12-02T11:00:00Z",
+      "detailed_stats": true,
+      "end_at": "2026-12-08T23:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "dreamleague-30-2026-group-stage",
+      "region": "WEU",
+      "serie_id": 11243,
+      "modified_at": "2026-12-02T10:24:17Z",
+      "league_id": 4125,
+      "prizepool": null,
+      "tier": "s",
+      "has_bracket": false,
+      "live_supported": false
+    },
+    "modified_at": "2026-12-04T18:03:31Z",
+    "winner": {
+      "id": 139340,
+      "name": "LEGION",
+      "location": "",
+      "slug": "legion-dota-2",
+      "modified_at": "2026-12-01T12:59:15Z",
+      "acronym": null,
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/139340/652px_legion_dota2_allmode.png",
+      "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/139340/652px_legion_dota2_allmode.png"
+    },
+    "streams_list": [
+      {
+        "main": false,
+        "language": "ru",
+        "embed_url": "https://player.twitch.tv/?channel=dota2_paragon_ru2",
+        "official": false,
+        "raw_url": "https://www.twitch.tv/dota2_paragon_ru2"
+      },
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=esl_dota2ember",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/esl_dota2ember"
+      }
+    ],
+    "status": "finished",
+    "games": [
+      {
+        "complete": true,
+        "id": 742274,
+        "position": 1,
+        "status": "finished",
+        "length": 2408,
+        "finished": true,
+        "begin_at": "2026-12-04T14:26:08Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-04T15:24:19Z",
+        "forfeit": false,
+        "match_id": 1847895,
+        "winner_type": "Team",
+        "winner": {
+          "id": 139340,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 742275,
+        "position": 2,
+        "status": "finished",
+        "length": 1764,
+        "finished": true,
+        "begin_at": "2026-12-04T15:39:53Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-04T16:23:56Z",
+        "forfeit": false,
+        "match_id": 1847895,
+        "winner_type": "Team",
+        "winner": {
+          "id": 139340,
+          "type": "Team"
+        }
+      }
+    ],
+    "begin_at": "2026-12-04T14:26:06Z",
+    "results": [
+      {
+        "team_id": 136650,
+        "score": 0
+      },
+      {
+        "team_id": 139340,
+        "score": 2
+      }
+    ],
+    "serie_id": 11243,
+    "draw": false,
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "id": 1847895,
+    "name": "Round 3: Nem vs LEGION",
+    "videogame": {
+      "id": 4,
+      "name": "Dota 2",
+      "slug": "dota-2"
+    },
+    "detailed_stats": true,
+    "winner_type": "Team",
+    "videogame_title": null,
+    "forfeit": false,
+    "winner_id": 139340,
+    "tournament_id": 22545,
+    "number_of_games": 3,
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 136650,
+          "name": "Team Nemesis",
+          "location": "PH",
+          "slug": "team-nemesis",
+          "modified_at": "2026-12-01T12:59:13Z",
+          "acronym": "Nem",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/136650/159px_team_nem_lightmode.png",
+          "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/136650/285px_team_nem_darkmode.png"
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 139340,
+          "name": "LEGION",
+          "location": "",
+          "slug": "legion-dota-2",
+          "modified_at": "2026-12-01T12:59:15Z",
+          "acronym": null,
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/139340/652px_legion_dota2_allmode.png",
+          "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/139340/652px_legion_dota2_allmode.png"
+        }
+      }
+    ],
+    "original_scheduled_at": "2026-12-04T14:30:00Z",
+    "league": {
+      "id": 4125,
+      "name": "DreamLeague",
+      "url": null,
+      "slug": "dreamleague",
+      "modified_at": "2019-03-05T11:02:02Z",
+      "image_url": null
+    },
+    "end_at": "2026-12-04T16:23:55Z",
+    "match_type": "best_of"
+  }
+]

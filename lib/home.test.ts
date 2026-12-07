@@ -1,0 +1,604 @@
+// Tests the home page logic against the saved PandaScore samples.
+
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { NOTHING, teamCard, toggleEvent, toggleGame, togglePlayer, toggleTeam } from './following';
+import { addDays, dayKey, dayName, dayOrDate, dayRange, shortDate, until } from './format';
+import { eventRows, eventStage, followRows, formatLabel, gameCode, gameLabel, isTop, justEnded, languageName, liveCounts, liveGame, lost, nextUp, overlay, scheduleGroups, seriesLength, splitLive, stageLabel, streamText, suggestTeams, tabOrder, visibleRows, watchLinks } from './home';
+import { seriesToEvents, toMatch } from './pandascore/normalize';
+import type { RawMatch, RawSerieFull } from './pandascore/raw';
+import type { EventSummary, Match } from './types';
+
+const load = <T>(name: string): T => JSON.parse(readFileSync(new URL(`../fixtures/pandascore/${name}`, import.meta.url), 'utf8')) as T;
+
+const CAPTURED = new Date('2026-12-06T00:33:00Z');
+const running = load<RawMatch[]>('matches-running.json').map(toMatch);
+const upcoming = load<RawMatch[]>('matches-upcoming.json').map(toMatch);
+const past = load<RawMatch[]>('matches-past.json').map(toMatch);
+const day = load<RawMatch[]>('matches-day.json').map(toMatch);
+/** When the running-events sample was captured. */
+const EVENTS_AT = new Date('2026-12-06T19:08:00Z');
+/** Events of every size. The page shows the bigger ones, and any the visitor follows. */
+const events = seriesToEvents(load<RawSerieFull[]>('series-running.json'), EVENTS_AT);
+const event = (league: string) => events.find((e) => e.league === league) as EventSummary;
+/** Coming matches and latest results of two Call of Duty teams: Cloud9 New York and Vancouver Surge. */
+const teamNext = load<RawMatch[]>('teams-upcoming.json').map(toMatch);
+const teamLast = load<RawMatch[]>('teams-past.json').map(toMatch);
+
+describe('labels', () => {
+  it('names games the way the tabs do, and leaves unknown games alone', () => {
+    expect(gameLabel('Counter-Strike')).toBe('CS2');
+    expect(gameCode('Call of Duty')).toBe('CoD');
+    expect(gameLabel('Some New Game')).toBe('Some New Game');
+  });
+
+  it('describes stages', () => {
+    expect(stageLabel(['Playoffs'])).toBe('Playoffs');
+    expect(stageLabel(['Group A', 'Group B', 'Group C'])).toBe('3 groups');
+    expect(stageLabel(['Group A', 'Playoffs'])).toBe('2 stages');
+  });
+
+  it('names languages, and leaves an unknown code alone', () => {
+    expect(languageName('en')).toBe('English');
+    expect(languageName('uk')).toBe('Ukrainian');
+    expect(languageName('??')).toBe('??');
+  });
+
+  it('offers the official stream, plus the same language on other sites', () => {
+    // The CS2 major: official on Twitch, also listed on YouTube in English, and in Russian, Portuguese, and Turkish.
+    const major = [...past, ...day].find((m) => m.event.league === 'PGL Major' && m.streams.length > 3) as Match;
+    const { main, more } = watchLinks(major);
+    expect(main).toMatchObject({ official: true, host: 'twitch.tv', language: 'en' });
+    expect(more.map((s) => [s.host, s.language])).toEqual([['youtube.com', 'en']]);
+    expect(streamText(major)).toBe('Twitch · English');
+    // Several English channels on one site are not repeated.
+    const many = [...upcoming, ...day].find((m) => m.streams.filter((s) => s.host === 'twitch.tv' && s.language === 'en').length > 2) as Match;
+    expect(watchLinks(many).more.some((s) => s.host === 'twitch.tv')).toBe(false);
+    expect(watchLinks({ ...major, streams: [] })).toEqual({ main: null, more: [] });
+  });
+
+  it('links each other site once, and leaves other languages out', () => {
+    const major = [...past, ...day].find((m) => m.event.league === 'PGL Major' && m.streams.length > 3) as Match;
+    const [official] = major.streams;
+    const on = (host: string, language: string, n: number) => ({ ...official, official: false, host, language, url: `https://${host}/channel${n}` });
+    const streams = [official, on('youtube.com', 'en', 1), on('youtube.com', 'en', 2), on('kick.com', 'ru', 3), on('kick.com', 'en', 4), on('twitch.tv', 'en', 5)];
+    const { more } = watchLinks({ ...major, streams });
+    expect(more.map((s) => s.url)).toEqual(['https://youtube.com/channel1', 'https://kick.com/channel4']);
+  });
+
+  it('describes formats', () => {
+    const m = running[0];
+    expect(formatLabel({ ...m, format: { type: 'best_of', games: 5 } })).toBe('Best of 5');
+    expect(formatLabel({ ...m, format: { type: 'first_to', games: 3 } })).toBe('First to 3');
+  });
+});
+
+describe('live matches', () => {
+  it('counts live matches per game', () => {
+    const counts = liveCounts(running);
+    expect(Object.values(counts).reduce((a, b) => a + b, 0)).toBe(running.length);
+    expect(counts['Call of Duty']).toBe(2);
+    expect(counts['Valorant']).toBe(3);
+  });
+
+  it('splits live matches into featured, cards, and the compact list', () => {
+    const { count, top, low } = splitLive(running, null);
+    expect(count).toBe(running.length);
+    expect(top.length + low.length).toBe(count);
+    expect(top.every((m) => isTop(m) && m.sides.length === 2)).toBe(true);
+    expect(low.every((m) => !isTop(m) || m.sides.length < 2)).toBe(true);
+    const ranks = top.map((m) => 'sab'.indexOf(m.tier as string));
+    expect(ranks).toEqual([...ranks].sort((a, b) => a - b));
+  });
+
+  it('keeps the same order when the list arrives shuffled', () => {
+    const a = splitLive(running, null).top.map((m) => m.id);
+    const b = splitLive([...running].reverse(), null).top.map((m) => m.id);
+    expect(b).toEqual(a);
+  });
+
+  it('narrows to one game', () => {
+    const { count, top } = splitLive(running, 'Call of Duty');
+    expect(count).toBe(2);
+    expect(top.map((m) => m.id).sort()).toEqual([1834890, 1834891]);
+    expect(splitLive(running, 'PUBG').count).toBe(0);
+  });
+
+  it('knows which game of a series is being played', () => {
+    const cod = running.find((m) => m.id === 1834890) as Match;
+    expect(liveGame(cod)).toBe(4);
+    const between = { ...cod, games: cod.games.map((g) => (g.status === 'live' ? { ...g, status: 'upcoming' as const } : g)) };
+    expect(liveGame(between)).toBe(4);
+  });
+
+  it('shows only the games a series can need', () => {
+    // PandaScore lists 7 rows for this "first to 3", and 9 for this "first to 4".
+    const ft3 = upcoming.find((m) => m.id === 1834953) as Match;
+    const ft4 = upcoming.find((m) => m.id === 1834964) as Match;
+    expect([ft3.format, ft3.games.length]).toEqual([{ type: 'first_to', games: 3 }, 7]);
+    expect(seriesLength(ft3)).toBe(5);
+    expect(seriesLength(ft4)).toBe(7);
+    // More than that only when more have been played (a drawn game does not count toward the target).
+    const long = { ...ft3, games: ft3.games.map((g, i) => (i < 6 ? { ...g, status: 'finished' as const } : g)) };
+    expect(seriesLength(long)).toBe(6);
+    const bo5 = running.find((m) => m.id === 1834890) as Match;
+    expect(seriesLength(bo5)).toBe(5);
+    expect(seriesLength({ ...bo5, games: [] })).toBe(5);
+  });
+
+  it('finds the next bigger match', () => {
+    const next = nextUp(upcoming, null, CAPTURED);
+    expect(next).not.toBeNull();
+    expect(next?.status).toBe('upcoming');
+    expect(isTop(next as Match)).toBe(true);
+    expect(Date.parse(next?.startsAt as string)).toBeGreaterThan(CAPTURED.getTime() - 30 * 60_000);
+    expect(nextUp(upcoming, 'No Such Game', CAPTURED)).toBeNull();
+  });
+
+  it('picks the match for the "Up next" card: followed first, then the earliest bigger match with both sides known', () => {
+    const base = upcoming.find((m) => m.sides.length === 2 && m.sides.every((s) => s.competitor.kind === 'team')) as Match;
+    const at = (minutes: number) => new Date(CAPTURED.getTime() + minutes * 60_000).toISOString();
+    const make = (id: number, minutes: number, tier: Match['tier'], more: Partial<Match> = {}): Match => ({ ...base, id, status: 'upcoming', startsAt: at(minutes), tier, ...more });
+    const small = make(1, 20, 'd');
+    const later = make(2, 90, 's');
+    const sooner = make(3, 60, 'b');
+    // The earliest bigger match, not the biggest one. A small match is passed over.
+    expect(nextUp([later, small, sooner], null, CAPTURED)?.id).toBe(3);
+    // Two that start together: the higher tier.
+    expect(nextUp([make(4, 60, 'b'), make(5, 60, 's')], null, CAPTURED)?.id).toBe(5);
+    // A followed team's match wins, even a small and later one.
+    const own = { ...base.sides[0].competitor, id: 987_654_321, name: 'Followed Team' };
+    const mine = make(6, 300, 'd', { sides: [{ ...base.sides[0], competitor: own }, base.sides[1]] });
+    const f = toggleTeam(NOTHING, teamCard(own, mine.game.name));
+    expect(nextUp([later, sooner, mine], null, CAPTURED, f)?.id).toBe(6);
+    // One side still to be decided: there is no card to draw. Over half an hour late: passed over. Up to that, still shown.
+    expect(nextUp([make(7, 60, 's', { sides: base.sides.slice(0, 1) })], null, CAPTURED)).toBeNull();
+    expect(nextUp([make(8, -31, 's')], null, CAPTURED)).toBeNull();
+    expect(nextUp([make(9, -29, 's')], null, CAPTURED)?.id).toBe(9);
+    // Live and finished matches never count, and nothing but small matches means no card.
+    expect(nextUp([make(10, 5, 's', { status: 'live' }), make(11, 5, 's', { status: 'finished' }), small], null, CAPTURED)).toBeNull();
+  });
+
+  describe('a match that has just ended', () => {
+    const [a, b, c] = running;
+    const as = (m: Match, status: Match['status']): Match => ({ ...m, status });
+    const none = new Set<number>();
+
+    it('is one that a slower list still shows as live after it has left the live list', () => {
+      // The day's list still has all three as live. The live list has moved on without the first.
+      expect(justEnded([b, c], [a, b, c], none)).toEqual([a.id]);
+      expect(justEnded([a, b, c], [a, b, c], none)).toEqual([]);
+    });
+
+    it('is also one this page saw live that a slower list still shows as not started', () => {
+      const stale = as(a, 'upcoming');
+      expect(justEnded([b], [stale], new Set([a.id]))).toEqual([a.id]);
+      // A match that has simply not started yet is left alone.
+      expect(justEnded([b], [stale], none)).toEqual([]);
+    });
+
+    it('is not asked for once the slower list has caught up, and never twice', () => {
+      expect(justEnded([b], [as(a, 'finished')], new Set([a.id]))).toEqual([]);
+      expect(justEnded([b], [as(a, 'canceled')], new Set([a.id]))).toEqual([]);
+      // The same match can be in the day's list and in the followed teams' list.
+      expect(justEnded([], [a, a, b, b], none)).toEqual([a.id, b.id]);
+    });
+
+    it('stops at ten, so a live list that comes back empty by mistake cannot start a burst of requests', () => {
+      const fifteen = Array.from({ length: 15 }, (_, i) => ({ ...a, id: 9000 + i }));
+      expect(justEnded([], fifteen, none)).toEqual(fifteen.slice(0, 10).map((m) => m.id));
+      expect(justEnded([], fifteen, none, 3)).toHaveLength(3);
+    });
+
+    it('puts its final result over the slower list, and a live copy over both', () => {
+      const final = as(a, 'finished');
+      expect(overlay([a, b], [final]).map((m) => m.status)).toEqual(['finished', 'live']);
+      // If the match shows up in the live list again, the live copy wins: it is listed last.
+      expect(overlay([as(a, 'upcoming')], [final, a])[0].status).toBe('live');
+    });
+  });
+});
+
+describe('schedule', () => {
+  it('marks the loser of a finished match by the winner, not the score', () => {
+    const done = past.find((m) => m.status === 'finished' && m.winner === 1) as Match;
+    expect(lost(done, 0)).toBe(true);
+    expect(lost(done, 1)).toBe(false);
+    expect(lost(running[0], 0)).toBe(false);
+  });
+
+  it('groups a day by event and hides lower tiers by default', () => {
+    const groups = scheduleGroups(day, { game: null, low: false });
+    expect(groups.length).toBeGreaterThan(2);
+    const listed = groups.flatMap((g) => g.matches);
+    expect(listed.every(isTop)).toBe(true);
+    expect(listed.every((m) => m.sides.length > 0)).toBe(true);
+    expect(new Set(groups.map((g) => g.id)).size).toBe(groups.length);
+    const top = day.filter(isTop);
+    expect(listed.length + groups.reduce((n, g) => n + g.undecided, 0)).toBe(top.length);
+    for (const g of groups) expect(g.matches.map((m) => m.startsAt)).toEqual([...g.matches.map((m) => m.startsAt)].sort());
+  });
+
+  it('puts events with a live match first, then orders by tier', () => {
+    const groups = scheduleGroups(day, { game: null, low: true });
+    const liveFlags = groups.map((g) => g.live);
+    expect(liveFlags).toEqual([...liveFlags].sort((a, b) => Number(b) - Number(a)));
+    const quiet = groups.filter((g) => !g.live).map((g) => 'sabcd'.indexOf(g.tier as string));
+    expect(quiet).toEqual([...quiet].sort((a, b) => a - b));
+  });
+
+  it('shows more with lower tiers switched on, and less for one game', () => {
+    const count = (o: { game: string | null; low: boolean }) => scheduleGroups(day, o).reduce((n, g) => n + g.matches.length + g.undecided, 0);
+    expect(count({ game: null, low: true })).toBe(day.length);
+    expect(count({ game: null, low: true })).toBeGreaterThan(count({ game: null, low: false }));
+    expect(count({ game: 'Dota 2', low: true })).toBe(day.filter((m) => m.game.name === 'Dota 2').length);
+  });
+
+  it('leaves out canceled and postponed matches', () => {
+    const off = [{ ...day[0], id: 1, status: 'canceled' as const }, { ...day[0], id: 2, status: 'postponed' as const }];
+    expect(scheduleGroups(off, { game: null, low: true })).toEqual([]);
+  });
+
+  it('counts matches with no teams yet, without listing them', () => {
+    const open = upcoming.filter((m) => m.sides.length === 0);
+    expect(open.length).toBeGreaterThan(0);
+    const groups = scheduleGroups(open, { game: null, low: true });
+    expect(groups.every((g) => g.matches.length === 0)).toBe(true);
+    expect(groups.reduce((n, g) => n + g.undecided, 0)).toBe(open.length);
+  });
+
+  it('names the format of an event only when every match that day shares it, the undecided ones too', () => {
+    const base = upcoming.find((m) => m.sides.length === 2) as Match;
+    const bo3 = { ...base, format: { ...base.format, type: 'best_of' as const, games: 3 } };
+    const group = (list: Match[]) => scheduleGroups(list, { game: null, low: true })[0];
+    expect(group([{ ...bo3, id: 1 }, { ...bo3, id: 2 }]).format).toBe('Best of 3');
+    expect(group([{ ...bo3, id: 1 }, { ...bo3, id: 2, format: { ...bo3.format, games: 5 } }]).format).toBe('');
+    // A final with no teams yet is counted, not listed. If it is a best of 5, the header must not say "Best of 3".
+    const final = { ...bo3, id: 3, sides: [], format: { ...bo3.format, games: 5 } };
+    expect(group([{ ...bo3, id: 1 }, final]).format).toBe('');
+    expect(group([{ ...bo3, id: 1 }, { ...final, format: bo3.format }]).format).toBe('Best of 3');
+  });
+
+  it('shortens a long event to its unfinished matches and the last results', () => {
+    const base = past.find((m) => m.status === 'finished') as Match;
+    const make = (id: number, status: Match['status']): Match => ({ ...base, id, status, startsAt: new Date(CAPTURED.getTime() + id * 60_000).toISOString() });
+    const long = [...Array.from({ length: 8 }, (_, i) => make(i, 'finished')), make(8, 'live'), make(9, 'upcoming'), make(10, 'upcoming')];
+    const shown = visibleRows(long, false);
+    expect(shown.map((m) => m.id)).toEqual([5, 6, 7, 8, 9, 10]);
+    expect(visibleRows(long, true)).toHaveLength(11);
+    expect(visibleRows(long.slice(0, 7), false)).toHaveLength(7);
+  });
+
+  it('prefers the live copy of a match', () => {
+    const live = running.find((m) => m.id === 1834890) as Match;
+    const stale = { ...live, sides: live.sides.map((s) => ({ ...s, score: 0 })) };
+    const merged = overlay([stale, past[0]], [live]);
+    expect(merged[0].sides.map((s) => s.score)).toEqual([1, 2]);
+    expect(merged[1]).toBe(past[0]);
+  });
+});
+
+describe('big events', () => {
+  it('says where each event is right now', () => {
+    expect(eventStage(event('Call of Duty League'), EVENTS_AT)).toBe('4 groups');
+    expect(eventStage(event('DreamLeague'), EVENTS_AT)).toBe('Group Stage');
+    // The major is between its last group stage and its playoffs.
+    expect(eventStage(event('PGL Major'), EVENTS_AT)).toMatch(/^Playoffs from .*10/);
+    // Once the last stage is over, it just names that stage.
+    expect(eventStage(event('PGL Major'), new Date('2026-12-20T00:00:00Z'))).toBe('Playoffs');
+  });
+
+  it('treats a stage with no end date as on now, but not forever', () => {
+    const dl = event('DreamLeague');
+    const open = { ...dl, stages: dl.stages.map((s) => (s.name === 'Group Stage' ? { ...s, endsAt: null } : s)) };
+    expect(eventStage(open, EVENTS_AT)).toBe('Group Stage');
+    const alone = { ...open, stages: open.stages.filter((s) => s.name === 'Group Stage') };
+    // Months later it no longer counts as on now. The label falls back to the last stage's name.
+    expect(eventStage(alone, new Date('2027-03-01T00:00:00Z'))).toBe('Group Stage');
+    expect(eventStage({ ...open, stages: [...alone.stages, { id: 1, name: 'Finals', startsAt: '2027-03-05T10:00:00Z', endsAt: null }] }, new Date('2027-03-01T00:00:00Z'))).toMatch(/^Finals from /);
+  });
+
+  it('shows only the bigger events to someone who follows nothing', () => {
+    expect(events.some((e) => !isTop(e))).toBe(true);
+    expect(eventRows(events, running, null).every(isTop)).toBe(true);
+  });
+
+  it('orders by tier and counts live matches', () => {
+    const rows = eventRows(events, running, null);
+    const ranks = rows.map((e) => 'sabcd'.indexOf(e.tier as string));
+    expect(ranks).toEqual([...ranks].sort((a, b) => a - b));
+    expect(rows.find((e) => e.league === 'Call of Duty League')?.live).toBe(2);
+    expect(eventRows(events, running, 'Call of Duty').every((e) => e.game.name === 'Call of Duty')).toBe(true);
+  });
+});
+
+describe('with a follow list', () => {
+  /** A smaller live Valorant match: Elevate against Mafiosos. Hidden in "Also live" for everyone else. */
+  const small = running.find((m) => m.id === 1830773) as Match;
+  const elevate = teamCard(small.sides[0].competitor, small.game.name);
+
+  it('puts followed games first in the tabs', () => {
+    const tabs = ['Counter-Strike', 'LoL', 'Dota 2', 'Valorant'];
+    expect(tabOrder(tabs, toggleGame(toggleGame(NOTHING, 'Dota 2'), 'Counter-Strike'))).toEqual(['Counter-Strike', 'Dota 2', 'LoL', 'Valorant']);
+    expect(tabOrder(tabs, NOTHING)).toEqual(tabs);
+    // Following a team puts its game first too.
+    expect(tabOrder(tabs, toggleTeam(NOTHING, { ...elevate, game: 'Dota 2' }))).toEqual(['Dota 2', 'Counter-Strike', 'LoL', 'Valorant']);
+  });
+
+  it('features a followed team that is live, even in a small event', () => {
+    expect(splitLive(running, null).top.map((m) => m.id)).not.toContain(small.id);
+    const { top, low, count } = splitLive(running, null, toggleTeam(NOTHING, elevate));
+    expect(top[0].id).toBe(small.id);
+    expect(low.map((m) => m.id)).not.toContain(small.id);
+    expect(top.length + low.length).toBe(count);
+  });
+
+  it('puts a followed game ahead of a bigger event in another game', () => {
+    const cs = { ...small, id: 1, game: { ...small.game, name: 'Counter-Strike' }, tier: 'b' as const };
+    const dota = { ...small, id: 2, game: { ...small.game, name: 'Dota 2' }, tier: 's' as const };
+    expect(splitLive([cs, dota], null).top.map((m) => m.id)).toEqual([2, 1]);
+    expect(splitLive([cs, dota], null, toggleGame(NOTHING, 'Counter-Strike')).top.map((m) => m.id)).toEqual([1, 2]);
+  });
+
+  describe('the featured card', () => {
+    const live = (id: number, game: string, tier: Match['tier']): Match => ({ ...small, id, tier, game: { ...small.game, name: game } });
+    const codBig = live(1, 'Call of Duty', 's');
+    const csSmall = live(2, 'Counter-Strike', 'c');
+    const csSmaller = live(3, 'Counter-Strike', 'd');
+    const all = [csSmaller, codBig, csSmall];
+    const cs = toggleGame(NOTHING, 'Counter-Strike');
+    const ids = (list: Match[]) => list.map((m) => m.id);
+
+    it('goes to a small match in the visitor\'s game when their games have nothing bigger on', () => {
+      // Someone who follows nothing sees the big match featured, and the small ones under "Also live".
+      const plain = splitLive(all, null);
+      expect([ids(plain.top), ids(plain.low)]).toEqual([[1], [2, 3]]);
+      // Only the best small match is moved up. The big match in the other game keeps a card, below it.
+      const mine = splitLive(all, null, cs);
+      expect([ids(mine.top), ids(mine.low)]).toEqual([[2, 1], [3]]);
+    });
+
+    it('stays with a bigger match in the visitor\'s game, and then no small match is moved up', () => {
+      const mine = splitLive([...all, live(4, 'Counter-Strike', 'b')], null, cs);
+      expect([ids(mine.top), ids(mine.low)]).toEqual([[4, 1], [2, 3]]);
+    });
+
+    it('is filled by another game when the visitor\'s games have nothing on', () => {
+      expect(ids(splitLive([codBig], null, cs).top)).toEqual([1]);
+      // A match with only one team known cannot be featured.
+      const half = { ...csSmall, id: 5, sides: [csSmall.sides[0]] };
+      const mine = splitLive([codBig, half], null, cs);
+      expect([ids(mine.top), ids(mine.low)]).toEqual([[1], [5]]);
+    });
+
+    it('counts the game of a followed team, with no game picked', () => {
+      const team = { id: 999, name: 'Some Team', short: null, logo: null, logoDark: null, game: 'Counter-Strike' };
+      expect(ids(splitLive(all, null, toggleTeam(NOTHING, team)).top)).toEqual([2, 1]);
+    });
+  });
+
+  it('puts the visitor\'s games ahead of a live event in another game', () => {
+    const one = (id: number, game: string, status: Match['status'], tier: Match['tier']): Match =>
+      ({ ...small, id, status, tier, game: { ...small.game, name: game }, event: { ...small.event, id } });
+    const all = [one(1, 'Call of Duty', 'live', 's'), one(2, 'Dota 2', 'upcoming', 'b'), one(3, 'Dota 2', 'live', 'b'), one(4, 'LoL', 'upcoming', 'a')];
+    const order = (following = NOTHING) => scheduleGroups(all, { game: null, low: false, following }).map((g) => g.id);
+    // Someone who follows nothing: live events first, then by size.
+    expect(order()).toEqual([1, 3, 4, 2]);
+    // Dota 2 first, its live event leading. Then the rest, live first.
+    expect(order(toggleGame(NOTHING, 'Dota 2'))).toEqual([3, 2, 1, 4]);
+    // Following a Dota 2 team does the same.
+    expect(order(toggleTeam(NOTHING, { id: 999, name: 'Some Team', short: null, logo: null, logoDark: null, game: 'Dota 2' }))).toEqual([3, 2, 1, 4]);
+  });
+
+  it('shows a followed team in the schedule with lower tiers off, and moves its event up', () => {
+    // A small Counter-Strike match from the day sample: Iowa Stormboar against Desi Boyz.
+    const low = day.find((m) => m.id === 1848679) as Match;
+    expect(scheduleGroups(day, { game: null, low: false }).some((g) => g.id === low.event.id)).toBe(false);
+    const following = toggleTeam(NOTHING, teamCard(low.sides[0].competitor, low.game.name));
+    const groups = scheduleGroups(day, { game: null, low: false, following });
+    const mine = groups.find((g) => g.id === low.event.id);
+    expect(mine?.matches.map((m) => m.id)).toEqual([low.id]);
+    expect(mine?.interest).toBe(0);
+    // It comes first. Then the other Counter-Strike events, because following the team makes that game the visitor's.
+    expect(groups[0].id).toBe(low.event.id);
+    const levels = groups.map((g) => g.interest);
+    expect(levels).toEqual([...levels].sort());
+    expect(groups.filter((g) => g.interest === 1).length).toBeGreaterThan(0);
+    expect(groups.every((g) => (g.interest === 1) === (g.game === 'Counter-Strike' && g.id !== low.event.id))).toBe(true);
+    // Everyone else still sees the same schedule as before.
+    expect(scheduleGroups(day, { game: null, low: false, following: NOTHING })).toEqual(scheduleGroups(day, { game: null, low: false }));
+  });
+
+  it('adds a followed smaller event to Big events, at the top', () => {
+    const smallEvent = events.find((e) => !isTop(e)) as EventSummary;
+    expect(eventRows(events, running, null).every(isTop)).toBe(true);
+    const rows = eventRows(events, running, null, toggleEvent(NOTHING, { id: smallEvent.id, name: smallEvent.name, league: smallEvent.league, logo: null, game: smallEvent.game.name }));
+    expect(rows[0]).toMatchObject({ id: smallEvent.id, followed: true });
+    expect(rows.slice(1).every((e) => isTop(e) && !e.followed)).toBe(true);
+  });
+
+  it('moves an event up when the visitor\'s teams play in it, the more of them the higher', () => {
+    const plain = eventRows(events, running, null);
+    const last = plain[plain.length - 1];
+    const smallEvent = events.find((e) => !isTop(e)) as EventSummary;
+    const at = (m: Match, e: EventSummary): Match => ({ ...m, event: { ...m.event, id: e.id } });
+    const both = toggleTeam(toggleTeam(NOTHING, elevate), teamCard(small.sides[1].competitor, small.game.name));
+    // Both teams play in the last of the big events, twice. One of them also plays in a small event.
+    const known = [at(small, last), at({ ...small, id: 1 }, last), at({ ...small, id: 2, sides: [small.sides[0]] }, smallEvent)];
+    const rows = eventRows(events, running, null, both, known);
+    // A team that plays two matches in an event counts once. The small event shows because a followed team is in it.
+    expect(rows.slice(0, 2).map((e) => [e.id, e.mine])).toEqual([[last.id, 2], [smallEvent.id, 1]]);
+    expect(rows.slice(2).every((e) => e.mine === 0 && isTop(e))).toBe(true);
+    expect(rows.map((e) => e.id).sort()).toEqual([...plain.map((e) => e.id), smallEvent.id].sort());
+    // An event the visitor follows still comes before all of that.
+    const first = plain[0];
+    const starredToo = toggleEvent(both, { id: first.id, name: first.name, league: first.league, logo: null, game: first.game.name });
+    expect(eventRows(events, running, null, starredToo, known).slice(0, 3).map((e) => e.id)).toEqual([first.id, last.id, smallEvent.id]);
+    // With nothing known about where they play, following a team changes only the order by game.
+    expect(eventRows(events, running, null, both, []).every((e) => e.mine === 0 && isTop(e))).toBe(true);
+  });
+
+  it('counts the team of a followed player for Big events, the same as the schedule does', () => {
+    const smallEvent = events.find((e) => !isTop(e)) as EventSummary;
+    const team = small.sides[0].competitor;
+    // Only a player is followed. Their team is a side of a match in a small event.
+    const fan = togglePlayer(NOTHING, { id: 77, name: 'someone', realName: null, photo: null, game: small.game.name, team: { id: team.id, name: team.name } });
+    const known = [{ ...small, event: { ...small.event, id: smallEvent.id } }];
+    expect(eventRows(events, running, null, fan, known).find((e) => e.id === smallEvent.id)).toMatchObject({ mine: 1 });
+    // A player on some other team changes nothing.
+    const other = togglePlayer(NOTHING, { id: 78, name: 'another', realName: null, photo: null, game: small.game.name, team: { id: 999999, name: 'Elsewhere' } });
+    expect(eventRows(events, running, null, other, known).some((e) => e.id === smallEvent.id)).toBe(false);
+  });
+
+  it('puts a big event with no start date after the ones that have one', () => {
+    const plain = eventRows(events, running, null);
+    // Two neighbours that only the start date tells apart.
+    const at = plain.findIndex((e, i) => i > 0 && e.tier === plain[i - 1].tier && e.live === plain[i - 1].live);
+    expect(at).toBeGreaterThan(0);
+    const [early, late] = [plain[at - 1], plain[at]];
+    const undated = eventRows(events.map((e) => (e.id === early.id ? { ...e, startsAt: null } : e)), running, null).map((e) => e.id);
+    expect(undated.indexOf(early.id)).toBeGreaterThan(undated.indexOf(late.id));
+  });
+
+  it('puts events in a followed game ahead of bigger events in other games', () => {
+    const rows = eventRows(events, running, null, toggleGame(NOTHING, 'Call of Duty'));
+    expect(rows[0].game.name).toBe('Call of Duty');
+    expect(rows.map((e) => e.id).sort()).toEqual(eventRows(events, running, null).map((e) => e.id).sort());
+  });
+});
+
+describe('your teams', () => {
+  const c9 = { id: 135904, name: 'Cloud9 New York', short: 'C9', logo: null, logoDark: null, game: 'Call of Duty' };
+  const surge = { id: 135970, name: 'Vancouver Surge', short: 'VAN', logo: null, logoDark: null, game: 'Call of Duty' };
+  const both = toggleTeam(toggleTeam(NOTHING, surge), c9);
+
+  it('shows the next match for each team, soonest first', () => {
+    const rows = followRows(both, [...teamNext, ...teamLast], null);
+    expect(rows.map((r) => [r.name, r.match?.status, r.match?.startsAt?.slice(0, 16)])).toEqual([
+      ['Cloud9 New York', 'upcoming', '2026-12-06T20:30'],
+      ['Vancouver Surge', 'upcoming', '2026-12-06T22:00'],
+    ]);
+    // Each row knows which side its team is on.
+    for (const r of rows) expect(r.match?.sides[r.me].competitor.id).toBe(r.id);
+  });
+
+  it('falls back to the last result, most recent first', () => {
+    const rows = followRows(both, teamLast, null);
+    expect(rows.map((r) => [r.name, r.match?.status])).toEqual([['Vancouver Surge', 'finished'], ['Cloud9 New York', 'finished']]);
+    const van = rows[0];
+    expect(van.match?.id).toBe(1834885);
+    expect(van.match?.winner).toBe(van.me);
+  });
+
+  it('prefers a coming match that has a start time over one that does not', () => {
+    const dated = teamNext.find((m) => m.sides.some((s) => s.competitor.id === c9.id)) as Match;
+    const undated: Match = { ...dated, id: 1, startsAt: null };
+    const mine = toggleTeam(NOTHING, c9);
+    expect(followRows(mine, [undated, dated], null)[0].match?.id).toBe(dated.id);
+    expect(followRows(mine, [undated], null)[0].match?.id).toBe(1);
+  });
+
+  it('puts a live match first', () => {
+    const next = teamNext.find((m) => m.sides.some((s) => s.competitor.id === surge.id)) as Match;
+    const rows = followRows(both, [...teamNext.filter((m) => m.id !== next.id), { ...next, status: 'live' }, ...teamLast], null);
+    expect(rows[0]).toMatchObject({ name: 'Vancouver Surge' });
+    expect(rows[0].match?.status).toBe('live');
+  });
+
+  it('keeps a team with no known match, at the end, and narrows to one game', () => {
+    const f = toggleTeam(both, { id: 5, name: 'Quiet Team', short: null, logo: null, logoDark: null, game: 'Dota 2' });
+    const rows = followRows(f, teamNext, null);
+    expect(rows.at(-1)).toMatchObject({ name: 'Quiet Team', match: null });
+    expect(followRows(f, teamNext, 'Dota 2').map((r) => r.name)).toEqual(['Quiet Team']);
+    expect(followRows(f, teamNext, 'Valorant')).toEqual([]);
+  });
+
+  it('shows a followed player with their team\'s match', () => {
+    const f = togglePlayer(NOTHING, { id: 77, name: 'Player One', realName: null, photo: null, game: 'Call of Duty', team: { id: c9.id, name: c9.name } });
+    const [row] = followRows(f, teamNext, null);
+    expect(row).toMatchObject({ kind: 'player', name: 'Player One', team: 'Cloud9 New York' });
+    expect(row.match?.sides[row.me].competitor.id).toBe(c9.id);
+  });
+
+  it('suggests teams from the bigger matches, live first, and never one already followed', () => {
+    const pool = overlay(day, running);
+    const picks = suggestTeams([...running, ...pool], NOTHING, null);
+    expect(picks).toHaveLength(6);
+    expect(new Set(picks.map((t) => t.id)).size).toBe(6);
+    // The first suggestions are teams in the bigger live matches.
+    const liveTeams = new Set([...running, ...pool].filter((m) => m.status === 'live' && isTop(m)).flatMap((m) => m.sides.map((s) => s.competitor.id)));
+    expect(liveTeams.size).toBeGreaterThan(4);
+    expect(picks.slice(0, 4).every((t) => liveTeams.has(t.id))).toBe(true);
+    const without = suggestTeams([...running, ...pool], toggleTeam(NOTHING, picks[0]), null);
+    expect(without.map((t) => t.id)).not.toContain(picks[0].id);
+    expect(suggestTeams([...running, ...pool], NOTHING, 'Dota 2').every((t) => t.game === 'Dota 2')).toBe(true);
+  });
+
+  it('suggests teams from the visitor\'s games first, even while another game is live', () => {
+    const all = [...running, ...overlay(day, running)];
+    // The game that comes last for someone who follows nothing: it has no match on right now.
+    const plain = suggestTeams(all, NOTHING, null, 99);
+    const game = plain.at(-1)?.game as string;
+    expect(plain[0].game).not.toBe(game);
+    const itsTeams = suggestTeams(all, NOTHING, game);
+    expect(itsTeams.length).toBeGreaterThan(0);
+    // Someone who picked that game is offered its teams first. Other games fill the places left.
+    const picks = suggestTeams(all, toggleGame(NOTHING, game), null);
+    expect(picks.slice(0, itsTeams.length)).toEqual(itsTeams);
+    expect(picks).toHaveLength(6);
+  });
+});
+
+describe('dates', () => {
+  const noon = new Date(2026, 11, 6, 12, 0);
+
+  it('keys days in local time', () => {
+    expect(dayKey(noon)).toBe('2026-12-06');
+    expect(dayKey(addDays(noon, 26))).toBe('2027-01-01');
+  });
+
+  it('turns a day into a local midnight-to-midnight range', () => {
+    const { from, to } = dayRange('2026-12-06');
+    expect(from.getHours()).toBe(0);
+    expect(dayKey(from)).toBe('2026-12-06');
+    expect(dayKey(to)).toBe('2026-12-07');
+    expect(to.getTime() - from.getTime()).toBe(24 * 3_600_000);
+  });
+
+  it('names nearby days', () => {
+    expect(dayName(noon, noon)).toBe('Today');
+    expect(dayName(addDays(noon, 1), noon)).toBe('Tomorrow');
+    expect(dayName(addDays(noon, -1), noon)).toBe('Yesterday');
+  });
+
+  it('counts down to a start time', () => {
+    const inMin = (n: number) => new Date(noon.getTime() + n * 60_000);
+    expect(until(inMin(25), noon)).toBe('in 25m');
+    expect(until(inMin(190), noon)).toBe('in 3h 10m');
+    expect(until(inMin(60 * 72), noon)).toBe('in 3 days');
+    expect(until(inMin(-5), noon)).toBe('Starting soon');
+  });
+
+  it('gives a short date, with the year only when it is another year', () => {
+    const at = (year: number, monthIndex: number, d: number) => new Date(year, monthIndex, d, 9, 0);
+    expect(shortDate(at(2026, 11, 4), noon)).toBe(at(2026, 11, 4).toLocaleDateString([], { month: 'short', day: 'numeric' }));
+    expect(shortDate(at(2026, 0, 15), noon)).not.toMatch(/2026/);
+    expect(shortDate(at(2025, 11, 4), noon)).toMatch(/2025/);
+    expect(shortDate(at(2025, 11, 4), noon)).toBe(at(2025, 11, 4).toLocaleDateString([], { month: 'short', year: 'numeric' }));
+    expect(shortDate(at(2025, 11, 4).toISOString(), noon)).toMatch(/2025/);
+  });
+
+  it('names a day that is near, and gives the date for one that is not', () => {
+    const at = (monthIndex: number, d: number, year = 2026) => new Date(year, monthIndex, d, 9, 0);
+    expect(dayOrDate(at(11, 6), noon)).toBe('Today');
+    expect(dayOrDate(at(11, 7), noon)).toBe('Tomorrow');
+    expect(dayOrDate(at(11, 5), noon)).toBe('Yesterday');
+    expect(dayOrDate(at(11, 10), noon)).toBe(at(11, 10).toLocaleDateString([], { weekday: 'long' }));
+    expect(dayOrDate(at(11, 2), noon)).toBe(at(11, 2).toLocaleDateString([], { weekday: 'long' }));
+    // A week or more away, in either direction, a weekday name would be ambiguous.
+    expect(dayOrDate(at(11, 13), noon)).toBe(at(11, 13).toLocaleDateString([], { month: 'short', day: 'numeric' }));
+    expect(dayOrDate(at(0, 15, 2027), noon)).toBe(at(0, 15, 2027).toLocaleDateString([], { month: 'short', day: 'numeric' }));
+    expect(dayOrDate(at(10, 20), noon)).toBe(at(10, 20).toLocaleDateString([], { month: 'short', day: 'numeric' }));
+    expect(dayOrDate(at(11, 13), noon)).not.toBe(at(11, 13).toLocaleDateString([], { weekday: 'long' }));
+  });
+});

@@ -1,0 +1,87 @@
+{
+  "id": 3216,
+  "name": "Natus Vincere",
+  "location": "UA",
+  "players": [
+    {
+      "active": true,
+      "id": 17688,
+      "name": "Aleksib",
+      "role": null,
+      "slug": "aleksib",
+      "modified_at": "2026-12-06T12:06:12Z",
+      "age": 29,
+      "birthday": "1997-03-30",
+      "first_name": "Aleksi",
+      "last_name": "Virolainen",
+      "nationality": "FI",
+      "image_url": "https://cdn-api.pandascore.co/images/player/image/17688/600px_aleksib_dhm_dallas_2019.png"
+    },
+    {
+      "active": true,
+      "id": 24656,
+      "name": "b1t",
+      "role": null,
+      "slug": "b1t",
+      "modified_at": "2026-12-06T12:06:14Z",
+      "age": 23,
+      "birthday": "2003-01-05",
+      "first_name": "Valeriy",
+      "last_name": "Vakhovskiy",
+      "nationality": "UA",
+      "image_url": "https://cdn-api.pandascore.co/images/player/image/24656/lw_ktqy_zn.png"
+    },
+    {
+      "active": true,
+      "id": 25384,
+      "name": "iM",
+      "role": null,
+      "slug": "im",
+      "modified_at": "2026-12-06T12:06:14Z",
+      "age": 27,
+      "birthday": "1999-07-29",
+      "first_name": "Ivan",
+      "last_name": "Mihai",
+      "nationality": "RO",
+      "image_url": "https://cdn-api.pandascore.co/images/player/image/25384/im_nexus.png"
+    },
+    {
+      "active": true,
+      "id": 29289,
+      "name": "w0nderful",
+      "role": null,
+      "slug": "w0nderfu1",
+      "modified_at": "2026-12-06T12:06:15Z",
+      "age": 21,
+      "birthday": "2004-12-14",
+      "first_name": "Igor",
+      "last_name": "Zhdanov",
+      "nationality": "UA",
+      "image_url": null
+    },
+    {
+      "active": true,
+      "id": 44959,
+      "name": "makazze",
+      "role": null,
+      "slug": "makazze",
+      "modified_at": "2026-12-06T12:06:15Z",
+      "age": 19,
+      "birthday": "2006-12-21",
+      "first_name": "Drin ",
+      "last_name": "Shaqiri",
+      "nationality": "XK",
+      "image_url": null
+    }
+  ],
+  "slug": "natus-vincere-cs-go",
+  "modified_at": "2026-12-06T12:06:15Z",
+  "acronym": "NAVI",
+  "image_url": "https://cdn-api.pandascore.co/images/team/image/3216/1022px_natus_vincere_2021_lightmode.png",
+  "dark_mode_image_url": null,
+  "current_videogame": {
+    "id": 3,
+    "name": "Counter-Strike",
+    "slug": "cs-go"
+  }
+}

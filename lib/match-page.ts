@@ -1,0 +1,161 @@
+// The match page's rules, worked out from plain match data. No React, no network.
+
+import { hostName, languageName, seriesLength } from './home';
+import type { Lineup, Match, Stream } from './types';
+
+/** A match number from a page address. Null unless it is a whole number of 1 to 9 digits. */
+export function parseMatchId(text: string | null | undefined): number | null {
+  return text && /^[1-9]\d{0,8}$/.test(text) ? Number(text) : null;
+}
+
+/**
+ * The address of a stream's player, for showing it inside our page. Null when the stream can only be opened on its own site.
+ * Only the three players we have checked are allowed: Twitch, YouTube, and Kick.
+ * The address comes from the data source, so it is not trusted: it is taken apart, checked, and built again from its parts.
+ * `pageHost` is our own host name. Twitch refuses to play unless it is told which site it is shown on.
+ */
+export function playerAddress(s: Stream, pageHost: string): string | null {
+  if (!s.embedUrl) return null;
+  let address: URL;
+  try { address = new URL(s.embedUrl); } catch { return null; }
+  if (address.protocol !== 'https:') return null;
+  if (address.hostname === 'player.twitch.tv') {
+    const channel = address.searchParams.get('channel') ?? '';
+    return /^\w{1,40}$/.test(channel) ? `https://player.twitch.tv/?channel=${channel}&parent=${encodeURIComponent(pageHost)}&autoplay=true` : null;
+  }
+  if (address.hostname === 'www.youtube.com') {
+    // A video number is 11 characters. "live_stream" and "videoseries" are 11 too, but they are other kinds of player
+    // that need more than we pass on, and would show a dead player.
+    const video = address.pathname.match(/^\/embed\/([\w-]{11})$/)?.[1];
+    return video && video !== 'live_stream' && video !== 'videoseries' ? `https://www.youtube.com/embed/${video}?autoplay=1` : null;
+  }
+  if (address.hostname === 'player.kick.com') {
+    const channel = address.pathname.match(/^\/([\w-]{1,40})$/)?.[1];
+    return channel ? `https://player.kick.com/${channel}?autoplay=true` : null;
+  }
+  return null;
+}
+
+/**
+ * True when this stream can be played inside the page for this match right now.
+ * Live: any stream with one of the three players.
+ * Finished: only YouTube, where the address is the recording. A Twitch or Kick address is the channel,
+ * which is showing something else by then.
+ * Not started: nothing yet. The page offers the links, and the player appears when the match goes live.
+ */
+export function playsHere(m: Match, s: Stream): boolean {
+  if (playerAddress(s, 'localhost') === null) return false;
+  return m.status === 'live' || (m.status === 'finished' && s.host === 'youtube.com');
+}
+
+/** The channel a Twitch or Kick stream is on, read from its address. Null for other sites. */
+function channelOf(s: Stream): string | null {
+  if (s.host !== 'twitch.tv' && s.host !== 'kick.com') return null;
+  try { return new URL(s.url).pathname.split('/').filter(Boolean)[0] ?? null; } catch { return null; }
+}
+
+/**
+ * The words on each stream's button, in the order of the list: "Twitch · English".
+ * An event can run several streams on one site in one language. Those would all read the same,
+ * so each also gets its channel, or a number where the address has no channel name:
+ * "Twitch · English · esl_dota2", "YouTube · English · 2".
+ */
+export function streamNames(streams: Stream[]): string[] {
+  const plain = streams.map((s) => `${hostName(s.host)} · ${languageName(s.language)}`);
+  const count = new Map<string, number>();
+  return streams.map((s, i) => {
+    if (plain.indexOf(plain[i]) === plain.lastIndexOf(plain[i])) return plain[i];
+    const nth = (count.get(plain[i]) ?? 0) + 1;
+    count.set(plain[i], nth);
+    return `${plain[i]} · ${channelOf(s) ?? nth}`;
+  });
+}
+
+/** What a stream link leads to once the match is over. */
+export const afterLabel = (s: Stream): 'Replay' | 'Channel' => (s.host === 'youtube.com' ? 'Replay' : 'Channel');
+
+export interface GameRow {
+  number: number;
+  /** `next` must still be played. `maybe` is played only if the series goes that far. */
+  state: 'finished' | 'live' | 'next' | 'maybe';
+  /** Index into Match.sides. */
+  winner: 0 | 1 | null;
+  minutes: number | null;
+  startedAt: string | null;
+}
+
+/**
+ * The rows of the Games table.
+ * A finished match lists the games that were played. A live match lists every game the series can still need.
+ * A match that has not started has no rows.
+ */
+export function gameRows(m: Match): GameRow[] {
+  if (m.status !== 'live' && m.status !== 'finished') return [];
+  const games = m.games.slice(0, seriesLength(m));
+  const row = (i: number, state: GameRow['state']): GameRow => ({ number: i + 1, state, winner: games[i]?.winner ?? null, minutes: games[i]?.minutes ?? null, startedAt: games[i]?.startedAt ?? null });
+  if (m.status === 'finished') return games.flatMap((g, i) => (g.status === 'finished' ? [row(i, 'finished')] : []));
+
+  // Wins that end the series. A best of 2 is never over early, so both of its games count as certain.
+  const toWin = m.format.type === 'first_to' ? m.format.games : Math.floor(m.format.games / 2) + 1;
+  const played = games.filter((g) => g.status === 'finished').length;
+  const top = Math.max(0, ...m.sides.map((s) => s.score));
+  const certain = played + toWin - top;
+  const rows = Array.from({ length: seriesLength(m) }, (_, i) => {
+    const g = games[i];
+    return row(i, g?.status === 'finished' ? 'finished' : g?.status === 'live' ? 'live' : i < certain ? 'next' : 'maybe');
+  });
+  // A series can be decided a moment before the match is marked as over. The games it no longer needs are not listed.
+  return top >= toWin ? rows.filter((r) => r.state === 'finished' || r.state === 'live') : rows;
+}
+
+/**
+ * How long to wait before asking for the match again, in milliseconds. False when it will not change any more.
+ * Live: 30 seconds. That costs nothing extra, because live matches come from the list every visitor shares.
+ * Not played yet: 10 minutes, which is enough to catch a new start time or a team being decided.
+ * It does not need to be quicker near the start: the page watches the live list, and asks again the moment the match appears in it.
+ */
+export function refreshMs(m: Match | undefined): number | false {
+  if (!m || m.status === 'finished' || m.status === 'canceled') return false;
+  return m.status === 'live' ? 30_000 : 600_000;
+}
+
+/** Up to `limit` matches: the ones that start nearest to now, in start order. A match with no start time counts as far away. */
+export function nearNow(matches: Match[], now: Date, limit = 8): Match[] {
+  const far = (m: Match) => (m.startsAt ? Math.abs(Date.parse(m.startsAt) - now.getTime()) : Infinity);
+  return [...matches]
+    .sort((a, b) => far(a) - far(b) || a.id - b.id)
+    .slice(0, limit)
+    .sort((a, b) => (a.startsAt ?? '9').localeCompare(b.startsAt ?? '9') || a.id - b.id);
+}
+
+/** The same match with its two sides swapped. */
+function flipped(m: Match): Match {
+  const flip = (w: 0 | 1 | null): 0 | 1 | null => (w === null ? null : w === 0 ? 1 : 0);
+  return { ...m, sides: [m.sides[1], m.sides[0]], winner: flip(m.winner), games: m.games.map((g) => ({ ...g, winner: flip(g.winner) })) };
+}
+
+/**
+ * Earlier matches between the two sides of `m`, latest first. `past` holds each side's own finished matches.
+ * Every meeting comes back with its sides in the order of `m`, so a column of scores reads the same way down the list.
+ */
+export function meetingsOf(m: Match, past: Match[], limit = 5): Match[] {
+  if (m.sides.length !== 2) return [];
+  const [a, b] = m.sides.map((s) => s.competitor);
+  const plays = (p: Match, i: number, c: typeof a) => p.sides[i]?.competitor.id === c.id && p.sides[i]?.competitor.kind === c.kind;
+  const when = (p: Match) => p.endedAt ?? p.startsAt ?? '';
+  return past
+    .filter((p) => p.id !== m.id && p.status === 'finished' && p.sides.length === 2)
+    .flatMap((p) => (plays(p, 0, a) && plays(p, 1, b) ? [p] : plays(p, 0, b) && plays(p, 1, a) ? [flipped(p)] : []))
+    .sort((x, y) => when(y).localeCompare(when(x)) || y.id - x.id)
+    .slice(0, limit);
+}
+
+/** How many of the meetings each side of the match won: [first side, second side]. */
+export function tally(meetings: Match[]): [number, number] {
+  return [meetings.filter((p) => p.winner === 0).length, meetings.filter((p) => p.winner === 1).length];
+}
+
+/** The lineup of each side of the match, in side order. Null for a side with none listed, and for solo players. */
+export function lineupsFor(m: Match, all: Lineup[]): (Lineup | null)[] {
+  return m.sides.map((s) => (s.competitor.kind === 'team' ? all.find((l) => l.team.id === s.competitor.id && l.players.length > 0) ?? null : null));
+}

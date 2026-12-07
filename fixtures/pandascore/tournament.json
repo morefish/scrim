@@ -1,0 +1,559 @@
+{
+  "id": 22534,
+  "name": "Group B",
+  "type": "online",
+  "matches": [
+    {
+      "id": 1834878,
+      "name": "C9.NY vs M80",
+      "status": "finished",
+      "live": {
+        "supported": false,
+        "url": null,
+        "opens_at": null
+      },
+      "begin_at": "2026-12-04T21:54:42Z",
+      "detailed_stats": true,
+      "end_at": "2026-12-04T22:54:41Z",
+      "forfeit": false,
+      "winner_id": 135904,
+      "winner_type": "Team",
+      "slug": "cloud9-new-york-vs-m80-boston-2026-12-04",
+      "draw": false,
+      "modified_at": "2026-12-04T22:57:28Z",
+      "tournament_id": 22534,
+      "match_type": "best_of",
+      "number_of_games": 5,
+      "scheduled_at": "2026-12-04T21:55:00Z",
+      "original_scheduled_at": "2026-12-04T20:30:00Z",
+      "game_advantage": null,
+      "low_latency_feed": false,
+      "streams_list": [
+        {
+          "main": true,
+          "language": "en",
+          "embed_url": "https://www.youtube.com/embed/NyAACbHPJ8E",
+          "official": true,
+          "raw_url": "https://www.youtube.com/watch?v=NyAACbHPJ8E"
+        }
+      ],
+      "rescheduled": true
+    },
+    {
+      "id": 1834877,
+      "name": "TOR vs GMP",
+      "status": "finished",
+      "live": {
+        "supported": false,
+        "url": null,
+        "opens_at": null
+      },
+      "begin_at": "2026-12-04T23:00:53Z",
+      "detailed_stats": true,
+      "end_at": "2026-12-04T23:39:17Z",
+      "forfeit": false,
+      "winner_id": 137601,
+      "winner_type": "Team",
+      "slug": "toronto-koi-vs-gentle-pink-2026-12-04",
+      "draw": false,
+      "modified_at": "2026-12-05T05:08:59Z",
+      "tournament_id": 22534,
+      "match_type": "best_of",
+      "number_of_games": 5,
+      "scheduled_at": "2026-12-04T23:00:00Z",
+      "original_scheduled_at": "2026-12-04T20:30:00Z",
+      "game_advantage": null,
+      "low_latency_feed": false,
+      "streams_list": [
+        {
+          "main": true,
+          "language": "en",
+          "embed_url": "https://www.youtube.com/embed/p707JkI6Ois",
+          "official": true,
+          "raw_url": "https://www.youtube.com/watch?v=p707JkI6Ois"
+        }
+      ],
+      "rescheduled": true
+    },
+    {
+      "id": 1834879,
+      "name": "Winners match: TOR vs C9.NY",
+      "status": "finished",
+      "live": {
+        "supported": false,
+        "url": null,
+        "opens_at": null
+      },
+      "begin_at": "2026-12-05T20:59:18Z",
+      "detailed_stats": true,
+      "end_at": "2026-12-05T22:06:49Z",
+      "forfeit": false,
+      "winner_id": 137601,
+      "winner_type": "Team",
+      "slug": "cloud9-new-york-2026-12-05",
+      "draw": false,
+      "modified_at": "2026-12-05T22:11:14Z",
+      "tournament_id": 22534,
+      "match_type": "best_of",
+      "number_of_games": 5,
+      "scheduled_at": "2026-12-05T21:00:00Z",
+      "original_scheduled_at": "2026-12-05T20:30:00Z",
+      "game_advantage": null,
+      "low_latency_feed": false,
+      "streams_list": [
+        {
+          "main": true,
+          "language": "en",
+          "embed_url": "https://www.youtube.com/embed/ysLaUVk2oxc",
+          "official": true,
+          "raw_url": "https://www.youtube.com/watch?v=ysLaUVk2oxc"
+        }
+      ],
+      "rescheduled": true
+    },
+    {
+      "id": 1834880,
+      "name": "Elimination match: GMP vs M80",
+      "status": "finished",
+      "live": {
+        "supported": false,
+        "url": null,
+        "opens_at": null
+      },
+      "begin_at": "2026-12-05T21:15:19Z",
+      "detailed_stats": true,
+      "end_at": "2026-12-05T22:30:17Z",
+      "forfeit": false,
+      "winner_id": 139464,
+      "winner_type": "Team",
+      "slug": "m80-boston-2026-12-05",
+      "draw": false,
+      "modified_at": "2026-12-05T22:35:30Z",
+      "tournament_id": 22534,
+      "match_type": "best_of",
+      "number_of_games": 5,
+      "scheduled_at": "2026-12-05T21:15:00Z",
+      "original_scheduled_at": "2026-12-05T20:30:00Z",
+      "game_advantage": null,
+      "low_latency_feed": false,
+      "streams_list": [
+        {
+          "main": true,
+          "language": "en",
+          "embed_url": "https://www.youtube.com/embed/I9_zEoVfrOo",
+          "official": true,
+          "raw_url": "https://www.youtube.com/watch?v=I9_zEoVfrOo"
+        }
+      ],
+      "rescheduled": true
+    },
+    {
+      "id": 1834881,
+      "name": "Decider match: C9.NY vs M80",
+      "status": "running",
+      "live": {
+        "supported": false,
+        "url": null,
+        "opens_at": null
+      },
+      "begin_at": "2026-12-06T20:08:35Z",
+      "detailed_stats": true,
+      "end_at": null,
+      "forfeit": false,
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "cloud9-new-york-2026-12-06",
+      "draw": false,
+      "modified_at": "2026-12-06T21:12:03Z",
+      "tournament_id": 22534,
+      "match_type": "best_of",
+      "number_of_games": 5,
+      "scheduled_at": "2026-12-06T20:10:00Z",
+      "original_scheduled_at": "2026-12-06T20:30:00Z",
+      "game_advantage": null,
+      "low_latency_feed": false,
+      "streams_list": [
+        {
+          "main": true,
+          "language": "en",
+          "embed_url": "https://www.youtube.com/embed/SrA3UQodK9I",
+          "official": true,
+          "raw_url": "https://www.youtube.com/watch?v=SrA3UQodK9I"
+        }
+      ],
+      "rescheduled": true
+    }
+  ],
+  "country": null,
+  "begin_at": "2026-12-04T09:00:00Z",
+  "detailed_stats": true,
+  "end_at": "2026-12-06T23:00:00Z",
+  "winner_id": 137601,
+  "winner_type": "Team",
+  "slug": "cod-mw-call-of-duty-league-kickoff-classic-2027-group-b",
+  "teams": [
+    {
+      "id": 135904,
+      "name": "Cloud9 New York",
+      "location": "US",
+      "slug": "cloud-9-new-york",
+      "modified_at": "2026-11-27T13:18:44Z",
+      "acronym": "C9.NY",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/135904/800px_cloud9_new_york_darkmode.png",
+      "dark_mode_image_url": null
+    },
+    {
+      "id": 137601,
+      "name": "Toronto KOI",
+      "location": "CA",
+      "slug": "toronto-koi",
+      "modified_at": "2026-11-27T13:18:45Z",
+      "acronym": "TOR",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/137601/600px_toronto_koi_full_allmode.png",
+      "dark_mode_image_url": null
+    },
+    {
+      "id": 139464,
+      "name": "M80 Boston",
+      "location": "US",
+      "slug": "m80-boston",
+      "modified_at": "2026-11-27T13:18:45Z",
+      "acronym": "M80",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/139464/600px_m80_boston_lightmode.png",
+      "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/139464/600px_m80_boston_darkmode.png"
+    },
+    {
+      "id": 139665,
+      "name": "Gentle Pink",
+      "location": "US",
+      "slug": "gemngentle-pink",
+      "modified_at": "2026-12-06T08:22:50Z",
+      "acronym": "GMP",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/139665/pq0b7z8.png",
+      "dark_mode_image_url": null
+    }
+  ],
+  "region": "NA",
+  "serie_id": 11239,
+  "serie": {
+    "id": 11239,
+    "name": "Kickoff Classic",
+    "year": 2027,
+    "begin_at": "2026-12-03T23:00:00Z",
+    "end_at": "2026-12-15T22:00:00Z",
+    "winner_id": null,
+    "winner_type": "Team",
+    "slug": "cod-mw-call-of-duty-league-kickoff-classic-2027",
+    "modified_at": "2026-12-03T15:03:39Z",
+    "league_id": 4304,
+    "season": null,
+    "full_name": "Kickoff Classic 2027"
+  },
+  "modified_at": "2026-12-06T08:22:50Z",
+  "videogame": {
+    "id": 23,
+    "name": "Call of Duty",
+    "slug": "cod-mw"
+  },
+  "league_id": 4304,
+  "league": {
+    "id": 4304,
+    "name": "Call of Duty League",
+    "url": "https://callofdutyleague.com/en-us/",
+    "slug": "cod-mw-call-of-duty-league",
+    "modified_at": "2024-04-17T20:37:01Z",
+    "image_url": "https://cdn-api.pandascore.co/images/league/image/4304/cdl_2024_lightmode-png"
+  },
+  "prizepool": null,
+  "tier": "a",
+  "videogame_title": {
+    "id": 20,
+    "name": "Call of Duty: Modern Warfare 4",
+    "slug": "cod-mw-4",
+    "videogame_id": 23
+  },
+  "has_bracket": true,
+  "live_supported": false,
+  "expected_roster": [
+    {
+      "team": {
+        "id": 135904,
+        "name": "Cloud9 New York",
+        "location": "US",
+        "slug": "cloud-9-new-york",
+        "modified_at": "2026-11-27T13:18:44Z",
+        "acronym": "C9.NY",
+        "image_url": "https://cdn-api.pandascore.co/images/team/image/135904/800px_cloud9_new_york_darkmode.png",
+        "dark_mode_image_url": null
+      },
+      "players": [
+        {
+          "active": true,
+          "id": 25966,
+          "name": "Cammy",
+          "role": null,
+          "slug": "cammy",
+          "modified_at": "2026-11-27T13:18:43Z",
+          "age": 27,
+          "birthday": "1999-10-10",
+          "first_name": "Cameron",
+          "last_name": "McKilligan",
+          "nationality": "GB",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/25966/lat_cammy_2024.png"
+        },
+        {
+          "active": true,
+          "id": 33423,
+          "name": "Insight",
+          "role": null,
+          "slug": "insight-jamie-craven",
+          "modified_at": "2026-11-27T13:18:44Z",
+          "age": 27,
+          "birthday": "1999-10-31",
+          "first_name": "Jamie",
+          "last_name": "Craven",
+          "nationality": "GB",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/33423/insight_ultra_2021.png"
+        },
+        {
+          "active": true,
+          "id": 39164,
+          "name": "Pred",
+          "role": null,
+          "slug": "pred-amer-zulbeari",
+          "modified_at": "2026-11-27T13:18:44Z",
+          "age": 25,
+          "birthday": "2001-08-19",
+          "first_name": "Amer",
+          "last_name": "Zulbeari",
+          "nationality": "AU",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/39164/tx_pred_2024.png"
+        },
+        {
+          "active": true,
+          "id": 62421,
+          "name": "Lurqxx",
+          "role": null,
+          "slug": "lurqxx",
+          "modified_at": "2026-11-27T13:18:44Z",
+          "age": 20,
+          "birthday": "2006-02-05",
+          "first_name": "Logan",
+          "last_name": null,
+          "nationality": "US",
+          "image_url": null
+        }
+      ]
+    },
+    {
+      "team": {
+        "id": 137601,
+        "name": "Toronto KOI",
+        "location": "CA",
+        "slug": "toronto-koi",
+        "modified_at": "2026-11-27T13:18:45Z",
+        "acronym": "TOR",
+        "image_url": "https://cdn-api.pandascore.co/images/team/image/137601/600px_toronto_koi_full_allmode.png",
+        "dark_mode_image_url": null
+      },
+      "players": [
+        {
+          "active": true,
+          "id": 25964,
+          "name": "CleanX",
+          "role": null,
+          "slug": "cleanx",
+          "modified_at": "2026-11-27T13:18:44Z",
+          "age": 26,
+          "birthday": "2000-08-11",
+          "first_name": "Tobias Juul",
+          "last_name": "Jønsson",
+          "nationality": "DK",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/25964/toronto_ultra_clean_x_0028_s_350x350.png"
+        },
+        {
+          "active": true,
+          "id": 49471,
+          "name": "RenKoR",
+          "role": null,
+          "slug": "renkor",
+          "modified_at": "2026-11-27T13:18:45Z",
+          "age": 24,
+          "birthday": "2002-07-29",
+          "first_name": "David",
+          "last_name": "Isern",
+          "nationality": "ES",
+          "image_url": null
+        },
+        {
+          "active": true,
+          "id": 65103,
+          "name": "Kips",
+          "role": null,
+          "slug": "kips",
+          "modified_at": "2026-11-27T13:18:45Z",
+          "age": 20,
+          "birthday": "2006-02-17",
+          "first_name": "Nicholas",
+          "last_name": "Lyons",
+          "nationality": "US",
+          "image_url": null
+        },
+        {
+          "active": true,
+          "id": 66006,
+          "name": "Ethan",
+          "role": null,
+          "slug": "ethan-b6ee0f3d-1208-4ce5-9789-14afbf96813d",
+          "modified_at": "2026-11-27T13:19:13Z",
+          "age": 21,
+          "birthday": "2005-09-21",
+          "first_name": null,
+          "last_name": null,
+          "nationality": "GB",
+          "image_url": null
+        }
+      ]
+    },
+    {
+      "team": {
+        "id": 139464,
+        "name": "M80 Boston",
+        "location": "US",
+        "slug": "m80-boston",
+        "modified_at": "2026-11-27T13:18:45Z",
+        "acronym": "M80",
+        "image_url": "https://cdn-api.pandascore.co/images/team/image/139464/600px_m80_boston_lightmode.png",
+        "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/139464/600px_m80_boston_darkmode.png"
+      },
+      "players": [
+        {
+          "active": true,
+          "id": 27618,
+          "name": "Nastie",
+          "role": null,
+          "slug": "nastie",
+          "modified_at": "2026-11-27T13:18:45Z",
+          "age": 27,
+          "birthday": "1999-07-03",
+          "first_name": "Byron",
+          "last_name": "Plumridge",
+          "nationality": "GB",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/27618/nastie_paris_2020.png"
+        },
+        {
+          "active": true,
+          "id": 32281,
+          "name": "Neptune",
+          "role": null,
+          "slug": "neptune-eb3659f9-cc37-4142-9c88-23eff0724401",
+          "modified_at": "2026-11-27T13:18:45Z",
+          "age": 24,
+          "birthday": "2002-04-09",
+          "first_name": "Travis",
+          "last_name": "McCloud",
+          "nationality": "US",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/32281/neptune_renegades_2018.png"
+        },
+        {
+          "active": true,
+          "id": 49459,
+          "name": "Estreal",
+          "role": null,
+          "slug": "estreal",
+          "modified_at": "2026-11-27T13:18:45Z",
+          "age": 23,
+          "birthday": "2002-12-17",
+          "first_name": "Justice",
+          "last_name": "McMillan",
+          "nationality": "US",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/49459/lag_estreal_2024.png"
+        },
+        {
+          "active": true,
+          "id": 61207,
+          "name": "Nium",
+          "role": null,
+          "slug": "nium",
+          "modified_at": "2026-11-27T13:18:45Z",
+          "age": 24,
+          "birthday": "2002-07-23",
+          "first_name": "Jeremiah",
+          "last_name": "Harrison",
+          "nationality": "US",
+          "image_url": null
+        }
+      ]
+    },
+    {
+      "team": {
+        "id": 139665,
+        "name": "Gentle Pink",
+        "location": "US",
+        "slug": "gemngentle-pink",
+        "modified_at": "2026-12-06T08:22:50Z",
+        "acronym": "GMP",
+        "image_url": "https://cdn-api.pandascore.co/images/team/image/139665/pq0b7z8.png",
+        "dark_mode_image_url": null
+      },
+      "players": [
+        {
+          "active": true,
+          "id": 64827,
+          "name": "Manny",
+          "role": null,
+          "slug": "manny-emmanuel-lemos",
+          "modified_at": "2026-11-26T14:24:32Z",
+          "age": 23,
+          "birthday": "2003-10-16",
+          "first_name": "Emmanuel",
+          "last_name": "Lemos",
+          "nationality": "PH",
+          "image_url": null
+        },
+        {
+          "active": true,
+          "id": 65909,
+          "name": "KB",
+          "role": null,
+          "slug": "kb",
+          "modified_at": "2026-11-26T14:24:35Z",
+          "age": 21,
+          "birthday": "2005-06-17",
+          "first_name": "Francis",
+          "last_name": "Biller",
+          "nationality": "CO",
+          "image_url": null
+        },
+        {
+          "active": true,
+          "id": 65911,
+          "name": "Ruper",
+          "role": null,
+          "slug": "ruper",
+          "modified_at": "2026-11-26T14:24:43Z",
+          "age": 23,
+          "birthday": "2003-05-09",
+          "first_name": "Rodrigo",
+          "last_name": "Armendáriz",
+          "nationality": "MX",
+          "image_url": null
+        },
+        {
+          "active": true,
+          "id": 69265,
+          "name": "Prodah",
+          "role": null,
+          "slug": "prodah",
+          "modified_at": "2026-12-05T05:08:36Z",
+          "age": null,
+          "birthday": null,
+          "first_name": null,
+          "last_name": null,
+          "nationality": null,
+          "image_url": null
+        }
+      ]
+    }
+  ]
+}

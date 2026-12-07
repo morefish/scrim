@@ -1,0 +1,27 @@
+{
+  "active": true,
+  "id": 17541,
+  "name": "s1mple",
+  "role": null,
+  "slug": "s1mple-09eebcc0-8034-4eb4-81fc-cb7f55f6c6d2",
+  "modified_at": "2026-11-16T15:35:25Z",
+  "first_name": "Aleksandr",
+  "last_name": "Kostyliev",
+  "nationality": "UA",
+  "image_url": "https://cdn-api.pandascore.co/images/player/image/17541/600px_s1mple_at_star_series_s7.png",
+  "current_videogame": {
+    "id": 3,
+    "name": "Counter-Strike",
+    "slug": "cs-go"
+  },
+  "current_team": {
+    "id": 135177,
+    "name": "BC.Game Esports",
+    "location": "",
+    "slug": "bc-game-esports",
+    "modified_at": "2026-10-27T08:20:22Z",
+    "acronym": "BCG",
+    "image_url": "https://cdn-api.pandascore.co/images/team/image/135177/188px_bc.game_esports_lightmode.png",
+    "dark_mode_image_url": null
+  }
+}

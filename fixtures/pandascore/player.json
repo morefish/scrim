@@ -1,0 +1,29 @@
+{
+  "active": true,
+  "id": 32772,
+  "name": "v1nNy",
+  "role": null,
+  "slug": "v1nny",
+  "modified_at": "2026-06-19T13:30:13Z",
+  "age": 29,
+  "birthday": "1997-05-24",
+  "first_name": "Vinicius",
+  "last_name": "Gonçalves",
+  "nationality": "BR",
+  "image_url": "https://cdn-api.pandascore.co/images/player/image/32772/600px_v1nny_at_first_strike_brazil.png",
+  "current_videogame": {
+    "id": 26,
+    "name": "Valorant",
+    "slug": "valorant"
+  },
+  "current_team": {
+    "id": 134327,
+    "name": "Elevate",
+    "location": "BR",
+    "slug": "elevate-eede646a-7e99-4d59-a2dc-a2de55b7d47c",
+    "modified_at": "2026-11-27T00:31:18Z",
+    "acronym": "ELE",
+    "image_url": "https://cdn-api.pandascore.co/images/team/image/134327/600px_elevate_2020_lightmode.png",
+    "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/134327/600px_elevate_2020_darkmode.png"
+  }
+}

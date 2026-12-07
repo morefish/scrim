@@ -1,0 +1,338 @@
+[
+  {
+    "rank": 1,
+    "team": {
+      "id": 131333,
+      "name": "F16 Esports",
+      "location": "SA",
+      "slug": "f16-esports",
+      "modified_at": "2025-04-24T21:07:19Z",
+      "acronym": "F16",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/131333/173px_f16_esports_allmode.png",
+      "dark_mode_image_url": null
+    },
+    "last_match": {
+      "id": 1168357,
+      "name": "Lower bracket semifinal 2: House Targaryen vs F16",
+      "status": "finished",
+      "live": {
+        "supported": false,
+        "url": null,
+        "opens_at": null
+      },
+      "begin_at": "2025-04-24T16:39:38Z",
+      "detailed_stats": true,
+      "end_at": "2025-04-24T17:30:58Z",
+      "forfeit": false,
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "house-targaryen-2025-04-24-3963263c-2a25-4288-9458-7cc514b61876",
+      "draw": false,
+      "modified_at": "2025-04-24T17:32:03Z",
+      "tournament_id": 16560,
+      "match_type": "best_of",
+      "number_of_games": 5,
+      "scheduled_at": "2025-04-24T16:40:00Z",
+      "original_scheduled_at": "2025-04-24T16:40:00Z",
+      "game_advantage": null,
+      "low_latency_feed": false,
+      "streams_list": [],
+      "rescheduled": false
+    }
+  },
+  {
+    "rank": 2,
+    "team": {
+      "id": 136859,
+      "name": "House Targaryen",
+      "location": "SA",
+      "slug": "house-targaryen",
+      "modified_at": "2026-05-07T11:21:35Z",
+      "acronym": null,
+      "image_url": null,
+      "dark_mode_image_url": null
+    },
+    "last_match": {
+      "id": 1168357,
+      "name": "Lower bracket semifinal 2: House Targaryen vs F16",
+      "status": "finished",
+      "live": {
+        "supported": false,
+        "url": null,
+        "opens_at": null
+      },
+      "begin_at": "2025-04-24T16:39:38Z",
+      "detailed_stats": true,
+      "end_at": "2025-04-24T17:30:58Z",
+      "forfeit": false,
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "house-targaryen-2025-04-24-3963263c-2a25-4288-9458-7cc514b61876",
+      "draw": false,
+      "modified_at": "2025-04-24T17:32:03Z",
+      "tournament_id": 16560,
+      "match_type": "best_of",
+      "number_of_games": 5,
+      "scheduled_at": "2025-04-24T16:40:00Z",
+      "original_scheduled_at": "2025-04-24T16:40:00Z",
+      "game_advantage": null,
+      "low_latency_feed": false,
+      "streams_list": [],
+      "rescheduled": false
+    }
+  },
+  {
+    "rank": 3,
+    "team": {
+      "id": 134546,
+      "name": "Vision Esports",
+      "location": "SA",
+      "slug": "vision-esports-rl",
+      "modified_at": "2025-05-23T14:35:34Z",
+      "acronym": "VE",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/134546/600px_vision_esports_ksa_2023_allmode.png",
+      "dark_mode_image_url": null
+    },
+    "last_match": {
+      "id": 1168356,
+      "name": "Lower bracket semifinal 1: VE vs ROC",
+      "status": "finished",
+      "live": {
+        "supported": false,
+        "url": null,
+        "opens_at": null
+      },
+      "begin_at": "2025-04-24T16:39:36Z",
+      "detailed_stats": true,
+      "end_at": "2025-04-24T18:22:12Z",
+      "forfeit": false,
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "vision-esports-vs-roc-esports-2025-04-24",
+      "draw": false,
+      "modified_at": "2025-04-24T18:23:05Z",
+      "tournament_id": 16560,
+      "match_type": "best_of",
+      "number_of_games": 5,
+      "scheduled_at": "2025-04-24T16:40:00Z",
+      "original_scheduled_at": "2025-04-24T16:40:00Z",
+      "game_advantage": null,
+      "low_latency_feed": false,
+      "streams_list": [],
+      "rescheduled": false
+    }
+  },
+  {
+    "rank": 4,
+    "team": {
+      "id": 136856,
+      "name": "ROC Esports",
+      "location": "SA",
+      "slug": "roc-esports-rl",
+      "modified_at": "2026-05-13T12:51:44Z",
+      "acronym": "ROC",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/136856/roc_esports_2024_allmode.png",
+      "dark_mode_image_url": null
+    },
+    "last_match": {
+      "id": 1168356,
+      "name": "Lower bracket semifinal 1: VE vs ROC",
+      "status": "finished",
+      "live": {
+        "supported": false,
+        "url": null,
+        "opens_at": null
+      },
+      "begin_at": "2025-04-24T16:39:36Z",
+      "detailed_stats": true,
+      "end_at": "2025-04-24T18:22:12Z",
+      "forfeit": false,
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "vision-esports-vs-roc-esports-2025-04-24",
+      "draw": false,
+      "modified_at": "2025-04-24T18:23:05Z",
+      "tournament_id": 16560,
+      "match_type": "best_of",
+      "number_of_games": 5,
+      "scheduled_at": "2025-04-24T16:40:00Z",
+      "original_scheduled_at": "2025-04-24T16:40:00Z",
+      "game_advantage": null,
+      "low_latency_feed": false,
+      "streams_list": [],
+      "rescheduled": false
+    }
+  },
+  {
+    "rank": 5,
+    "team": {
+      "id": 136857,
+      "name": "HKM",
+      "location": "SA",
+      "slug": "hkm",
+      "modified_at": "2025-04-24T10:04:28Z",
+      "acronym": "HKM",
+      "image_url": null,
+      "dark_mode_image_url": null
+    },
+    "last_match": {
+      "id": 1168355,
+      "name": "Lower bracket quarterfinal 2: House Targaryen vs HKM",
+      "status": "finished",
+      "live": {
+        "supported": false,
+        "url": null,
+        "opens_at": null
+      },
+      "begin_at": "2025-04-24T15:56:19Z",
+      "detailed_stats": true,
+      "end_at": "2025-04-24T16:21:40Z",
+      "forfeit": false,
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "house-targaryen-2025-04-24",
+      "draw": false,
+      "modified_at": "2025-04-24T16:38:21Z",
+      "tournament_id": 16560,
+      "match_type": "best_of",
+      "number_of_games": 5,
+      "scheduled_at": "2025-04-24T15:55:00Z",
+      "original_scheduled_at": "2025-04-24T15:55:00Z",
+      "game_advantage": null,
+      "low_latency_feed": false,
+      "streams_list": [],
+      "rescheduled": false
+    }
+  },
+  {
+    "rank": 6,
+    "team": {
+      "id": 131331,
+      "name": "Twisted Minds",
+      "location": "SA",
+      "slug": "twisted-minds",
+      "modified_at": "2026-12-05T12:23:04Z",
+      "acronym": "TWIS",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/131331/twisted_mindslogo_profile.png",
+      "dark_mode_image_url": null
+    },
+    "last_match": {
+      "id": 1168351,
+      "name": "Upper bracket semifinal 1: TWIS vs F16",
+      "status": "finished",
+      "live": {
+        "supported": false,
+        "url": null,
+        "opens_at": null
+      },
+      "begin_at": "2025-04-24T15:56:16Z",
+      "detailed_stats": true,
+      "end_at": "2025-04-24T16:34:17Z",
+      "forfeit": false,
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "twisted-minds-vs-f16-esports-2025-04-24",
+      "draw": false,
+      "modified_at": "2025-04-24T16:35:51Z",
+      "tournament_id": 16560,
+      "match_type": "best_of",
+      "number_of_games": 5,
+      "scheduled_at": "2025-04-24T15:55:00Z",
+      "original_scheduled_at": "2025-04-24T15:55:00Z",
+      "game_advantage": null,
+      "low_latency_feed": false,
+      "streams_list": [
+        {
+          "main": true,
+          "language": "ar",
+          "embed_url": "https://player.twitch.tv/?channel=ir2ven",
+          "official": true,
+          "raw_url": "https://www.twitch.tv/ir2ven"
+        }
+      ],
+      "rescheduled": false
+    }
+  },
+  {
+    "rank": 7,
+    "team": {
+      "id": 136858,
+      "name": "zmr",
+      "location": "SA",
+      "slug": "zmr",
+      "modified_at": "2025-04-24T10:04:28Z",
+      "acronym": "zmr",
+      "image_url": null,
+      "dark_mode_image_url": null
+    },
+    "last_match": {
+      "id": 1168354,
+      "name": "Lower bracket quarterfinal 1: ROC vs zmr",
+      "status": "finished",
+      "live": {
+        "supported": false,
+        "url": null,
+        "opens_at": null
+      },
+      "begin_at": "2025-04-24T15:51:27Z",
+      "detailed_stats": true,
+      "end_at": "2025-04-24T16:32:19Z",
+      "forfeit": false,
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "roc-esports-vs-zmr-2025-04-24",
+      "draw": false,
+      "modified_at": "2025-04-26T14:10:32Z",
+      "tournament_id": 16560,
+      "match_type": "best_of",
+      "number_of_games": 5,
+      "scheduled_at": "2025-04-24T15:55:00Z",
+      "original_scheduled_at": "2025-04-24T15:55:00Z",
+      "game_advantage": null,
+      "low_latency_feed": false,
+      "streams_list": [],
+      "rescheduled": false
+    }
+  },
+  {
+    "rank": 8,
+    "team": {
+      "id": 136281,
+      "name": "sleeping",
+      "location": "KW",
+      "slug": "sleeping",
+      "modified_at": "2025-08-30T12:08:33Z",
+      "acronym": "SLEP",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/136281/600px_sleeping_rl_allmode.png",
+      "dark_mode_image_url": null
+    },
+    "last_match": {
+      "id": 1168352,
+      "name": "Upper bracket semifinal 2: VE vs SLEP",
+      "status": "finished",
+      "live": {
+        "supported": false,
+        "url": null,
+        "opens_at": null
+      },
+      "begin_at": "2025-04-24T15:30:16Z",
+      "detailed_stats": true,
+      "end_at": "2025-04-24T16:29:16Z",
+      "forfeit": false,
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "vision-esports-2025-04-24",
+      "draw": false,
+      "modified_at": "2025-04-24T16:29:16Z",
+      "tournament_id": 16560,
+      "match_type": "best_of",
+      "number_of_games": 5,
+      "scheduled_at": "2025-04-24T15:31:00Z",
+      "original_scheduled_at": "2025-04-24T15:55:00Z",
+      "game_advantage": null,
+      "low_latency_feed": false,
+      "streams_list": [],
+      "rescheduled": true
+    }
+  }
+]

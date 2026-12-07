@@ -1,0 +1,148 @@
+'use client';
+
+// The schedule: one day at a time, every game together, one card per event.
+
+import Link from 'next/link';
+import { useState } from 'react';
+import { NOTHING, followsEvent, starred, toggleEvent, type Following } from '../lib/following';
+import { DAY_OFFSETS, addDays, dayKey, dayRange, fmtTime, until } from '../lib/format';
+import { useHideScores } from '../lib/hide-scores';
+import { formatLabel, gameLabel, liveGame, lost, scheduleGroups, stageLabel, visibleRows, type ScheduleGroup } from '../lib/home';
+import type { Match } from '../lib/types';
+import { changeFollowing } from '../lib/use-following';
+import { Star, StarButton } from './Follow';
+import { Logo } from './Logo';
+import { MatchLink } from './MatchLink';
+
+function Side({ m, i, following, hide }: { m: Match; i: 0 | 1; following: Following; hide: boolean }) {
+  const c = m.sides[i]?.competitor;
+  const logo = <Logo of={c} />;
+  return (
+    <span className={`t t${i}${!hide && lost(m, i) ? ' lose' : ''}${c ? '' : ' none'}`}>
+      {i ? logo : null}
+      <span className="nm">{c ? c.name : 'To be decided'}</span>
+      {starred(following, c) ? <Star /> : null}
+      {i ? null : logo}
+    </span>
+  );
+}
+
+function Row({ m, multi, said, now, following }: { m: Match; multi: boolean; said: boolean; now: Date; following: Following }) {
+  const live = m.status === 'live';
+  const done = m.status === 'finished';
+  // With "Hide scores" on: no score, nobody dimmed, and not which game a live series is in.
+  const hide = useHideScores();
+  const when = live ? <span className="lv"><i className="pulse s" />Live</span> : done ? 'Final' : m.startsAt ? fmtTime(m.startsAt) : '';
+  // "Best of 3" is left out of the row when the card's header has said it for every match.
+  const format = said ? '' : formatLabel(m);
+  const detail = live ? (hide ? format : `Game ${liveGame(m)}`) : done ? (m.forfeit && !hide ? 'Forfeit' : format) : m.startsAt ? until(m.startsAt, now) : '';
+  return (
+    <div className={`row ${live ? 'live' : done ? 'fin' : 'up'}`} data-match={m.id}>
+      <MatchLink m={m} />
+      <span className="when num">{when}</span>
+      <Side m={m} i={0} following={following} hide={hide} />
+      <span className="sc">
+        {(live || done) && !hide ? (
+          <>
+            <b className={`s0${lost(m, 0) ? ' lose' : ''}`}>{m.sides[0]?.score ?? 0}</b>
+            <i>–</i>
+            <b className={`s1${lost(m, 1) ? ' lose' : ''}`}>{m.sides[1]?.score ?? 0}</b>
+          </>
+        ) : (
+          <i>vs</i>
+        )}
+      </span>
+      <Side m={m} i={1} following={following} hide={hide} />
+      <span className="meta">{[multi ? m.stage.name : '', detail].filter(Boolean).join(' · ')}</span>
+    </div>
+  );
+}
+
+function Group({ g, now, following }: { g: ScheduleGroup; now: Date; following: Following }) {
+  const [open, setOpen] = useState(false);
+  const shown = visibleRows(g.matches, open);
+  const multi = g.stages.length > 1;
+  // When every match of the event today is played the same way, the header says so once, and the rows do not repeat it.
+  const shared = g.format;
+  const sub = [gameLabel(g.game), stageLabel(g.stages), g.tier ? `${g.tier.toUpperCase()}-tier` : '', shared].filter(Boolean).join(' · ');
+  const event = { id: g.id, name: g.name, league: g.league, logo: g.logo, game: g.game };
+  return (
+    <div className="grp card" data-event={g.id}>
+      <header className="grp-h">
+        <Logo of={{ name: g.league, logo: g.logo }} />
+        <div className="grp-n"><b><Link className="nlink" href={`/event/${g.id}`} prefetch={false}>{g.name}</Link></b><span>{sub}</span></div>
+        <StarButton on={followsEvent(following, g.id)} name={g.name} onToggle={() => changeFollowing((f) => toggleEvent(f, event))} />
+      </header>
+      {shown.map((m) => <Row m={m} multi={multi} said={!!shared} now={now} following={following} key={m.id} />)}
+      {shown.length < g.matches.length ? (
+        <button className="more" type="button" onClick={() => setOpen(true)}>Show all {g.matches.length} matches</button>
+      ) : null}
+      {g.undecided ? (
+        <p className="more still">
+          {g.matches.length ? `${g.undecided} more` : g.undecided} {g.undecided === 1 ? 'match' : 'matches'}, teams to be decided
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+interface Props {
+  now: Date | null;
+  /** The chosen day, as "2026-12-06". */
+  day: string | null;
+  onDay: (day: string | null) => void;
+  low: boolean;
+  onLow: (low: boolean) => void;
+  game: string | null;
+  /** Undefined while the day is loading. */
+  matches: Match[] | undefined;
+  failed: boolean;
+  following?: Following;
+}
+
+export function Schedule({ now, day, onDay, low, onLow, game, matches, failed, following = NOTHING }: Props) {
+  const today = now ? dayKey(now) : null;
+  const groups = matches ? scheduleGroups(matches, { game, low, following }) : [];
+  const label = day ? dayRange(day).from.toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' }) : '';
+
+  return (
+    <section className="s-sched sched">
+      <div className="sec-h">
+        <h2>Schedule</h2>
+        {now ? (
+          <div className="days" role="group" aria-label="Day">
+            {DAY_OFFSETS.map((n) => {
+              const d = addDays(now, n);
+              const k = dayKey(d);
+              return (
+                <button className="day" type="button" key={k} aria-pressed={k === day} onClick={() => onDay(k === today ? null : k)}>
+                  {k === today ? 'Today' : `${d.toLocaleDateString([], { weekday: 'short' })} ${d.getDate()}`}
+                </button>
+              );
+            })}
+          </div>
+        ) : (
+          // The days depend on the visitor's own clock. Until it is known, an empty strip holds their place, so nothing below moves.
+          <div className="days" aria-hidden="true" style={{ width: 341, height: 42 }} />
+        )}
+        <button className="sw" type="button" role="switch" aria-checked={low} onClick={() => onLow(!low)}><i />Lower tiers</button>
+      </div>
+
+      {!matches && failed ? (
+        <div className="empty"><b>The schedule is unavailable right now</b>The page keeps trying.</div>
+      ) : !matches || !now ? (
+        <div aria-busy="true">
+          <div className="skel grp" style={{ height: 240 }} />
+          <div className="skel grp" style={{ height: 184 }} />
+        </div>
+      ) : groups.length ? (
+        groups.map((g) => <Group g={g} now={now} following={following} key={`${day}-${g.id}`} />)
+      ) : (
+        <div className="empty">
+          <b>No {game ? `${gameLabel(game)} ` : ''}matches on {label}</b>
+          {low ? 'Pick another day.' : 'Pick another day, or switch on lower tiers to see smaller events.'}
+        </div>
+      )}
+    </section>
+  );
+}

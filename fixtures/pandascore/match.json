@@ -1,0 +1,222 @@
+{
+  "videogame": {
+    "id": 23,
+    "name": "Call of Duty",
+    "slug": "cod-mw"
+  },
+  "winner_type": "Team",
+  "games": [
+    {
+      "complete": false,
+      "id": 10001,
+      "position": 1,
+      "status": "finished",
+      "length": 456,
+      "finished": true,
+      "begin_at": "2026-12-06T20:08:35Z",
+      "detailed_stats": true,
+      "end_at": "2026-12-06T20:16:12Z",
+      "forfeit": false,
+      "match_id": 1834881,
+      "winner_type": "Team",
+      "winner": {
+        "id": 139464,
+        "type": "Team"
+      }
+    },
+    {
+      "complete": false,
+      "id": 10002,
+      "position": 2,
+      "status": "finished",
+      "length": 842,
+      "finished": true,
+      "begin_at": "2026-12-06T20:20:24Z",
+      "detailed_stats": true,
+      "end_at": "2026-12-06T20:34:27Z",
+      "forfeit": false,
+      "match_id": 1834881,
+      "winner_type": "Team",
+      "winner": {
+        "id": 135904,
+        "type": "Team"
+      }
+    },
+    {
+      "complete": false,
+      "id": 10003,
+      "position": 3,
+      "status": "finished",
+      "length": 539,
+      "finished": true,
+      "begin_at": "2026-12-06T20:41:42Z",
+      "detailed_stats": true,
+      "end_at": "2026-12-06T20:50:41Z",
+      "forfeit": false,
+      "match_id": 1834881,
+      "winner_type": "Team",
+      "winner": {
+        "id": 135904,
+        "type": "Team"
+      }
+    },
+    {
+      "complete": false,
+      "id": 10004,
+      "position": 4,
+      "status": "finished",
+      "length": 595,
+      "finished": true,
+      "begin_at": "2026-12-06T20:54:52Z",
+      "detailed_stats": true,
+      "end_at": "2026-12-06T21:04:47Z",
+      "forfeit": false,
+      "match_id": 1834881,
+      "winner_type": "Team",
+      "winner": {
+        "id": 139464,
+        "type": "Team"
+      }
+    },
+    {
+      "complete": false,
+      "id": 10005,
+      "position": 5,
+      "status": "running",
+      "length": null,
+      "finished": false,
+      "begin_at": "2026-12-06T21:12:03Z",
+      "detailed_stats": true,
+      "end_at": null,
+      "forfeit": false,
+      "match_id": 1834881,
+      "winner_type": "Team",
+      "winner": {
+        "id": null,
+        "type": "Team"
+      }
+    }
+  ],
+  "serie": {
+    "id": 11239,
+    "name": "Kickoff Classic",
+    "year": 2027,
+    "begin_at": "2026-12-03T23:00:00Z",
+    "end_at": "2026-12-15T22:00:00Z",
+    "winner_id": null,
+    "winner_type": "Team",
+    "slug": "cod-mw-call-of-duty-league-kickoff-classic-2027",
+    "modified_at": "2026-12-03T15:03:39Z",
+    "league_id": 4304,
+    "season": null,
+    "full_name": "Kickoff Classic 2027"
+  },
+  "league_id": 4304,
+  "original_scheduled_at": "2026-12-06T20:30:00Z",
+  "tournament": {
+    "id": 22534,
+    "name": "Group B",
+    "type": "online",
+    "country": null,
+    "begin_at": "2026-12-04T09:00:00Z",
+    "detailed_stats": true,
+    "end_at": "2026-12-06T23:00:00Z",
+    "winner_id": 137601,
+    "winner_type": "Team",
+    "slug": "cod-mw-call-of-duty-league-kickoff-classic-2027-group-b",
+    "serie_id": 11239,
+    "region": "NA",
+    "modified_at": "2026-12-06T08:22:50Z",
+    "league_id": 4304,
+    "prizepool": null,
+    "tier": "a",
+    "has_bracket": true,
+    "live_supported": false
+  },
+  "draw": false,
+  "videogame_title": {
+    "id": 20,
+    "name": "Call of Duty: Modern Warfare 4",
+    "slug": "cod-mw-4",
+    "videogame_id": 23
+  },
+  "winner": null,
+  "videogame_version": null,
+  "serie_id": 11239,
+  "status": "running",
+  "streams_list": [
+    {
+      "main": true,
+      "language": "en",
+      "embed_url": "https://www.youtube.com/embed/SrA3UQodK9I",
+      "official": true,
+      "raw_url": "https://www.youtube.com/watch?v=SrA3UQodK9I"
+    }
+  ],
+  "live": {
+    "supported": false,
+    "url": null,
+    "opens_at": null
+  },
+  "begin_at": "2026-12-06T20:08:35Z",
+  "scheduled_at": "2026-12-06T20:10:00Z",
+  "opponents": [
+    {
+      "type": "Team",
+      "opponent": {
+        "id": 135904,
+        "name": "Cloud9 New York",
+        "location": "US",
+        "slug": "cloud-9-new-york",
+        "modified_at": "2026-11-27T13:18:44Z",
+        "acronym": "C9.NY",
+        "image_url": "https://cdn-api.pandascore.co/images/team/image/135904/800px_cloud9_new_york_darkmode.png",
+        "dark_mode_image_url": null
+      }
+    },
+    {
+      "type": "Team",
+      "opponent": {
+        "id": 139464,
+        "name": "M80 Boston",
+        "location": "US",
+        "slug": "m80-boston",
+        "modified_at": "2026-11-27T13:18:45Z",
+        "acronym": "M80",
+        "image_url": "https://cdn-api.pandascore.co/images/team/image/139464/600px_m80_boston_lightmode.png",
+        "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/139464/600px_m80_boston_darkmode.png"
+      }
+    }
+  ],
+  "results": [
+    {
+      "team_id": 135904,
+      "score": 2
+    },
+    {
+      "team_id": 139464,
+      "score": 2
+    }
+  ],
+  "id": 1834881,
+  "name": "Decider match: C9.NY vs M80",
+  "winner_id": null,
+  "league": {
+    "id": 4304,
+    "name": "Call of Duty League",
+    "url": "https://callofdutyleague.com/en-us/",
+    "slug": "cod-mw-call-of-duty-league",
+    "modified_at": "2024-04-17T20:37:01Z",
+    "image_url": "https://cdn-api.pandascore.co/images/league/image/4304/cdl_2024_lightmode-png"
+  },
+  "end_at": null,
+  "slug": "cloud9-new-york-2026-12-06",
+  "number_of_games": 5,
+  "forfeit": false,
+  "match_type": "best_of",
+  "rescheduled": true,
+  "tournament_id": 22534,
+  "modified_at": "2026-12-06T21:12:03Z",
+  "detailed_stats": true,
+  "game_advantage": null
+}

@@ -1,0 +1,306 @@
+[
+  {
+    "total": 3,
+    "wins": 3,
+    "rank": 1,
+    "team": {
+      "id": 3218,
+      "name": "NIP",
+      "location": "SE",
+      "slug": "nip",
+      "modified_at": "2026-12-06T12:06:10Z",
+      "acronym": "NIP",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/3218/600px_ninjas_in_pyjamas_2021_lightmode.png",
+      "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/3218/600px_ninjas_in_pyjamas_2021_darkmode.png"
+    },
+    "losses": 0,
+    "game_wins": 4,
+    "game_ties": 0,
+    "game_losses": 0
+  },
+  {
+    "total": 3,
+    "wins": 3,
+    "rank": 1,
+    "team": {
+      "id": 134746,
+      "name": "FlyQuest",
+      "location": "US",
+      "slug": "flyquest-cs-go",
+      "modified_at": "2026-11-27T12:06:22Z",
+      "acronym": "FLY",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/134746/fly_questlogo_square.png",
+      "dark_mode_image_url": null
+    },
+    "losses": 0,
+    "game_wins": 4,
+    "game_ties": 0,
+    "game_losses": 0
+  },
+  {
+    "total": 4,
+    "wins": 3,
+    "rank": 3,
+    "team": {
+      "id": 139565,
+      "name": "PVISION",
+      "location": "",
+      "slug": "pvision",
+      "modified_at": "2026-11-27T10:42:53Z",
+      "acronym": "PV",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/139565/250px_parivision_allmode.png",
+      "dark_mode_image_url": null
+    },
+    "losses": 1,
+    "game_wins": 4,
+    "game_ties": 0,
+    "game_losses": 1
+  },
+  {
+    "total": 4,
+    "wins": 3,
+    "rank": 3,
+    "team": {
+      "id": 3213,
+      "name": "Liquid",
+      "location": "US",
+      "slug": "liquid-cs-go",
+      "modified_at": "2026-11-27T09:15:28Z",
+      "acronym": "TL",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/3213/463px_team_liquid_2024_full_lightmode.png",
+      "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/3213/463px_team_liquid_2024_full_darkmode.png"
+    },
+    "losses": 1,
+    "game_wins": 4,
+    "game_ties": 0,
+    "game_losses": 2
+  },
+  {
+    "total": 4,
+    "wins": 3,
+    "rank": 3,
+    "team": {
+      "id": 129413,
+      "name": "Eternal Fire",
+      "location": "TR",
+      "slug": "eternal-fire",
+      "modified_at": "2026-11-27T09:15:37Z",
+      "acronym": "EF",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/129413/800px_eternal_fire_2023_allmode.png",
+      "dark_mode_image_url": null
+    },
+    "losses": 1,
+    "game_wins": 4,
+    "game_ties": 0,
+    "game_losses": 2
+  },
+  {
+    "total": 5,
+    "wins": 3,
+    "rank": 6,
+    "team": {
+      "id": 126439,
+      "name": "Lynn Vision",
+      "location": "CN",
+      "slug": "lynn-vision",
+      "modified_at": "2026-11-27T15:02:27Z",
+      "acronym": "LVG",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/126439/800px_lynn_vision_gaming_2024_allmode.png",
+      "dark_mode_image_url": null
+    },
+    "losses": 2,
+    "game_wins": 4,
+    "game_ties": 0,
+    "game_losses": 3
+  },
+  {
+    "total": 5,
+    "wins": 3,
+    "rank": 6,
+    "team": {
+      "id": 126452,
+      "name": "100 Thieves",
+      "location": "US",
+      "slug": "100-thieves-cs-go",
+      "modified_at": "2026-12-01T11:13:13Z",
+      "acronym": "100T",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/126452/8474.png",
+      "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/126452/190px_100_thieves_darkmode.png"
+    },
+    "losses": 2,
+    "game_wins": 5,
+    "game_ties": 0,
+    "game_losses": 4
+  },
+  {
+    "total": 5,
+    "wins": 3,
+    "rank": 6,
+    "team": {
+      "id": 126377,
+      "name": "Imperial",
+      "location": "BR",
+      "slug": "imperial-cs-go",
+      "modified_at": "2026-11-27T12:09:24Z",
+      "acronym": "IMP",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/126377/711px_imperial_esports_2025_allmode.png",
+      "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/126377/711px_imperial_esports_2025_allmode.png"
+    },
+    "losses": 2,
+    "game_wins": 4,
+    "game_ties": 0,
+    "game_losses": 5
+  },
+  {
+    "total": 5,
+    "wins": 2,
+    "rank": 9,
+    "team": {
+      "id": 3246,
+      "name": "Heroic",
+      "location": "DK",
+      "slug": "heroic",
+      "modified_at": "2026-11-16T15:27:18Z",
+      "acronym": "HERO",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/3246/680px_heroic_2023_allmode.png",
+      "dark_mode_image_url": null
+    },
+    "losses": 3,
+    "game_wins": 3,
+    "game_ties": 0,
+    "game_losses": 5
+  },
+  {
+    "total": 5,
+    "wins": 2,
+    "rank": 9,
+    "team": {
+      "id": 135273,
+      "name": "Wildcard",
+      "location": "US",
+      "slug": "wildcard",
+      "modified_at": "2026-11-16T15:27:49Z",
+      "acronym": "WC",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/135273/188px_wildcard_2024_lightmode.png",
+      "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/135273/188px_wildcard_2024_darkmode.png"
+    },
+    "losses": 3,
+    "game_wins": 4,
+    "game_ties": 0,
+    "game_losses": 5
+  },
+  {
+    "total": 5,
+    "wins": 2,
+    "rank": 9,
+    "team": {
+      "id": 133435,
+      "name": "M80",
+      "location": "US",
+      "slug": "m80-cs-go",
+      "modified_at": "2026-11-16T15:27:41Z",
+      "acronym": "M80",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/133435/788px_m80_2023_allmode.png",
+      "dark_mode_image_url": null
+    },
+    "losses": 3,
+    "game_wins": 4,
+    "game_ties": 0,
+    "game_losses": 5
+  },
+  {
+    "total": 4,
+    "wins": 1,
+    "rank": 12,
+    "team": {
+      "id": 126709,
+      "name": "9z",
+      "location": "AR",
+      "slug": "9z",
+      "modified_at": "2026-11-17T21:34:25Z",
+      "acronym": "9z",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/126709/9z_team_2024_lightmode.png",
+      "dark_mode_image_url": null
+    },
+    "losses": 3,
+    "game_wins": 3,
+    "game_ties": 0,
+    "game_losses": 4
+  },
+  {
+    "total": 4,
+    "wins": 1,
+    "rank": 12,
+    "team": {
+      "id": 134264,
+      "name": "Chinggis Warriors",
+      "location": "MN",
+      "slug": "chinggis-warriors",
+      "modified_at": "2026-11-16T15:27:45Z",
+      "acronym": "CW",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/134264/222px_cw_allmode.png",
+      "dark_mode_image_url": null
+    },
+    "losses": 3,
+    "game_wins": 3,
+    "game_ties": 0,
+    "game_losses": 5
+  },
+  {
+    "total": 4,
+    "wins": 1,
+    "rank": 12,
+    "team": {
+      "id": 3212,
+      "name": "FaZe",
+      "location": "US",
+      "slug": "faze",
+      "modified_at": "2026-11-16T15:27:03Z",
+      "acronym": "FaZe",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/3212/285px_fa_ze_esports_october_2025_lightmode.png",
+      "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/3212/285px_fa_ze_esports_october_2025_darkmode.png"
+    },
+    "losses": 3,
+    "game_wins": 2,
+    "game_ties": 0,
+    "game_losses": 4
+  },
+  {
+    "total": 3,
+    "wins": 0,
+    "rank": 15,
+    "team": {
+      "id": 139562,
+      "name": "GOSH",
+      "location": "",
+      "slug": "gosh",
+      "modified_at": "2026-11-16T15:35:25Z",
+      "acronym": "GOSH",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/139562/825px_gosh_allmode.png",
+      "dark_mode_image_url": null
+    },
+    "losses": 3,
+    "game_wins": 1,
+    "game_ties": 0,
+    "game_losses": 4
+  },
+  {
+    "total": 3,
+    "wins": 0,
+    "rank": 15,
+    "team": {
+      "id": 138988,
+      "name": "DENDELE CS",
+      "location": "BR",
+      "slug": "dendele-cs",
+      "modified_at": "2026-12-01T18:00:03Z",
+      "acronym": "DEN",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/138988/454px_dendele_cs_allmode.png",
+      "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/138988/454px_dendele_cs_allmode.png"
+    },
+    "losses": 3,
+    "game_wins": 0,
+    "game_ties": 0,
+    "game_losses": 4
+  }
+]

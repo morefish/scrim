@@ -1,0 +1,47 @@
+import type { Metadata } from 'next';
+import { Archivo } from 'next/font/google';
+import type { ReactNode } from 'react';
+import { Header } from '../components/Header';
+import './globals.css';
+import { Providers } from './providers';
+
+// One typeface in three widths. Next.js downloads it at build time and serves it from this site.
+const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font', display: 'swap' });
+
+export const metadata: Metadata = {
+  title: 'Scrim · live esports scores',
+  description: 'Live scores and the day’s schedule across every major esport, on one page.',
+};
+
+// Applies a stored light-theme choice before the first paint, so the page never flashes dark first.
+// The same for "Hide scores", so a score is never drawn before the choice is known.
+// And it counts the followed teams and players, so the "Your teams" card is drawn at its final height from the start
+// (65px a row and 8px under the last; past 7 rows, 6 rows and a "Show all" button: 439px) and the card below it does not jump. With no team followed, the card
+// lists the followed events under its first-visit text: 31px for their heading and 65px each.
+// "data-mine" says a team or player is followed, so the card's first-visit text, which is in the page from the start, stays hidden.
+// lib/use-following.ts keeps the mark and the two heights true after a follow or an unfollow, with the same sums: change both together.
+const APPLY_THEME = `try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light';if(localStorage.getItem('noscores')==='1')document.documentElement.setAttribute('data-noscores','');var f=JSON.parse(localStorage.getItem('following')||'{}'),n=(f.teams||[]).length+(f.players||[]).length;if(n){document.documentElement.style.setProperty('--tph',(n>7?439:n*65+8)+'px');document.documentElement.setAttribute('data-mine','')}else if((f.events||[]).length)document.documentElement.style.setProperty('--tpe',31+65*f.events.length+'px')}catch(e){}`;
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="en" data-theme="dark" className={archivo.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: APPLY_THEME }} />
+        {/* Every page draws team logos from this host. Opening the connection early gets the first logos on screen sooner. */}
+        <link rel="preconnect" href="https://cdn-api.pandascore.co" crossOrigin="anonymous" />
+      </head>
+      <body>
+        <Providers>
+          <Header />
+          {children}
+        </Providers>
+        <footer className="foot">
+          <div className="wrap">
+            <span>Scores can run a few minutes behind the broadcast.</span>
+            <span>Source: PandaScore</span>
+          </div>
+        </footer>
+      </body>
+    </html>
+  );
+}

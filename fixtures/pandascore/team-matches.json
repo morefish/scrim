@@ -1,0 +1,668 @@
+[
+  {
+    "videogame": {
+      "id": 23,
+      "name": "Call of Duty",
+      "slug": "cod-mw"
+    },
+    "end_at": null,
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 128027,
+          "name": "Los Angeles Thieves",
+          "location": "US",
+          "slug": "los-angeles-thieves",
+          "modified_at": "2026-11-27T13:24:57Z",
+          "acronym": "LAT",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/128027/ezgif_739ed47f52e2588f.png",
+          "dark_mode_image_url": null
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 139666,
+          "name": "Gentle Green",
+          "location": "US",
+          "slug": "gentle-green",
+          "modified_at": "2026-11-26T14:24:56Z",
+          "acronym": "GMG",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/139666/2_vxed_sy.png",
+          "dark_mode_image_url": null
+        }
+      }
+    ],
+    "games": [
+      {
+        "complete": false,
+        "id": 10051,
+        "position": 1,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "match_id": 1834892,
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "winner": {
+          "id": null,
+          "type": "Team"
+        },
+        "winner_type": "Team"
+      },
+      {
+        "complete": false,
+        "id": 10052,
+        "position": 2,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "match_id": 1834892,
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "winner": {
+          "id": null,
+          "type": "Team"
+        },
+        "winner_type": "Team"
+      },
+      {
+        "complete": false,
+        "id": 10053,
+        "position": 3,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "match_id": 1834892,
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "winner": {
+          "id": null,
+          "type": "Team"
+        },
+        "winner_type": "Team"
+      },
+      {
+        "complete": false,
+        "id": 10054,
+        "position": 4,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "match_id": 1834892,
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "winner": {
+          "id": null,
+          "type": "Team"
+        },
+        "winner_type": "Team"
+      },
+      {
+        "complete": false,
+        "id": 10055,
+        "position": 5,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "match_id": 1834892,
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "winner": {
+          "id": null,
+          "type": "Team"
+        },
+        "winner_type": "Team"
+      }
+    ],
+    "league": {
+      "id": 4304,
+      "name": "Call of Duty League",
+      "url": "https://callofdutyleague.com/en-us/",
+      "slug": "cod-mw-call-of-duty-league",
+      "modified_at": "2024-04-17T20:37:01Z",
+      "image_url": "https://cdn-api.pandascore.co/images/league/image/4304/cdl_2024_lightmode-png"
+    },
+    "forfeit": false,
+    "rescheduled": false,
+    "tournament": {
+      "id": 22536,
+      "name": "Group D",
+      "type": "online",
+      "country": null,
+      "begin_at": "2026-12-04T19:00:00Z",
+      "detailed_stats": true,
+      "end_at": "2026-12-07T04:00:00Z",
+      "winner_id": 137602,
+      "slug": "cod-mw-call-of-duty-league-kickoff-classic-2027-group-d",
+      "winner_type": "Team",
+      "region": "NA",
+      "serie_id": 11239,
+      "modified_at": "2026-12-06T01:08:09Z",
+      "league_id": 4304,
+      "prizepool": null,
+      "tier": "a",
+      "has_bracket": true,
+      "live_supported": false
+    },
+    "winner": null,
+    "winner_id": null,
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "results": [
+      {
+        "team_id": 128027,
+        "score": 0
+      },
+      {
+        "team_id": 139666,
+        "score": 0
+      }
+    ],
+    "modified_at": "2026-12-06T19:02:09Z",
+    "serie_id": 11239,
+    "serie": {
+      "id": 11239,
+      "name": "Kickoff Classic",
+      "year": 2027,
+      "begin_at": "2026-12-03T23:00:00Z",
+      "end_at": "2026-12-15T22:00:00Z",
+      "winner_id": null,
+      "slug": "cod-mw-call-of-duty-league-kickoff-classic-2027",
+      "winner_type": "Team",
+      "modified_at": "2026-12-03T15:03:39Z",
+      "league_id": 4304,
+      "season": null,
+      "full_name": "Kickoff Classic 2027"
+    },
+    "status": "not_started",
+    "streams_list": [
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": null,
+        "official": true,
+        "raw_url": "https://www.youtube.com/@CODLeague/live"
+      }
+    ],
+    "slug": "los-angeles-thieves-2026-12-07",
+    "match_type": "best_of",
+    "number_of_games": 5,
+    "game_advantage": null,
+    "original_scheduled_at": "2026-12-06T23:30:00Z",
+    "begin_at": "2026-12-06T23:30:00Z",
+    "id": 1834892,
+    "name": "Decider match: LAT vs GMG",
+    "draw": false,
+    "winner_type": "Team",
+    "league_id": 4304,
+    "detailed_stats": true,
+    "videogame_title": {
+      "id": 20,
+      "name": "Call of Duty: Modern Warfare 4",
+      "slug": "cod-mw-4",
+      "videogame_id": 23
+    },
+    "videogame_version": null,
+    "tournament_id": 22536,
+    "scheduled_at": "2026-12-06T23:30:00Z"
+  },
+  {
+    "videogame": {
+      "id": 23,
+      "name": "Call of Duty",
+      "slug": "cod-mw"
+    },
+    "end_at": "2026-12-06T02:02:54Z",
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 139666,
+          "name": "Gentle Green",
+          "location": "US",
+          "slug": "gentle-green",
+          "modified_at": "2026-11-26T14:24:56Z",
+          "acronym": "GMG",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/139666/2_vxed_sy.png",
+          "dark_mode_image_url": null
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 133864,
+          "name": "Carolina Royal Ravens",
+          "location": "US",
+          "slug": "carolina-royal-ravens",
+          "modified_at": "2026-11-27T13:24:58Z",
+          "acronym": "CRR",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/133864/ezgif_3267123c49c2de6c.png",
+          "dark_mode_image_url": null
+        }
+      }
+    ],
+    "games": [
+      {
+        "complete": true,
+        "id": 10046,
+        "position": 1,
+        "status": "finished",
+        "length": 1068,
+        "finished": true,
+        "match_id": 1834891,
+        "begin_at": "2026-12-06T00:31:56Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-06T00:49:45Z",
+        "forfeit": false,
+        "winner": {
+          "id": 139666,
+          "type": "Team"
+        },
+        "winner_type": "Team"
+      },
+      {
+        "complete": true,
+        "id": 10047,
+        "position": 2,
+        "status": "finished",
+        "length": 68,
+        "finished": true,
+        "match_id": 1834891,
+        "begin_at": "2026-12-06T01:07:14Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-06T01:08:23Z",
+        "forfeit": false,
+        "winner": {
+          "id": 133864,
+          "type": "Team"
+        },
+        "winner_type": "Team"
+      },
+      {
+        "complete": true,
+        "id": 10048,
+        "position": 3,
+        "status": "finished",
+        "length": 778,
+        "finished": true,
+        "match_id": 1834891,
+        "begin_at": "2026-12-06T01:08:25Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-06T01:21:24Z",
+        "forfeit": false,
+        "winner": {
+          "id": 133864,
+          "type": "Team"
+        },
+        "winner_type": "Team"
+      },
+      {
+        "complete": true,
+        "id": 10049,
+        "position": 4,
+        "status": "finished",
+        "length": 478,
+        "finished": true,
+        "match_id": 1834891,
+        "begin_at": "2026-12-06T01:21:26Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-06T01:29:24Z",
+        "forfeit": false,
+        "winner": {
+          "id": 139666,
+          "type": "Team"
+        },
+        "winner_type": "Team"
+      },
+      {
+        "complete": true,
+        "id": 10050,
+        "position": 5,
+        "status": "finished",
+        "length": 2007,
+        "finished": true,
+        "match_id": 1834891,
+        "begin_at": "2026-12-06T01:29:27Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-06T02:02:54Z",
+        "forfeit": false,
+        "winner": {
+          "id": 139666,
+          "type": "Team"
+        },
+        "winner_type": "Team"
+      }
+    ],
+    "league": {
+      "id": 4304,
+      "name": "Call of Duty League",
+      "url": "https://callofdutyleague.com/en-us/",
+      "slug": "cod-mw-call-of-duty-league",
+      "modified_at": "2024-04-17T20:37:01Z",
+      "image_url": "https://cdn-api.pandascore.co/images/league/image/4304/cdl_2024_lightmode-png"
+    },
+    "forfeit": false,
+    "rescheduled": true,
+    "tournament": {
+      "id": 22536,
+      "name": "Group D",
+      "type": "online",
+      "country": null,
+      "begin_at": "2026-12-04T19:00:00Z",
+      "detailed_stats": true,
+      "end_at": "2026-12-07T04:00:00Z",
+      "winner_id": 137602,
+      "slug": "cod-mw-call-of-duty-league-kickoff-classic-2027-group-d",
+      "winner_type": "Team",
+      "region": "NA",
+      "serie_id": 11239,
+      "modified_at": "2026-12-06T01:08:09Z",
+      "league_id": 4304,
+      "prizepool": null,
+      "tier": "a",
+      "has_bracket": true,
+      "live_supported": false
+    },
+    "winner": {
+      "id": 139666,
+      "name": "Gentle Green",
+      "location": "US",
+      "slug": "gentle-green",
+      "modified_at": "2026-11-26T14:24:56Z",
+      "acronym": "GMG",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/139666/2_vxed_sy.png",
+      "dark_mode_image_url": null
+    },
+    "winner_id": 139666,
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "results": [
+      {
+        "team_id": 139666,
+        "score": 3
+      },
+      {
+        "team_id": 133864,
+        "score": 2
+      }
+    ],
+    "modified_at": "2026-12-06T06:05:41Z",
+    "serie_id": 11239,
+    "serie": {
+      "id": 11239,
+      "name": "Kickoff Classic",
+      "year": 2027,
+      "begin_at": "2026-12-03T23:00:00Z",
+      "end_at": "2026-12-15T22:00:00Z",
+      "winner_id": null,
+      "slug": "cod-mw-call-of-duty-league-kickoff-classic-2027",
+      "winner_type": "Team",
+      "modified_at": "2026-12-03T15:03:39Z",
+      "league_id": 4304,
+      "season": null,
+      "full_name": "Kickoff Classic 2027"
+    },
+    "status": "finished",
+    "streams_list": [
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://www.youtube.com/embed/I9_zEoVfrOo",
+        "official": true,
+        "raw_url": "https://www.youtube.com/watch?v=I9_zEoVfrOo"
+      }
+    ],
+    "slug": "carolina-royal-ravens-2026-12-06",
+    "match_type": "best_of",
+    "number_of_games": 5,
+    "game_advantage": null,
+    "original_scheduled_at": "2026-12-05T23:30:00Z",
+    "begin_at": "2026-12-06T00:31:56Z",
+    "id": 1834891,
+    "name": "Elimination match: GMG vs CRR",
+    "draw": false,
+    "winner_type": "Team",
+    "league_id": 4304,
+    "detailed_stats": true,
+    "videogame_title": {
+      "id": 20,
+      "name": "Call of Duty: Modern Warfare 4",
+      "slug": "cod-mw-4",
+      "videogame_id": 23
+    },
+    "videogame_version": null,
+    "tournament_id": 22536,
+    "scheduled_at": "2026-12-06T00:30:00Z"
+  },
+  {
+    "videogame": {
+      "id": 23,
+      "name": "Call of Duty",
+      "slug": "cod-mw"
+    },
+    "end_at": "2026-12-05T02:09:52Z",
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 137602,
+          "name": "FaZe Vegas",
+          "location": "US",
+          "slug": "faze-vegas",
+          "modified_at": "2026-11-27T13:24:58Z",
+          "acronym": "FAZE.V",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/137602/800px_fa_ze_vegas_lightmode.png",
+          "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/137602/800px_fa_ze_vegas_darkmode.png"
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 139666,
+          "name": "Gentle Green",
+          "location": "US",
+          "slug": "gentle-green",
+          "modified_at": "2026-11-26T14:24:56Z",
+          "acronym": "GMG",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/139666/2_vxed_sy.png",
+          "dark_mode_image_url": null
+        }
+      }
+    ],
+    "games": [
+      {
+        "complete": true,
+        "id": 10031,
+        "position": 1,
+        "status": "finished",
+        "length": 536,
+        "finished": true,
+        "match_id": 1834888,
+        "begin_at": "2026-12-05T00:56:35Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-05T01:05:32Z",
+        "forfeit": false,
+        "winner": {
+          "id": 137602,
+          "type": "Team"
+        },
+        "winner_type": "Team"
+      },
+      {
+        "complete": true,
+        "id": 10032,
+        "position": 2,
+        "status": "finished",
+        "length": 1427,
+        "finished": true,
+        "match_id": 1834888,
+        "begin_at": "2026-12-05T01:05:44Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-05T01:29:31Z",
+        "forfeit": false,
+        "winner": {
+          "id": 139666,
+          "type": "Team"
+        },
+        "winner_type": "Team"
+      },
+      {
+        "complete": true,
+        "id": 10033,
+        "position": 3,
+        "status": "finished",
+        "length": 1240,
+        "finished": true,
+        "match_id": 1834888,
+        "begin_at": "2026-12-05T01:29:33Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-05T01:50:14Z",
+        "forfeit": false,
+        "winner": {
+          "id": 137602,
+          "type": "Team"
+        },
+        "winner_type": "Team"
+      },
+      {
+        "complete": true,
+        "id": 10034,
+        "position": 4,
+        "status": "finished",
+        "length": 1177,
+        "finished": true,
+        "match_id": 1834888,
+        "begin_at": "2026-12-05T01:50:15Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-05T02:09:52Z",
+        "forfeit": false,
+        "winner": {
+          "id": 137602,
+          "type": "Team"
+        },
+        "winner_type": "Team"
+      }
+    ],
+    "league": {
+      "id": 4304,
+      "name": "Call of Duty League",
+      "url": "https://callofdutyleague.com/en-us/",
+      "slug": "cod-mw-call-of-duty-league",
+      "modified_at": "2024-04-17T20:37:01Z",
+      "image_url": "https://cdn-api.pandascore.co/images/league/image/4304/cdl_2024_lightmode-png"
+    },
+    "forfeit": false,
+    "rescheduled": true,
+    "tournament": {
+      "id": 22536,
+      "name": "Group D",
+      "type": "online",
+      "country": null,
+      "begin_at": "2026-12-04T19:00:00Z",
+      "detailed_stats": true,
+      "end_at": "2026-12-07T04:00:00Z",
+      "winner_id": 137602,
+      "slug": "cod-mw-call-of-duty-league-kickoff-classic-2027-group-d",
+      "winner_type": "Team",
+      "region": "NA",
+      "serie_id": 11239,
+      "modified_at": "2026-12-06T01:08:09Z",
+      "league_id": 4304,
+      "prizepool": null,
+      "tier": "a",
+      "has_bracket": true,
+      "live_supported": false
+    },
+    "winner": {
+      "id": 137602,
+      "name": "FaZe Vegas",
+      "location": "US",
+      "slug": "faze-vegas",
+      "modified_at": "2026-11-27T13:24:58Z",
+      "acronym": "FAZE.V",
+      "image_url": "https://cdn-api.pandascore.co/images/team/image/137602/800px_fa_ze_vegas_lightmode.png",
+      "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/137602/800px_fa_ze_vegas_darkmode.png"
+    },
+    "winner_id": 137602,
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "results": [
+      {
+        "team_id": 137602,
+        "score": 3
+      },
+      {
+        "team_id": 139666,
+        "score": 1
+      }
+    ],
+    "modified_at": "2026-12-05T05:11:03Z",
+    "serie_id": 11239,
+    "serie": {
+      "id": 11239,
+      "name": "Kickoff Classic",
+      "year": 2027,
+      "begin_at": "2026-12-03T23:00:00Z",
+      "end_at": "2026-12-15T22:00:00Z",
+      "winner_id": null,
+      "slug": "cod-mw-call-of-duty-league-kickoff-classic-2027",
+      "winner_type": "Team",
+      "modified_at": "2026-12-03T15:03:39Z",
+      "league_id": 4304,
+      "season": null,
+      "full_name": "Kickoff Classic 2027"
+    },
+    "status": "finished",
+    "streams_list": [
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://www.youtube.com/embed/p707JkI6Ois",
+        "official": true,
+        "raw_url": "https://www.youtube.com/watch?v=p707JkI6Ois"
+      }
+    ],
+    "slug": "faze-vegas-vs-gentle-green-2026-12-05",
+    "match_type": "best_of",
+    "number_of_games": 5,
+    "game_advantage": null,
+    "original_scheduled_at": "2026-12-04T23:30:00Z",
+    "begin_at": "2026-12-05T00:56:35Z",
+    "id": 1834888,
+    "name": "FAZE.V vs GMG",
+    "draw": false,
+    "winner_type": "Team",
+    "league_id": 4304,
+    "detailed_stats": true,
+    "videogame_title": {
+      "id": 20,
+      "name": "Call of Duty: Modern Warfare 4",
+      "slug": "cod-mw-4",
+      "videogame_id": 23
+    },
+    "videogame_version": null,
+    "tournament_id": 22536,
+    "scheduled_at": "2026-12-05T01:00:00Z"
+  }
+]

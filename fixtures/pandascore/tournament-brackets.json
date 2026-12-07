@@ -1,0 +1,1470 @@
+[
+  {
+    "id": 1168357,
+    "name": "Lower bracket semifinal 2: House Targaryen vs F16",
+    "status": "finished",
+    "results": [
+      {
+        "team_id": 131333,
+        "score": 3
+      },
+      {
+        "team_id": 136859,
+        "score": 2
+      }
+    ],
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "begin_at": "2025-04-24T16:39:38Z",
+    "detailed_stats": true,
+    "end_at": "2025-04-24T17:30:58Z",
+    "forfeit": false,
+    "winner_id": 131333,
+    "winner_type": "Team",
+    "slug": "house-targaryen-2025-04-24-3963263c-2a25-4288-9458-7cc514b61876",
+    "games": [
+      {
+        "complete": true,
+        "id": 34692,
+        "position": 1,
+        "status": "finished",
+        "length": 1092,
+        "finished": true,
+        "winner": {
+          "id": 131333,
+          "type": "Team"
+        },
+        "begin_at": "2025-04-24T16:39:38Z",
+        "detailed_stats": true,
+        "end_at": "2025-04-24T16:57:51Z",
+        "forfeit": false,
+        "match_id": 1168357,
+        "winner_type": "Team"
+      },
+      {
+        "complete": true,
+        "id": 34693,
+        "position": 2,
+        "status": "finished",
+        "length": 354,
+        "finished": true,
+        "winner": {
+          "id": 136859,
+          "type": "Team"
+        },
+        "begin_at": "2025-04-24T16:57:53Z",
+        "detailed_stats": true,
+        "end_at": "2025-04-24T17:03:47Z",
+        "forfeit": false,
+        "match_id": 1168357,
+        "winner_type": "Team"
+      },
+      {
+        "complete": true,
+        "id": 34694,
+        "position": 3,
+        "status": "finished",
+        "length": 1056,
+        "finished": true,
+        "winner": {
+          "id": 131333,
+          "type": "Team"
+        },
+        "begin_at": "2025-04-24T17:03:49Z",
+        "detailed_stats": true,
+        "end_at": "2025-04-24T17:21:25Z",
+        "forfeit": false,
+        "match_id": 1168357,
+        "winner_type": "Team"
+      },
+      {
+        "complete": true,
+        "id": 34695,
+        "position": 4,
+        "status": "finished",
+        "length": 2,
+        "finished": true,
+        "winner": {
+          "id": 136859,
+          "type": "Team"
+        },
+        "begin_at": "2025-04-24T17:21:27Z",
+        "detailed_stats": true,
+        "end_at": "2025-04-24T17:21:30Z",
+        "forfeit": false,
+        "match_id": 1168357,
+        "winner_type": "Team"
+      },
+      {
+        "complete": true,
+        "id": 34696,
+        "position": 5,
+        "status": "finished",
+        "length": 566,
+        "finished": true,
+        "winner": {
+          "id": 131333,
+          "type": "Team"
+        },
+        "begin_at": "2025-04-24T17:21:32Z",
+        "detailed_stats": true,
+        "end_at": "2025-04-24T17:30:59Z",
+        "forfeit": false,
+        "match_id": 1168357,
+        "winner_type": "Team"
+      }
+    ],
+    "draw": false,
+    "modified_at": "2025-04-24T17:32:03Z",
+    "tournament_id": 16560,
+    "match_type": "best_of",
+    "number_of_games": 5,
+    "scheduled_at": "2025-04-24T16:40:00Z",
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 136859,
+          "name": "House Targaryen",
+          "location": "SA",
+          "slug": "house-targaryen",
+          "modified_at": "2026-05-07T11:21:35Z",
+          "acronym": null,
+          "image_url": null,
+          "dark_mode_image_url": null
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 131333,
+          "name": "F16 Esports",
+          "location": "SA",
+          "slug": "f16-esports",
+          "modified_at": "2025-04-24T21:07:19Z",
+          "acronym": "F16",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/131333/173px_f16_esports_allmode.png",
+          "dark_mode_image_url": null
+        }
+      }
+    ],
+    "previous_matches": [
+      {
+        "type": "loser",
+        "match_id": 1168351
+      },
+      {
+        "type": "winner",
+        "match_id": 1168355
+      }
+    ],
+    "original_scheduled_at": "2025-04-24T16:40:00Z",
+    "game_advantage": null,
+    "streams_list": []
+  },
+  {
+    "id": 1168356,
+    "name": "Lower bracket semifinal 1: VE vs ROC",
+    "status": "finished",
+    "results": [
+      {
+        "team_id": 136856,
+        "score": 1
+      },
+      {
+        "team_id": 134546,
+        "score": 3
+      }
+    ],
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "begin_at": "2025-04-24T16:39:36Z",
+    "detailed_stats": true,
+    "end_at": "2025-04-24T18:22:12Z",
+    "forfeit": false,
+    "winner_id": 134546,
+    "winner_type": "Team",
+    "slug": "vision-esports-vs-roc-esports-2025-04-24",
+    "games": [
+      {
+        "complete": true,
+        "id": 34687,
+        "position": 1,
+        "status": "finished",
+        "length": 6143,
+        "finished": true,
+        "winner": {
+          "id": 134546,
+          "type": "Team"
+        },
+        "begin_at": "2025-04-24T16:39:36Z",
+        "detailed_stats": true,
+        "end_at": "2025-04-24T18:22:00Z",
+        "forfeit": false,
+        "match_id": 1168356,
+        "winner_type": "Team"
+      },
+      {
+        "complete": true,
+        "id": 34688,
+        "position": 2,
+        "status": "finished",
+        "length": 2,
+        "finished": true,
+        "winner": {
+          "id": 134546,
+          "type": "Team"
+        },
+        "begin_at": "2025-04-24T18:22:02Z",
+        "detailed_stats": true,
+        "end_at": "2025-04-24T18:22:04Z",
+        "forfeit": false,
+        "match_id": 1168356,
+        "winner_type": "Team"
+      },
+      {
+        "complete": true,
+        "id": 34689,
+        "position": 3,
+        "status": "finished",
+        "length": 2,
+        "finished": true,
+        "winner": {
+          "id": 136856,
+          "type": "Team"
+        },
+        "begin_at": "2025-04-24T18:22:06Z",
+        "detailed_stats": true,
+        "end_at": "2025-04-24T18:22:08Z",
+        "forfeit": false,
+        "match_id": 1168356,
+        "winner_type": "Team"
+      },
+      {
+        "complete": true,
+        "id": 34690,
+        "position": 4,
+        "status": "finished",
+        "length": 2,
+        "finished": true,
+        "winner": {
+          "id": 134546,
+          "type": "Team"
+        },
+        "begin_at": "2025-04-24T18:22:10Z",
+        "detailed_stats": true,
+        "end_at": "2025-04-24T18:22:12Z",
+        "forfeit": false,
+        "match_id": 1168356,
+        "winner_type": "Team"
+      }
+    ],
+    "draw": false,
+    "modified_at": "2025-04-24T18:23:05Z",
+    "tournament_id": 16560,
+    "match_type": "best_of",
+    "number_of_games": 5,
+    "scheduled_at": "2025-04-24T16:40:00Z",
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 134546,
+          "name": "Vision Esports",
+          "location": "SA",
+          "slug": "vision-esports-rl",
+          "modified_at": "2025-05-23T14:35:34Z",
+          "acronym": "VE",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/134546/600px_vision_esports_ksa_2023_allmode.png",
+          "dark_mode_image_url": null
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 136856,
+          "name": "ROC Esports",
+          "location": "SA",
+          "slug": "roc-esports-rl",
+          "modified_at": "2026-05-13T12:51:44Z",
+          "acronym": "ROC",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/136856/roc_esports_2024_allmode.png",
+          "dark_mode_image_url": null
+        }
+      }
+    ],
+    "previous_matches": [
+      {
+        "type": "loser",
+        "match_id": 1168352
+      },
+      {
+        "type": "winner",
+        "match_id": 1168354
+      }
+    ],
+    "original_scheduled_at": "2025-04-24T16:40:00Z",
+    "game_advantage": null,
+    "streams_list": []
+  },
+  {
+    "id": 1168355,
+    "name": "Lower bracket quarterfinal 2: House Targaryen vs HKM",
+    "status": "finished",
+    "results": [
+      {
+        "team_id": 136857,
+        "score": 0
+      },
+      {
+        "team_id": 136859,
+        "score": 3
+      }
+    ],
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "begin_at": "2025-04-24T15:56:19Z",
+    "detailed_stats": true,
+    "end_at": "2025-04-24T16:21:40Z",
+    "forfeit": false,
+    "winner_id": 136859,
+    "winner_type": "Team",
+    "slug": "house-targaryen-2025-04-24",
+    "games": [
+      {
+        "complete": true,
+        "id": 34682,
+        "position": 1,
+        "status": "finished",
+        "length": 685,
+        "finished": true,
+        "winner": {
+          "id": 136859,
+          "type": "Team"
+        },
+        "begin_at": "2025-04-24T15:56:20Z",
+        "detailed_stats": true,
+        "end_at": "2025-04-24T16:07:45Z",
+        "forfeit": false,
+        "match_id": 1168355,
+        "winner_type": "Team"
+      },
+      {
+        "complete": true,
+        "id": 34683,
+        "position": 2,
+        "status": "finished",
+        "length": 788,
+        "finished": true,
+        "winner": {
+          "id": 136859,
+          "type": "Team"
+        },
+        "begin_at": "2025-04-24T16:08:26Z",
+        "detailed_stats": true,
+        "end_at": "2025-04-24T16:21:34Z",
+        "forfeit": false,
+        "match_id": 1168355,
+        "winner_type": "Team"
+      },
+      {
+        "complete": true,
+        "id": 34684,
+        "position": 3,
+        "status": "finished",
+        "length": 4,
+        "finished": true,
+        "winner": {
+          "id": 136859,
+          "type": "Team"
+        },
+        "begin_at": "2025-04-24T16:21:36Z",
+        "detailed_stats": true,
+        "end_at": "2025-04-24T16:21:41Z",
+        "forfeit": false,
+        "match_id": 1168355,
+        "winner_type": "Team"
+      }
+    ],
+    "draw": false,
+    "modified_at": "2025-04-24T16:38:21Z",
+    "tournament_id": 16560,
+    "match_type": "best_of",
+    "number_of_games": 5,
+    "scheduled_at": "2025-04-24T15:55:00Z",
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 136859,
+          "name": "House Targaryen",
+          "location": "SA",
+          "slug": "house-targaryen",
+          "modified_at": "2026-05-07T11:21:35Z",
+          "acronym": null,
+          "image_url": null,
+          "dark_mode_image_url": null
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 136857,
+          "name": "HKM",
+          "location": "SA",
+          "slug": "hkm",
+          "modified_at": "2025-04-24T10:04:28Z",
+          "acronym": "HKM",
+          "image_url": null,
+          "dark_mode_image_url": null
+        }
+      }
+    ],
+    "previous_matches": [
+      {
+        "type": "loser",
+        "match_id": 1168349
+      },
+      {
+        "type": "loser",
+        "match_id": 1168350
+      }
+    ],
+    "original_scheduled_at": "2025-04-24T15:55:00Z",
+    "game_advantage": null,
+    "streams_list": []
+  },
+  {
+    "id": 1168354,
+    "name": "Lower bracket quarterfinal 1: ROC vs zmr",
+    "status": "finished",
+    "results": [
+      {
+        "team_id": 136858,
+        "score": 1
+      },
+      {
+        "team_id": 136856,
+        "score": 3
+      }
+    ],
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "begin_at": "2025-04-24T15:51:27Z",
+    "detailed_stats": true,
+    "end_at": "2025-04-24T16:32:19Z",
+    "forfeit": false,
+    "winner_id": 136856,
+    "winner_type": "Team",
+    "slug": "roc-esports-vs-zmr-2025-04-24",
+    "games": [
+      {
+        "complete": true,
+        "id": 34677,
+        "position": 1,
+        "status": "finished",
+        "length": 2436,
+        "finished": true,
+        "winner": {
+          "id": 136858,
+          "type": "Team"
+        },
+        "begin_at": "2025-04-24T15:51:27Z",
+        "detailed_stats": true,
+        "end_at": "2025-04-24T16:32:04Z",
+        "forfeit": false,
+        "match_id": 1168354,
+        "winner_type": "Team"
+      },
+      {
+        "complete": true,
+        "id": 34678,
+        "position": 2,
+        "status": "finished",
+        "length": 2,
+        "finished": true,
+        "winner": {
+          "id": 136856,
+          "type": "Team"
+        },
+        "begin_at": "2025-04-24T16:32:05Z",
+        "detailed_stats": true,
+        "end_at": "2025-04-24T16:32:07Z",
+        "forfeit": false,
+        "match_id": 1168354,
+        "winner_type": "Team"
+      },
+      {
+        "complete": true,
+        "id": 34679,
+        "position": 3,
+        "status": "finished",
+        "length": 2,
+        "finished": true,
+        "winner": {
+          "id": 136856,
+          "type": "Team"
+        },
+        "begin_at": "2025-04-24T16:32:12Z",
+        "detailed_stats": true,
+        "end_at": "2025-04-24T16:32:15Z",
+        "forfeit": false,
+        "match_id": 1168354,
+        "winner_type": "Team"
+      },
+      {
+        "complete": true,
+        "id": 34680,
+        "position": 4,
+        "status": "finished",
+        "length": 2,
+        "finished": true,
+        "winner": {
+          "id": 136856,
+          "type": "Team"
+        },
+        "begin_at": "2025-04-24T16:32:17Z",
+        "detailed_stats": true,
+        "end_at": "2025-04-24T16:32:19Z",
+        "forfeit": false,
+        "match_id": 1168354,
+        "winner_type": "Team"
+      }
+    ],
+    "draw": false,
+    "modified_at": "2025-04-26T14:10:32Z",
+    "tournament_id": 16560,
+    "match_type": "best_of",
+    "number_of_games": 5,
+    "scheduled_at": "2025-04-24T15:55:00Z",
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 136856,
+          "name": "ROC Esports",
+          "location": "SA",
+          "slug": "roc-esports-rl",
+          "modified_at": "2026-05-13T12:51:44Z",
+          "acronym": "ROC",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/136856/roc_esports_2024_allmode.png",
+          "dark_mode_image_url": null
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 136858,
+          "name": "zmr",
+          "location": "SA",
+          "slug": "zmr",
+          "modified_at": "2025-04-24T10:04:28Z",
+          "acronym": "zmr",
+          "image_url": null,
+          "dark_mode_image_url": null
+        }
+      }
+    ],
+    "previous_matches": [
+      {
+        "type": "loser",
+        "match_id": 1168347
+      }
+    ],
+    "original_scheduled_at": "2025-04-24T15:55:00Z",
+    "game_advantage": null,
+    "streams_list": []
+  },
+  {
+    "id": 1168352,
+    "name": "Upper bracket semifinal 2: VE vs SLEP",
+    "status": "finished",
+    "results": [
+      {
+        "team_id": 136281,
+        "score": 3
+      },
+      {
+        "team_id": 134546,
+        "score": 2
+      }
+    ],
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "begin_at": "2025-04-24T15:30:16Z",
+    "detailed_stats": true,
+    "end_at": "2025-04-24T16:29:16Z",
+    "forfeit": false,
+    "winner_id": 136281,
+    "winner_type": "Team",
+    "slug": "vision-esports-2025-04-24",
+    "games": [
+      {
+        "complete": false,
+        "id": 34672,
+        "position": 1,
+        "status": "finished",
+        "length": 3518,
+        "finished": true,
+        "winner": {
+          "id": 136281,
+          "type": "Team"
+        },
+        "begin_at": "2025-04-24T15:30:16Z",
+        "detailed_stats": true,
+        "end_at": "2025-04-24T16:28:54Z",
+        "forfeit": false,
+        "match_id": 1168352,
+        "winner_type": "Team"
+      },
+      {
+        "complete": false,
+        "id": 34673,
+        "position": 2,
+        "status": "finished",
+        "length": 2,
+        "finished": true,
+        "winner": {
+          "id": 134546,
+          "type": "Team"
+        },
+        "begin_at": "2025-04-24T16:28:59Z",
+        "detailed_stats": true,
+        "end_at": "2025-04-24T16:29:02Z",
+        "forfeit": false,
+        "match_id": 1168352,
+        "winner_type": "Team"
+      },
+      {
+        "complete": false,
+        "id": 34674,
+        "position": 3,
+        "status": "finished",
+        "length": 2,
+        "finished": true,
+        "winner": {
+          "id": 134546,
+          "type": "Team"
+        },
+        "begin_at": "2025-04-24T16:29:03Z",
+        "detailed_stats": true,
+        "end_at": "2025-04-24T16:29:06Z",
+        "forfeit": false,
+        "match_id": 1168352,
+        "winner_type": "Team"
+      },
+      {
+        "complete": false,
+        "id": 34675,
+        "position": 4,
+        "status": "finished",
+        "length": 2,
+        "finished": true,
+        "winner": {
+          "id": 136281,
+          "type": "Team"
+        },
+        "begin_at": "2025-04-24T16:29:08Z",
+        "detailed_stats": true,
+        "end_at": "2025-04-24T16:29:10Z",
+        "forfeit": false,
+        "match_id": 1168352,
+        "winner_type": "Team"
+      },
+      {
+        "complete": false,
+        "id": 34676,
+        "position": 5,
+        "status": "finished",
+        "length": 3,
+        "finished": true,
+        "winner": {
+          "id": 136281,
+          "type": "Team"
+        },
+        "begin_at": "2025-04-24T16:29:13Z",
+        "detailed_stats": true,
+        "end_at": "2025-04-24T16:29:16Z",
+        "forfeit": false,
+        "match_id": 1168352,
+        "winner_type": "Team"
+      }
+    ],
+    "draw": false,
+    "modified_at": "2025-04-24T16:29:16Z",
+    "tournament_id": 16560,
+    "match_type": "best_of",
+    "number_of_games": 5,
+    "scheduled_at": "2025-04-24T15:31:00Z",
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 134546,
+          "name": "Vision Esports",
+          "location": "SA",
+          "slug": "vision-esports-rl",
+          "modified_at": "2025-05-23T14:35:34Z",
+          "acronym": "VE",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/134546/600px_vision_esports_ksa_2023_allmode.png",
+          "dark_mode_image_url": null
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 136281,
+          "name": "sleeping",
+          "location": "KW",
+          "slug": "sleeping",
+          "modified_at": "2025-08-30T12:08:33Z",
+          "acronym": "SLEP",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/136281/600px_sleeping_rl_allmode.png",
+          "dark_mode_image_url": null
+        }
+      }
+    ],
+    "previous_matches": [
+      {
+        "type": "winner",
+        "match_id": 1168349
+      },
+      {
+        "type": "winner",
+        "match_id": 1168350
+      }
+    ],
+    "original_scheduled_at": "2025-04-24T15:55:00Z",
+    "game_advantage": null,
+    "streams_list": []
+  },
+  {
+    "id": 1168351,
+    "name": "Upper bracket semifinal 1: TWIS vs F16",
+    "status": "finished",
+    "results": [
+      {
+        "team_id": 131333,
+        "score": 1
+      },
+      {
+        "team_id": 131331,
+        "score": 3
+      }
+    ],
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "begin_at": "2025-04-24T15:56:16Z",
+    "detailed_stats": true,
+    "end_at": "2025-04-24T16:34:17Z",
+    "forfeit": false,
+    "winner_id": 131331,
+    "winner_type": "Team",
+    "slug": "twisted-minds-vs-f16-esports-2025-04-24",
+    "games": [
+      {
+        "complete": true,
+        "id": 34667,
+        "position": 1,
+        "status": "finished",
+        "length": 637,
+        "finished": true,
+        "winner": {
+          "id": 131331,
+          "type": "Team"
+        },
+        "begin_at": "2025-04-24T15:56:16Z",
+        "detailed_stats": true,
+        "end_at": "2025-04-24T16:06:54Z",
+        "forfeit": false,
+        "match_id": 1168351,
+        "winner_type": "Team"
+      },
+      {
+        "complete": true,
+        "id": 34668,
+        "position": 2,
+        "status": "finished",
+        "length": 758,
+        "finished": true,
+        "winner": {
+          "id": 131333,
+          "type": "Team"
+        },
+        "begin_at": "2025-04-24T16:06:57Z",
+        "detailed_stats": true,
+        "end_at": "2025-04-24T16:19:35Z",
+        "forfeit": false,
+        "match_id": 1168351,
+        "winner_type": "Team"
+      },
+      {
+        "complete": true,
+        "id": 34669,
+        "position": 3,
+        "status": "finished",
+        "length": 331,
+        "finished": true,
+        "winner": {
+          "id": 131331,
+          "type": "Team"
+        },
+        "begin_at": "2025-04-24T16:19:38Z",
+        "detailed_stats": true,
+        "end_at": "2025-04-24T16:25:10Z",
+        "forfeit": false,
+        "match_id": 1168351,
+        "winner_type": "Team"
+      },
+      {
+        "complete": true,
+        "id": 34670,
+        "position": 4,
+        "status": "finished",
+        "length": 541,
+        "finished": true,
+        "winner": {
+          "id": 131331,
+          "type": "Team"
+        },
+        "begin_at": "2025-04-24T16:25:16Z",
+        "detailed_stats": true,
+        "end_at": "2025-04-24T16:34:17Z",
+        "forfeit": false,
+        "match_id": 1168351,
+        "winner_type": "Team"
+      }
+    ],
+    "draw": false,
+    "modified_at": "2025-04-24T16:35:51Z",
+    "tournament_id": 16560,
+    "match_type": "best_of",
+    "number_of_games": 5,
+    "scheduled_at": "2025-04-24T15:55:00Z",
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 131331,
+          "name": "Twisted Minds",
+          "location": "SA",
+          "slug": "twisted-minds",
+          "modified_at": "2026-12-05T12:23:04Z",
+          "acronym": "TWIS",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/131331/twisted_mindslogo_profile.png",
+          "dark_mode_image_url": null
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 131333,
+          "name": "F16 Esports",
+          "location": "SA",
+          "slug": "f16-esports",
+          "modified_at": "2025-04-24T21:07:19Z",
+          "acronym": "F16",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/131333/173px_f16_esports_allmode.png",
+          "dark_mode_image_url": null
+        }
+      }
+    ],
+    "previous_matches": [
+      {
+        "type": "winner",
+        "match_id": 1168347
+      }
+    ],
+    "original_scheduled_at": "2025-04-24T15:55:00Z",
+    "game_advantage": null,
+    "streams_list": [
+      {
+        "main": true,
+        "language": "ar",
+        "embed_url": "https://player.twitch.tv/?channel=ir2ven",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/ir2ven"
+      }
+    ]
+  },
+  {
+    "id": 1168350,
+    "name": "Upper bracket quarterfinal 4: VE vs House Targaryen",
+    "status": "finished",
+    "results": [
+      {
+        "team_id": 136859,
+        "score": 0
+      },
+      {
+        "team_id": 134546,
+        "score": 3
+      }
+    ],
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "begin_at": "2025-04-24T15:10:15Z",
+    "detailed_stats": true,
+    "end_at": "2025-04-24T15:11:22Z",
+    "forfeit": false,
+    "winner_id": 134546,
+    "winner_type": "Team",
+    "slug": "vision-esports-vs-house-targaryen-2025-04-24",
+    "games": [
+      {
+        "complete": true,
+        "id": 34662,
+        "position": 1,
+        "status": "finished",
+        "length": 56,
+        "finished": true,
+        "winner": {
+          "id": 134546,
+          "type": "Team"
+        },
+        "begin_at": "2025-04-24T15:10:15Z",
+        "detailed_stats": true,
+        "end_at": "2025-04-24T15:11:11Z",
+        "forfeit": false,
+        "match_id": 1168350,
+        "winner_type": "Team"
+      },
+      {
+        "complete": true,
+        "id": 34663,
+        "position": 2,
+        "status": "finished",
+        "length": 2,
+        "finished": true,
+        "winner": {
+          "id": 134546,
+          "type": "Team"
+        },
+        "begin_at": "2025-04-24T15:11:15Z",
+        "detailed_stats": true,
+        "end_at": "2025-04-24T15:11:18Z",
+        "forfeit": false,
+        "match_id": 1168350,
+        "winner_type": "Team"
+      },
+      {
+        "complete": true,
+        "id": 34664,
+        "position": 3,
+        "status": "finished",
+        "length": 2,
+        "finished": true,
+        "winner": {
+          "id": 134546,
+          "type": "Team"
+        },
+        "begin_at": "2025-04-24T15:11:20Z",
+        "detailed_stats": true,
+        "end_at": "2025-04-24T15:11:23Z",
+        "forfeit": false,
+        "match_id": 1168350,
+        "winner_type": "Team"
+      }
+    ],
+    "draw": false,
+    "modified_at": "2025-04-24T15:11:53Z",
+    "tournament_id": 16560,
+    "match_type": "best_of",
+    "number_of_games": 5,
+    "scheduled_at": "2025-04-24T15:10:00Z",
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 134546,
+          "name": "Vision Esports",
+          "location": "SA",
+          "slug": "vision-esports-rl",
+          "modified_at": "2025-05-23T14:35:34Z",
+          "acronym": "VE",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/134546/600px_vision_esports_ksa_2023_allmode.png",
+          "dark_mode_image_url": null
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 136859,
+          "name": "House Targaryen",
+          "location": "SA",
+          "slug": "house-targaryen",
+          "modified_at": "2026-05-07T11:21:35Z",
+          "acronym": null,
+          "image_url": null,
+          "dark_mode_image_url": null
+        }
+      }
+    ],
+    "previous_matches": [],
+    "original_scheduled_at": "2025-04-24T15:10:00Z",
+    "game_advantage": null,
+    "streams_list": [
+      {
+        "main": true,
+        "language": "ar",
+        "embed_url": "https://player.twitch.tv/?channel=rocketleaguemena",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/rocketleaguemena"
+      }
+    ]
+  },
+  {
+    "id": 1168349,
+    "name": "Upper bracket quarterfinal 3: SLEP vs HKM",
+    "status": "finished",
+    "results": [
+      {
+        "team_id": 136857,
+        "score": 0
+      },
+      {
+        "team_id": 136281,
+        "score": 3
+      }
+    ],
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "begin_at": "2025-04-24T15:10:13Z",
+    "detailed_stats": true,
+    "end_at": "2025-04-24T15:13:28Z",
+    "forfeit": false,
+    "winner_id": 136281,
+    "winner_type": "Team",
+    "slug": "sleeping-vs-hkm-2025-04-24",
+    "games": [
+      {
+        "complete": false,
+        "id": 34657,
+        "position": 1,
+        "status": "finished",
+        "length": 185,
+        "finished": true,
+        "winner": {
+          "id": 136281,
+          "type": "Team"
+        },
+        "begin_at": "2025-04-24T15:10:13Z",
+        "detailed_stats": true,
+        "end_at": "2025-04-24T15:13:18Z",
+        "forfeit": false,
+        "match_id": 1168349,
+        "winner_type": "Team"
+      },
+      {
+        "complete": false,
+        "id": 34658,
+        "position": 2,
+        "status": "finished",
+        "length": 4,
+        "finished": true,
+        "winner": {
+          "id": 136281,
+          "type": "Team"
+        },
+        "begin_at": "2025-04-24T15:13:20Z",
+        "detailed_stats": true,
+        "end_at": "2025-04-24T15:13:24Z",
+        "forfeit": false,
+        "match_id": 1168349,
+        "winner_type": "Team"
+      },
+      {
+        "complete": false,
+        "id": 34659,
+        "position": 3,
+        "status": "finished",
+        "length": 2,
+        "finished": true,
+        "winner": {
+          "id": 136281,
+          "type": "Team"
+        },
+        "begin_at": "2025-04-24T15:13:26Z",
+        "detailed_stats": true,
+        "end_at": "2025-04-24T15:13:29Z",
+        "forfeit": false,
+        "match_id": 1168349,
+        "winner_type": "Team"
+      }
+    ],
+    "draw": false,
+    "modified_at": "2025-04-24T15:13:29Z",
+    "tournament_id": 16560,
+    "match_type": "best_of",
+    "number_of_games": 5,
+    "scheduled_at": "2025-04-24T15:10:00Z",
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 136281,
+          "name": "sleeping",
+          "location": "KW",
+          "slug": "sleeping",
+          "modified_at": "2025-08-30T12:08:33Z",
+          "acronym": "SLEP",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/136281/600px_sleeping_rl_allmode.png",
+          "dark_mode_image_url": null
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 136857,
+          "name": "HKM",
+          "location": "SA",
+          "slug": "hkm",
+          "modified_at": "2025-04-24T10:04:28Z",
+          "acronym": "HKM",
+          "image_url": null,
+          "dark_mode_image_url": null
+        }
+      }
+    ],
+    "previous_matches": [],
+    "original_scheduled_at": "2025-04-24T15:10:00Z",
+    "game_advantage": null,
+    "streams_list": [
+      {
+        "main": true,
+        "language": "ar",
+        "embed_url": "https://player.twitch.tv/?channel=rocketleaguemena",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/rocketleaguemena"
+      }
+    ]
+  },
+  {
+    "id": 1168348,
+    "name": "Upper bracket quarterfinal 2: F16 vs zmr",
+    "status": "finished",
+    "results": [
+      {
+        "team_id": 136858,
+        "score": 2
+      },
+      {
+        "team_id": 131333,
+        "score": 3
+      }
+    ],
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "begin_at": "2025-04-24T15:10:00Z",
+    "detailed_stats": true,
+    "end_at": "2025-04-24T17:05:00Z",
+    "forfeit": false,
+    "winner_id": 131333,
+    "winner_type": "Team",
+    "slug": "f16-esports-vs-zmr-2025-04-24",
+    "games": [
+      {
+        "complete": true,
+        "id": 34652,
+        "position": 1,
+        "status": "finished",
+        "length": 8,
+        "finished": true,
+        "winner": {
+          "id": 136858,
+          "type": "Team"
+        },
+        "begin_at": "2025-04-24T15:10:00Z",
+        "detailed_stats": true,
+        "end_at": "2025-04-24T15:25:00Z",
+        "forfeit": false,
+        "match_id": 1168348,
+        "winner_type": "Team"
+      },
+      {
+        "complete": true,
+        "id": 34653,
+        "position": 2,
+        "status": "finished",
+        "length": 4,
+        "finished": true,
+        "winner": {
+          "id": 136858,
+          "type": "Team"
+        },
+        "begin_at": "2025-04-24T15:30:00Z",
+        "detailed_stats": true,
+        "end_at": "2025-04-24T15:45:00Z",
+        "forfeit": false,
+        "match_id": 1168348,
+        "winner_type": "Team"
+      },
+      {
+        "complete": true,
+        "id": 34654,
+        "position": 3,
+        "status": "finished",
+        "length": 4,
+        "finished": true,
+        "winner": {
+          "id": 131333,
+          "type": "Team"
+        },
+        "begin_at": "2025-04-24T15:50:00Z",
+        "detailed_stats": true,
+        "end_at": "2025-04-24T16:00:00Z",
+        "forfeit": false,
+        "match_id": 1168348,
+        "winner_type": "Team"
+      },
+      {
+        "complete": true,
+        "id": 34655,
+        "position": 4,
+        "status": "finished",
+        "length": 3,
+        "finished": true,
+        "winner": {
+          "id": 131333,
+          "type": "Team"
+        },
+        "begin_at": "2025-04-24T16:20:00Z",
+        "detailed_stats": true,
+        "end_at": "2025-04-24T16:40:00Z",
+        "forfeit": false,
+        "match_id": 1168348,
+        "winner_type": "Team"
+      },
+      {
+        "complete": true,
+        "id": 34656,
+        "position": 5,
+        "status": "finished",
+        "length": 4,
+        "finished": true,
+        "winner": {
+          "id": 131333,
+          "type": "Team"
+        },
+        "begin_at": "2025-04-24T16:50:00Z",
+        "detailed_stats": true,
+        "end_at": "2025-04-24T17:05:00Z",
+        "forfeit": false,
+        "match_id": 1168348,
+        "winner_type": "Team"
+      }
+    ],
+    "draw": false,
+    "modified_at": "2025-04-25T19:42:59Z",
+    "tournament_id": 16560,
+    "match_type": "best_of",
+    "number_of_games": 5,
+    "scheduled_at": "2025-04-24T15:10:00Z",
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 131333,
+          "name": "F16 Esports",
+          "location": "SA",
+          "slug": "f16-esports",
+          "modified_at": "2025-04-24T21:07:19Z",
+          "acronym": "F16",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/131333/173px_f16_esports_allmode.png",
+          "dark_mode_image_url": null
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 136858,
+          "name": "zmr",
+          "location": "SA",
+          "slug": "zmr",
+          "modified_at": "2025-04-24T10:04:28Z",
+          "acronym": "zmr",
+          "image_url": null,
+          "dark_mode_image_url": null
+        }
+      }
+    ],
+    "previous_matches": [],
+    "original_scheduled_at": "2025-04-24T15:10:00Z",
+    "game_advantage": null,
+    "streams_list": []
+  },
+  {
+    "id": 1168347,
+    "name": "Upper bracket quarterfinal 1: TWIS vs ROC",
+    "status": "finished",
+    "results": [
+      {
+        "team_id": 136856,
+        "score": 1
+      },
+      {
+        "team_id": 131331,
+        "score": 3
+      }
+    ],
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "begin_at": "2025-04-24T15:04:46Z",
+    "detailed_stats": true,
+    "end_at": "2025-04-24T15:33:23Z",
+    "forfeit": false,
+    "winner_id": 131331,
+    "winner_type": "Team",
+    "slug": "twisted-minds-vs-roc-esports-2025-04-24",
+    "games": [
+      {
+        "complete": true,
+        "id": 34647,
+        "position": 1,
+        "status": "finished",
+        "length": 261,
+        "finished": true,
+        "winner": {
+          "id": 131331,
+          "type": "Team"
+        },
+        "begin_at": "2025-04-24T15:04:47Z",
+        "detailed_stats": true,
+        "end_at": "2025-04-24T15:09:08Z",
+        "forfeit": false,
+        "match_id": 1168347,
+        "winner_type": "Team"
+      },
+      {
+        "complete": true,
+        "id": 34648,
+        "position": 2,
+        "status": "finished",
+        "length": 322,
+        "finished": true,
+        "winner": {
+          "id": 136856,
+          "type": "Team"
+        },
+        "begin_at": "2025-04-24T15:10:27Z",
+        "detailed_stats": true,
+        "end_at": "2025-04-24T15:15:50Z",
+        "forfeit": false,
+        "match_id": 1168347,
+        "winner_type": "Team"
+      },
+      {
+        "complete": true,
+        "id": 34649,
+        "position": 3,
+        "status": "finished",
+        "length": 519,
+        "finished": true,
+        "winner": {
+          "id": 131331,
+          "type": "Team"
+        },
+        "begin_at": "2025-04-24T15:15:51Z",
+        "detailed_stats": true,
+        "end_at": "2025-04-24T15:24:31Z",
+        "forfeit": false,
+        "match_id": 1168347,
+        "winner_type": "Team"
+      },
+      {
+        "complete": true,
+        "id": 34650,
+        "position": 4,
+        "status": "finished",
+        "length": 504,
+        "finished": true,
+        "winner": {
+          "id": 131331,
+          "type": "Team"
+        },
+        "begin_at": "2025-04-24T15:24:59Z",
+        "detailed_stats": true,
+        "end_at": "2025-04-24T15:33:23Z",
+        "forfeit": false,
+        "match_id": 1168347,
+        "winner_type": "Team"
+      }
+    ],
+    "draw": false,
+    "modified_at": "2025-04-24T15:33:50Z",
+    "tournament_id": 16560,
+    "match_type": "best_of",
+    "number_of_games": 5,
+    "scheduled_at": "2025-04-24T15:10:00Z",
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 131331,
+          "name": "Twisted Minds",
+          "location": "SA",
+          "slug": "twisted-minds",
+          "modified_at": "2026-12-05T12:23:04Z",
+          "acronym": "TWIS",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/131331/twisted_mindslogo_profile.png",
+          "dark_mode_image_url": null
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 136856,
+          "name": "ROC Esports",
+          "location": "SA",
+          "slug": "roc-esports-rl",
+          "modified_at": "2026-05-13T12:51:44Z",
+          "acronym": "ROC",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/136856/roc_esports_2024_allmode.png",
+          "dark_mode_image_url": null
+        }
+      }
+    ],
+    "previous_matches": [],
+    "original_scheduled_at": "2025-04-24T15:10:00Z",
+    "game_advantage": null,
+    "streams_list": [
+      {
+        "main": true,
+        "language": "ar",
+        "embed_url": "https://player.twitch.tv/?channel=ir2ven",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/ir2ven"
+      }
+    ]
+  }
+]

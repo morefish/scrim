@@ -1,0 +1,1932 @@
+[
+  {
+    "videogame": {
+      "id": 29,
+      "name": "StarCraft 2",
+      "slug": "starcraft-2"
+    },
+    "winner_type": "Player",
+    "games": [
+      {
+        "complete": true,
+        "id": 16748,
+        "position": 1,
+        "status": "finished",
+        "length": null,
+        "finished": true,
+        "begin_at": "2025-12-13T04:30:00Z",
+        "detailed_stats": false,
+        "end_at": "2025-12-13T04:45:00Z",
+        "forfeit": false,
+        "match_id": 1281228,
+        "winner_type": "Player",
+        "winner": {
+          "id": 43052,
+          "type": "Player"
+        }
+      },
+      {
+        "complete": true,
+        "id": 16749,
+        "position": 2,
+        "status": "finished",
+        "length": null,
+        "finished": true,
+        "begin_at": "2025-12-13T04:45:00Z",
+        "detailed_stats": false,
+        "end_at": "2025-12-13T05:00:00Z",
+        "forfeit": false,
+        "match_id": 1281228,
+        "winner_type": "Player",
+        "winner": {
+          "id": 43052,
+          "type": "Player"
+        }
+      },
+      {
+        "complete": true,
+        "id": 16750,
+        "position": 3,
+        "status": "finished",
+        "length": null,
+        "finished": true,
+        "begin_at": "2025-12-13T05:00:00Z",
+        "detailed_stats": false,
+        "end_at": "2025-12-13T05:15:00Z",
+        "forfeit": false,
+        "match_id": 1281228,
+        "winner_type": "Player",
+        "winner": {
+          "id": 60187,
+          "type": "Player"
+        }
+      },
+      {
+        "complete": true,
+        "id": 16751,
+        "position": 4,
+        "status": "finished",
+        "length": null,
+        "finished": true,
+        "begin_at": "2025-12-13T05:15:00Z",
+        "detailed_stats": false,
+        "end_at": "2025-12-13T05:30:00Z",
+        "forfeit": false,
+        "match_id": 1281228,
+        "winner_type": "Player",
+        "winner": {
+          "id": 43052,
+          "type": "Player"
+        }
+      }
+    ],
+    "serie": {
+      "id": 9990,
+      "name": "Offline Finals",
+      "year": 2025,
+      "begin_at": "2025-12-13T04:30:00Z",
+      "end_at": "2025-12-14T11:36:00Z",
+      "winner_id": 43057,
+      "winner_type": "Player",
+      "slug": "starcraft-2-rsl-revival-offline-finals-2025",
+      "modified_at": "2025-12-21T12:14:50Z",
+      "league_id": 5411,
+      "season": null,
+      "full_name": "Offline Finals 2025"
+    },
+    "league_id": 5411,
+    "original_scheduled_at": "2025-12-13T04:30:00Z",
+    "tournament": {
+      "id": 18449,
+      "name": "Open Bracket Stage",
+      "type": "offline",
+      "country": "KR",
+      "begin_at": "2025-12-13T04:30:00Z",
+      "detailed_stats": false,
+      "end_at": "2025-12-13T12:08:00Z",
+      "winner_id": 43044,
+      "winner_type": "Player",
+      "slug": "starcraft-2-rsl-revival-offline-finals-2025-open-bracket-stage",
+      "serie_id": 9990,
+      "region": "ASIA",
+      "modified_at": "2025-12-21T12:14:50Z",
+      "league_id": 5411,
+      "prizepool": null,
+      "tier": "s",
+      "has_bracket": true,
+      "live_supported": false
+    },
+    "draw": false,
+    "videogame_title": null,
+    "winner": {
+      "active": true,
+      "id": 43052,
+      "name": "SHIN",
+      "role": null,
+      "slug": "ragnarok",
+      "modified_at": "2026-11-18T07:26:17Z",
+      "age": 30,
+      "birthday": "1996-09-03",
+      "first_name": "Shin",
+      "last_name": "Hee-bum",
+      "nationality": "KR",
+      "image_url": "https://cdn-api.pandascore.co/images/player/image/43052/600px_ax_ragnaro_k.png"
+    },
+    "videogame_version": null,
+    "serie_id": 9990,
+    "status": "finished",
+    "streams_list": [
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=tastelesstv",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/tastelesstv"
+      }
+    ],
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "begin_at": "2025-12-13T04:30:00Z",
+    "scheduled_at": "2025-12-13T04:30:00Z",
+    "opponents": [
+      {
+        "type": "Player",
+        "opponent": {
+          "active": true,
+          "id": 43052,
+          "name": "SHIN",
+          "role": null,
+          "slug": "ragnarok",
+          "modified_at": "2026-11-18T07:26:17Z",
+          "age": 30,
+          "birthday": "1996-09-03",
+          "first_name": "Shin",
+          "last_name": "Hee-bum",
+          "nationality": "KR",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/43052/600px_ax_ragnaro_k.png"
+        }
+      },
+      {
+        "type": "Player",
+        "opponent": {
+          "active": true,
+          "id": 60187,
+          "name": "sOs",
+          "role": null,
+          "slug": "sos",
+          "modified_at": "2026-07-31T10:16:31Z",
+          "age": 33,
+          "birthday": "1993-10-16",
+          "first_name": "Yu-jin",
+          "last_name": "Kim",
+          "nationality": "KR",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/60187/ezgif_7deb27505a85b9.png"
+        }
+      }
+    ],
+    "results": [
+      {
+        "player_id": 43052,
+        "score": 3
+      },
+      {
+        "player_id": 60187,
+        "score": 1
+      }
+    ],
+    "id": 1281228,
+    "name": "Round of 16 match 3: SHIN vs sOs",
+    "winner_id": 43052,
+    "league": {
+      "id": 5411,
+      "name": "RSL Revival",
+      "url": null,
+      "slug": "starcraft-2-rsl-revival",
+      "modified_at": "2025-06-17T08:19:07Z",
+      "image_url": null
+    },
+    "end_at": null,
+    "slug": "shin-vs-sos-2025-12-13",
+    "number_of_games": 5,
+    "forfeit": false,
+    "match_type": "best_of",
+    "rescheduled": false,
+    "tournament_id": 18449,
+    "modified_at": "2025-12-13T07:43:17Z",
+    "detailed_stats": false,
+    "game_advantage": null
+  },
+  {
+    "videogame": {
+      "id": 29,
+      "name": "StarCraft 2",
+      "slug": "starcraft-2"
+    },
+    "winner_type": "Player",
+    "games": [
+      {
+        "complete": false,
+        "id": 16527,
+        "position": 1,
+        "status": "finished",
+        "length": null,
+        "finished": true,
+        "begin_at": null,
+        "detailed_stats": false,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1269171,
+        "winner_type": "Player",
+        "winner": {
+          "id": 43057,
+          "type": "Player"
+        }
+      },
+      {
+        "complete": false,
+        "id": 16528,
+        "position": 2,
+        "status": "finished",
+        "length": null,
+        "finished": true,
+        "begin_at": null,
+        "detailed_stats": false,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1269171,
+        "winner_type": "Player",
+        "winner": {
+          "id": 43057,
+          "type": "Player"
+        }
+      }
+    ],
+    "serie": {
+      "id": 9872,
+      "name": "Korean Royale",
+      "year": 2025,
+      "begin_at": "2025-11-09T09:00:00Z",
+      "end_at": "2025-11-30T17:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "starcraft-2-warditv-korean-royale-4-2025",
+      "modified_at": "2025-11-28T12:56:14Z",
+      "league_id": 4840,
+      "season": "4",
+      "full_name": "Korean Royale season 4 2025"
+    },
+    "league_id": 4840,
+    "original_scheduled_at": "2025-11-11T15:25:00Z",
+    "tournament": {
+      "id": 18030,
+      "name": "Group B",
+      "type": "online",
+      "country": null,
+      "begin_at": "2025-11-11T12:00:00Z",
+      "detailed_stats": false,
+      "end_at": "2025-11-28T16:30:00Z",
+      "winner_id": null,
+      "winner_type": "Player",
+      "slug": "starcraft-2-warditv-korean-royale-4-2025-group-b",
+      "serie_id": 9872,
+      "region": "ASIA",
+      "modified_at": "2025-11-28T12:56:14Z",
+      "league_id": 4840,
+      "prizepool": null,
+      "tier": "a",
+      "has_bracket": false,
+      "live_supported": false
+    },
+    "draw": false,
+    "videogame_title": null,
+    "winner": {
+      "active": true,
+      "id": 43057,
+      "name": "herO",
+      "role": null,
+      "slug": "hero-8920d8e5-8b21-4801-91da-ff5169005af3",
+      "modified_at": "2026-11-21T20:28:05Z",
+      "age": 34,
+      "birthday": "1992-08-18",
+      "first_name": "Kim",
+      "last_name": "Joon-ho",
+      "nationality": "KR",
+      "image_url": "https://cdn-api.pandascore.co/images/player/image/43057/her_o_iem_shanghai_2017.png"
+    },
+    "videogame_version": null,
+    "serie_id": 9872,
+    "status": "finished",
+    "streams_list": [
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=wardiii",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/wardiii"
+      }
+    ],
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "begin_at": null,
+    "scheduled_at": "2025-11-11T15:25:00Z",
+    "opponents": [
+      {
+        "type": "Player",
+        "opponent": {
+          "active": true,
+          "id": 43057,
+          "name": "herO",
+          "role": null,
+          "slug": "hero-8920d8e5-8b21-4801-91da-ff5169005af3",
+          "modified_at": "2026-11-21T20:28:05Z",
+          "age": 34,
+          "birthday": "1992-08-18",
+          "first_name": "Kim",
+          "last_name": "Joon-ho",
+          "nationality": "KR",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/43057/her_o_iem_shanghai_2017.png"
+        }
+      },
+      {
+        "type": "Player",
+        "opponent": {
+          "active": true,
+          "id": 43046,
+          "name": "Creator",
+          "role": null,
+          "slug": "creator",
+          "modified_at": "2026-02-18T08:49:15Z",
+          "age": 29,
+          "birthday": "1997-02-23",
+          "first_name": "Jang",
+          "last_name": "Hyun-woo",
+          "nationality": "KR",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/43046/creator_on_team_nv_oct_2021_1.png"
+        }
+      }
+    ],
+    "results": [
+      {
+        "player_id": 43057,
+        "score": 2
+      },
+      {
+        "player_id": 43046,
+        "score": 0
+      }
+    ],
+    "id": 1269171,
+    "name": "herO vs Creator",
+    "winner_id": 43057,
+    "league": {
+      "id": 4840,
+      "name": "WardiTV",
+      "url": "https://tl.net/forum/sc2-tournaments/596268-9000-warditv-summer-championship-2022",
+      "slug": "starcraft-2-warditv",
+      "modified_at": "2024-04-17T21:06:28Z",
+      "image_url": "https://cdn-api.pandascore.co/images/league/image/4840/warditv-png"
+    },
+    "end_at": null,
+    "slug": "hero-vs-creator-2025-11-11",
+    "number_of_games": 3,
+    "forfeit": false,
+    "match_type": "best_of",
+    "rescheduled": false,
+    "tournament_id": 18030,
+    "modified_at": "2025-11-14T08:28:28Z",
+    "detailed_stats": false,
+    "game_advantage": null
+  },
+  {
+    "videogame": {
+      "id": 29,
+      "name": "StarCraft 2",
+      "slug": "starcraft-2"
+    },
+    "winner_type": "Player",
+    "games": [
+      {
+        "complete": false,
+        "id": 16524,
+        "position": 1,
+        "status": "finished",
+        "length": null,
+        "finished": true,
+        "begin_at": null,
+        "detailed_stats": false,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1269170,
+        "winner_type": "Player",
+        "winner": {
+          "id": 43094,
+          "type": "Player"
+        }
+      },
+      {
+        "complete": false,
+        "id": 16525,
+        "position": 2,
+        "status": "finished",
+        "length": null,
+        "finished": true,
+        "begin_at": null,
+        "detailed_stats": false,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1269170,
+        "winner_type": "Player",
+        "winner": {
+          "id": 43057,
+          "type": "Player"
+        }
+      },
+      {
+        "complete": false,
+        "id": 16526,
+        "position": 3,
+        "status": "finished",
+        "length": null,
+        "finished": true,
+        "begin_at": null,
+        "detailed_stats": false,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1269170,
+        "winner_type": "Player",
+        "winner": {
+          "id": 43057,
+          "type": "Player"
+        }
+      }
+    ],
+    "serie": {
+      "id": 9872,
+      "name": "Korean Royale",
+      "year": 2025,
+      "begin_at": "2025-11-09T09:00:00Z",
+      "end_at": "2025-11-30T17:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "starcraft-2-warditv-korean-royale-4-2025",
+      "modified_at": "2025-11-28T12:56:14Z",
+      "league_id": 4840,
+      "season": "4",
+      "full_name": "Korean Royale season 4 2025"
+    },
+    "league_id": 4840,
+    "original_scheduled_at": "2025-11-11T14:40:00Z",
+    "tournament": {
+      "id": 18030,
+      "name": "Group B",
+      "type": "online",
+      "country": null,
+      "begin_at": "2025-11-11T12:00:00Z",
+      "detailed_stats": false,
+      "end_at": "2025-11-28T16:30:00Z",
+      "winner_id": null,
+      "winner_type": "Player",
+      "slug": "starcraft-2-warditv-korean-royale-4-2025-group-b",
+      "serie_id": 9872,
+      "region": "ASIA",
+      "modified_at": "2025-11-28T12:56:14Z",
+      "league_id": 4840,
+      "prizepool": null,
+      "tier": "a",
+      "has_bracket": false,
+      "live_supported": false
+    },
+    "draw": false,
+    "videogame_title": null,
+    "winner": {
+      "active": true,
+      "id": 43057,
+      "name": "herO",
+      "role": null,
+      "slug": "hero-8920d8e5-8b21-4801-91da-ff5169005af3",
+      "modified_at": "2026-11-21T20:28:05Z",
+      "age": 34,
+      "birthday": "1992-08-18",
+      "first_name": "Kim",
+      "last_name": "Joon-ho",
+      "nationality": "KR",
+      "image_url": "https://cdn-api.pandascore.co/images/player/image/43057/her_o_iem_shanghai_2017.png"
+    },
+    "videogame_version": null,
+    "serie_id": 9872,
+    "status": "finished",
+    "streams_list": [
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=wardiii",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/wardiii"
+      }
+    ],
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "begin_at": "2025-11-11T14:40:00Z",
+    "scheduled_at": "2025-11-11T14:40:00Z",
+    "opponents": [
+      {
+        "type": "Player",
+        "opponent": {
+          "active": true,
+          "id": 43057,
+          "name": "herO",
+          "role": null,
+          "slug": "hero-8920d8e5-8b21-4801-91da-ff5169005af3",
+          "modified_at": "2026-11-21T20:28:05Z",
+          "age": 34,
+          "birthday": "1992-08-18",
+          "first_name": "Kim",
+          "last_name": "Joon-ho",
+          "nationality": "KR",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/43057/her_o_iem_shanghai_2017.png"
+        }
+      },
+      {
+        "type": "Player",
+        "opponent": {
+          "active": true,
+          "id": 43094,
+          "name": "Rogue",
+          "role": null,
+          "slug": "rogue-dyeong-yeol-lee",
+          "modified_at": "2026-11-21T20:28:05Z",
+          "age": 32,
+          "birthday": "1994-01-13",
+          "first_name": "dyeong-yeol",
+          "last_name": "Lee",
+          "nationality": "KR",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/43094/600px_rogue1.png"
+        }
+      }
+    ],
+    "results": [
+      {
+        "player_id": 43057,
+        "score": 2
+      },
+      {
+        "player_id": 43094,
+        "score": 1
+      }
+    ],
+    "id": 1269170,
+    "name": "herO vs Rogue",
+    "winner_id": 43057,
+    "league": {
+      "id": 4840,
+      "name": "WardiTV",
+      "url": "https://tl.net/forum/sc2-tournaments/596268-9000-warditv-summer-championship-2022",
+      "slug": "starcraft-2-warditv",
+      "modified_at": "2024-04-17T21:06:28Z",
+      "image_url": "https://cdn-api.pandascore.co/images/league/image/4840/warditv-png"
+    },
+    "end_at": null,
+    "slug": "hero-vs-rogue-2025-11-11",
+    "number_of_games": 3,
+    "forfeit": false,
+    "match_type": "best_of",
+    "rescheduled": false,
+    "tournament_id": 18030,
+    "modified_at": "2025-11-14T08:28:28Z",
+    "detailed_stats": false,
+    "game_advantage": null
+  },
+  {
+    "videogame": {
+      "id": 29,
+      "name": "StarCraft 2",
+      "slug": "starcraft-2"
+    },
+    "winner_type": "Player",
+    "games": [
+      {
+        "complete": false,
+        "id": 16521,
+        "position": 1,
+        "status": "finished",
+        "length": null,
+        "finished": true,
+        "begin_at": null,
+        "detailed_stats": false,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1269169,
+        "winner_type": "Player",
+        "winner": {
+          "id": 43057,
+          "type": "Player"
+        }
+      },
+      {
+        "complete": false,
+        "id": 16522,
+        "position": 2,
+        "status": "finished",
+        "length": null,
+        "finished": true,
+        "begin_at": null,
+        "detailed_stats": false,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1269169,
+        "winner_type": "Player",
+        "winner": {
+          "id": 43095,
+          "type": "Player"
+        }
+      },
+      {
+        "complete": false,
+        "id": 16523,
+        "position": 3,
+        "status": "finished",
+        "length": null,
+        "finished": true,
+        "begin_at": null,
+        "detailed_stats": false,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1269169,
+        "winner_type": "Player",
+        "winner": {
+          "id": 43057,
+          "type": "Player"
+        }
+      }
+    ],
+    "serie": {
+      "id": 9872,
+      "name": "Korean Royale",
+      "year": 2025,
+      "begin_at": "2025-11-09T09:00:00Z",
+      "end_at": "2025-11-30T17:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "starcraft-2-warditv-korean-royale-4-2025",
+      "modified_at": "2025-11-28T12:56:14Z",
+      "league_id": 4840,
+      "season": "4",
+      "full_name": "Korean Royale season 4 2025"
+    },
+    "league_id": 4840,
+    "original_scheduled_at": "2025-11-11T14:00:00Z",
+    "tournament": {
+      "id": 18030,
+      "name": "Group B",
+      "type": "online",
+      "country": null,
+      "begin_at": "2025-11-11T12:00:00Z",
+      "detailed_stats": false,
+      "end_at": "2025-11-28T16:30:00Z",
+      "winner_id": null,
+      "winner_type": "Player",
+      "slug": "starcraft-2-warditv-korean-royale-4-2025-group-b",
+      "serie_id": 9872,
+      "region": "ASIA",
+      "modified_at": "2025-11-28T12:56:14Z",
+      "league_id": 4840,
+      "prizepool": null,
+      "tier": "a",
+      "has_bracket": false,
+      "live_supported": false
+    },
+    "draw": false,
+    "videogame_title": null,
+    "winner": {
+      "active": true,
+      "id": 43057,
+      "name": "herO",
+      "role": null,
+      "slug": "hero-8920d8e5-8b21-4801-91da-ff5169005af3",
+      "modified_at": "2026-11-21T20:28:05Z",
+      "age": 34,
+      "birthday": "1992-08-18",
+      "first_name": "Kim",
+      "last_name": "Joon-ho",
+      "nationality": "KR",
+      "image_url": "https://cdn-api.pandascore.co/images/player/image/43057/her_o_iem_shanghai_2017.png"
+    },
+    "videogame_version": null,
+    "serie_id": 9872,
+    "status": "finished",
+    "streams_list": [
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=wardiii",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/wardiii"
+      }
+    ],
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "begin_at": null,
+    "scheduled_at": "2025-11-11T14:00:00Z",
+    "opponents": [
+      {
+        "type": "Player",
+        "opponent": {
+          "active": true,
+          "id": 43057,
+          "name": "herO",
+          "role": null,
+          "slug": "hero-8920d8e5-8b21-4801-91da-ff5169005af3",
+          "modified_at": "2026-11-21T20:28:05Z",
+          "age": 34,
+          "birthday": "1992-08-18",
+          "first_name": "Kim",
+          "last_name": "Joon-ho",
+          "nationality": "KR",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/43057/her_o_iem_shanghai_2017.png"
+        }
+      },
+      {
+        "type": "Player",
+        "opponent": {
+          "active": true,
+          "id": 43095,
+          "name": "GuMiHo",
+          "role": null,
+          "slug": "gumiho",
+          "modified_at": "2026-10-22T07:12:43Z",
+          "age": 34,
+          "birthday": "1992-08-04",
+          "first_name": "Byung-jae",
+          "last_name": "Koh",
+          "nationality": "KR",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/43095/600px_gu_miho_at_gsl_super.png"
+        }
+      }
+    ],
+    "results": [
+      {
+        "player_id": 43057,
+        "score": 2
+      },
+      {
+        "player_id": 43095,
+        "score": 1
+      }
+    ],
+    "id": 1269169,
+    "name": "herO vs GuMiHo",
+    "winner_id": 43057,
+    "league": {
+      "id": 4840,
+      "name": "WardiTV",
+      "url": "https://tl.net/forum/sc2-tournaments/596268-9000-warditv-summer-championship-2022",
+      "slug": "starcraft-2-warditv",
+      "modified_at": "2024-04-17T21:06:28Z",
+      "image_url": "https://cdn-api.pandascore.co/images/league/image/4840/warditv-png"
+    },
+    "end_at": null,
+    "slug": "hero-vs-gumiho-2025-11-11",
+    "number_of_games": 3,
+    "forfeit": false,
+    "match_type": "best_of",
+    "rescheduled": false,
+    "tournament_id": 18030,
+    "modified_at": "2025-11-14T08:28:28Z",
+    "detailed_stats": false,
+    "game_advantage": null
+  },
+  {
+    "videogame": {
+      "id": 29,
+      "name": "StarCraft 2",
+      "slug": "starcraft-2"
+    },
+    "winner_type": "Player",
+    "games": [
+      {
+        "complete": false,
+        "id": 16518,
+        "position": 1,
+        "status": "finished",
+        "length": null,
+        "finished": true,
+        "begin_at": null,
+        "detailed_stats": false,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1269168,
+        "winner_type": "Player",
+        "winner": {
+          "id": 43094,
+          "type": "Player"
+        }
+      },
+      {
+        "complete": false,
+        "id": 16519,
+        "position": 2,
+        "status": "finished",
+        "length": null,
+        "finished": true,
+        "begin_at": null,
+        "detailed_stats": false,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1269168,
+        "winner_type": "Player",
+        "winner": {
+          "id": 43094,
+          "type": "Player"
+        }
+      }
+    ],
+    "serie": {
+      "id": 9872,
+      "name": "Korean Royale",
+      "year": 2025,
+      "begin_at": "2025-11-09T09:00:00Z",
+      "end_at": "2025-11-30T17:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "starcraft-2-warditv-korean-royale-4-2025",
+      "modified_at": "2025-11-28T12:56:14Z",
+      "league_id": 4840,
+      "season": "4",
+      "full_name": "Korean Royale season 4 2025"
+    },
+    "league_id": 4840,
+    "original_scheduled_at": "2025-11-11T13:25:00Z",
+    "tournament": {
+      "id": 18030,
+      "name": "Group B",
+      "type": "online",
+      "country": null,
+      "begin_at": "2025-11-11T12:00:00Z",
+      "detailed_stats": false,
+      "end_at": "2025-11-28T16:30:00Z",
+      "winner_id": null,
+      "winner_type": "Player",
+      "slug": "starcraft-2-warditv-korean-royale-4-2025-group-b",
+      "serie_id": 9872,
+      "region": "ASIA",
+      "modified_at": "2025-11-28T12:56:14Z",
+      "league_id": 4840,
+      "prizepool": null,
+      "tier": "a",
+      "has_bracket": false,
+      "live_supported": false
+    },
+    "draw": false,
+    "videogame_title": null,
+    "winner": {
+      "active": true,
+      "id": 43094,
+      "name": "Rogue",
+      "role": null,
+      "slug": "rogue-dyeong-yeol-lee",
+      "modified_at": "2026-11-21T20:28:05Z",
+      "age": 32,
+      "birthday": "1994-01-13",
+      "first_name": "dyeong-yeol",
+      "last_name": "Lee",
+      "nationality": "KR",
+      "image_url": "https://cdn-api.pandascore.co/images/player/image/43094/600px_rogue1.png"
+    },
+    "videogame_version": null,
+    "serie_id": 9872,
+    "status": "finished",
+    "streams_list": [
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=wardiii",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/wardiii"
+      }
+    ],
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "begin_at": null,
+    "scheduled_at": "2025-11-11T13:25:00Z",
+    "opponents": [
+      {
+        "type": "Player",
+        "opponent": {
+          "active": true,
+          "id": 43095,
+          "name": "GuMiHo",
+          "role": null,
+          "slug": "gumiho",
+          "modified_at": "2026-10-22T07:12:43Z",
+          "age": 34,
+          "birthday": "1992-08-04",
+          "first_name": "Byung-jae",
+          "last_name": "Koh",
+          "nationality": "KR",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/43095/600px_gu_miho_at_gsl_super.png"
+        }
+      },
+      {
+        "type": "Player",
+        "opponent": {
+          "active": true,
+          "id": 43094,
+          "name": "Rogue",
+          "role": null,
+          "slug": "rogue-dyeong-yeol-lee",
+          "modified_at": "2026-11-21T20:28:05Z",
+          "age": 32,
+          "birthday": "1994-01-13",
+          "first_name": "dyeong-yeol",
+          "last_name": "Lee",
+          "nationality": "KR",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/43094/600px_rogue1.png"
+        }
+      }
+    ],
+    "results": [
+      {
+        "player_id": 43095,
+        "score": 0
+      },
+      {
+        "player_id": 43094,
+        "score": 2
+      }
+    ],
+    "id": 1269168,
+    "name": "GuMiHo vs Rogue",
+    "winner_id": 43094,
+    "league": {
+      "id": 4840,
+      "name": "WardiTV",
+      "url": "https://tl.net/forum/sc2-tournaments/596268-9000-warditv-summer-championship-2022",
+      "slug": "starcraft-2-warditv",
+      "modified_at": "2024-04-17T21:06:28Z",
+      "image_url": "https://cdn-api.pandascore.co/images/league/image/4840/warditv-png"
+    },
+    "end_at": null,
+    "slug": "gumiho-vs-rogue-2025-11-11",
+    "number_of_games": 3,
+    "forfeit": false,
+    "match_type": "best_of",
+    "rescheduled": false,
+    "tournament_id": 18030,
+    "modified_at": "2025-11-14T08:28:28Z",
+    "detailed_stats": false,
+    "game_advantage": null
+  },
+  {
+    "videogame": {
+      "id": 29,
+      "name": "StarCraft 2",
+      "slug": "starcraft-2"
+    },
+    "winner_type": "Player",
+    "games": [
+      {
+        "complete": false,
+        "id": 16515,
+        "position": 1,
+        "status": "finished",
+        "length": null,
+        "finished": true,
+        "begin_at": null,
+        "detailed_stats": false,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1269167,
+        "winner_type": "Player",
+        "winner": {
+          "id": 43310,
+          "type": "Player"
+        }
+      },
+      {
+        "complete": false,
+        "id": 16516,
+        "position": 2,
+        "status": "finished",
+        "length": null,
+        "finished": true,
+        "begin_at": null,
+        "detailed_stats": false,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1269167,
+        "winner_type": "Player",
+        "winner": {
+          "id": 43310,
+          "type": "Player"
+        }
+      }
+    ],
+    "serie": {
+      "id": 9872,
+      "name": "Korean Royale",
+      "year": 2025,
+      "begin_at": "2025-11-09T09:00:00Z",
+      "end_at": "2025-11-30T17:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "starcraft-2-warditv-korean-royale-4-2025",
+      "modified_at": "2025-11-28T12:56:14Z",
+      "league_id": 4840,
+      "season": "4",
+      "full_name": "Korean Royale season 4 2025"
+    },
+    "league_id": 4840,
+    "original_scheduled_at": "2025-11-11T13:05:00Z",
+    "tournament": {
+      "id": 18030,
+      "name": "Group B",
+      "type": "online",
+      "country": null,
+      "begin_at": "2025-11-11T12:00:00Z",
+      "detailed_stats": false,
+      "end_at": "2025-11-28T16:30:00Z",
+      "winner_id": null,
+      "winner_type": "Player",
+      "slug": "starcraft-2-warditv-korean-royale-4-2025-group-b",
+      "serie_id": 9872,
+      "region": "ASIA",
+      "modified_at": "2025-11-28T12:56:14Z",
+      "league_id": 4840,
+      "prizepool": null,
+      "tier": "a",
+      "has_bracket": false,
+      "live_supported": false
+    },
+    "draw": false,
+    "videogame_title": null,
+    "winner": {
+      "active": true,
+      "id": 43310,
+      "name": "Classic",
+      "role": null,
+      "slug": "classic-doh-woo-kim",
+      "modified_at": "2026-11-18T07:26:17Z",
+      "age": 35,
+      "birthday": "1991-11-27",
+      "first_name": "Doh Woo",
+      "last_name": "Kim",
+      "nationality": "KR",
+      "image_url": "https://cdn-api.pandascore.co/images/player/image/43310/classic_iem_taipei_2015.png"
+    },
+    "videogame_version": null,
+    "serie_id": 9872,
+    "status": "finished",
+    "streams_list": [
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=wardiii",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/wardiii"
+      }
+    ],
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "begin_at": null,
+    "scheduled_at": "2025-11-11T13:05:00Z",
+    "opponents": [
+      {
+        "type": "Player",
+        "opponent": {
+          "active": true,
+          "id": 43310,
+          "name": "Classic",
+          "role": null,
+          "slug": "classic-doh-woo-kim",
+          "modified_at": "2026-11-18T07:26:17Z",
+          "age": 35,
+          "birthday": "1991-11-27",
+          "first_name": "Doh Woo",
+          "last_name": "Kim",
+          "nationality": "KR",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/43310/classic_iem_taipei_2015.png"
+        }
+      },
+      {
+        "type": "Player",
+        "opponent": {
+          "active": true,
+          "id": 43094,
+          "name": "Rogue",
+          "role": null,
+          "slug": "rogue-dyeong-yeol-lee",
+          "modified_at": "2026-11-21T20:28:05Z",
+          "age": 32,
+          "birthday": "1994-01-13",
+          "first_name": "dyeong-yeol",
+          "last_name": "Lee",
+          "nationality": "KR",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/43094/600px_rogue1.png"
+        }
+      }
+    ],
+    "results": [
+      {
+        "player_id": 43310,
+        "score": 2
+      },
+      {
+        "player_id": 43094,
+        "score": 0
+      }
+    ],
+    "id": 1269167,
+    "name": "Classic vs Rogue",
+    "winner_id": 43310,
+    "league": {
+      "id": 4840,
+      "name": "WardiTV",
+      "url": "https://tl.net/forum/sc2-tournaments/596268-9000-warditv-summer-championship-2022",
+      "slug": "starcraft-2-warditv",
+      "modified_at": "2024-04-17T21:06:28Z",
+      "image_url": "https://cdn-api.pandascore.co/images/league/image/4840/warditv-png"
+    },
+    "end_at": null,
+    "slug": "classic-vs-rogue-2025-11-11",
+    "number_of_games": 3,
+    "forfeit": false,
+    "match_type": "best_of",
+    "rescheduled": false,
+    "tournament_id": 18030,
+    "modified_at": "2025-11-14T08:28:28Z",
+    "detailed_stats": false,
+    "game_advantage": null
+  },
+  {
+    "videogame": {
+      "id": 29,
+      "name": "StarCraft 2",
+      "slug": "starcraft-2"
+    },
+    "winner_type": "Player",
+    "games": [
+      {
+        "complete": false,
+        "id": 16512,
+        "position": 1,
+        "status": "finished",
+        "length": null,
+        "finished": true,
+        "begin_at": null,
+        "detailed_stats": false,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1269166,
+        "winner_type": "Player",
+        "winner": {
+          "id": 43046,
+          "type": "Player"
+        }
+      },
+      {
+        "complete": false,
+        "id": 16513,
+        "position": 2,
+        "status": "finished",
+        "length": null,
+        "finished": true,
+        "begin_at": null,
+        "detailed_stats": false,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1269166,
+        "winner_type": "Player",
+        "winner": {
+          "id": 43046,
+          "type": "Player"
+        }
+      }
+    ],
+    "serie": {
+      "id": 9872,
+      "name": "Korean Royale",
+      "year": 2025,
+      "begin_at": "2025-11-09T09:00:00Z",
+      "end_at": "2025-11-30T17:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "starcraft-2-warditv-korean-royale-4-2025",
+      "modified_at": "2025-11-28T12:56:14Z",
+      "league_id": 4840,
+      "season": "4",
+      "full_name": "Korean Royale season 4 2025"
+    },
+    "league_id": 4840,
+    "original_scheduled_at": "2025-11-11T12:30:00Z",
+    "tournament": {
+      "id": 18030,
+      "name": "Group B",
+      "type": "online",
+      "country": null,
+      "begin_at": "2025-11-11T12:00:00Z",
+      "detailed_stats": false,
+      "end_at": "2025-11-28T16:30:00Z",
+      "winner_id": null,
+      "winner_type": "Player",
+      "slug": "starcraft-2-warditv-korean-royale-4-2025-group-b",
+      "serie_id": 9872,
+      "region": "ASIA",
+      "modified_at": "2025-11-28T12:56:14Z",
+      "league_id": 4840,
+      "prizepool": null,
+      "tier": "a",
+      "has_bracket": false,
+      "live_supported": false
+    },
+    "draw": false,
+    "videogame_title": null,
+    "winner": {
+      "active": true,
+      "id": 43046,
+      "name": "Creator",
+      "role": null,
+      "slug": "creator",
+      "modified_at": "2026-02-18T08:49:15Z",
+      "age": 29,
+      "birthday": "1997-02-23",
+      "first_name": "Jang",
+      "last_name": "Hyun-woo",
+      "nationality": "KR",
+      "image_url": "https://cdn-api.pandascore.co/images/player/image/43046/creator_on_team_nv_oct_2021_1.png"
+    },
+    "videogame_version": null,
+    "serie_id": 9872,
+    "status": "finished",
+    "streams_list": [
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=wardiii",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/wardiii"
+      }
+    ],
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "begin_at": null,
+    "scheduled_at": "2025-11-11T12:30:00Z",
+    "opponents": [
+      {
+        "type": "Player",
+        "opponent": {
+          "active": true,
+          "id": 43046,
+          "name": "Creator",
+          "role": null,
+          "slug": "creator",
+          "modified_at": "2026-02-18T08:49:15Z",
+          "age": 29,
+          "birthday": "1997-02-23",
+          "first_name": "Jang",
+          "last_name": "Hyun-woo",
+          "nationality": "KR",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/43046/creator_on_team_nv_oct_2021_1.png"
+        }
+      },
+      {
+        "type": "Player",
+        "opponent": {
+          "active": true,
+          "id": 43095,
+          "name": "GuMiHo",
+          "role": null,
+          "slug": "gumiho",
+          "modified_at": "2026-10-22T07:12:43Z",
+          "age": 34,
+          "birthday": "1992-08-04",
+          "first_name": "Byung-jae",
+          "last_name": "Koh",
+          "nationality": "KR",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/43095/600px_gu_miho_at_gsl_super.png"
+        }
+      }
+    ],
+    "results": [
+      {
+        "player_id": 43046,
+        "score": 2
+      },
+      {
+        "player_id": 43095,
+        "score": 0
+      }
+    ],
+    "id": 1269166,
+    "name": "Creator vs GuMiHo",
+    "winner_id": 43046,
+    "league": {
+      "id": 4840,
+      "name": "WardiTV",
+      "url": "https://tl.net/forum/sc2-tournaments/596268-9000-warditv-summer-championship-2022",
+      "slug": "starcraft-2-warditv",
+      "modified_at": "2024-04-17T21:06:28Z",
+      "image_url": "https://cdn-api.pandascore.co/images/league/image/4840/warditv-png"
+    },
+    "end_at": null,
+    "slug": "creator-vs-gumiho-2025-11-11",
+    "number_of_games": 3,
+    "forfeit": false,
+    "match_type": "best_of",
+    "rescheduled": false,
+    "tournament_id": 18030,
+    "modified_at": "2025-11-14T08:28:28Z",
+    "detailed_stats": false,
+    "game_advantage": null
+  },
+  {
+    "videogame": {
+      "id": 29,
+      "name": "StarCraft 2",
+      "slug": "starcraft-2"
+    },
+    "winner_type": "Player",
+    "games": [
+      {
+        "complete": false,
+        "id": 16509,
+        "position": 1,
+        "status": "finished",
+        "length": null,
+        "finished": true,
+        "begin_at": null,
+        "detailed_stats": false,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1269165,
+        "winner_type": "Player",
+        "winner": {
+          "id": 43310,
+          "type": "Player"
+        }
+      },
+      {
+        "complete": false,
+        "id": 16510,
+        "position": 2,
+        "status": "finished",
+        "length": null,
+        "finished": true,
+        "begin_at": null,
+        "detailed_stats": false,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1269165,
+        "winner_type": "Player",
+        "winner": {
+          "id": 43310,
+          "type": "Player"
+        }
+      }
+    ],
+    "serie": {
+      "id": 9872,
+      "name": "Korean Royale",
+      "year": 2025,
+      "begin_at": "2025-11-09T09:00:00Z",
+      "end_at": "2025-11-30T17:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "starcraft-2-warditv-korean-royale-4-2025",
+      "modified_at": "2025-11-28T12:56:14Z",
+      "league_id": 4840,
+      "season": "4",
+      "full_name": "Korean Royale season 4 2025"
+    },
+    "league_id": 4840,
+    "original_scheduled_at": "2025-11-11T12:10:00Z",
+    "tournament": {
+      "id": 18030,
+      "name": "Group B",
+      "type": "online",
+      "country": null,
+      "begin_at": "2025-11-11T12:00:00Z",
+      "detailed_stats": false,
+      "end_at": "2025-11-28T16:30:00Z",
+      "winner_id": null,
+      "winner_type": "Player",
+      "slug": "starcraft-2-warditv-korean-royale-4-2025-group-b",
+      "serie_id": 9872,
+      "region": "ASIA",
+      "modified_at": "2025-11-28T12:56:14Z",
+      "league_id": 4840,
+      "prizepool": null,
+      "tier": "a",
+      "has_bracket": false,
+      "live_supported": false
+    },
+    "draw": false,
+    "videogame_title": null,
+    "winner": {
+      "active": true,
+      "id": 43310,
+      "name": "Classic",
+      "role": null,
+      "slug": "classic-doh-woo-kim",
+      "modified_at": "2026-11-18T07:26:17Z",
+      "age": 35,
+      "birthday": "1991-11-27",
+      "first_name": "Doh Woo",
+      "last_name": "Kim",
+      "nationality": "KR",
+      "image_url": "https://cdn-api.pandascore.co/images/player/image/43310/classic_iem_taipei_2015.png"
+    },
+    "videogame_version": null,
+    "serie_id": 9872,
+    "status": "finished",
+    "streams_list": [
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=wardiii",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/wardiii"
+      }
+    ],
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "begin_at": null,
+    "scheduled_at": "2025-11-11T12:10:00Z",
+    "opponents": [
+      {
+        "type": "Player",
+        "opponent": {
+          "active": true,
+          "id": 43046,
+          "name": "Creator",
+          "role": null,
+          "slug": "creator",
+          "modified_at": "2026-02-18T08:49:15Z",
+          "age": 29,
+          "birthday": "1997-02-23",
+          "first_name": "Jang",
+          "last_name": "Hyun-woo",
+          "nationality": "KR",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/43046/creator_on_team_nv_oct_2021_1.png"
+        }
+      },
+      {
+        "type": "Player",
+        "opponent": {
+          "active": true,
+          "id": 43310,
+          "name": "Classic",
+          "role": null,
+          "slug": "classic-doh-woo-kim",
+          "modified_at": "2026-11-18T07:26:17Z",
+          "age": 35,
+          "birthday": "1991-11-27",
+          "first_name": "Doh Woo",
+          "last_name": "Kim",
+          "nationality": "KR",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/43310/classic_iem_taipei_2015.png"
+        }
+      }
+    ],
+    "results": [
+      {
+        "player_id": 43046,
+        "score": 0
+      },
+      {
+        "player_id": 43310,
+        "score": 2
+      }
+    ],
+    "id": 1269165,
+    "name": "Creator vs Classic",
+    "winner_id": 43310,
+    "league": {
+      "id": 4840,
+      "name": "WardiTV",
+      "url": "https://tl.net/forum/sc2-tournaments/596268-9000-warditv-summer-championship-2022",
+      "slug": "starcraft-2-warditv",
+      "modified_at": "2024-04-17T21:06:28Z",
+      "image_url": "https://cdn-api.pandascore.co/images/league/image/4840/warditv-png"
+    },
+    "end_at": null,
+    "slug": "creator-vs-classic-2025-11-11",
+    "number_of_games": 3,
+    "forfeit": false,
+    "match_type": "best_of",
+    "rescheduled": false,
+    "tournament_id": 18030,
+    "modified_at": "2025-11-14T08:28:28Z",
+    "detailed_stats": false,
+    "game_advantage": null
+  },
+  {
+    "videogame": {
+      "id": 29,
+      "name": "StarCraft 2",
+      "slug": "starcraft-2"
+    },
+    "winner_type": "Player",
+    "games": [
+      {
+        "complete": false,
+        "id": 16464,
+        "position": 1,
+        "status": "finished",
+        "length": null,
+        "finished": true,
+        "begin_at": null,
+        "detailed_stats": false,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1269150,
+        "winner_type": "Player",
+        "winner": {
+          "id": 43032,
+          "type": "Player"
+        }
+      },
+      {
+        "complete": false,
+        "id": 16465,
+        "position": 2,
+        "status": "finished",
+        "length": null,
+        "finished": true,
+        "begin_at": null,
+        "detailed_stats": false,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1269150,
+        "winner_type": "Player",
+        "winner": {
+          "id": 43032,
+          "type": "Player"
+        }
+      }
+    ],
+    "serie": {
+      "id": 9872,
+      "name": "Korean Royale",
+      "year": 2025,
+      "begin_at": "2025-11-09T09:00:00Z",
+      "end_at": "2025-11-30T17:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "starcraft-2-warditv-korean-royale-4-2025",
+      "modified_at": "2025-11-28T12:56:14Z",
+      "league_id": 4840,
+      "season": "4",
+      "full_name": "Korean Royale season 4 2025"
+    },
+    "league_id": 4840,
+    "original_scheduled_at": "2025-11-09T16:35:00Z",
+    "tournament": {
+      "id": 18029,
+      "name": "Group A",
+      "type": "online",
+      "country": null,
+      "begin_at": "2025-11-09T12:00:00Z",
+      "detailed_stats": false,
+      "end_at": "2025-11-22T19:00:00Z",
+      "winner_id": null,
+      "winner_type": "Player",
+      "slug": "starcraft-2-warditv-korean-royale-4-2025-group-a",
+      "serie_id": 9872,
+      "region": "ASIA",
+      "modified_at": "2025-11-28T12:56:14Z",
+      "league_id": 4840,
+      "prizepool": null,
+      "tier": "a",
+      "has_bracket": false,
+      "live_supported": false
+    },
+    "draw": false,
+    "videogame_title": null,
+    "winner": {
+      "active": true,
+      "id": 43032,
+      "name": "NightMare",
+      "role": null,
+      "slug": "nightmare-f82ee9dd-7893-4264-8977-0b3b294e85c8",
+      "modified_at": "2026-08-03T10:49:46Z",
+      "age": 27,
+      "birthday": "1999-02-23",
+      "first_name": "Jang",
+      "last_name": "Wook",
+      "nationality": "KR",
+      "image_url": "https://cdn-api.pandascore.co/images/player/image/43032/night_mare_on_team_nv_oct_2021_2.png"
+    },
+    "videogame_version": null,
+    "serie_id": 9872,
+    "status": "finished",
+    "streams_list": [
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=wardiii",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/wardiii"
+      }
+    ],
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "begin_at": null,
+    "scheduled_at": "2025-11-09T16:35:00Z",
+    "opponents": [
+      {
+        "type": "Player",
+        "opponent": {
+          "active": true,
+          "id": 43090,
+          "name": "Cure",
+          "role": null,
+          "slug": "cure",
+          "modified_at": "2026-09-24T14:59:31Z",
+          "age": 32,
+          "birthday": "1994-11-25",
+          "first_name": "Doh-wook",
+          "last_name": "Kim",
+          "nationality": "KR",
+          "image_url": null
+        }
+      },
+      {
+        "type": "Player",
+        "opponent": {
+          "active": true,
+          "id": 43032,
+          "name": "NightMare",
+          "role": null,
+          "slug": "nightmare-f82ee9dd-7893-4264-8977-0b3b294e85c8",
+          "modified_at": "2026-08-03T10:49:46Z",
+          "age": 27,
+          "birthday": "1999-02-23",
+          "first_name": "Jang",
+          "last_name": "Wook",
+          "nationality": "KR",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/43032/night_mare_on_team_nv_oct_2021_2.png"
+        }
+      }
+    ],
+    "results": [
+      {
+        "player_id": 43090,
+        "score": 0
+      },
+      {
+        "player_id": 43032,
+        "score": 2
+      }
+    ],
+    "id": 1269150,
+    "name": "Cure vs NightMare",
+    "winner_id": 43032,
+    "league": {
+      "id": 4840,
+      "name": "WardiTV",
+      "url": "https://tl.net/forum/sc2-tournaments/596268-9000-warditv-summer-championship-2022",
+      "slug": "starcraft-2-warditv",
+      "modified_at": "2024-04-17T21:06:28Z",
+      "image_url": "https://cdn-api.pandascore.co/images/league/image/4840/warditv-png"
+    },
+    "end_at": null,
+    "slug": "cure-vs-nightmare-2025-11-09",
+    "number_of_games": 3,
+    "forfeit": false,
+    "match_type": "best_of",
+    "rescheduled": false,
+    "tournament_id": 18029,
+    "modified_at": "2025-11-14T08:28:28Z",
+    "detailed_stats": false,
+    "game_advantage": null
+  },
+  {
+    "videogame": {
+      "id": 29,
+      "name": "StarCraft 2",
+      "slug": "starcraft-2"
+    },
+    "winner_type": "Player",
+    "games": [
+      {
+        "complete": false,
+        "id": 16461,
+        "position": 1,
+        "status": "finished",
+        "length": null,
+        "finished": true,
+        "begin_at": null,
+        "detailed_stats": false,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1269149,
+        "winner_type": "Player",
+        "winner": {
+          "id": 43032,
+          "type": "Player"
+        }
+      },
+      {
+        "complete": false,
+        "id": 16462,
+        "position": 2,
+        "status": "finished",
+        "length": null,
+        "finished": true,
+        "begin_at": null,
+        "detailed_stats": false,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1269149,
+        "winner_type": "Player",
+        "winner": {
+          "id": 43026,
+          "type": "Player"
+        }
+      },
+      {
+        "complete": false,
+        "id": 16463,
+        "position": 3,
+        "status": "finished",
+        "length": null,
+        "finished": true,
+        "begin_at": null,
+        "detailed_stats": false,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1269149,
+        "winner_type": "Player",
+        "winner": {
+          "id": 43026,
+          "type": "Player"
+        }
+      }
+    ],
+    "serie": {
+      "id": 9872,
+      "name": "Korean Royale",
+      "year": 2025,
+      "begin_at": "2025-11-09T09:00:00Z",
+      "end_at": "2025-11-30T17:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "starcraft-2-warditv-korean-royale-4-2025",
+      "modified_at": "2025-11-28T12:56:14Z",
+      "league_id": 4840,
+      "season": "4",
+      "full_name": "Korean Royale season 4 2025"
+    },
+    "league_id": 4840,
+    "original_scheduled_at": "2025-11-09T15:55:00Z",
+    "tournament": {
+      "id": 18029,
+      "name": "Group A",
+      "type": "online",
+      "country": null,
+      "begin_at": "2025-11-09T12:00:00Z",
+      "detailed_stats": false,
+      "end_at": "2025-11-22T19:00:00Z",
+      "winner_id": null,
+      "winner_type": "Player",
+      "slug": "starcraft-2-warditv-korean-royale-4-2025-group-a",
+      "serie_id": 9872,
+      "region": "ASIA",
+      "modified_at": "2025-11-28T12:56:14Z",
+      "league_id": 4840,
+      "prizepool": null,
+      "tier": "a",
+      "has_bracket": false,
+      "live_supported": false
+    },
+    "draw": false,
+    "videogame_title": null,
+    "winner": {
+      "active": true,
+      "id": 43026,
+      "name": "Solar",
+      "role": null,
+      "slug": "solar",
+      "modified_at": "2026-11-18T07:26:17Z",
+      "age": 30,
+      "birthday": "1996-05-09",
+      "first_name": "Kang",
+      "last_name": "Min-soo",
+      "nationality": "KR",
+      "image_url": null
+    },
+    "videogame_version": null,
+    "serie_id": 9872,
+    "status": "finished",
+    "streams_list": [
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=wardiii",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/wardiii"
+      }
+    ],
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "begin_at": null,
+    "scheduled_at": "2025-11-09T15:55:00Z",
+    "opponents": [
+      {
+        "type": "Player",
+        "opponent": {
+          "active": true,
+          "id": 43026,
+          "name": "Solar",
+          "role": null,
+          "slug": "solar",
+          "modified_at": "2026-11-18T07:26:17Z",
+          "age": 30,
+          "birthday": "1996-05-09",
+          "first_name": "Kang",
+          "last_name": "Min-soo",
+          "nationality": "KR",
+          "image_url": null
+        }
+      },
+      {
+        "type": "Player",
+        "opponent": {
+          "active": true,
+          "id": 43032,
+          "name": "NightMare",
+          "role": null,
+          "slug": "nightmare-f82ee9dd-7893-4264-8977-0b3b294e85c8",
+          "modified_at": "2026-08-03T10:49:46Z",
+          "age": 27,
+          "birthday": "1999-02-23",
+          "first_name": "Jang",
+          "last_name": "Wook",
+          "nationality": "KR",
+          "image_url": "https://cdn-api.pandascore.co/images/player/image/43032/night_mare_on_team_nv_oct_2021_2.png"
+        }
+      }
+    ],
+    "results": [
+      {
+        "player_id": 43026,
+        "score": 2
+      },
+      {
+        "player_id": 43032,
+        "score": 1
+      }
+    ],
+    "id": 1269149,
+    "name": "Solar vs NightMare",
+    "winner_id": 43026,
+    "league": {
+      "id": 4840,
+      "name": "WardiTV",
+      "url": "https://tl.net/forum/sc2-tournaments/596268-9000-warditv-summer-championship-2022",
+      "slug": "starcraft-2-warditv",
+      "modified_at": "2024-04-17T21:06:28Z",
+      "image_url": "https://cdn-api.pandascore.co/images/league/image/4840/warditv-png"
+    },
+    "end_at": null,
+    "slug": "solar-vs-nightmare-2025-11-09",
+    "number_of_games": 3,
+    "forfeit": false,
+    "match_type": "best_of",
+    "rescheduled": false,
+    "tournament_id": 18029,
+    "modified_at": "2025-11-14T08:28:28Z",
+    "detailed_stats": false,
+    "game_advantage": null
+  }
+]

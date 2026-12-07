@@ -1,0 +1,962 @@
+[
+  {
+    "id": 1817185,
+    "name": "Grand final: TBD vs TBD",
+    "status": "not_started",
+    "results": [],
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "begin_at": "2026-12-13T10:00:00Z",
+    "detailed_stats": true,
+    "end_at": null,
+    "forfeit": false,
+    "winner_id": null,
+    "winner_type": "Team",
+    "slug": "2026-12-13-9d6fbbe1-5c15-4b39-99dc-973cc1a58bff",
+    "games": [
+      {
+        "complete": false,
+        "id": 239972,
+        "position": 1,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1817185,
+        "winner_type": "Team",
+        "winner": {
+          "id": null,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": false,
+        "id": 239973,
+        "position": 2,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1817185,
+        "winner_type": "Team",
+        "winner": {
+          "id": null,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": false,
+        "id": 239974,
+        "position": 3,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1817185,
+        "winner_type": "Team",
+        "winner": {
+          "id": null,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": false,
+        "id": 239975,
+        "position": 4,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1817185,
+        "winner_type": "Team",
+        "winner": {
+          "id": null,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": false,
+        "id": 239976,
+        "position": 5,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1817185,
+        "winner_type": "Team",
+        "winner": {
+          "id": null,
+          "type": "Team"
+        }
+      }
+    ],
+    "draw": false,
+    "tournament_id": 22476,
+    "modified_at": "2026-11-16T16:32:29Z",
+    "match_type": "best_of",
+    "number_of_games": 5,
+    "scheduled_at": "2026-12-13T10:00:00Z",
+    "opponents": [],
+    "previous_matches": [
+      {
+        "type": "winner",
+        "match_id": 1817178
+      },
+      {
+        "type": "winner",
+        "match_id": 1817179
+      }
+    ],
+    "original_scheduled_at": "2026-12-13T10:00:00Z",
+    "game_advantage": null,
+    "streams_list": [
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=PGL",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/PGL"
+      }
+    ]
+  },
+  {
+    "id": 1817180,
+    "name": "3rd place decider: TBD vs TBD",
+    "status": "not_started",
+    "results": [],
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "begin_at": "2026-12-13T06:30:00Z",
+    "detailed_stats": true,
+    "end_at": null,
+    "forfeit": false,
+    "winner_id": null,
+    "winner_type": "Team",
+    "slug": "2026-12-13",
+    "games": [
+      {
+        "complete": false,
+        "id": 239969,
+        "position": 1,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1817180,
+        "winner_type": "Team",
+        "winner": {
+          "id": null,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": false,
+        "id": 239970,
+        "position": 2,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1817180,
+        "winner_type": "Team",
+        "winner": {
+          "id": null,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": false,
+        "id": 239971,
+        "position": 3,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1817180,
+        "winner_type": "Team",
+        "winner": {
+          "id": null,
+          "type": "Team"
+        }
+      }
+    ],
+    "draw": false,
+    "tournament_id": 22476,
+    "modified_at": "2026-11-16T16:32:29Z",
+    "match_type": "best_of",
+    "number_of_games": 3,
+    "scheduled_at": "2026-12-13T06:30:00Z",
+    "opponents": [],
+    "previous_matches": [
+      {
+        "type": "loser",
+        "match_id": 1817178
+      },
+      {
+        "type": "loser",
+        "match_id": 1817179
+      }
+    ],
+    "original_scheduled_at": "2026-12-13T06:30:00Z",
+    "game_advantage": null,
+    "streams_list": [
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=PGL",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/PGL"
+      }
+    ]
+  },
+  {
+    "id": 1817179,
+    "name": "Semifinal 2: TBD vs TBD",
+    "status": "not_started",
+    "results": [],
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "begin_at": "2026-12-12T12:00:00Z",
+    "detailed_stats": true,
+    "end_at": null,
+    "forfeit": false,
+    "winner_id": null,
+    "winner_type": "Team",
+    "slug": "2026-12-12-7ed21388-70f7-42a5-ab52-252b9e1c2d6a",
+    "games": [
+      {
+        "complete": false,
+        "id": 239966,
+        "position": 1,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1817179,
+        "winner_type": "Team",
+        "winner": {
+          "id": null,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": false,
+        "id": 239967,
+        "position": 2,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1817179,
+        "winner_type": "Team",
+        "winner": {
+          "id": null,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": false,
+        "id": 239968,
+        "position": 3,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1817179,
+        "winner_type": "Team",
+        "winner": {
+          "id": null,
+          "type": "Team"
+        }
+      }
+    ],
+    "draw": false,
+    "tournament_id": 22476,
+    "modified_at": "2026-11-16T16:32:29Z",
+    "match_type": "best_of",
+    "number_of_games": 3,
+    "scheduled_at": "2026-12-12T12:00:00Z",
+    "opponents": [],
+    "previous_matches": [
+      {
+        "type": "winner",
+        "match_id": 1817176
+      },
+      {
+        "type": "winner",
+        "match_id": 1817177
+      }
+    ],
+    "original_scheduled_at": "2026-12-12T12:00:00Z",
+    "game_advantage": null,
+    "streams_list": [
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=PGL",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/PGL"
+      }
+    ]
+  },
+  {
+    "id": 1817178,
+    "name": "Semifinal 1: TBD vs TBD",
+    "status": "not_started",
+    "results": [],
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "begin_at": "2026-12-12T09:00:00Z",
+    "detailed_stats": true,
+    "end_at": null,
+    "forfeit": false,
+    "winner_id": null,
+    "winner_type": "Team",
+    "slug": "2026-12-12-c519661f-f385-44bb-9057-6d546028747a",
+    "games": [
+      {
+        "complete": false,
+        "id": 239963,
+        "position": 1,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1817178,
+        "winner_type": "Team",
+        "winner": {
+          "id": null,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": false,
+        "id": 239964,
+        "position": 2,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1817178,
+        "winner_type": "Team",
+        "winner": {
+          "id": null,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": false,
+        "id": 239965,
+        "position": 3,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1817178,
+        "winner_type": "Team",
+        "winner": {
+          "id": null,
+          "type": "Team"
+        }
+      }
+    ],
+    "draw": false,
+    "tournament_id": 22476,
+    "modified_at": "2026-11-16T16:32:29Z",
+    "match_type": "best_of",
+    "number_of_games": 3,
+    "scheduled_at": "2026-12-12T09:00:00Z",
+    "opponents": [],
+    "previous_matches": [
+      {
+        "type": "winner",
+        "match_id": 1817174
+      },
+      {
+        "type": "winner",
+        "match_id": 1817175
+      }
+    ],
+    "original_scheduled_at": "2026-12-12T09:00:00Z",
+    "game_advantage": null,
+    "streams_list": [
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=PGL",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/PGL"
+      }
+    ]
+  },
+  {
+    "id": 1817177,
+    "name": "Quarterfinal 4: FUT vs NAVI",
+    "status": "not_started",
+    "results": [
+      {
+        "team_id": 136955,
+        "score": 0
+      },
+      {
+        "team_id": 3216,
+        "score": 0
+      }
+    ],
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "begin_at": "2026-12-10T12:00:00Z",
+    "detailed_stats": true,
+    "end_at": null,
+    "forfeit": false,
+    "winner_id": null,
+    "winner_type": "Team",
+    "slug": "2026-12-10-2b5ae212-6756-4f78-af14-e7747eb838b5",
+    "games": [
+      {
+        "complete": false,
+        "id": 239960,
+        "position": 1,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1817177,
+        "winner_type": "Team",
+        "winner": {
+          "id": null,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": false,
+        "id": 239961,
+        "position": 2,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1817177,
+        "winner_type": "Team",
+        "winner": {
+          "id": null,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": false,
+        "id": 239962,
+        "position": 3,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1817177,
+        "winner_type": "Team",
+        "winner": {
+          "id": null,
+          "type": "Team"
+        }
+      }
+    ],
+    "draw": false,
+    "tournament_id": 22476,
+    "modified_at": "2026-12-06T15:23:15Z",
+    "match_type": "best_of",
+    "number_of_games": 3,
+    "scheduled_at": "2026-12-10T12:00:00Z",
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 136955,
+          "name": "FUT Esports",
+          "location": "TR",
+          "slug": "fut-esports-cs-go",
+          "modified_at": "2026-12-06T12:06:12Z",
+          "acronym": "FUT",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/136955/fut_esportslogo_square.png",
+          "dark_mode_image_url": null
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 3216,
+          "name": "Natus Vincere",
+          "location": "UA",
+          "slug": "natus-vincere-cs-go",
+          "modified_at": "2026-12-06T12:06:15Z",
+          "acronym": "NAVI",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/3216/1022px_natus_vincere_2021_lightmode.png",
+          "dark_mode_image_url": null
+        }
+      }
+    ],
+    "previous_matches": [],
+    "original_scheduled_at": "2026-12-10T12:00:00Z",
+    "game_advantage": null,
+    "streams_list": [
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=PGL",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/PGL"
+      }
+    ]
+  },
+  {
+    "id": 1817176,
+    "name": "Quarterfinal 3: G2 vs NIP",
+    "status": "not_started",
+    "results": [
+      {
+        "team_id": 3218,
+        "score": 0
+      },
+      {
+        "team_id": 3210,
+        "score": 0
+      }
+    ],
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "begin_at": "2026-12-10T09:00:00Z",
+    "detailed_stats": true,
+    "end_at": null,
+    "forfeit": false,
+    "winner_id": null,
+    "winner_type": "Team",
+    "slug": "2026-12-11",
+    "games": [
+      {
+        "complete": false,
+        "id": 239957,
+        "position": 1,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1817176,
+        "winner_type": "Team",
+        "winner": {
+          "id": null,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": false,
+        "id": 239958,
+        "position": 2,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1817176,
+        "winner_type": "Team",
+        "winner": {
+          "id": null,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": false,
+        "id": 239959,
+        "position": 3,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1817176,
+        "winner_type": "Team",
+        "winner": {
+          "id": null,
+          "type": "Team"
+        }
+      }
+    ],
+    "draw": false,
+    "tournament_id": 22476,
+    "modified_at": "2026-12-06T15:23:05Z",
+    "match_type": "best_of",
+    "number_of_games": 3,
+    "scheduled_at": "2026-12-10T09:00:00Z",
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 3210,
+          "name": "G2",
+          "location": "DE",
+          "slug": "g2",
+          "modified_at": "2026-12-06T12:06:06Z",
+          "acronym": "G2",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/3210/5995.png",
+          "dark_mode_image_url": null
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 3218,
+          "name": "NIP",
+          "location": "SE",
+          "slug": "nip",
+          "modified_at": "2026-12-06T12:06:10Z",
+          "acronym": "NIP",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/3218/600px_ninjas_in_pyjamas_2021_lightmode.png",
+          "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/3218/600px_ninjas_in_pyjamas_2021_darkmode.png"
+        }
+      }
+    ],
+    "previous_matches": [],
+    "original_scheduled_at": "2026-12-11T09:00:00Z",
+    "game_advantage": null,
+    "streams_list": [
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=PGL",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/PGL"
+      }
+    ]
+  },
+  {
+    "id": 1817175,
+    "name": "Quarterfinal 2: ONE vs VIT",
+    "status": "not_started",
+    "results": [
+      {
+        "team_id": 139563,
+        "score": 0
+      },
+      {
+        "team_id": 3455,
+        "score": 0
+      }
+    ],
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "begin_at": "2026-12-11T09:00:00Z",
+    "detailed_stats": true,
+    "end_at": null,
+    "forfeit": false,
+    "winner_id": null,
+    "winner_type": "Team",
+    "slug": "2026-12-10-0d2203ef-5e4f-4390-a21c-a50acac46336",
+    "games": [
+      {
+        "complete": false,
+        "id": 239954,
+        "position": 1,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1817175,
+        "winner_type": "Team",
+        "winner": {
+          "id": null,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": false,
+        "id": 239955,
+        "position": 2,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1817175,
+        "winner_type": "Team",
+        "winner": {
+          "id": null,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": false,
+        "id": 239956,
+        "position": 3,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1817175,
+        "winner_type": "Team",
+        "winner": {
+          "id": null,
+          "type": "Team"
+        }
+      }
+    ],
+    "draw": false,
+    "tournament_id": 22476,
+    "modified_at": "2026-12-06T15:22:56Z",
+    "match_type": "best_of",
+    "number_of_games": 3,
+    "scheduled_at": "2026-12-11T09:00:00Z",
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 139563,
+          "name": "THE ONE",
+          "location": "RU",
+          "slug": "the-one",
+          "modified_at": "2026-12-06T12:06:01Z",
+          "acronym": "ONE",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/139563/456px_the_one_lightmode.png",
+          "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/139563/456px_the_one_darkmode.png"
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 3455,
+          "name": "Vitality",
+          "location": "FR",
+          "slug": "vitality-cs-go",
+          "modified_at": "2026-12-06T12:06:00Z",
+          "acronym": "VIT",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/3455/team_vitalitylogo_square.png",
+          "dark_mode_image_url": null
+        }
+      }
+    ],
+    "previous_matches": [],
+    "original_scheduled_at": "2026-12-10T12:00:00Z",
+    "game_advantage": null,
+    "streams_list": [
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=PGL",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/PGL"
+      }
+    ]
+  },
+  {
+    "id": 1817174,
+    "name": "Quarterfinal 1: FURIA vs TS",
+    "status": "not_started",
+    "results": [
+      {
+        "team_id": 124523,
+        "score": 0
+      },
+      {
+        "team_id": 124530,
+        "score": 0
+      }
+    ],
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "begin_at": "2026-12-11T12:00:00Z",
+    "detailed_stats": true,
+    "end_at": null,
+    "forfeit": false,
+    "winner_id": null,
+    "winner_type": "Team",
+    "slug": "2026-12-10",
+    "games": [
+      {
+        "complete": false,
+        "id": 239951,
+        "position": 1,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1817174,
+        "winner_type": "Team",
+        "winner": {
+          "id": null,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": false,
+        "id": 239952,
+        "position": 2,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1817174,
+        "winner_type": "Team",
+        "winner": {
+          "id": null,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": false,
+        "id": 239953,
+        "position": 3,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "match_id": 1817174,
+        "winner_type": "Team",
+        "winner": {
+          "id": null,
+          "type": "Team"
+        }
+      }
+    ],
+    "draw": false,
+    "tournament_id": 22476,
+    "modified_at": "2026-12-06T15:22:44Z",
+    "match_type": "best_of",
+    "number_of_games": 3,
+    "scheduled_at": "2026-12-11T12:00:00Z",
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 124530,
+          "name": "FURIA",
+          "location": "BR",
+          "slug": "furia",
+          "modified_at": "2026-12-06T12:05:56Z",
+          "acronym": "FURIA",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/124530/8297.png",
+          "dark_mode_image_url": null
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 124523,
+          "name": "Spirit",
+          "location": "RU",
+          "slug": "spirit",
+          "modified_at": "2026-12-06T15:22:02Z",
+          "acronym": "TS",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/124523/153px_team_spirit_2022_lightmode.png",
+          "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/124523/153px_team_spirit_2022_darkmode.png"
+        }
+      }
+    ],
+    "previous_matches": [],
+    "original_scheduled_at": "2026-12-10T09:00:00Z",
+    "game_advantage": null,
+    "streams_list": [
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=PGL",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/PGL"
+      }
+    ]
+  }
+]

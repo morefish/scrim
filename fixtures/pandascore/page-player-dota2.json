@@ -1,0 +1,27 @@
+{
+  "active": true,
+  "id": 30258,
+  "name": "Yatoro",
+  "role": "1",
+  "slug": "yatoro",
+  "modified_at": "2026-12-01T12:59:33Z",
+  "first_name": "Ilya",
+  "last_name": "Mulyarchuk",
+  "nationality": "UA",
+  "image_url": "https://cdn-api.pandascore.co/images/player/image/30258/ezgif_7a5a895029465e7b.png",
+  "current_videogame": {
+    "id": 4,
+    "name": "Dota 2",
+    "slug": "dota-2"
+  },
+  "current_team": {
+    "id": 1669,
+    "name": "Team Spirit",
+    "location": "RU",
+    "slug": "team-spirit",
+    "modified_at": "2026-12-01T12:59:33Z",
+    "acronym": "TS",
+    "image_url": "https://cdn-api.pandascore.co/images/team/image/1669/153px_team_spirit_2022_lightmode.png",
+    "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/1669/153px_team_spirit_2022_darkmode.png"
+  }
+}

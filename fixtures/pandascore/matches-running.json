@@ -1,0 +1,1306 @@
+[
+  {
+    "winner": null,
+    "serie_id": 11225,
+    "forfeit": false,
+    "results": [
+      {
+        "team_id": 134327,
+        "score": 2
+      },
+      {
+        "team_id": 139631,
+        "score": 1
+      }
+    ],
+    "streams_list": [
+      {
+        "main": true,
+        "language": "pt",
+        "embed_url": "https://www.youtube.com/embed/S_noco7syew",
+        "official": true,
+        "raw_url": "https://www.youtube.com/watch?v=S_noco7syew"
+      }
+    ],
+    "winner_id": null,
+    "tournament_id": 22521,
+    "end_at": null,
+    "videogame": {
+      "id": 26,
+      "name": "Valorant",
+      "slug": "valorant"
+    },
+    "detailed_stats": true,
+    "original_scheduled_at": "2026-12-05T20:00:00Z",
+    "status": "running",
+    "winner_type": "Team",
+    "games": [
+      {
+        "complete": true,
+        "id": 53477,
+        "position": 1,
+        "status": "finished",
+        "length": 4565,
+        "finished": true,
+        "match_id": 1830773,
+        "begin_at": "2026-12-05T20:05:50Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-05T21:21:56Z",
+        "forfeit": false,
+        "winner_type": "Team",
+        "winner": {
+          "id": 134327,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 53478,
+        "position": 2,
+        "status": "finished",
+        "length": 2667,
+        "finished": true,
+        "match_id": 1830773,
+        "begin_at": "2026-12-05T21:39:44Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-05T22:24:12Z",
+        "forfeit": false,
+        "winner_type": "Team",
+        "winner": {
+          "id": 134327,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 53479,
+        "position": 3,
+        "status": "finished",
+        "length": 2958,
+        "finished": true,
+        "match_id": 1830773,
+        "begin_at": "2026-12-05T22:36:45Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-05T23:26:03Z",
+        "forfeit": false,
+        "winner_type": "Team",
+        "winner": {
+          "id": 139631,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": false,
+        "id": 53480,
+        "position": 4,
+        "status": "running",
+        "length": null,
+        "finished": false,
+        "match_id": 1830773,
+        "begin_at": "2026-12-05T23:37:33Z",
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "winner_type": "Team",
+        "winner": {
+          "id": null,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": false,
+        "id": 53481,
+        "position": 5,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "match_id": 1830773,
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "winner_type": "Team",
+        "winner": {
+          "id": null,
+          "type": "Team"
+        }
+      }
+    ],
+    "rescheduled": false,
+    "scheduled_at": "2026-12-05T20:00:00Z",
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "match_type": "best_of",
+    "game_advantage": null,
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 134327,
+          "name": "Elevate",
+          "location": "BR",
+          "slug": "elevate-eede646a-7e99-4d59-a2dc-a2de55b7d47c",
+          "modified_at": "2026-11-27T00:31:18Z",
+          "acronym": "ELE",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/134327/600px_elevate_2020_lightmode.png",
+          "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/134327/600px_elevate_2020_darkmode.png"
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 139631,
+          "name": "Mafiosos",
+          "location": "BR",
+          "slug": "mafiosos",
+          "modified_at": "2026-11-23T09:32:56Z",
+          "acronym": null,
+          "image_url": null,
+          "dark_mode_image_url": null
+        }
+      }
+    ],
+    "number_of_games": 5,
+    "id": 1830773,
+    "name": "Lower Bracket Final: ELE vs Mafiosos",
+    "begin_at": "2026-12-05T20:05:50Z",
+    "videogame_version": {
+      "name": "13.11",
+      "current": true
+    },
+    "serie": {
+      "id": 11225,
+      "name": "Americas Kickoff: Brazil Qualifier",
+      "year": 2027,
+      "begin_at": "2026-11-19T23:00:00Z",
+      "end_at": "2026-12-06T22:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "valorant-vct-2021-north-america-stage-1-challengers-1-americas-kickoff-brazil-qualifier-2027",
+      "modified_at": "2026-11-23T09:34:07Z",
+      "league_id": 4531,
+      "season": null,
+      "full_name": "Americas Kickoff: Brazil Qualifier 2027"
+    },
+    "slug": "elevate-2026-12-05",
+    "league": {
+      "id": 4531,
+      "name": "VCT",
+      "url": null,
+      "slug": "valorant-vct-2021-north-america-stage-1-challengers-1",
+      "modified_at": "2023-02-13T19:07:55Z",
+      "image_url": "https://cdn-api.pandascore.co/images/league/image/4531/800px-vct_2023_logo_lightmode-png"
+    },
+    "videogame_title": null,
+    "league_id": 4531,
+    "draw": false,
+    "tournament": {
+      "id": 22521,
+      "name": "Playoffs",
+      "type": "online",
+      "country": "BR",
+      "begin_at": "2026-11-26T20:00:00Z",
+      "detailed_stats": true,
+      "end_at": "2026-12-07T01:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "valorant-vct-2021-north-america-stage-1-challengers-1-americas-kickoff-brazil-2027-playoffs",
+      "serie_id": 11225,
+      "region": "SA",
+      "modified_at": "2026-11-28T21:28:08Z",
+      "league_id": 4531,
+      "prizepool": null,
+      "tier": "c",
+      "has_bracket": true,
+      "live_supported": false
+    },
+    "modified_at": "2026-12-06T00:28:36Z"
+  },
+  {
+    "winner": null,
+    "serie_id": 11229,
+    "forfeit": false,
+    "results": [
+      {
+        "team_id": 130897,
+        "score": 1
+      },
+      {
+        "team_id": 137065,
+        "score": 1
+      }
+    ],
+    "streams_list": [
+      {
+        "main": false,
+        "language": "es",
+        "embed_url": "https://www.youtube.com/embed/bFJ2pqA-b_Q",
+        "official": false,
+        "raw_url": "https://www.youtube.com/watch?v=bFJ2pqA-b_Q"
+      },
+      {
+        "main": true,
+        "language": "es",
+        "embed_url": "https://player.twitch.tv/?channel=valorant_la",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/valorant_la"
+      }
+    ],
+    "winner_id": null,
+    "tournament_id": 22538,
+    "end_at": null,
+    "videogame": {
+      "id": 26,
+      "name": "Valorant",
+      "slug": "valorant"
+    },
+    "detailed_stats": true,
+    "original_scheduled_at": "2026-12-05T22:00:00Z",
+    "status": "running",
+    "winner_type": "Team",
+    "games": [
+      {
+        "complete": true,
+        "id": 53664,
+        "position": 1,
+        "status": "finished",
+        "length": 2724,
+        "finished": true,
+        "match_id": 1838211,
+        "begin_at": "2026-12-05T22:01:44Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-05T22:47:08Z",
+        "forfeit": false,
+        "winner_type": "Team",
+        "winner": {
+          "id": 130897,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 53665,
+        "position": 2,
+        "status": "finished",
+        "length": 3638,
+        "finished": true,
+        "match_id": 1838211,
+        "begin_at": "2026-12-05T22:58:32Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-05T23:59:11Z",
+        "forfeit": false,
+        "winner_type": "Team",
+        "winner": {
+          "id": 137065,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": false,
+        "id": 53666,
+        "position": 3,
+        "status": "running",
+        "length": null,
+        "finished": false,
+        "match_id": 1838211,
+        "begin_at": "2026-12-06T00:12:13Z",
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "winner_type": "Team",
+        "winner": {
+          "id": null,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": false,
+        "id": 53829,
+        "position": 4,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "match_id": 1838211,
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "winner_type": "Team",
+        "winner": {
+          "id": null,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": false,
+        "id": 53830,
+        "position": 5,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "match_id": 1838211,
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "winner_type": "Team",
+        "winner": {
+          "id": null,
+          "type": "Team"
+        }
+      }
+    ],
+    "rescheduled": false,
+    "scheduled_at": "2026-12-05T22:00:00Z",
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "match_type": "best_of",
+    "game_advantage": null,
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 130897,
+          "name": "Fuego",
+          "location": "",
+          "slug": "fuego-valorant",
+          "modified_at": "2026-11-25T09:10:20Z",
+          "acronym": "FEO",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/130897/190px_fuego_allmode.png",
+          "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/130897/190px_fuego_allmode.png"
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 137065,
+          "name": "Contra",
+          "location": "",
+          "slug": "contra",
+          "modified_at": "2026-11-25T09:10:19Z",
+          "acronym": "BBB",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/137065/190px_contra_2024_lightmode.png",
+          "dark_mode_image_url": null
+        }
+      }
+    ],
+    "number_of_games": 5,
+    "id": 1838211,
+    "name": "Lower Bracket Final: FEO vs BBB",
+    "begin_at": "2026-12-05T22:01:43Z",
+    "videogame_version": {
+      "name": "13.11",
+      "current": true
+    },
+    "serie": {
+      "id": 11229,
+      "name": "Americas Kickoff: LATAM North - Qualifier",
+      "year": 2027,
+      "begin_at": "2026-11-20T22:00:00Z",
+      "end_at": "2026-12-07T03:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "valorant-vct-2021-north-america-stage-1-challengers-1-americas-kickoff-latam-north-qualifier-2027",
+      "modified_at": "2026-11-26T22:21:53Z",
+      "league_id": 4531,
+      "season": null,
+      "full_name": "Americas Kickoff: LATAM North - Qualifier 2027"
+    },
+    "slug": "fuego-2026-12-05",
+    "league": {
+      "id": 4531,
+      "name": "VCT",
+      "url": null,
+      "slug": "valorant-vct-2021-north-america-stage-1-challengers-1",
+      "modified_at": "2023-02-13T19:07:55Z",
+      "image_url": "https://cdn-api.pandascore.co/images/league/image/4531/800px-vct_2023_logo_lightmode-png"
+    },
+    "videogame_title": null,
+    "league_id": 4531,
+    "draw": false,
+    "tournament": {
+      "id": 22538,
+      "name": "Playoffs",
+      "type": "online",
+      "country": null,
+      "begin_at": "2026-11-28T22:00:00Z",
+      "detailed_stats": true,
+      "end_at": "2026-12-07T03:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "valorant-vct-2021-north-america-stage-1-challengers-1-americas-kickoff-latam-north-qualifier-2027-playoffs",
+      "serie_id": 11229,
+      "region": "SA",
+      "modified_at": "2026-11-26T22:38:04Z",
+      "league_id": 4531,
+      "prizepool": null,
+      "tier": "c",
+      "has_bracket": true,
+      "live_supported": false
+    },
+    "modified_at": "2026-12-06T00:30:23Z"
+  },
+  {
+    "winner": null,
+    "serie_id": 11220,
+    "forfeit": false,
+    "results": [
+      {
+        "team_id": 128470,
+        "score": 1
+      },
+      {
+        "team_id": 131255,
+        "score": 1
+      }
+    ],
+    "streams_list": [
+      {
+        "main": false,
+        "language": "en",
+        "embed_url": "https://www.youtube.com/embed/gYPV6JA94I4",
+        "official": false,
+        "raw_url": "https://www.youtube.com/watch?v=gYPV6JA94I4"
+      },
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=valorant_americas",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/valorant_americas"
+      }
+    ],
+    "winner_id": null,
+    "tournament_id": 22520,
+    "end_at": null,
+    "videogame": {
+      "id": 26,
+      "name": "Valorant",
+      "slug": "valorant"
+    },
+    "detailed_stats": true,
+    "original_scheduled_at": "2026-12-05T22:00:00Z",
+    "status": "running",
+    "winner_type": "Team",
+    "games": [
+      {
+        "complete": true,
+        "id": 53431,
+        "position": 1,
+        "status": "finished",
+        "length": 2155,
+        "finished": true,
+        "match_id": 1830683,
+        "begin_at": "2026-12-05T22:17:58Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-05T22:53:54Z",
+        "forfeit": false,
+        "winner_type": "Team",
+        "winner": {
+          "id": 128470,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 53432,
+        "position": 2,
+        "status": "finished",
+        "length": 3118,
+        "finished": true,
+        "match_id": 1830683,
+        "begin_at": "2026-12-05T23:03:55Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-05T23:55:54Z",
+        "forfeit": false,
+        "winner_type": "Team",
+        "winner": {
+          "id": 131255,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": false,
+        "id": 53433,
+        "position": 3,
+        "status": "running",
+        "length": null,
+        "finished": false,
+        "match_id": 1830683,
+        "begin_at": "2026-12-06T00:06:07Z",
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "winner_type": "Team",
+        "winner": {
+          "id": null,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": false,
+        "id": 53434,
+        "position": 4,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "match_id": 1830683,
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "winner_type": "Team",
+        "winner": {
+          "id": null,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": false,
+        "id": 53435,
+        "position": 5,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "match_id": 1830683,
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "winner_type": "Team",
+        "winner": {
+          "id": null,
+          "type": "Team"
+        }
+      }
+    ],
+    "rescheduled": true,
+    "scheduled_at": "2026-12-05T22:15:00Z",
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "match_type": "best_of",
+    "game_advantage": null,
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 128470,
+          "name": "Team Envy",
+          "location": "US",
+          "slug": "team-envy-valorant",
+          "modified_at": "2026-11-23T08:39:47Z",
+          "acronym": "NV",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/128470/600px_team_en_vy_us_lo_l_logo.png",
+          "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/128470/170px_team_envy_2018_darkmode.png"
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 131255,
+          "name": "Shopify Rebellion Black",
+          "location": "US",
+          "slug": "shopify-rebellion-valorant",
+          "modified_at": "2026-11-23T08:39:49Z",
+          "acronym": "SRB",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/131255/405px_shopify_rebellion_black_lightmode.png",
+          "dark_mode_image_url": null
+        }
+      }
+    ],
+    "number_of_games": 5,
+    "id": 1830683,
+    "name": "Lower Bracket Final: NV vs SRB",
+    "begin_at": "2026-12-05T22:17:58Z",
+    "videogame_version": {
+      "name": "13.11",
+      "current": true
+    },
+    "serie": {
+      "id": 11220,
+      "name": "Americas Kickoff: North America Qualifier",
+      "year": 2027,
+      "begin_at": "2026-11-20T22:00:00Z",
+      "end_at": "2026-12-07T04:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "valorant-vct-2021-north-america-stage-1-challengers-1-americas-kickoff-north-america-qualifier-2027",
+      "modified_at": "2026-11-23T09:39:57Z",
+      "league_id": 4531,
+      "season": null,
+      "full_name": "Americas Kickoff: North America Qualifier 2027"
+    },
+    "slug": "team-envy-2026-12-05",
+    "league": {
+      "id": 4531,
+      "name": "VCT",
+      "url": null,
+      "slug": "valorant-vct-2021-north-america-stage-1-challengers-1",
+      "modified_at": "2023-02-13T19:07:55Z",
+      "image_url": "https://cdn-api.pandascore.co/images/league/image/4531/800px-vct_2023_logo_lightmode-png"
+    },
+    "videogame_title": null,
+    "league_id": 4531,
+    "draw": false,
+    "tournament": {
+      "id": 22520,
+      "name": "Playoffs",
+      "type": "online",
+      "country": null,
+      "begin_at": "2026-12-01T22:00:00Z",
+      "detailed_stats": true,
+      "end_at": "2026-12-07T03:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "valorant-vct-2021-north-america-stage-1-challengers-1-americas-kickoff-north-america-2027-playoffs",
+      "serie_id": 11220,
+      "region": "NA",
+      "modified_at": "2026-11-23T09:39:57Z",
+      "league_id": 4531,
+      "prizepool": null,
+      "tier": "c",
+      "has_bracket": true,
+      "live_supported": false
+    },
+    "modified_at": "2026-12-06T00:28:45Z"
+  },
+  {
+    "winner": null,
+    "serie_id": 11222,
+    "forfeit": false,
+    "results": [
+      {
+        "team_id": 139158,
+        "score": 1
+      },
+      {
+        "team_id": 129547,
+        "score": 1
+      }
+    ],
+    "streams_list": [
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://player.twitch.tv/?channel=playcrossfire",
+        "official": true,
+        "raw_url": "https://www.twitch.tv/playcrossfire"
+      }
+    ],
+    "winner_id": null,
+    "tournament_id": 22496,
+    "end_at": null,
+    "videogame": {
+      "id": 3,
+      "name": "Counter-Strike",
+      "slug": "cs-go"
+    },
+    "detailed_stats": true,
+    "original_scheduled_at": "2026-12-05T01:00:00Z",
+    "status": "running",
+    "winner_type": "Team",
+    "games": [
+      {
+        "complete": true,
+        "id": 240653,
+        "position": 1,
+        "status": "finished",
+        "length": 2038,
+        "finished": true,
+        "match_id": 1822932,
+        "begin_at": "2026-12-05T23:14:10Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-05T23:48:09Z",
+        "forfeit": false,
+        "winner_type": "Team",
+        "winner": {
+          "id": 139158,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 240654,
+        "position": 2,
+        "status": "finished",
+        "length": 1896,
+        "finished": true,
+        "match_id": 1822932,
+        "begin_at": "2026-12-05T23:58:38Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-06T00:30:15Z",
+        "forfeit": false,
+        "winner_type": "Team",
+        "winner": {
+          "id": 129547,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": false,
+        "id": 240655,
+        "position": 3,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "match_id": 1822932,
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "winner_type": "Team",
+        "winner": {
+          "id": null,
+          "type": "Team"
+        }
+      }
+    ],
+    "rescheduled": true,
+    "scheduled_at": "2026-12-05T23:00:00Z",
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "match_type": "best_of",
+    "game_advantage": null,
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 139158,
+          "name": "Without a Roof",
+          "location": "US",
+          "slug": "without-a-roof",
+          "modified_at": "2026-12-01T18:32:04Z",
+          "acronym": "WaR",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/139158/600px_without_a_roof_lightmode.png",
+          "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/139158/800px_without_a_roof_darkmode.png"
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 129547,
+          "name": "Detonate",
+          "location": "US",
+          "slug": "detonate",
+          "modified_at": "2026-12-02T09:23:43Z",
+          "acronym": "DTN",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/129547/145px_detonate_allmode.png",
+          "dark_mode_image_url": null
+        }
+      }
+    ],
+    "number_of_games": 3,
+    "id": 1822932,
+    "name": "Lower Bracket Quarterfinal 2: WaR vs DTN",
+    "begin_at": "2026-12-05T23:14:08Z",
+    "videogame_version": null,
+    "serie": {
+      "id": 11222,
+      "name": "",
+      "year": 2026,
+      "begin_at": "2026-11-19T01:00:00Z",
+      "end_at": "2026-12-14T04:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "cs-go-crossfire-7-2026",
+      "modified_at": "2026-11-18T23:04:27Z",
+      "league_id": 5588,
+      "season": "7",
+      "full_name": "Season 7 2026"
+    },
+    "slug": "without-a-roof-2026-12-05",
+    "league": {
+      "id": 5588,
+      "name": "CROSSFIRE",
+      "url": null,
+      "slug": "cs-go-crossfire",
+      "modified_at": "2026-11-18T13:53:20Z",
+      "image_url": null
+    },
+    "videogame_title": {
+      "id": 13,
+      "name": "Counter-Strike 2",
+      "slug": "cs-2",
+      "videogame_id": 3
+    },
+    "league_id": 5588,
+    "draw": false,
+    "tournament": {
+      "id": 22496,
+      "name": "Playoffs",
+      "type": "online",
+      "country": null,
+      "begin_at": "2026-11-19T01:00:00Z",
+      "detailed_stats": true,
+      "end_at": "2026-12-14T04:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "cs-go-crossfire-7-2026-playoffs",
+      "serie_id": 11222,
+      "region": "NA",
+      "modified_at": "2026-12-02T06:46:38Z",
+      "league_id": 5588,
+      "prizepool": "10000 United States Dollar",
+      "tier": "d",
+      "has_bracket": true,
+      "live_supported": false
+    },
+    "modified_at": "2026-12-06T00:31:34Z"
+  },
+  {
+    "winner": null,
+    "serie_id": 11239,
+    "forfeit": false,
+    "results": [
+      {
+        "team_id": 137602,
+        "score": 1
+      },
+      {
+        "team_id": 128027,
+        "score": 2
+      }
+    ],
+    "streams_list": [
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://www.youtube.com/embed/ysLaUVk2oxc",
+        "official": true,
+        "raw_url": "https://www.youtube.com/watch?v=ysLaUVk2oxc"
+      }
+    ],
+    "winner_id": null,
+    "tournament_id": 22536,
+    "end_at": null,
+    "videogame": {
+      "id": 23,
+      "name": "Call of Duty",
+      "slug": "cod-mw"
+    },
+    "detailed_stats": true,
+    "original_scheduled_at": "2026-12-05T23:30:00Z",
+    "status": "running",
+    "winner_type": "Team",
+    "games": [
+      {
+        "complete": true,
+        "id": 10041,
+        "position": 1,
+        "status": "finished",
+        "length": 615,
+        "finished": true,
+        "match_id": 1834890,
+        "begin_at": "2026-12-05T23:42:51Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-05T23:53:06Z",
+        "forfeit": false,
+        "winner_type": "Team",
+        "winner": {
+          "id": 128027,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 10042,
+        "position": 2,
+        "status": "finished",
+        "length": 627,
+        "finished": true,
+        "match_id": 1834890,
+        "begin_at": "2026-12-05T23:57:42Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-06T00:08:10Z",
+        "forfeit": false,
+        "winner_type": "Team",
+        "winner": {
+          "id": 137602,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": true,
+        "id": 10043,
+        "position": 3,
+        "status": "finished",
+        "length": 791,
+        "finished": true,
+        "match_id": 1834890,
+        "begin_at": "2026-12-06T00:15:04Z",
+        "detailed_stats": true,
+        "end_at": "2026-12-06T00:28:16Z",
+        "forfeit": false,
+        "winner_type": "Team",
+        "winner": {
+          "id": 128027,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": false,
+        "id": 10044,
+        "position": 4,
+        "status": "running",
+        "length": null,
+        "finished": false,
+        "match_id": 1834890,
+        "begin_at": "2026-12-06T00:32:12Z",
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "winner_type": "Team",
+        "winner": {
+          "id": null,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": false,
+        "id": 10045,
+        "position": 5,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "match_id": 1834890,
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "winner_type": "Team",
+        "winner": {
+          "id": null,
+          "type": "Team"
+        }
+      }
+    ],
+    "rescheduled": true,
+    "scheduled_at": "2026-12-05T23:40:00Z",
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "match_type": "best_of",
+    "game_advantage": null,
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 137602,
+          "name": "FaZe Vegas",
+          "location": "US",
+          "slug": "faze-vegas",
+          "modified_at": "2026-11-27T13:24:58Z",
+          "acronym": "FAZE.V",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/137602/800px_fa_ze_vegas_lightmode.png",
+          "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/137602/800px_fa_ze_vegas_darkmode.png"
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 128027,
+          "name": "Los Angeles Thieves",
+          "location": "US",
+          "slug": "los-angeles-thieves",
+          "modified_at": "2026-11-27T13:24:57Z",
+          "acronym": "LAT",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/128027/ezgif_739ed47f52e2588f.png",
+          "dark_mode_image_url": null
+        }
+      }
+    ],
+    "number_of_games": 5,
+    "id": 1834890,
+    "name": "Winners match: FAZE.V vs LAT",
+    "begin_at": "2026-12-05T23:42:51Z",
+    "videogame_version": null,
+    "serie": {
+      "id": 11239,
+      "name": "Kickoff Classic",
+      "year": 2027,
+      "begin_at": "2026-12-03T23:00:00Z",
+      "end_at": "2026-12-15T22:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "cod-mw-call-of-duty-league-kickoff-classic-2027",
+      "modified_at": "2026-12-03T15:03:39Z",
+      "league_id": 4304,
+      "season": null,
+      "full_name": "Kickoff Classic 2027"
+    },
+    "slug": "los-angeles-thieves-2026-12-06",
+    "league": {
+      "id": 4304,
+      "name": "Call of Duty League",
+      "url": "https://callofdutyleague.com/en-us/",
+      "slug": "cod-mw-call-of-duty-league",
+      "modified_at": "2024-04-17T20:37:01Z",
+      "image_url": "https://cdn-api.pandascore.co/images/league/image/4304/cdl_2024_lightmode-png"
+    },
+    "videogame_title": {
+      "id": 20,
+      "name": "Call of Duty: Modern Warfare 4",
+      "slug": "cod-mw-4",
+      "videogame_id": 23
+    },
+    "league_id": 4304,
+    "draw": false,
+    "tournament": {
+      "id": 22536,
+      "name": "Group D",
+      "type": "online",
+      "country": null,
+      "begin_at": "2026-12-04T19:00:00Z",
+      "detailed_stats": true,
+      "end_at": "2026-12-07T04:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "cod-mw-call-of-duty-league-kickoff-classic-2027-group-d",
+      "serie_id": 11239,
+      "region": "NA",
+      "modified_at": "2026-11-27T13:24:58Z",
+      "league_id": 4304,
+      "prizepool": null,
+      "tier": "a",
+      "has_bracket": true,
+      "live_supported": false
+    },
+    "modified_at": "2026-12-06T00:32:12Z"
+  },
+  {
+    "winner": null,
+    "serie_id": 11239,
+    "forfeit": false,
+    "results": [
+      {
+        "team_id": 139666,
+        "score": 0
+      },
+      {
+        "team_id": 133864,
+        "score": 0
+      }
+    ],
+    "streams_list": [
+      {
+        "main": true,
+        "language": "en",
+        "embed_url": "https://www.youtube.com/embed/I9_zEoVfrOo",
+        "official": true,
+        "raw_url": "https://www.youtube.com/watch?v=I9_zEoVfrOo"
+      }
+    ],
+    "winner_id": null,
+    "tournament_id": 22536,
+    "end_at": null,
+    "videogame": {
+      "id": 23,
+      "name": "Call of Duty",
+      "slug": "cod-mw"
+    },
+    "detailed_stats": true,
+    "original_scheduled_at": "2026-12-05T23:30:00Z",
+    "status": "running",
+    "winner_type": "Team",
+    "games": [
+      {
+        "complete": false,
+        "id": 10046,
+        "position": 1,
+        "status": "running",
+        "length": null,
+        "finished": false,
+        "match_id": 1834891,
+        "begin_at": "2026-12-06T00:31:56Z",
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "winner_type": "Team",
+        "winner": {
+          "id": null,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": false,
+        "id": 10047,
+        "position": 2,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "match_id": 1834891,
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "winner_type": "Team",
+        "winner": {
+          "id": null,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": false,
+        "id": 10048,
+        "position": 3,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "match_id": 1834891,
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "winner_type": "Team",
+        "winner": {
+          "id": null,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": false,
+        "id": 10049,
+        "position": 4,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "match_id": 1834891,
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "winner_type": "Team",
+        "winner": {
+          "id": null,
+          "type": "Team"
+        }
+      },
+      {
+        "complete": false,
+        "id": 10050,
+        "position": 5,
+        "status": "not_started",
+        "length": null,
+        "finished": false,
+        "match_id": 1834891,
+        "begin_at": null,
+        "detailed_stats": true,
+        "end_at": null,
+        "forfeit": false,
+        "winner_type": "Team",
+        "winner": {
+          "id": null,
+          "type": "Team"
+        }
+      }
+    ],
+    "rescheduled": true,
+    "scheduled_at": "2026-12-06T00:30:00Z",
+    "live": {
+      "supported": false,
+      "url": null,
+      "opens_at": null
+    },
+    "match_type": "best_of",
+    "game_advantage": null,
+    "opponents": [
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 139666,
+          "name": "Gentle Green",
+          "location": "US",
+          "slug": "gentle-green",
+          "modified_at": "2026-11-26T14:24:56Z",
+          "acronym": "GMG",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/139666/2_vxed_sy.png",
+          "dark_mode_image_url": null
+        }
+      },
+      {
+        "type": "Team",
+        "opponent": {
+          "id": 133864,
+          "name": "Carolina Royal Ravens",
+          "location": "US",
+          "slug": "carolina-royal-ravens",
+          "modified_at": "2026-11-27T13:24:58Z",
+          "acronym": "CRR",
+          "image_url": "https://cdn-api.pandascore.co/images/team/image/133864/ezgif_3267123c49c2de6c.png",
+          "dark_mode_image_url": null
+        }
+      }
+    ],
+    "number_of_games": 5,
+    "id": 1834891,
+    "name": "Elimination match: GMG vs CRR",
+    "begin_at": "2026-12-06T00:31:56Z",
+    "videogame_version": null,
+    "serie": {
+      "id": 11239,
+      "name": "Kickoff Classic",
+      "year": 2027,
+      "begin_at": "2026-12-03T23:00:00Z",
+      "end_at": "2026-12-15T22:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "cod-mw-call-of-duty-league-kickoff-classic-2027",
+      "modified_at": "2026-12-03T15:03:39Z",
+      "league_id": 4304,
+      "season": null,
+      "full_name": "Kickoff Classic 2027"
+    },
+    "slug": "carolina-royal-ravens-2026-12-06",
+    "league": {
+      "id": 4304,
+      "name": "Call of Duty League",
+      "url": "https://callofdutyleague.com/en-us/",
+      "slug": "cod-mw-call-of-duty-league",
+      "modified_at": "2024-04-17T20:37:01Z",
+      "image_url": "https://cdn-api.pandascore.co/images/league/image/4304/cdl_2024_lightmode-png"
+    },
+    "videogame_title": {
+      "id": 20,
+      "name": "Call of Duty: Modern Warfare 4",
+      "slug": "cod-mw-4",
+      "videogame_id": 23
+    },
+    "league_id": 4304,
+    "draw": false,
+    "tournament": {
+      "id": 22536,
+      "name": "Group D",
+      "type": "online",
+      "country": null,
+      "begin_at": "2026-12-04T19:00:00Z",
+      "detailed_stats": true,
+      "end_at": "2026-12-07T04:00:00Z",
+      "winner_id": null,
+      "winner_type": "Team",
+      "slug": "cod-mw-call-of-duty-league-kickoff-classic-2027-group-d",
+      "serie_id": 11239,
+      "region": "NA",
+      "modified_at": "2026-11-27T13:24:58Z",
+      "league_id": 4304,
+      "prizepool": null,
+      "tier": "a",
+      "has_bracket": true,
+      "live_supported": false
+    },
+    "modified_at": "2026-12-06T00:31:56Z"
+  }
+]
