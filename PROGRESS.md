@@ -10,7 +10,9 @@ Read `docs/BRIEF.md` first. Work one phase at a time. Stop at every gate.
 
 **Phase 7c (the home page at a busy hour) is CLOSED. Collin, 2026-12-07: "Close phase 7c."** Collin agreed to it at the 7b gate ("Sure") and OK'd the plan ("Ok with plan 7c"). The plan, step results, and review are under "Phase 7c plan" below.
 
-**Lighthouse is paused until the site is live.** Collin, 2026-12-07: "I think we can stop on running lighthouse until the site is live. It's a nice addition, but is it really necessary at this point?" So no Lighthouse runs in the gates before then. Once the site is live, it is run against the real address, at a busy hour too.
+**Phase 8 (deploy for friends) is CLOSED. Collin, 2026-12-08: "I think we can close phase 8."** **Phase 9 (with 9b and 9c) is CLOSED. Collin, 2026-12-08: "We can close phase 9 also."** The project done-when list was walked the same day (under "Phase 9c" below): every item shown, or changed by Collin's own decisions (games are not followed; Hide scores is off), except the 20-visitor budget, shown in part and accepted ("Good enough for now"). **All planned phases are done.** What is left is the brief's "Later" list: Deadlock and Liquipedia photos (both need Liquipedia's data API: an approved request and a public repo), fighting games (start.gg), live Dota 2 (Steam key), Hide scores back, a limit per visitor before going public.
+
+**Lighthouse is paused until the site is live.** (The site is live since Phase 8; Lighthouse now runs against https://scrim-gules.vercel.app.) Collin, 2026-12-07: "I think we can stop on running lighthouse until the site is live. It's a nice addition, but is it really necessary at this point?" So no Lighthouse runs in the gates before then. Once the site is live, it is run against the real address, at a busy hour too.
 
 **Next: a new look for the site, made with Open Design (Collin, 2026-12-08: "Can we move on to the Open Design new look and feel for the site?").** Collin's answers: "New style, same layout"; what bothers Collin: "Too plain", "Just want fresher". Phase 9 plan below. **Collin OK'd it on 2026-12-08 ("The plan looks good")** and reconnected Open Design, with two ideas to try "if they look good": (1) "The game's icon somewhere next to whatever tournament/match is going on so at a glance people know what it's associated with"; (2) "a logo icon for the site name". Both go into the Open Design brief. Assumed: the name "Scrim" stays (the live address uses it). Game logos are their makers' trademarks: fine for friends, on the "before going public" list. Building step 1.
 
@@ -127,7 +129,31 @@ Read `docs/BRIEF.md` first. Work one phase at a time. Stop at every gate.
 - The whole browser check: passed on the build and on the live site, exit 2 (not 0) only because one part could not be tried at this hour.
 - Text contrast: every pair passes in both themes (`docs/evidence/phase-9-contrast.txt`).
 - Lighthouse 90 or more on the live address: 94 phone, 100 desktop.
-- [ ] **Waiting on Collin:** close Phase 9, and the friends' test (which also closes Phase 8: a friend opens the address and stars a team).
+- [x] **Closed.** Collin, 2026-12-08: "We can close phase 9 also." (Phase 8 closed the same day.)
+
+**The project done-when list (brief, section 2), walked 2026-12-08** against tonight's live check (`docs/evidence/phase-9c-live-check.txt`), Lighthouse on the live address, and a fresh bundle check:
+1. Home, one schedule for every game, live first, a favorite's live match featured, Your teams without scrolling: **shown** (steps 1, 4, 9: following Jade Lions made its live match the featured card).
+2. A live score changes with no reload within 60 s: **shown** (step 6: G2 Ares 1–0 to 2–0 in 9 s, no reload).
+3. One-tap starring that survives a reload and reorders home: **shown** for teams, players, and events (step 9). **Games: changed by Collin** (Phase 9b, following a team or event brings its game).
+4. A Watch button for every known stream; Twitch or YouTube inline: **shown** (step 12: one click, playing, with sound).
+5. Team page (logo, roster, last 10, form, upcoming): **shown** (step 17).
+6. Player page (handle, name, nationality, role, team, photo where the source has them): **shown** (step 17; nationality is now a flag, and a missing photo the blank picture).
+7. Tournament page (bracket or standings, schedule, teams): **shown** (step 17: a 24-row table and a 14-match bracket, the same as the data).
+8. Trending by a written, testable rule: **shown** ("Big events", `eventRows`, tested).
+9. Spoiler-free hides every result on every page: **built and proven (step 22, Phases 7 to 9), then switched off by Collin** (Phase 9b, "I might add it back in at a later point"); the code is kept.
+10. Desktop first, usable at 360px, Lighthouse 90 or more: **shown** (steps 5 and 10, no sideways scrolling; Lighthouse 94 phone, 99 desktop, live).
+11. Under 1,000 PandaScore calls an hour with 20 people: **shown in part.** By design (visitors share one cache; optional calls capped at 300 an hour, stopped at 800) and by a Phase 2 test (6 visitors at once, 2 calls). Never measured with 20 visitors; the server log counts calls (a whole check, one heavy visitor: 123). **Collin, 2026-12-08: "Good enough for now."** A 20-visitor run (about 15 minutes, about 40 calls) is the way to show it, if wanted later.
+12. The key is not in the client bundle: **shown** (`scripts/check-bundle.mjs` tonight: in none of 2,353 build files).
+13. "Source: PandaScore" visible: **shown** (the footer on every page, `app/layout.tsx`).
+14. Friends can open it on desktop or phone: **live, and checked on both** by the live check; a friend's own visit was not reported here (Collin closed Phase 8).
+**Getting the repo ready to go public (2026-12-08, Collin: "Yeah, get the repo read to go public")**, so Liquipedia's free data access (which asks for open-source code) can be applied for:
+- [x] Secrets: neither key (`PANDASCORE_TOKEN`, 51 characters; `STEAM_API_KEY`, 32) is in any file of any of the 5 commits, text or binary. Searched for the real values, loaded by Node's `--env-file` (never opened, never printed). Only `.env.example` was ever committed. No private keys, GitHub, Slack, or AWS tokens, or Bearer values; the one "AWS-like" match is inside a screenshot's base64 in a Lighthouse report. No email addresses in files, no Windows user paths, no surname in files.
+- Collin's answers: rewrite the 3 commits authored with the personal Gmail address to the GitHub noreply address; author name "morefish" on every commit (was the full name); MIT licence; keep the first name and quotes in the notes.
+- [x] `LICENSE` (MIT, "morefish") and `README.md` (what it is, how to run it, how it is built, credits; the data, logos, and pictures are not under the licence). This repo's git name set to "morefish" (its email was already the noreply address).
+- [ ] Rewrite every commit's author and committer to morefish and the noreply address, then force-push `main` (the live site redeploys once, same code).
+- [ ] Collin makes the repo public on GitHub (Settings, Danger Zone, Change visibility), then sends Liquipedia's request (the draft is in the chat of 2026-12-08).
+
+"That's not it" signals: none seen. A favorite's score shows on home with no tap (Your teams); one schedule for all games; a score is the first thing on the page; no ads, odds, or news.
 
 **Phase 9c, Collin's notes after the deploy (2026-12-08).** Small, so built straight away:
 - **Deadlock:** asked for ("small community ones like Nightshift"). Not now: Collin, "We'll probably wait on Deadlock then for now, but eventually it will be added." Found: PandaScore's game list has no Deadlock (checked by one call: 15 games). Liquipedia covers Night Shift, but free use of its data API needs an approved request and an open-source repo; the repo is private, and three older commits carry Collin's personal email. Its wiki API is for editors and its pages may not be read by scripts. Under "Later" in the brief.
@@ -146,10 +172,14 @@ Read `docs/BRIEF.md` first. Work one phase at a time. Stop at every gate.
 - [x] The browser check now also checks, on a team page and a player page: each country with a flag shows as one and not also in words, and every player has a photo or the blank picture.
 - **Photos from Liquipedia:** not built. Not allowed by script; its data API needs the same approval as Deadlock. In the brief's "Later".
 - [x] **Third whole check, fresh build with everything: passed, and every part was tried (exit 0)**, console clean, 123 PandaScore calls. `docs/evidence/phase-9c-browser-check.txt`, pictures in `docs/evidence/phase-9c/`. Tomorrow with every tier: 16 events, 34 rows, no switch. Team pages: 5 of 5 and 6 of 6 flags, 3 blank pictures; player pages: the flags of Sweden and Latvia. Featured slot: desktop 413px for 413px, phone 458px for 458px, with two teams followed 413 for 413. Movement: desktop 0.060, slow phone 0.025, two teams followed 0.059 (bar 0.1).
-- [ ] **Waiting on Collin:** commit and push (a push redeploys the live site). After it: the check and Lighthouse against the live address.
+- [x] **Committed and pushed at Collin's ask ("Commit and push")**: `37070c3`, live about 30 s later (the live stylesheet carries the 458px phone slot).
+- [x] **Whole browser check on the live address: passed, and every part was tried (exit 0)**, console clean. Twitch played (video running, with sound). Flags 5 of 5 and 6 of 6, blank pictures shown. Featured slot 413 for 413 and 458 for 458. Movement: desktop 0.059, slow phone 0.025, two teams followed 0.074. `docs/evidence/phase-9c-live-check.txt`, pictures in `docs/evidence/phase-9c-live/`.
+- [x] **Lighthouse on the live address: slowed phone 94, desktop 99** (bar 90). Phone: drawn 0.9 s, too busy 290 ms, movement 0.019. Desktop: 0.3 s, 0 ms, movement 0.072. 8 data requests, 0 failed. `docs/evidence/phase-9c-live-lighthouse.txt`.
+- Watch: desktop movement is higher than at the 9b live check (Lighthouse 0.072 against 0.032; the check's 0.059 against 0.026), still under 0.1. Not traced. Tonight's first local run (the switch still there, the card jumping 25px) was 0.057 and the third (no switch, no jump) 0.060, so neither the merged schedule nor the jump explains it; tonight's data may.
+- Not committed (Collin asks first): this file's last lines and the live evidence.
 - [ ] Commit and push when Collin says (a push redeploys the live site).
 
-**Phase 8 is live and checked, and stays open only for Collin's part:** a friend opens the address and stars a team, and the number from Vercel's log. Live at https://scrim-gules.vercel.app.
+**Phase 8 is CLOSED. Collin, 2026-12-08: "I think we can close phase 8."** Its last open items were Collin's part (a friend opens the address and stars a team; the number from Vercel's log); neither was reported here, and Collin closed the phase. Live at https://scrim-gules.vercel.app.
 
 **Phase 8, deploy for friends. Collin answered the plan's questions on 2026-12-07 (taken as the OK): "1. Free is ok, but can I make a vanity url for mine? 2. Github is fine. 3. Sure 4. If scrim is taken then try scrim-esports".** So: Vercel's free plan; the GitHub route; kept out of search engines; the address `scrim.vercel.app`, or `scrim-esports.vercel.app` if taken. Collin's own domain: possible on the free plan, Collin buys it; added as an optional step once the vercel.app address works. Building step 1.
 
@@ -816,7 +846,8 @@ Re-capturing the samples will break the few tests that pin one known match (1834
 | 7 | Trending, spoiler-free, polish | **Done 2026-12-07** (Collin: "Ok to close phase 7.") |
 | 7b | In-game match details (Dota 2 first, then a decision on CS2) | **Done 2026-12-07** (Collin: "OK to close") |
 | 7c | The home page at a busy hour | **Done 2026-12-07** (Collin: "Close phase 7c.") |
-| 8 | Deploy for friends | **Building** (plan OK'd 2026-12-07) |
+| 8 | Deploy for friends | **Done 2026-12-08** (Collin: "I think we can close phase 8") |
+| 9 | A fresher look (with 9b, Collin's notes, and 9c, his notes after the deploy) | **Done 2026-12-08** (Collin: "We can close phase 9 also") |
 
 ## Carry into later phases
 
