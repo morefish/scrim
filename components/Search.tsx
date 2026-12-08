@@ -5,7 +5,7 @@
 
 import { useQuery } from '@tanstack/react-query';
 import Link from 'next/link';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { LoadError, getJson } from '../lib/fetch-json';
 import { followsEvent, followsPlayer, followsTeam, toggleEvent, togglePlayer, toggleTeam } from '../lib/following';
 import { gameLabel } from '../lib/home';
@@ -112,10 +112,11 @@ export function Search() {
           ) : none ? (
             <p className="quiet">No team, player, or current event matches “{typed}”.</p>
           ) : (
+            // Each new set of results fades up row by row (Phase 9d). The search words in the keys start it again for the next search.
             <>
               {data.teams.length ? <h3 className="res-h">Teams</h3> : null}
-              {data.teams.map((t) => (
-                <div className="trow" key={`t${t.id}`} data-team={t.id}>
+              {data.teams.map((t, i) => (
+                <div className="trow enter" style={{ '--i': i } as CSSProperties} key={`${q}t${t.id}`} data-team={t.id}>
                   {rowLink(`/team/${t.id}`, [t.name, game(t.game)].filter(Boolean).join(', '))}
                   <Logo of={t} />
                   <span className="tinfo"><b>{t.name}</b><span><GameMark game={t.game} inline />{game(t.game) || 'Team'}</span></span>
@@ -123,8 +124,8 @@ export function Search() {
                 </div>
               ))}
               {data.players.length ? <h3 className="res-h">Players</h3> : null}
-              {data.players.map((p) => (
-                <div className="trow" key={`p${p.id}`} data-player={p.id}>
+              {data.players.map((p, i) => (
+                <div className="trow enter" style={{ '--i': data.teams.length + i } as CSSProperties} key={`${q}p${p.id}`} data-player={p.id}>
                   {rowLink(`/player/${p.id}`, [p.name, game(p.game)].filter(Boolean).join(', '))}
                   <Face photo={p.photo} />
                   <span className="tinfo"><b>{p.name}</b><span>{[p.realName, game(p.game), p.team?.name].filter(Boolean).join(' · ') || 'Player'}</span></span>
@@ -132,8 +133,8 @@ export function Search() {
                 </div>
               ))}
               {data.events.length ? <h3 className="res-h">Events</h3> : null}
-              {data.events.map((e) => (
-                <div className="trow" key={`e${e.id}`} data-event={e.id}>
+              {data.events.map((e, i) => (
+                <div className="trow enter" style={{ '--i': data.teams.length + data.players.length + i } as CSSProperties} key={`${q}e${e.id}`} data-event={e.id}>
                   {rowLink(`/event/${e.id}`, e.name)}
                   <Logo of={{ name: e.league, logo: e.logo }} />
                   <span className="tinfo"><b>{e.name}</b><span><GameMark game={e.game} inline />{game(e.game) || 'Event'}</span></span>

@@ -17,6 +17,7 @@ import { FollowChip, StarButton } from './Follow';
 import { GameMark } from './GameMark';
 import { Face, Logo } from './Logo';
 import { MatchLink } from './MatchLink';
+import { Score } from './Motion';
 
 /** The right-hand side of a row: the score, the start time, or the last result. */
 function Stat({ r, now }: { r: FollowRow; now: Date }) {
@@ -26,7 +27,7 @@ function Stat({ r, now }: { r: FollowRow; now: Date }) {
   const mine = m.sides[r.me]?.score ?? 0;
   const theirs = m.sides[1 - r.me]?.score ?? 0;
   if (m.status === 'live') {
-    return <span className="tstat"><b className="s num">{hide ? 'Playing' : `${mine} – ${theirs}`}</b><span className="lv"><i className="pulse s" />Live</span></span>;
+    return <span className="tstat"><b className="s num">{hide ? 'Playing' : <><Score value={mine} of={`${m.id}-${r.me}`} /> – <Score value={theirs} of={`${m.id}-${1 - r.me}`} /></>}</b><span className="lv"><i className="pulse s" />Live</span></span>;
   }
   if (m.status === 'finished') {
     const result = m.winner === null ? '' : m.winner === r.me ? 'W ' : 'L ';

@@ -3,7 +3,7 @@
 // The schedule: one day at a time, every game together, one card per event.
 
 import Link from 'next/link';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { NOTHING, followsEvent, starred, toggleEvent, type Following } from '../lib/following';
 import { DAY_OFFSETS, addDays, dayKey, dayRange, fmtTime, until } from '../lib/format';
 import { useHideScores } from '../lib/hide-scores';
@@ -14,6 +14,7 @@ import { Star, StarButton } from './Follow';
 import { GameMark } from './GameMark';
 import { Logo } from './Logo';
 import { MatchLink } from './MatchLink';
+import { Glide, Score, enterStyle, useGlide, useMoved } from './Motion';
 
 function Side({ m, i, following, hide }: { m: Match; i: 0 | 1; following: Following; hide: boolean }) {
   const c = m.sides[i]?.competitor;
@@ -45,9 +46,9 @@ function Row({ m, multi, said, now, following }: { m: Match; multi: boolean; sai
       <span className="sc">
         {(live || done) && !hide ? (
           <>
-            <b className={`s0${lost(m, 0) ? ' lose' : ''}`}>{m.sides[0]?.score ?? 0}</b>
+            <b className={`s0${lost(m, 0) ? ' lose' : ''}`}><Score value={m.sides[0]?.score ?? 0} of={`${m.id}-0`} /></b>
             <i>–</i>
-            <b className={`s1${lost(m, 1) ? ' lose' : ''}`}>{m.sides[1]?.score ?? 0}</b>
+            <b className={`s1${lost(m, 1) ? ' lose' : ''}`}><Score value={m.sides[1]?.score ?? 0} of={`${m.id}-1`} /></b>
           </>
         ) : (
           <i>vs</i>
@@ -59,7 +60,8 @@ function Row({ m, multi, said, now, following }: { m: Match; multi: boolean; sai
   );
 }
 
-function Group({ g, now, following }: { g: ScheduleGroup; now: Date; following: Following }) {
+/** `enter`: this card's place in a list that has just arrived after a pick, so it fades in after the ones above it. */
+function Group({ g, now, following, enter }: { g: ScheduleGroup; now: Date; following: Following; enter: number | null }) {
   const [open, setOpen] = useState(false);
   const shown = visibleRows(g.matches, open);
   const multi = g.stages.length > 1;
@@ -67,8 +69,9 @@ function Group({ g, now, following }: { g: ScheduleGroup; now: Date; following: 
   const shared = g.format;
   const sub = [gameLabel(g.game), stageLabel(g.stages), g.tier ? `${g.tier.toUpperCase()}-tier` : '', shared].filter(Boolean).join(' · ');
   const event = { id: g.id, name: g.name, league: g.league, logo: g.logo, game: g.game };
+  const motion = enterStyle(enter !== null, enter ?? 0);
   return (
-    <div className="grp card" data-event={g.id}>
+    <div className={`grp card${motion.className ? ` ${motion.className}` : ''}`} style={motion.style} data-event={g.id}>
       <header className="grp-h">
         <Logo of={{ name: g.league, logo: g.logo }} />
         <div className="grp-n"><b><Link className="nlink" href={`/event/${g.id}`} prefetch={false}>{g.name}</Link></b><span><GameMark game={g.game} inline />{sub}</span></div>
@@ -103,13 +106,19 @@ export function Schedule({ now, day, onDay, game, matches, failed, following = N
   const today = now ? dayKey(now) : null;
   const groups = matches ? scheduleGroups(matches, { game, following }) : [];
   const label = day ? dayRange(day).from.toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' }) : '';
+  // After the visitor picks another day or game, the events fade up one after another; never on the first load (Phase 9d).
+  // A new key per day and game starts each card's animation; a refresh of the same day keeps the keys, so nothing replays.
+  const moved = useMoved(day === null ? null : `${day}|${game}`);
+  const strip = useRef<HTMLDivElement>(null);
+  const glide = useGlide(strip, String(day));
 
   return (
     <section className="s-sched sched">
       <div className="sec-h">
         <h2>Schedule</h2>
         {now ? (
-          <div className="days" role="group" aria-label="Day">
+          <div className={`days${glide ? ' glided' : ''}`} role="group" aria-label="Day" ref={strip}>
+            <Glide at={glide} />
             {DAY_OFFSETS.map((n) => {
               const d = addDays(now, n);
               const k = dayKey(d);
@@ -134,7 +143,7 @@ export function Schedule({ now, day, onDay, game, matches, failed, following = N
           <div className="skel grp" style={{ height: 184 }} />
         </div>
       ) : groups.length ? (
-        groups.map((g) => <Group g={g} now={now} following={following} key={`${day}-${g.id}`} />)
+        groups.map((g, i) => <Group g={g} now={now} following={following} enter={moved ? i : null} key={`${day}-${game}-${g.id}`} />)
       ) : (
         <div className="empty">
           <b>No {game ? `${gameLabel(game)} ` : ''}matches on {label}</b>

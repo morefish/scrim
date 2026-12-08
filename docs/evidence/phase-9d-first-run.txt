@@ -1,0 +1,143 @@
+=== 0. The data route refuses ranges the page never asks for ===
+  a day last January: HTTP 400
+  a ten-day range: HTTP 400
+  nonsense: HTTP 400
+  a one-letter search: HTTP 400
+  a 41-letter search: HTTP 400
+  team numbers that are not numbers: HTTP 400
+  31 teams at once: HTTP 400
+  PandaScore calls caused: 0
+=== 1. Desktop, 1440 wide ===
+  liveNote: "4 matches · updated 2:53 PM"
+  featured: "DENDELE CS 1 – 0 Game 2 Best of 3 BARCA"
+  featuredEvent: "CS2 ESL Challenger League South America Cup #4 season 52 2026 Playoffs"
+  watch: "http://127.0.0.1:3210/match/1848605"
+  liveCards: 0
+  alsoLive: 3
+  scheduleEvents: 15
+  scheduleRows: 37
+  liveRows: 4
+  bigEvents: 3
+  tabs: 10
+  tabsWithLiveCount: 2
+  logos: 74
+  initialsTiles: 26
+  flippedLogos: 3
+  colorOnFeatured: "--c2: rgb(22 81 190); --c1: rgb(190 163 35);"
+  fontsLoaded: ["Big Shoulders normal","Instrument Sans 100%"]
+  brandStretch: "100%"
+  railVisibleWithoutScrolling: true
+  yourTeamsOnFirstVisit: "Follow a team and its next match is pinned here. Its matches, and then its game, move to the top of the page."
+  teamsSuggested: 0
+  sourceCredit: true
+  saved home-desktop.png
+  saved home-desktop-full.png
+=== 2. Light theme ===
+  theme on the page: light | stored: light
+  saved home-desktop-light.png
+=== 3. One game ===
+  clicked the tab: CS2 3 | pressed tab now: CS2
+  schedule events: 10 | every schedule event is that game: true
+  saved home-desktop-one-game.png
+=== 4. Tomorrow, every tier ===
+  day: Wed 9 | events: 16 | rows: 40 | rows with a start time: 40
+  saved home-desktop-tomorrow-full.png
+=== 5. Phone, 360 wide ===
+  page width 360px on a 360px screen | sideways scrolling: none
+  saved home-phone-360.png
+  saved home-phone-360-full.png
+  featured card's games: wider than the screen, so they scroll | a swipe along them lands on: the games
+=== 6. A live score changes with no reload ===
+  watching match 1848605 (DENDELE CS) | on screen now: 1 0 | schedule row: 1 – 0
+  after 8 s: 2 0 | schedule row: 2 – 0
+  page reloaded: no | refreshes of live data seen: 1
+  the changed number popped: in Live now yes | in its schedule row yes | numbers popping on the page: 2
+=== 7. Search finds a known team and a known player ===
+  pressing "/" puts the cursor in the search box: true
+  "team spirit" finds Team Spirit in Dota 2: yes, as "Team Spirit" (Dota 2)
+    all teams shown: Spirit (CS2) | Team Spirit (Dota 2) | Team Spirit (LoL) | Spirit Academy Green (CS2) | Spirit Academy (CS2) | Spirit Academy Black (CS2) | Spirit HU (CS2)
+  saved search-desktop.png
+    the open search box sits right of the logo, on the same line: yes (box starts 262px from the left, logo ends at 234px)
+  "team spirit" finds Spirit in CS2: yes, as "Spirit" (CS2)
+  "navi" finds Natus Vincere in CS2: yes, as "Natus Vincere" (CS2)
+  "navi" finds Natus Vincere in Dota 2: yes, as "Natus Vincere" (Dota 2)
+  "s1mple" finds s1mple: yes, as "s1mple" (Aleksandr Kostyliev · CS2 · BC.Game Esports)
+    all players shown: s1mple (Aleksandr Kostyliev · CS2 · BC.Game Esports) | s1mple (Paavan Gupta · Valorant) | xrts1mple (Ruitao Xiao · CS2 · Souls-Land)
+  "yatoro" finds Yatoro: yes, as "Yatoro" (Ilya Mulyarchuk · Dota 2 · Team Spirit)
+  a search with no match says: "No team, player, or current event matches “zzqqxx”."
+  Esc closes the results: true | what was typed is kept: true
+  a tap elsewhere closes the results: true | a tap on the box brings them back: true
+=== 8. Your games come first: follow a Dota 2 team and a CS2 team ===
+  nothing followed: featured DENDELE CS vs BARCA (CS2) | tabs CS2, LoL, Dota 2, Valorant
+    schedule: ESL Challenger League South America Cup #4 season 52 2026 (CS2, live) ; Esports Pro Circuit  Season 4 2026 (Dota 2, live) ; Gamers Club Liga Série A December 2026 (CS2, live) ; CCT Europe Series #16 2026 (CS2) ; ESL Challenger League Europe Cup #14 season 52 2026 (CS2)
+  followed Team Spirit (Dota 2) and NAVI (CS2): featured DENDELE CS vs BARCA (CS2) | tabs CS2, Dota 2, LoL, Valorant
+    schedule: ESL Challenger League South America Cup #4 season 52 2026 (CS2, live) ; Esports Pro Circuit  Season 4 2026 (Dota 2, live) ; Gamers Club Liga Série A December 2026 (CS2, live) ; CCT Europe Series #16 2026 (CS2) ; ESL Challenger League Europe Cup #14 season 52 2026 (CS2)
+    in your games: live cards 1 of 1 | Also live 3 of 3 | schedule events 12 of 15 | Big events 2 of 3
+    teams suggested before: none | now: none
+  nothing from another game sits above your games: tabs yes | live cards yes | Also live yes | schedule yes | Big events yes | suggested teams yes
+    schedule: VCT Pacific Kickoff: Southeast Asia - Qualifier 2027 (Valorant) was number 8, and is now number 13, below 12 of yours
+    live cards: nothing from another game was above your games to begin with
+    Big events: nothing from another game was above your games to begin with
+  4 live in your games, so the featured card is one of them: yes (a smaller match, c-tier, moved up from "Also live")
+  saved your-games-desktop.png
+  unfollowed both: the page is back in its first order: yes
+=== 9. Following: one tap, the home page reorders, and it survives a reload ===
+  before: featured DENDELE CS vs BARCA (match 1848605) | tabs CS2, LoL, Dota 2, Valorant | first big event: PGL Major Singapore 2026 | saved list: {"teams":[],"players":[],"events":[]}
+  followed Amaru Gaming through search with one tap (team 137685, live in Esports Pro Circuit  Season 4 2026, d-tier, listed under "Also live")
+  after following: featured Amaru Gaming vs 4ikibamboni (match 1835017) | Your teams: Amaru Gaming Dota 2 · vs 4ikibamboni 1 – 1 LIVE | stars on the page: 2 | schedule starts with: Esports Pro Circuit Season 4 2026 ; EPL Masters Play-In season 4 2026 ; ESL Challenger League South America Cup #4 season 52 2026
+  the featured card changed: yes
+  tabs now Dota 2, Call of Duty, CS2, LoL
+  followed the last big event (Call of Duty League Kickoff Classic 2027): first big event now Call of Duty League Kickoff Classic 2027
+  after a reload: featured Amaru Gaming vs 4ikibamboni (match 1835017) | Your teams: Amaru Gaming Dota 2 · vs 4ikibamboni 1 – 1 LIVE | stars on the page: 2 | schedule starts with: Esports Pro Circuit Season 4 2026 ; EPL Masters Play-In season 4 2026 ; ESL Challenger League South America Cup #4 season 52 2026
+  after a reload: tabs Dota 2, Call of Duty, CS2, LoL | first big event: Call of Duty League Kickoff Classic 2027
+  saved list is the same as before the reload: yes (414 characters, kept in this browser only)
+  saved following-desktop.png
+  saved following-desktop-full.png
+=== 10. Phone, 360 wide, with a follow list and with search open ===
+  page width 360px on a 360px screen | sideways scrolling: none | Your teams sits between Live now and the schedule: true
+  featured card: 2 button(s) | anything cut off at the card edge: no | both team names start level: true
+  saved following-phone-360.png
+  saved following-phone-360-full.png
+  search on the phone: box 328px wide, results from 16px to 344px with 7 rows | sideways scrolling: none
+  saved search-phone-360.png
+  Esc folds search back into its icon: true
+=== 11. Unfollowing puts things back ===
+  keyboard focus after the row left: on "Done"
+  unfollowed Amaru Gaming: Your teams now empty | featured DENDELE CS vs BARCA (match 1848605) | still in the saved list: no
+=== 12. A live match page, opened from the home page, plays its stream ===
+  featured card's main button leads to: /match/1848605
+  opened match 1848605 by clicking its card | page reloaded: no | address: /match/1848605
+  page title: "DENDELE CS vs BARCA · Scrim" | CS2 ESL Challenger League South America Cup #4 season 52 2026 Playoffs
+  header: DENDELE CS vs BARCA | 1 – 0 GAME 2 Best of 3
+  stream panel: "LIVE Watch the stream Kick · English" | players loaded before any click: 0
+  streams offered: Kick · English (plays here) | Twitch · Russian (plays here) | Kick · Portuguese (plays here)
+  lineups: DEN: Gafolo, koala, maxxkor, rdnzao, doc | BAR: pancc, zmb, Alisson, happ, Divine
+  More from Playoffs 8 of 27 matches: Dec 6 paiN 2 – 1 TdP | Dec 6 Axorfy Gaming 0 – 2 ALKA | Dec 6 BAR 2 – 1 PCY | …
+  Recent meetings These two have not played each other recently.
+  score on the page: 1 – 0 | /api/match says: DENDELE CS 1, BARCA 0 (live)
+  games: Game 1 / DENDELE CS / 33 min | Game 2 / Still to play | Game 3 / If needed
+  saved match-live-desktop.png
+  pressed play | player address: https://player.kick.com/dutchboycasts?autoplay=true
+  player is named "Stream: Kick · English" | allowed: autoplay; fullscreen; encrypted-media; picture-in-picture | fills the 16:9 panel: true (806 x 453)
+  keyboard focus after pressing play is on: the player
+  inside the player: "Counter-Strike 2 (ENG) BARCA vs DENDELE | ESL Challenger League Season 52 South America Cup 4 DutchBoyCasts LIVE 316 watching 09:04:30 LIVE "
+  video: 1280px wide, running, with sound, clock went from 0.3 s to 5.3 s in 5 s
+  the stream is playing inside our page: yes
+  saved match-live-playing-desktop.png
+  picked another stream (Twitch · Russian) | player address now: https://player.twitch.tv/?channel=karmaflexxx&parent=127.0.0.1&autoplay=true
+  on a 360px phone: page width 360px | sideways scrolling: none | anything past the screen edge: no | both names start level: true
+  phone layout, top to bottom: stream, games, lineups, stage, meetings | player 328 x 185
+  saved match-live-phone-360.png
+  saved match-live-phone-360-full.png
+  a stream button with a very long name: 328px wide on a 360px screen | page width 360px | cut short, page not widened: yes
+  featured card buttons: "Watch live" → /match/1848605 | links out: Kick → kick.com
+CHECK FAILED: timed out waiting for the stream to start after "Watch live"
+=== Test browser ===
+  extensions synced into the throwaway profile: 0
+=== Browser console ===
+  clean: no errors, no warnings, no failed requests
+=== PandaScore calls made by the server ===
+  42 calls | 252 of 1000 used this hour
+=== Result ===
+  FAILED
+exit 1

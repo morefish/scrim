@@ -17,6 +17,7 @@ import { useNow } from '../lib/use-now';
 import { EventsCard } from './EventsCard';
 import { GameTabs } from './GameTabs';
 import { LiveSection } from './LiveSection';
+import { Main } from './Motion';
 import { Schedule } from './Schedule';
 import { YourTeams } from './YourTeams';
 
@@ -93,7 +94,7 @@ export function Home() {
   return (
     <>
       <GameTabs game={game} onGame={setGame} live={live ?? []} others={dayMatches} />
-      <main>
+      <Main>
         <div className="wrap page">
           <div className="col">
             <LiveSection live={live} failed={liveQ.isError || liveQ.isPaused} updatedAt={liveQ.dataUpdatedAt} game={game} next={next} now={now} following={following} />
@@ -111,7 +112,7 @@ export function Home() {
             <EventsCard events={eventsQ.data?.events} failed={eventsQ.isError} live={live ?? []} known={[...(mineQ.data?.matches ?? []), ...fresh]} game={game} now={now} following={following} />
           </aside>
         </div>
-      </main>
+      </Main>
     </>
   );
 }

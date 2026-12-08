@@ -318,6 +318,10 @@ try {
     const after = await js(`({ score: window.__read(), row: document.querySelector('.sched [data-match="${before.id}"] .sc')?.innerText.replace(/\\s+/g, ' ') ?? null, marker: window.__marker, navigations: performance.getEntriesByType('navigation').length, calls: window.__calls })`);
     console.log(`  after ${((Date.now() - started) / 1000).toFixed(0)} s: ${after.score}${after.row ? ` | schedule row: ${after.row}` : ''}`);
     console.log(`  page reloaded: ${after.marker === 'same page' && after.navigations === 1 ? 'no' : 'YES (bad)'} | refreshes of live data seen: ${after.calls}`);
+    // The number that changed swells and glows for a moment (Phase 9d), in Live now and in its schedule row.
+    const popped = await js(`({ live: !!document.querySelector('.s-live [data-match="${before.id}"] .pop'), row: !!document.querySelector('.sched [data-match="${before.id}"] .pop'), others: document.querySelectorAll('.pop').length })`);
+    console.log(`  the changed number popped: in Live now ${popped.live ? 'yes' : 'NO'}${after.row ? ` | in its schedule row ${popped.row ? 'yes' : 'NO'}` : ''} | numbers popping on the page: ${popped.others}`);
+    if (!popped.live) throw new Error('a live score changed without its pop');
   }
 
   await js(`if (window.__realFetch) window.fetch = window.__realFetch`); // stop changing the score
@@ -1937,7 +1941,8 @@ try {
           'winner': (od.radiant_win ? g.radiant : dire) === pick.games.find((x) => x.number === g.number)?.winner,
           'Radiant side': loose(radiantName, names[g.radiant]) || loose(radiantName, pick.sides[g.radiant].competitor.short),
           'heroes': [0, 1].every((s) => sorted(of(s).map((p) => p.hero_id)) === sorted(g.players[s].map((p) => p.hero.id))),
-          'players': [0, 1].every((s) => sorted(of(s).map((p) => p.name ?? '')) === sorted(g.players[s].map((p) => p.name ?? ''))),
+          // Names compared the way the site shows them, trimmed (OpenDota had " 86" with a leading space, 2026-12-08).
+          'players': [0, 1].every((s) => sorted(of(s).map((p) => (p.name ?? '').trim())) === sorted(g.players[s].map((p) => (p.name ?? '').trim()))),
           'draft': (od.picks_bans ?? []).length === g.draft.length,
         };
         const off = Object.entries(checks).filter(([, ok]) => !ok).map(([k]) => k);
@@ -2166,6 +2171,80 @@ try {
     await busyLive(false);
   }
   await guard('step 27');
+  }
+
+  if (!PAGES_ONLY) {
+  console.log('=== 28. A little motion (Phase 9d) ===');
+  // How the animations look is judged by eye. This checks that each starts when it should, never on the first load,
+  // and not at all for someone who asks for less motion. (The score pop is checked in step 6, where a score changes.)
+  await size(1440, 1000);
+  await send('Page.navigate', { url: SITE });
+  await until(`!!document.querySelector('.sched .grp:not(.skel), .sched .empty') && !!document.querySelector('.days .day')`, 'the home page');
+  await settle();
+  const first = await js(`({ moving: document.querySelectorAll('.enter, .pop, .burst, main.in-fwd, main.in-back').length, tabs: !!document.querySelector('.tabs.glided .glide'), days: !!document.querySelector('.days.glided .glide') })`);
+  console.log(`  first load: ${first.moving} things animating, the page itself included | sliding highlights placed: tabs ${first.tabs ? 'yes' : 'NO'}, days ${first.days ? 'yes' : 'NO'}`);
+  if (first.moving) throw new Error('something animated on the first load');
+  if (!first.tabs || !first.days) throw new Error('a sliding highlight was not placed');
+  // How far a highlight is from the button it should sit under, in pixels.
+  const off = (row) => js(`(() => { const g = document.querySelector('${row} .glide')?.getBoundingClientRect(), b = document.querySelector('${row} > [aria-pressed=true]')?.getBoundingClientRect(); return g && b ? Math.round(Math.abs(g.left - b.left) + Math.abs(g.width - b.width)) : null; })()`);
+  const glideAt = () => js(`Math.round(document.querySelector('.days .glide').getBoundingClientRect().left)`);
+  // Tomorrow: the day highlight glides over, and the new day's events fade up one after another.
+  const d0 = await glideAt();
+  await js(`document.querySelectorAll('.days .day')[2].click()`);
+  await wait(110);
+  const dMid = await glideAt();
+  await until(`!!document.querySelector('.sched .grp.enter, .sched .empty')`, "tomorrow's events");
+  await wait(1000);
+  const dOff = await off('.days');
+  const cards = await js(`({ enter: document.querySelectorAll('.sched .grp.enter').length, all: document.querySelectorAll('.sched .grp').length })`);
+  console.log(`  tomorrow: the day highlight was moving at 110 ms (${d0} -> ${dMid}), and ended ${dOff}px off the new day | event cards fading in: ${cards.enter} of ${cards.all}`);
+  if (!(dMid > d0) || dOff > 1) throw new Error('the day highlight did not glide to the new day');
+  if (cards.enter !== cards.all) throw new Error('not every event card of the new day faded in');
+  // A game tab: its highlight follows. Then back to All games.
+  await js(`document.querySelectorAll('.tabs .tab')[1].click()`);
+  await wait(900);
+  const tOff = await off('.tabs');
+  console.log(`  a game tab: the tab highlight ended ${tOff}px off it`);
+  if (tOff > 1) throw new Error('the tab highlight did not reach the chosen tab');
+  await js(`document.querySelector('.tabs .tab').click()`);
+  await wait(600);
+  // The tap that follows an event makes its star bounce; the tap that stops does not.
+  const ev = await js(`document.querySelector('.s-events .starbtn[aria-pressed=false]')?.closest('[data-event]')?.dataset.event ?? null`);
+  if (ev) {
+    await js(`document.querySelector('.s-events [data-event="${ev}"] .starbtn').click()`);
+    await wait(80);
+    const star = await js(`({ burst: !!document.querySelector('.s-events [data-event="${ev}"] .sic.burst'), ring: !!document.querySelector('.s-events [data-event="${ev}"] .ring') })`);
+    await wait(800);
+    await js(`document.querySelector('.s-events [data-event="${ev}"] .starbtn').click()`);
+    await wait(400);
+    const stopped = await js(`document.querySelector('.s-events [data-event="${ev}"] .starbtn').getAttribute('aria-pressed')`);
+    console.log(`  following an event: the star bounced ${star.burst ? 'yes' : 'NO'}, with its ring ${star.ring ? 'yes' : 'NO'} | followed again after the second tap: ${stopped}`);
+    if (!star.burst || !star.ring) throw new Error('the star did not bounce on the tap that follows');
+    if (stopped !== 'false') throw new Error('the second tap did not stop following');
+  } else console.log('  NOT TESTED: no Big event to follow');
+  // A page change: forward to a match, the page drifting in from the right; then back with "Scores", from the left.
+  await js(`scrollTo(0, 0); document.querySelector('.s-live .mlink, .sched .row .mlink').click()`);
+  await until(`location.pathname.startsWith('/match/') && !!document.querySelector('main')`, 'a match page');
+  const forward = await js(`document.querySelector('main').className`);
+  await wait(700);
+  await js(`document.querySelector('.back').click()`);
+  await until(`location.pathname === '/' && !!document.querySelector('main .s-live')`, 'the home page');
+  const backward = await js(`document.querySelector('main').className`);
+  await wait(700);
+  console.log(`  page changes: the match page arrived as "${forward}", the scores after "Scores" as "${backward}"`);
+  if (forward !== 'in-fwd' || backward !== 'in-back') throw new Error('the page changes did not run forward and then back');
+  // With reduce motion on, nothing moves: the new day's cards do not animate, and the highlight jumps.
+  await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+  await until(`!!document.querySelector('.days .glide')`, 'the day buttons');
+  await js(`document.querySelectorAll('.days .day')[1].click()`);
+  await until(`!!document.querySelector('.sched .grp.enter, .sched .empty')`, "today's events");
+  await wait(300);
+  const calm = await js(`({ moving: [...document.querySelectorAll('.sched .grp.enter')].filter((c) => getComputedStyle(c).animationName !== 'none').length, glide: getComputedStyle(document.querySelector('.days .glide')).transitionDuration })`);
+  console.log(`  with reduce motion on: event cards animating ${calm.moving} | the highlight's glide ${calm.glide}`);
+  if (calm.moving || calm.glide !== '0s') throw new Error('something still moved with reduce motion on');
+  await send('Emulation.setEmulatedMedia', { features: [] });
+  await shot('motion-home');
+  await guard('step 28');
   }
 
   console.log('=== 25. Requests the page made to our own server ===');

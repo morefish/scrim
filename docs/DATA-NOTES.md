@@ -408,6 +408,8 @@ Two games 3 read 66 and 56 minutes on PandaScore at 18:43 UTC; OpenDota said 48 
 
 `grid.gg/open-access/` no longer describes a free tier. The page is now "Plans & Pricing" and says "Every plan on this page is commercial and custom-priced to the use case." The only free access it mentions is for professional LoL and Valorant teams. Its CS2 data covers the events in its rights deals (IEM, ESL Pro League, BLAST, CCT), live and past. **No free CS2 source is known.**
 
+**Checked again 2026-12-08** (Collin asked about live CS2 round scores): `grid.gg/open-access/` and the old application form `grid.gg/open-access-application-form/` both redirect to "Plans & Pricing", whose plans are commercial ("rights holders, sportsbooks, prediction exchanges, and media"); the only free access it names is official Riot data. A comparison at `cs2-api.org/compare/` (dated 3 Oct 2026, run by one of the providers it ranks, so not neutral) states live round-by-round data for none of its seven providers, and lists: PandaScore live from about €1,000 a month; GRID custom-priced; Abios and Oddin.gg unpublished; odds-api.io from about $65 a month; Valve's Steam Web API free but without pro matches; its own "CS2 API" free at 500 requests a month with a 60-second delay, "for building and testing", paid from $19 a month. **Still no free, legitimate source of live CS2 round scores.** Liquipedia (once access is granted) can give each finished map's name and score, entered by hand, not live.
+
 ## Not yet verified
 
 | Item | Check in |

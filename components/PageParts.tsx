@@ -19,6 +19,7 @@ import { BackIcon, OutIcon } from './icons';
 import { Logo } from './Logo';
 import { MatchLink } from './MatchLink';
 import { Mini } from './Mini';
+import { Main, goingBack } from './Motion';
 
 /** True when the answer was that there is no such thing. Asking again will not help. */
 export const missing = (err: unknown): boolean => err instanceof LoadError && (err.status === 404 || err.status === 400);
@@ -41,13 +42,13 @@ export function PageFrame({ children }: { children: ReactNode }) {
   const liveQ = useQuery(LIVE);
   return (
     <>
-      <GameTabs game={view.game} onGame={(game) => { view.setGame(game); router.push('/'); }} live={liveQ.data?.matches ?? []} />
-      <main>{children}</main>
+      <GameTabs game={view.game} onGame={(game) => { view.setGame(game); goingBack(); router.push('/'); }} live={liveQ.data?.matches ?? []} />
+      <Main>{children}</Main>
     </>
   );
 }
 
-export const Back = () => <Link className="back" href="/"><BackIcon />Scores</Link>;
+export const Back = () => <Link className="back" href="/" onClick={goingBack}><BackIcon />Scores</Link>;
 
 /** What a page shows before its data has arrived, and when it could not be had. `what` is "team", "player", or "event". */
 export function Waiting({ error, what }: { error: unknown; what: 'team' | 'player' | 'event' }) {

@@ -12,6 +12,7 @@ import { changeFollowing } from '../lib/use-following';
 import { StarButton } from './Follow';
 import { GameMark } from './GameMark';
 import { Logo } from './Logo';
+import { enterStyle, useMoved } from './Motion';
 
 const SETTING = { online: 'Online', in_person: 'LAN', mixed: 'Online and LAN' } as const;
 
@@ -38,16 +39,19 @@ export function EventsCard({ events, failed, live, known, game, now, following =
   const [all, setAll] = useState(false);
   const rows = events && now ? eventRows(events, live, game, following, known) : [];
   const shown = all || rows.length <= 5 ? rows : rows.slice(0, 4);
+  // After the visitor picks another game, the rows fade up one after another; never on the first load (Phase 9d).
+  const moved = useMoved(now ? String(game) : null);
   return (
     <section className="s-events card">
       <header className="card-h"><h2>Big events</h2><span>On now</span></header>
       {!events || !now ? (
         failed ? <p className="quiet">Events are unavailable right now.</p> : <div style={{ height: 366 }} aria-busy="true" />
       ) : rows.length ? (
-        shown.map((e) => {
+        shown.map((e, i) => {
           const [first, second] = facts(e, now);
+          const motion = enterStyle(moved, i);
           return (
-            <div className="erow" key={e.id} data-event={e.id}>
+            <div className={`erow${motion.className ? ` ${motion.className}` : ''}`} style={motion.style} key={`${game}-${e.id}`} data-event={e.id}>
               {/* The whole row opens the event's page. The star sits above the link. */}
               <Link className="mlink" href={`/event/${e.id}`} prefetch={false} aria-label={`Open ${e.name}`} />
               <Logo of={{ name: e.league, logo: e.logo }} />

@@ -27,6 +27,7 @@ import { GameMark } from './GameMark';
 import { BackIcon, BigPlayIcon, DownIcon, OutIcon } from './icons';
 import { Flag } from './Flag';
 import { Face, Logo, useWash } from './Logo';
+import { Main, Score, goingBack } from './Motion';
 import { Mini, leadOf } from './Mini';
 
 const OUT = { target: '_blank', rel: 'noopener noreferrer' } as const;
@@ -54,7 +55,7 @@ const LiveTag = ({ text = 'Live' }: { text?: string }) => (
   <span className="livetag"><i className="pulse" />{text}</span>
 );
 
-const Back = () => <Link className="back" href="/"><BackIcon />Scores</Link>;
+const Back = () => <Link className="back" href="/" onClick={goingBack}><BackIcon />Scores</Link>;
 
 /* ---------- the header: two sides and the score ---------- */
 
@@ -74,7 +75,7 @@ function Middle({ m, now }: { m: Match; now: Date }) {
   const hide = useHideScores();
   if (m.status === 'live' || m.status === 'finished') {
     const at = m.endedAt ?? m.startsAt;
-    const side = (i: 0 | 1) => <b className={lost(m, i) ? 'lose' : undefined}>{m.sides[i]?.score ?? 0}</b>;
+    const side = (i: 0 | 1) => <b className={lost(m, i) ? 'lose' : undefined}><Score value={m.sides[i]?.score ?? 0} of={`${m.id}-${i}`} /></b>;
     const hidden = hide ? <span>Score hidden</span> : null;
     return (
       <div className="mid">
@@ -425,14 +426,14 @@ export function MatchView({ id }: { id: number }) {
   // The tab's title: the two names.
   useTitle(m ? `${sideName(m.sides[0])} vs ${sideName(m.sides[1])}` : null);
 
-  const tabs = <GameTabs game={view.game} onGame={(game) => { view.setGame(game); router.push('/'); }} live={liveQ.data?.matches ?? []} />;
+  const tabs = <GameTabs game={view.game} onGame={(game) => { view.setGame(game); goingBack(); router.push('/'); }} live={liveQ.data?.matches ?? []} />;
 
   if (!m) {
     const paused = matchQ.error instanceof LoadError && matchQ.error.status === 503;
     return (
       <>
         {tabs}
-        <main>
+        <Main>
           <div className="wrap mp">
             <nav className="crumbs" aria-label="Breadcrumb"><Back /></nav>
             {matchQ.isError ? (
@@ -446,7 +447,7 @@ export function MatchView({ id }: { id: number }) {
               </div>
             )}
           </div>
-        </main>
+        </Main>
       </>
     );
   }
@@ -457,7 +458,7 @@ export function MatchView({ id }: { id: number }) {
   return (
     <>
       {tabs}
-      <main>
+      <Main>
         <div className="wrap mp" data-match={m.id} data-status={m.status}>
           <nav className="crumbs" aria-label="Breadcrumb">
             <Back />
@@ -481,7 +482,7 @@ export function MatchView({ id }: { id: number }) {
             </aside>
           </div>
         </div>
-      </main>
+      </Main>
     </>
   );
 }

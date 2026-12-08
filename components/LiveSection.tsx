@@ -16,6 +16,7 @@ import { DownIcon, OutIcon, PlayIcon } from './icons';
 import { GameMark } from './GameMark';
 import { Logo, useWash } from './Logo';
 import { MatchLink } from './MatchLink';
+import { Score } from './Motion';
 
 /** The star beside a name on the featured card. One tap follows that team, or that player in a one-on-one game. */
 function FollowSide({ c, game, following }: { c: Competitor; game: string; following: Following }) {
@@ -89,7 +90,7 @@ function Hero({ m, following, up = null }: { m: Match; following: Following; up?
         <div className="mid">
           {up ? <div className="big time num">{fmtTime(at)}</div>
             : hide ? <div className="big vs">vs</div>
-            : <div className="big"><b>{a.score}</b><span>–</span><b>{b.score}</b></div>}
+            : <div className="big"><b><Score value={a.score} of={`${m.id}-0`} /></b><span>–</span><b><Score value={b.score} of={`${m.id}-1`} /></b></div>}
           {/* Which game a series is in gives the score away too. */}
           <p>{up ? <span>{dayOrDate(at, up)}</span> : hide ? <span>Score hidden</span> : <span>Game {liveGame(m)}</span>}<span>{formatLabel(m)}</span></p>
         </div>
@@ -135,7 +136,7 @@ function LiveCard({ m, following }: { m: Match; following: Following }) {
         <span className="lc-t" key={s.competitor.id}>
           <Logo of={s.competitor} />
           <span className="nm"><span>{s.competitor.name}</span>{starred(following, s.competitor) ? <Star /> : null}</span>
-          {hide ? null : <b className="s">{s.score}</b>}
+          {hide ? null : <b className="s"><Score value={s.score} of={`${m.id}-${s.competitor.id}`} /></b>}
         </span>
       ))}
       <span className="lc-f">
@@ -170,7 +171,7 @@ function AlsoLive({ matches, alone, cont = false }: { matches: Match[]; alone: b
             <MatchLink m={m} />
             <span className="mlead"><GameMark game={m.game.name} />{gameCode(m.game.name)}</span>
             <span className="mt m0"><span>{shortName(a?.competitor)}</span><Logo of={a?.competitor} /></span>
-            <span className="msc">{hide ? <i>vs</i> : `${a?.score ?? 0} – ${b?.score ?? 0}`}</span>
+            <span className="msc">{hide ? <i>vs</i> : <><Score value={a?.score ?? 0} of={`${m.id}-0`} /> – <Score value={b?.score ?? 0} of={`${m.id}-1`} /></>}</span>
             <span className="mt m1"><Logo of={b?.competitor} /><span>{shortName(b?.competitor)}</span></span>
           </div>
         );

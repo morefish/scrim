@@ -2,6 +2,7 @@
 
 // The star: a mark on things the visitor follows, and the buttons that follow and unfollow.
 
+import { useState } from 'react';
 import { teamCard, togglePlayer, toggleTeam } from '../lib/following';
 import type { Competitor } from '../lib/types';
 import { changeFollowing } from '../lib/use-following';
@@ -23,20 +24,31 @@ interface ToggleProps {
   onToggle: () => void;
 }
 
+/**
+ * The star in a follow button. The tap that follows makes it bounce, with a gold ring spreading out (Phase 9d).
+ * `pops` counts those taps: each one gives the star a new key, which plays the animation again. 0 plays nothing,
+ * so a star that is already on when the page loads, or turned on in another tab, stays still.
+ */
+const PoppingStar = ({ on, pops }: { on: boolean; pops: number }) => (
+  <span className={`sic${pops ? ' burst' : ''}`} key={pops}><StarIcon on={on} />{pops ? <i className="ring" aria-hidden="true" /> : null}</span>
+);
+
 /** A star button. One tap follows, the next tap stops. */
 export function StarButton({ on, name, onToggle }: ToggleProps) {
+  const [pops, setPops] = useState(0);
   return (
-    <button className="starbtn" type="button" aria-pressed={on} aria-label={`Follow ${name}`} title={on ? 'Following. Press to stop.' : 'Follow'} onClick={onToggle}>
-      <StarIcon on={on} />
+    <button className="starbtn" type="button" aria-pressed={on} aria-label={`Follow ${name}`} title={on ? 'Following. Press to stop.' : 'Follow'} onClick={() => { if (!on) setPops((n) => n + 1); onToggle(); }}>
+      <PoppingStar on={on} pops={pops} />
     </button>
   );
 }
 
 /** The same button with words, for lists where following is the main thing to do. */
 export function FollowChip({ on, name, onToggle }: ToggleProps) {
+  const [pops, setPops] = useState(0);
   return (
-    <button className={`chip${on ? ' on' : ''}`} type="button" aria-pressed={on} aria-label={`Follow ${name}`} onClick={onToggle}>
-      <StarIcon on={on} />{on ? 'Following' : 'Follow'}
+    <button className={`chip${on ? ' on' : ''}`} type="button" aria-pressed={on} aria-label={`Follow ${name}`} onClick={() => { if (!on) setPops((n) => n + 1); onToggle(); }}>
+      <PoppingStar on={on} pops={pops} />{on ? 'Following' : 'Follow'}
     </button>
   );
 }

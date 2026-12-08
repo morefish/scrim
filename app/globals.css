@@ -138,7 +138,6 @@ kbd{display:grid;place-items:center;min-width:24px;height:24px;font:600 13px/1 v
 .starbtn[aria-pressed=true]{color:var(--fav)}
 .chip{display:inline-flex;align-items:center;gap:7px;flex:none;height:34px;padding:0 14px;border-radius:11px;box-shadow:inset 0 0 0 1px var(--ln2);font-weight:600;font-size:14px;color:var(--t2);white-space:nowrap;transition:background .2s,color .2s,transform .15s}
 .chip:hover{color:var(--tx);background:color-mix(in oklab,var(--tx) 6%,transparent)}
-.chip:active{transform:translateY(1px)}
 .chip.on{box-shadow:none;background:color-mix(in oklab,var(--fav) 16%,transparent);color:var(--fav)}
 [data-theme=light] .chip.on{color:oklch(.5 .11 74)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 19px;border-radius:13px;font-weight:650;font-size:15px;background:color-mix(in oklab,var(--tx) 10%,transparent);box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--tx) 9%,transparent),inset 0 1px 0 var(--hi);white-space:nowrap;transition:background .2s,transform .15s}
@@ -284,7 +283,7 @@ kbd{display:grid;place-items:center;min-width:24px;height:24px;font:600 13px/1 v
 
 /* schedule */
 .days{display:flex;gap:2px;padding:3px;border-radius:14px;background:var(--sf);border:1px solid var(--ln);box-shadow:inset 0 1px 2px oklch(0 0 0 / .12)}
-.day{height:34px;padding:0 14px;border-radius:10px;font-weight:600;font-size:14px;color:var(--t2);white-space:nowrap;transition:background .2s,color .2s}
+.day{height:34px;padding:0 14px;border-radius:10px;font-weight:600;font-size:14px;color:var(--t2);white-space:nowrap;transition:background .2s,color .2s,transform .15s}
 .day:hover{color:var(--tx)}
 .day[aria-pressed=true]{background:var(--sf3);color:var(--tx);box-shadow:inset 0 1px 0 var(--hi),0 1px 3px oklch(0 0 0 / .18)}
 [data-theme=light] .day[aria-pressed=true]{background:var(--sf);box-shadow:inset 0 0 0 1px var(--ln),0 2px 6px -2px oklch(.3 .05 245 / .25)}
@@ -725,4 +724,41 @@ a.inline{font-weight:600;color:var(--tx);text-decoration:underline;text-underlin
   .bk-col[data-join] .bk-cell::before,.bk-col[data-join] .bk-cell::after{display:none}
 }
 @media (max-width:359px){.top .sw b{display:none}}
+
+/* ---------- a little motion (Phase 9d). The pieces that start it are in components/Motion.tsx. Nothing here runs on the
+   first paint, and all of it stops for people who ask for less motion (the last rule). ---------- */
+/* A live score that has just changed swells and glows red for a moment. */
+.pop{display:inline-block;animation:pop .8s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{18%{transform:scale(1.22);color:var(--live);text-shadow:0 0 .4em color-mix(in oklab,var(--live) 55%,transparent)}}
+/* The tap that follows: the star bounces and a gold ring spreads out from it. */
+.sic{position:relative;display:inline-grid;place-items:center}
+.sic.burst svg{animation:star-pop .5s cubic-bezier(.3,1.5,.5,1)}
+@keyframes star-pop{0%{transform:scale(.5)}55%{transform:scale(1.32)}}
+.ring{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;box-shadow:0 0 0 2px var(--fav);pointer-events:none;opacity:0;animation:ring .6s ease-out}
+@keyframes ring{0%{opacity:.85;transform:scale(.35)}100%{opacity:0;transform:scale(1.25)}}
+/* The featured card lifts like the live cards; a row's logo grows a little; day buttons and chips press in. */
+.hero:has(> .mlink:hover){transform:translateY(-2px);box-shadow:inset 0 1px 0 var(--hi),var(--sh),0 18px 40px -24px color-mix(in oklab,var(--c1) 45%,transparent)}
+.lg{transition:transform .2s ease}
+:is(.trow,.erow,.row,.mini):has(> .mlink:hover) .lg{transform:scale(1.08)}
+.day:active,.chip:active{transform:scale(.96)}
+/* What arrives after a pick fades up, one after another. It is held back only until its turn comes. */
+.enter{animation:rise .36s cubic-bezier(.2,.7,.3,1) backwards;animation-delay:calc(min(var(--i,0),8) * 40ms)}
+/* The highlight behind the chosen game tab or day glides to the next one. Until it is placed the chosen button keeps its
+   own highlight (so the page looks the same before it runs); once it is, the button's gives way to it. */
+.tabs,.days{position:relative}
+.tab,.day{position:relative;z-index:1}
+.glide{position:absolute;left:0;top:0;z-index:0;pointer-events:none;border-radius:11px;background:var(--tx);box-shadow:inset 0 1px 0 oklch(1 0 0 / .45),var(--shb)}
+.glide.go{transition:transform .34s cubic-bezier(.3,.8,.25,1),width .34s cubic-bezier(.3,.8,.25,1),height .34s}
+.tabs.glided .tab[aria-pressed=true]{background:none;box-shadow:none}
+.days .glide{border-radius:10px;background:var(--sf3);box-shadow:inset 0 1px 0 var(--hi),0 1px 3px oklch(0 0 0 / .18)}
+[data-theme=light] .days .glide{background:var(--sf);box-shadow:inset 0 0 0 1px var(--ln),0 2px 6px -2px oklch(.3 .05 245 / .25)}
+.days.glided .day[aria-pressed=true],[data-theme=light] .days.glided .day[aria-pressed=true]{background:none;box-shadow:none}
+.tabs.glided .tab,.days.glided .day{transition:color .3s,transform .15s}
+/* After a page change the new page fades and drifts in: from the right going forward, from the left going back to the
+   scores. The real page moves, not a picture of it (Motion.tsx, Main, says why). The header and the game tabs stay put. */
+main.in-fwd,main.in-back{animation:page-in .3s cubic-bezier(.2,.7,.3,1) backwards}
+main.in-fwd{--in-x:24px}
+main.in-back{--in-x:-24px}
+@keyframes page-in{from{opacity:0;translate:var(--in-x) 0}}
+
 @media (prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}

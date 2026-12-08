@@ -3,11 +3,12 @@
 // The row of game tabs under the header. On the home page a tab filters the page.
 // On a match page a tab leads back to the home page, with that game chosen.
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { GAMES, gameLabel, liveCounts, tabOrder } from '../lib/home';
 import type { Match } from '../lib/types';
 import { useFollowing } from '../lib/use-following';
 import { DownIcon } from './icons';
+import { Glide, useGlide } from './Motion';
 
 interface Props {
   game: string | null;
@@ -24,11 +25,15 @@ export function GameTabs({ game, onGame, live, others = [] }: Props) {
   const counts = liveCounts(live);
   const seen = new Set([...live, ...others].map((m) => m.game.name));
   const tabs = tabOrder([...GAMES.map((g) => g.name), ...[...seen].filter((name) => !GAMES.some((g) => g.name === name))], following);
+  // The highlight glides to the chosen tab (Phase 9d). The order of the tabs can change when the visitor follows something.
+  const row = useRef<HTMLDivElement>(null);
+  const glide = useGlide(row, `${game}|${tabs.join()}|${more}`);
 
   return (
     <nav className="games" aria-label="Games">
       <div className="wrap">
-        <div className={`tabs${more ? ' all' : ''}`}>
+        <div className={`tabs${more ? ' all' : ''}${glide ? ' glided' : ''}`} ref={row}>
+          <Glide at={glide} />
           <button className="tab" type="button" aria-pressed={!game} onClick={() => onGame(null)}>All games</button>
           {tabs.map((name, i) => (
             <button className={`tab${i > 9 && name !== game ? ' x' : ''}`} type="button" key={name} aria-pressed={game === name} onClick={() => onGame(name)}>

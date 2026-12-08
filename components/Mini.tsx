@@ -8,6 +8,7 @@ import { lost, shortName } from '../lib/home';
 import type { Match } from '../lib/types';
 import { Logo } from './Logo';
 import { MatchLink } from './MatchLink';
+import { Score } from './Motion';
 
 /** `lead` is the word or the date at the row's left edge. */
 export function Mini({ x, lead }: { x: Match; lead: string }) {
@@ -21,7 +22,7 @@ export function Mini({ x, lead }: { x: Match; lead: string }) {
       <MatchLink m={x} note={lead} />
       <span className={`mlead${x.status === 'live' ? ' lv' : ''}`}>{lead}</span>
       <span className={`mt m0${dim(0)}`}><span>{shortName(a?.competitor)}</span><Logo of={a?.competitor} /></span>
-      <span className="msc num">{played ? `${a?.score ?? 0} – ${b?.score ?? 0}` : <i>vs</i>}</span>
+      <span className="msc num">{played ? <><Score value={a?.score ?? 0} of={`${x.id}-0`} /> – <Score value={b?.score ?? 0} of={`${x.id}-1`} /></> : <i>vs</i>}</span>
       <span className={`mt m1${dim(1)}`}><Logo of={b?.competitor} /><span>{shortName(b?.competitor)}</span></span>
     </div>
   );
