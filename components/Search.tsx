@@ -126,7 +126,7 @@ export function Search() {
               {data.players.map((p) => (
                 <div className="trow" key={`p${p.id}`} data-player={p.id}>
                   {rowLink(`/player/${p.id}`, [p.name, game(p.game)].filter(Boolean).join(', '))}
-                  <Face name={p.name} photo={p.photo} />
+                  <Face photo={p.photo} />
                   <span className="tinfo"><b>{p.name}</b><span>{[p.realName, game(p.game), p.team?.name].filter(Boolean).join(' · ') || 'Player'}</span></span>
                   <FollowChip on={followsPlayer(following, p.id)} name={[p.name, game(p.game)].filter(Boolean).join(', ')} onToggle={() => changeFollowing((f) => togglePlayer(f, p))} />
                 </div>

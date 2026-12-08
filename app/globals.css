@@ -123,6 +123,13 @@ kbd{display:grid;place-items:center;min-width:24px;height:24px;font:600 13px/1 v
 .lg.ini{background:var(--sf3);border-radius:30%;box-shadow:inset 0 0 0 1px var(--ln);font-family:var(--font-d),var(--font),sans-serif;font-weight:800;font-size:calc(var(--s)*.44);color:var(--t2);letter-spacing:.03em}
 .lg.tbd{border:1.5px dashed var(--ln2);border-radius:50%}
 .lg.face img{border-radius:50%;object-fit:cover;background:var(--sf3)}
+/* A player with no photo: a blank profile picture (2026-12-08). Its shoulders are drawn inside the circle, not clipped to it,
+   so nothing hides the team light behind the big one on a player's page. */
+.lg.face.blank{background:var(--sf3);border-radius:50%;box-shadow:inset 0 0 0 1px var(--ln)}
+.lg.face.blank svg{width:100%;height:100%;fill:color-mix(in oklab,var(--t3),var(--sf3) 30%)}
+/* A country's flag in a line of text (flag-icons, 4:3), in place of the country's name. A faint edge keeps white flags visible. */
+.flag{width:1.333em;height:1em;flex:none;border-radius:2px;box-shadow:inset 0 0 0 1px oklch(0 0 0 / .14);vertical-align:-.15em;margin-right:.45em}
+.ph-facts .flag{align-self:center;margin-right:.55em}
 /* The star marks what the visitor follows. Nothing else on the site uses this color. */
 .star{display:inline-grid;place-items:center;color:var(--fav);flex:none}
 .starbtn{display:inline-grid;place-items:center;flex:none;width:36px;height:36px;border-radius:11px;color:var(--t3);transition:background .2s,color .2s,transform .15s}
@@ -176,11 +183,12 @@ kbd{display:grid;place-items:center;min-width:24px;height:24px;font:600 13px/1 v
 .sec-h .note.stale{color:var(--tx)}
 
 /* featured live match */
-/* The card holds one height in every state: live, live with scores hidden, and "Up next". Its placeholder has the same height, so the schedule under it does not move when the data arrives. 388px is a live card with its row of games. */
-.hero{border-radius:28px;padding:21px 26px;display:grid;grid-template-columns:minmax(0,1fr);gap:20px;min-height:388px;align-content:space-between}
-.s-live > .skel{height:388px}
+/* The card holds one height in every state: live, live with scores hidden, and "Up next". Its placeholder has the same height, so the schedule under it does not move when the data arrives. 413px is a live card with its row of games and a team name
+   on two lines (Phase 9's bigger names wrap: "Spirit Academy Green", 2026-12-08). With one line it is 388px, and the extra room goes between its rows. */
+.hero{border-radius:28px;padding:21px 26px;display:grid;grid-template-columns:minmax(0,1fr);gap:20px;min-height:413px;align-content:space-between}
+.s-live > .skel{height:413px}
 /* The few words shown when nothing is on, or when the scores cannot be had, fill the same slot, so nothing below moves. */
-.s-live > .empty{min-height:388px;display:grid;align-content:center}
+.s-live > .empty{min-height:413px;display:grid;align-content:center}
 /* "Up next": the next match to come, in the place of the live one. Quieter light, and a clock time where the score will be. */
 .hero.up{--wash:22%}
 .hero .big.time{font-size:clamp(56px,5.6vw,84px);letter-spacing:.01em;white-space:nowrap}
@@ -280,7 +288,6 @@ kbd{display:grid;place-items:center;min-width:24px;height:24px;font:600 13px/1 v
 .day:hover{color:var(--tx)}
 .day[aria-pressed=true]{background:var(--sf3);color:var(--tx);box-shadow:inset 0 1px 0 var(--hi),0 1px 3px oklch(0 0 0 / .18)}
 [data-theme=light] .day[aria-pressed=true]{background:var(--sf);box-shadow:inset 0 0 0 1px var(--ln),0 2px 6px -2px oklch(.3 .05 245 / .25)}
-.sched .sw{height:34px;margin-left:auto;font-size:14px}
 .grp{margin-bottom:14px}
 .grp-h{display:flex;align-items:center;gap:13px;padding:15px 20px;border-bottom:1px solid var(--ln)}
 .grp-h .lg{--s:32px}
@@ -609,9 +616,11 @@ a.inline{font-weight:600;color:var(--tx);text-decoration:underline;text-underlin
   .page{padding-top:20px;gap:28px}
   .sec-h h2{font-size:30px}
   /* A live card on a phone, with its games and two buttons, is 421px when a team name takes one line and its star a second,
-     and 439px when the name takes two (Phase 7c: "Aurora Gaming" at a Major). 440px holds both. The placeholder and the "Up next" card take the same. */
-  .hero{padding:15px 16px 17px;border-radius:22px;gap:16px;min-height:440px}
-  .s-live > .skel,.s-live > .empty{min-height:440px;height:auto}
+     and 439px when the name takes two (Phase 7c: "Aurora Gaming" at a Major), and 457px when it takes three (since Phase 9's
+     bigger names: "Spirit Academy Green", 2026-12-08, now that smaller matches can take this card too). 458px holds all three.
+     The placeholder and the "Up next" card take the same. */
+  .hero{padding:15px 16px 17px;border-radius:22px;gap:16px;min-height:458px}
+  .s-live > .skel,.s-live > .empty{min-height:458px;height:auto}
   /* The glow under the two logos is its own layer here, not a shadow cast by the logo. As a shadow it made a 64px logo count
      as a 181px picture when a browser times "the biggest thing drawn", and that picture arrives late, after the match data. */
   /* A row of a small match: on a narrow screen the bigger text of wider screens would cut five-letter team names short. */

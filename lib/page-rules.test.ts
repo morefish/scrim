@@ -2,9 +2,9 @@
 // Pinned: Team Spirit's matches, DreamLeague Season 30's stages and playoff bracket, the PGL Major playoff bracket,
 // and a played Call of Duty group. If the samples are captured again, update these.
 
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { bracketSections, countryName, currentStage, eventsOf, facing, form, liquipedia, parseId, prizeText, roleName, splitMatches, stageRefresh, waitingFor } from './page-rules';
+import { bracketSections, countryName, currentStage, eventsOf, facing, flagOf, form, liquipedia, parseId, prizeText, roleName, splitMatches, stageRefresh, waitingFor } from './page-rules';
 import { toBracket, toEvents, toMatch } from './pandascore/normalize';
 import type { RawBracketMatch, RawMatch, RawTournament } from './pandascore/raw';
 import type { BracketMatch, Match } from './types';
@@ -305,5 +305,31 @@ describe('words', () => {
     expect(prizeText('500000 Euro')).toBe('500,000 Euro');
     expect(prizeText('TBD')).toBe('TBD');
     expect(prizeText(null)).toBeNull();
+  });
+});
+
+describe('a player\'s country as a flag (2026-12-08)', () => {
+  const drawn = new Set(readdirSync(new URL('../node_modules/flag-icons/flags/4x3/', import.meta.url)).map((f) => f.replace(/\.svg$/, '')));
+
+  it('gives the flag\'s file and the country\'s name, or nothing', () => {
+    expect(flagOf('UA')).toEqual({ code: 'ua', name: 'Ukraine' });
+    expect(flagOf('sg')).toEqual({ code: 'sg', name: 'Singapore' });
+    expect(flagOf(null)).toBeNull();
+    expect(flagOf('')).toBeNull();
+    expect(flagOf('USA')).toBeNull();
+  });
+
+  it('only ever asks for a flag that flag-icons draws', () => {
+    const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    const asked = [...letters].flatMap((a) => [...letters].map((b) => flagOf(a + b))).filter((f) => f !== null);
+    expect(asked.length).toBeGreaterThan(240);
+    expect(asked.filter((f) => !drawn.has(f.code)).map((f) => `${f.code} ${f.name}`)).toEqual([]);
+  });
+
+  it('has a flag for every player country in the saved answers', () => {
+    const dir = new URL('../fixtures/pandascore/', import.meta.url);
+    const codes = new Set(readdirSync(dir).filter((f) => f.endsWith('.json')).flatMap((f) => [...readFileSync(new URL(f, dir), 'utf8').matchAll(/"nationality":\s*"([A-Za-z]{2})"/g)].map((m) => m[1])));
+    expect(codes.size).toBeGreaterThan(5);
+    expect([...codes].filter((c) => !flagOf(c))).toEqual([]);
   });
 });

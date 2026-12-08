@@ -76,7 +76,7 @@ One family, Archivo (variable), in three widths. No monospace. No all-caps excep
 - **Featured live card.** Teams face each other. Logos 108px, score in the middle, a pill per game, Watch button. Team-color glow and faint oversized logos behind. A favorite's live match is featured first.
 - **Live card.** Two stacked team rows with scores, for the other top-tier live matches.
 - **Also live.** A compact list of lower-tier live matches.
-- **Schedule.** Day buttons (yesterday to three days ahead) and a Lower tiers switch. One card per event. A row reads: status or time, team, score, team, meta. Winner bold, loser dimmed. Long events show six rows and a "Show all" button.
+- **Schedule.** Day buttons (yesterday to three days ahead). Every tier is listed: there was a "Lower tiers" switch until 2026-12-08, when Collin asked for one list with the bigger events higher. One card per event. A row reads: status or time, team, score, team, meta. Winner bold, loser dimmed. Long events show six rows and a "Show all" button.
 - **Your teams.** One row per followed team: live score, next start time, or last result.
 - **Big events.** Logo, name, game, tier, stage, dates, team count, live count.
 - **Match page.** Wide header: logos 128px, score or start time, Follow buttons. Left: stream panel, then a Games table. Right: Lineups, then more matches from the same stage.
@@ -90,7 +90,7 @@ One family, Archivo (variable), in three widths. No monospace. No all-caps excep
 | Area | What it does |
 |---|---|
 | Home dashboard | Live now, Your teams, Big events, and the day's schedule |
-| Schedule | Day buttons. Local time zone. Game tabs. Lower tiers switch |
+| Schedule | Day buttons. Local time zone. Game tabs. Every tier, bigger events higher |
 | Live updates | Status and series score refresh without reload (see risk R1) |
 | Favorites | One-tap star on teams, games, players, tournaments. Stored on the device |
 | Trending (shown as "Big events") | Running tournaments ranked by tier, live status, and how many favorites are in them. The exact rule is in section 8, "Changes during Phase 7" |
@@ -400,9 +400,9 @@ How following works:
 - **Your games come first everywhere.** *(Changed 2026-12-06 after Collin's Phase 4 review. Collin asked that other games, for example Call of Duty, sit lower for someone who watches Dota 2 and CS2, and fill in only when nothing is on.)*
   - A game is yours when you picked it, or when you follow a team, a player, or an event in it. Picking it by hand is still the only thing that switches its button on.
   - The order everywhere is: what you follow, then your games, then the rest. This holds for the game tabs, the live cards, "Also live", the schedule, Big events, and the suggested teams.
-  - **The schedule** shows a followed team's match even with Lower tiers off. Within each of the three levels, events with a live match come first, then bigger events. Before this change a live event in any game came before your games.
+  - **The schedule** shows a followed team's match even with Lower tiers off (the switch went on 2026-12-08; every tier is listed now). Within each of the three levels, events with a live match come first, then bigger events. Before this change a live event in any game came before your games.
   - **The featured card** goes to your games whenever one of them has a match on, even a small one. Only that one small match moves up. The other small matches stay in "Also live", because CS2 has small cups running most of the day and a card for each would bury the page. When your games have nothing on, another game fills the featured card.
-  - Nothing is hidden. Smaller matches in your games still need the Lower tiers switch to show in the schedule.
+  - Nothing is hidden. Smaller matches in your games still need the Lower tiers switch to show in the schedule. (Until 2026-12-08: the switch is gone, and the schedule lists every tier.)
 - **Big events** shows a followed event at the top, even a small one.
 - **Your teams** shows one line per team or player: the live match, else the next match, else the last result. A followed player shows their team's match. The panel tops the side column on desktop and sits between Live now and the schedule on phones.
 - **First visit:** on desktop the panel offers six games and four teams playing today. On phones it is one sentence and a button, so the schedule is not pushed down.
@@ -572,7 +572,7 @@ Ties go to the higher tier, then to more live matches, then to the earlier start
 **Loading, nothing on, and failure.** Every page was already built with all three. Phase 7 checked them in the browser and added one:
 
 - Loading: placeholder blocks, marked as loading for screen readers. No error text.
-- Nothing on: the page says so, and what to try. "No LoL matches on Sunday, December 6. Pick another day, or switch on lower tiers."
+- Nothing on: the page says so, and what to try. "No LoL matches on Sunday, December 6. Pick another day."
 - The data cannot be had: the page says so, says it keeps trying, and comes back by itself. No reload.
 - New: a refresh of live scores fails while scores are on screen. The scores stay. The note beside "Live now" changes from "updated 9:09 PM" to "no update since 9:09 PM, still trying". The same when the device is offline, or when nothing has arrived for 90 seconds.
 
@@ -674,7 +674,16 @@ Code review (one independent review, read-only, before the gate): no leak with H
   - **Games are no longer followed directly.** A followed team, player, or event brings its game first; "Put these games first" is gone, and games saved before are not read.
   - **"In person" reads "LAN".**
   - **The featured card is live whenever anything is live.** When no S, A, or B-tier match is live, the best live lower-tier match takes the card, where it used to show the next big match ("Up next"). Collin: "I'd rather it not be left blank if there's a live event ongoing." Rule: `splitLive` in `lib/home.ts`.
-  - **Overwatch's tile shows its emblem** (from Blizzard's Overwatch 2 logo on Wikimedia Commons). Call of Duty keeps "CoD": its official logo is lettering, unreadable at tile size.
+  - **Overwatch's tile shows its emblem** (from Blizzard's Overwatch 2 logo on Wikimedia Commons). ~~Call of Duty keeps "CoD": its official logo is lettering, unreadable at tile size.~~ Changed 2026-12-08: see below.
+- **After the deploy (2026-12-08, Collin's notes):**
+  - **Call of Duty's tile shows a "C":** the first letter of its 2023 wordmark, cut unchanged from the official file (on Wikimedia Commons as `File:Call_of_Duty_logo_2023.svg`). Rocket League and R6 Siege still show their codes.
+  - **"Lower tiers" reads "Tier 2"** on the "Also live" card's note. What it covers is unchanged (every event below B tier).
+  - **The schedule's switch is gone; every tier is listed** (Collin: "instead of having a toggle for tier 1 and tier 2 matches we have it all together, but tier 1 tournaments/matches will be higher up on the schedule if they're both going on at the same time. Just one less button to press"). The order was already that: within each level (followed, your games, the rest), events with a live match first, then by tier, then by start. So when a tier 1 and a tier 2 event are both on, tier 1 is higher; a tier 2 event that is live stays above a tier 1 event that has not started. Rule: `scheduleGroups` in `lib/home.ts`.
+  - **The featured card's slots are 413px on desktop and 458px on phones** (were 388px and 440px). Found by the check: Phase 9's bigger team names wrap when long ("Spirit Academy Green": two lines on desktop, three on a phone), and the card then outgrew its placeholder, so the page jumped. Now smaller matches can take the card (Phase 9b), long names are common there. A four-line name on a phone still outgrows it (a known limit).
+  - **A player's country is a flag** (Collin: "anywhere it states what country they're from, can we have a flag icon instead"): on a player's page, in team rosters, and in match lineups (which showed the bare code, "UA"). Hovering shows the country's name, and screen readers read it. A code with no flag (old or special ones, such as SU or UK) shows the name as before. Team countries stay words (Collin asked for players). Drawings: `flag-icons` (MIT), OK'd by Collin as the one new package; its styles load only on player, team, and match pages.
+  - **A player with no photo has a blank profile picture** (a plain head and shoulders) instead of initials, everywhere a player is shown. Team logos keep their initials.
+  - **Player photos from Liquipedia: not now.** Asked for ("a lot of profile pictures missing for star players"), but Liquipedia does not allow reading its pages by script; its data API needs the same approval as Deadlock, and each photo there has its own licence. Under "Later" with Deadlock.
+  - **Deadlock is wanted, not now.** PandaScore does not cover it. Liquipedia does (Night Shift edition by edition), but free use of its data API needs an approved request and an open-source repo, and the repo is private. Under "Later".
 
 ### Still open (checked in the phase named)
 
@@ -770,7 +779,7 @@ Deploy, set the key on the host, share the URL. Run the security review first.
 - **STOP.** Project done-when checklist (section 2) gets walked end to end.
 
 ### Later (not scheduled, not approved)
-Installable (home-screen) app. Push notifications. Accounts and favorite sync. Fighting games and battle royales via start.gg. Dota 2 deep stats via OpenDota. Calendar export. Public launch and licensing review.
+Installable (home-screen) app. Push notifications. Accounts and favorite sync. Fighting games and battle royales via start.gg. Deadlock via Liquipedia's data API (Collin, 2026-12-08: "eventually it will be added"; needs the repo made public and a free-access request). Player photos from Liquipedia where PandaScore has none (Collin, 2026-12-08), through the same access, photo licences permitting. Dota 2 deep stats via OpenDota. Calendar export. Public launch and licensing review.
 
 **In-game match details** (asked for by Collin on 2026-12-06, "maybe that's something down the line"). For CS2: the map, the round score, the side each team is on. For Dota 2: the draft, each player's hero, Radiant or Dire. The same for live and finished matches. What was found is in `docs/DATA-NOTES.md`, "In-game details". In short:
 

@@ -92,8 +92,6 @@ interface Props {
   /** The chosen day, as "2026-12-06". */
   day: string | null;
   onDay: (day: string | null) => void;
-  low: boolean;
-  onLow: (low: boolean) => void;
   game: string | null;
   /** Undefined while the day is loading. */
   matches: Match[] | undefined;
@@ -101,9 +99,9 @@ interface Props {
   following?: Following;
 }
 
-export function Schedule({ now, day, onDay, low, onLow, game, matches, failed, following = NOTHING }: Props) {
+export function Schedule({ now, day, onDay, game, matches, failed, following = NOTHING }: Props) {
   const today = now ? dayKey(now) : null;
-  const groups = matches ? scheduleGroups(matches, { game, low, following }) : [];
+  const groups = matches ? scheduleGroups(matches, { game, following }) : [];
   const label = day ? dayRange(day).from.toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' }) : '';
 
   return (
@@ -126,7 +124,6 @@ export function Schedule({ now, day, onDay, low, onLow, game, matches, failed, f
           // The days depend on the visitor's own clock. Until it is known, an empty strip holds their place, so nothing below moves.
           <div className="days" aria-hidden="true" style={{ width: 341, height: 42 }} />
         )}
-        <button className="sw" type="button" role="switch" aria-checked={low} onClick={() => onLow(!low)}><i />Lower tiers</button>
       </div>
 
       {!matches && failed ? (
@@ -141,7 +138,7 @@ export function Schedule({ now, day, onDay, low, onLow, game, matches, failed, f
       ) : (
         <div className="empty">
           <b>No {game ? `${gameLabel(game)} ` : ''}matches on {label}</b>
-          {low ? 'Pick another day.' : 'Pick another day, or switch on lower tiers to see smaller events.'}
+          Pick another day.
         </div>
       )}
     </section>

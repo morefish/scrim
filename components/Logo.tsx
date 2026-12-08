@@ -49,10 +49,13 @@ function Picture({ url, full, fallback }: { url: string; full: boolean; fallback
   );
 }
 
-/** A player's photo, or their initials when there is none. Photos are never recolored. */
-export function Face({ name, photo }: { name: string; photo: string | null }) {
+/**
+ * A player's photo, or a blank profile picture when there is none or it cannot be loaded (Collin, 2026-12-08; it was their initials).
+ * Photos are never recolored. The name is beside it wherever it is shown, so it is hidden from screen readers.
+ */
+export function Face({ photo }: { photo: string | null }) {
   const [gone, setGone] = useState(false);
-  if (!photo || gone) return <span className="lg ini" aria-hidden="true">{initials({ name, logo: null })}</span>;
+  if (!photo || gone) return <span className="lg face blank" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="15.5" r="7.5" /><path d="M6.4 34.67A15 15 0 0 1 33.6 34.67A20 20 0 0 1 6.4 34.67z" /></svg></span>;
   return <span className="lg face"><img src={photo} alt="" loading="lazy" onError={() => setGone(true)} /></span>;
 }
 

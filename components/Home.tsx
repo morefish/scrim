@@ -23,7 +23,7 @@ import { YourTeams } from './YourTeams';
 export function Home() {
   const now = useNow();
   // The game, the day, and the lower-tiers switch are kept above this page, so they survive a visit to a match page.
-  const { game, setGame, day: picked, setDay, low, setLow } = useView(); // a null day means today, and follows midnight
+  const { game, setGame, day: picked, setDay } = useView(); // a null day means today, and follows midnight
   const following = useFollowing();
 
   const today = now ? dayKey(now) : null;
@@ -97,7 +97,7 @@ export function Home() {
         <div className="wrap page">
           <div className="col">
             <LiveSection live={live} failed={liveQ.isError || liveQ.isPaused} updatedAt={liveQ.dataUpdatedAt} game={game} next={next} now={now} following={following} />
-            <Schedule now={now} day={day} onDay={setDay} low={low} onLow={setLow} game={game} matches={dayMatches} failed={dayQ.isError} following={following} />
+            <Schedule now={now} day={day} onDay={setDay} game={game} matches={dayMatches} failed={dayQ.isError} following={following} />
           </div>
           <aside className="rail">
             <YourTeams

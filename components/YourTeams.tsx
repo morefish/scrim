@@ -119,7 +119,7 @@ export function YourTeams({ following, matches, state, suggestions, game, now }:
         <div className="trow" key={`${r.kind}${r.id}`} data-follow={`${r.kind}-${r.id}`} data-at={`row${i}`}>
           {/* The row opens its match. While editing, the row is for unfollowing instead. */}
           {r.match && !editing ? <MatchLink m={r.match} /> : null}
-          {r.kind === 'player' ? <Face name={r.name} photo={r.logo} /> : <Logo of={r} />}
+          {r.kind === 'player' ? <Face photo={r.logo} /> : <Logo of={r} />}
           {/* The name opens the team's or the player's own page. The rest of the row opens the match. */}
           <span className="tinfo"><b><Link className="nlink" href={pageOf(r)} prefetch={false}>{r.name}</Link></b><span>{r.kind === 'player' && r.team ? null : <GameMark game={r.game} inline />}{about(r, state)}</span></span>
           {editing ? <StarButton on name={r.name} onToggle={() => { moved.current = { list: 'row', at: i }; unfollow(r); }} /> : <Stat r={r} now={now} />}

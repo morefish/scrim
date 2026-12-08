@@ -162,7 +162,7 @@ function AlsoLive({ matches, alone, cont = false }: { matches: Match[]; alone: b
   const hide = useHideScores();
   return (
     <div className={`card low${cont ? ' cont' : ''}`}>
-      {cont ? null : <header className="card-h"><h3>{alone ? <><i className="pulse s" />Live now</> : 'Also live'}</h3><span>Lower tiers</span></header>}
+      {cont ? null : <header className="card-h"><h3>{alone ? <><i className="pulse s" />Live now</> : 'Also live'}</h3><span>Tier 2</span></header>}
       {matches.map((m) => {
         const [a, b] = [m.sides[0], m.sides[1]];
         return (

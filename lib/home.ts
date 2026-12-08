@@ -13,7 +13,7 @@ export const GAMES: { name: string; label: string; code: string; tile: string; l
   { name: 'LoL', label: 'LoL', code: 'LoL', tile: 'lol', logo: 'lol' },
   { name: 'Dota 2', label: 'Dota 2', code: 'Dota 2', tile: 'dota2', logo: 'dota2' },
   { name: 'Valorant', label: 'Valorant', code: 'VAL', tile: 'val lite', logo: 'valorant' },
-  { name: 'Call of Duty', label: 'Call of Duty', code: 'CoD', tile: 'cod lite' },
+  { name: 'Call of Duty', label: 'Call of Duty', code: 'CoD', tile: 'cod lite', logo: 'cod' },
   { name: 'Overwatch', label: 'Overwatch', code: 'OW', tile: 'ow lite', logo: 'ow' },
   { name: 'Rocket League', label: 'Rocket League', code: 'RL', tile: 'rl lite' },
   { name: 'Rainbow 6 Siege', label: 'R6 Siege', code: 'R6', tile: 'r6 lite' },
@@ -199,15 +199,16 @@ export interface ScheduleGroup {
  * One group per event for a day's schedule.
  * Order: what the visitor follows, then their games, then the rest.
  * Within each of those: events with a live match first, then by tier, then by first start time.
- * Smaller events are hidden unless `low` is on, but a match the visitor follows always shows.
+ * Every tier is listed (Collin, 2026-12-08: no Tier 2 switch, "just one less button to press"), so the order does the sorting:
+ * when a bigger and a smaller event are both on, the bigger one is higher.
  * Canceled and postponed matches are left out.
  */
-export function scheduleGroups(matches: Match[], opts: { game: string | null; low: boolean; following?: Following }): ScheduleGroup[] {
+export function scheduleGroups(matches: Match[], opts: { game: string | null; following?: Following }): ScheduleGroup[] {
   const f = opts.following ?? NOTHING;
   const groups = new Map<number, ScheduleGroup>();
   const pool = matches
     .filter((m) => m.status !== 'canceled' && m.status !== 'postponed')
-    .filter((m) => (opts.low || isTop(m) || followsMatch(f, m)) && inGame(m.game.name, opts.game))
+    .filter((m) => inGame(m.game.name, opts.game))
     .sort(byStart);
   const formats = new Map<number, Set<string>>();
   for (const m of pool) {

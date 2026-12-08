@@ -213,42 +213,55 @@ describe('schedule', () => {
     expect(lost(running[0], 0)).toBe(false);
   });
 
-  it('groups a day by event and hides lower tiers by default', () => {
-    const groups = scheduleGroups(day, { game: null, low: false });
+  it('groups a day by event, every tier included', () => {
+    const groups = scheduleGroups(day, { game: null });
     expect(groups.length).toBeGreaterThan(2);
     const listed = groups.flatMap((g) => g.matches);
-    expect(listed.every(isTop)).toBe(true);
+    // Smaller events are listed too (Collin, 2026-12-08: no Tier 2 switch).
+    expect(listed.some((m) => !isTop(m))).toBe(true);
     expect(listed.every((m) => m.sides.length > 0)).toBe(true);
     expect(new Set(groups.map((g) => g.id)).size).toBe(groups.length);
-    const top = day.filter(isTop);
-    expect(listed.length + groups.reduce((n, g) => n + g.undecided, 0)).toBe(top.length);
+    expect(listed.length + groups.reduce((n, g) => n + g.undecided, 0)).toBe(day.length);
     for (const g of groups) expect(g.matches.map((m) => m.startsAt)).toEqual([...g.matches.map((m) => m.startsAt)].sort());
   });
 
   it('puts events with a live match first, then orders by tier', () => {
-    const groups = scheduleGroups(day, { game: null, low: true });
+    const groups = scheduleGroups(day, { game: null });
     const liveFlags = groups.map((g) => g.live);
     expect(liveFlags).toEqual([...liveFlags].sort((a, b) => Number(b) - Number(a)));
     const quiet = groups.filter((g) => !g.live).map((g) => 'sabcd'.indexOf(g.tier as string));
     expect(quiet).toEqual([...quiet].sort((a, b) => a - b));
   });
 
-  it('shows more with lower tiers switched on, and less for one game', () => {
-    const count = (o: { game: string | null; low: boolean }) => scheduleGroups(day, o).reduce((n, g) => n + g.matches.length + g.undecided, 0);
-    expect(count({ game: null, low: true })).toBe(day.length);
-    expect(count({ game: null, low: true })).toBeGreaterThan(count({ game: null, low: false }));
-    expect(count({ game: 'Dota 2', low: true })).toBe(day.filter((m) => m.game.name === 'Dota 2').length);
+  it('puts a bigger event above a smaller one when both are on at once, but a smaller live one above a bigger one still to come', () => {
+    const base = day.find((m) => m.sides.length === 2) as Match;
+    const one = (id: number, status: Match['status'], tier: Match['tier'], startsAt: string): Match =>
+      ({ ...base, id, status, tier, startsAt, game: { ...base.game, name: 'Dota 2' }, event: { ...base.event, id } });
+    const order = (list: Match[]) => scheduleGroups(list, { game: null }).map((g) => g.id);
+    // Both live: the tier 1 event leads, though the tier 2 one began first.
+    expect(order([one(1, 'live', 'c', '2026-12-08T12:00:00Z'), one(2, 'live', 'a', '2026-12-08T13:00:00Z')])).toEqual([2, 1]);
+    // Neither started yet: the same.
+    expect(order([one(1, 'upcoming', 'd', '2026-12-08T12:00:00Z'), one(2, 'upcoming', 's', '2026-12-08T18:00:00Z')])).toEqual([2, 1]);
+    // Only the smaller one is on now: it leads until the bigger one starts.
+    expect(order([one(1, 'live', 'c', '2026-12-08T12:00:00Z'), one(2, 'upcoming', 'a', '2026-12-08T18:00:00Z')])).toEqual([1, 2]);
+  });
+
+  it('lists every match of the day, and only one game\'s when a tab is chosen', () => {
+    const count = (game: string | null) => scheduleGroups(day, { game }).reduce((n, g) => n + g.matches.length + g.undecided, 0);
+    expect(count(null)).toBe(day.length);
+    expect(count('Dota 2')).toBe(day.filter((m) => m.game.name === 'Dota 2').length);
+    expect(count('Dota 2')).toBeLessThan(count(null));
   });
 
   it('leaves out canceled and postponed matches', () => {
     const off = [{ ...day[0], id: 1, status: 'canceled' as const }, { ...day[0], id: 2, status: 'postponed' as const }];
-    expect(scheduleGroups(off, { game: null, low: true })).toEqual([]);
+    expect(scheduleGroups(off, { game: null })).toEqual([]);
   });
 
   it('counts matches with no teams yet, without listing them', () => {
     const open = upcoming.filter((m) => m.sides.length === 0);
     expect(open.length).toBeGreaterThan(0);
-    const groups = scheduleGroups(open, { game: null, low: true });
+    const groups = scheduleGroups(open, { game: null });
     expect(groups.every((g) => g.matches.length === 0)).toBe(true);
     expect(groups.reduce((n, g) => n + g.undecided, 0)).toBe(open.length);
   });
@@ -256,7 +269,7 @@ describe('schedule', () => {
   it('names the format of an event only when every match that day shares it, the undecided ones too', () => {
     const base = upcoming.find((m) => m.sides.length === 2) as Match;
     const bo3 = { ...base, format: { ...base.format, type: 'best_of' as const, games: 3 } };
-    const group = (list: Match[]) => scheduleGroups(list, { game: null, low: true })[0];
+    const group = (list: Match[]) => scheduleGroups(list, { game: null })[0];
     expect(group([{ ...bo3, id: 1 }, { ...bo3, id: 2 }]).format).toBe('Best of 3');
     expect(group([{ ...bo3, id: 1 }, { ...bo3, id: 2, format: { ...bo3.format, games: 5 } }]).format).toBe('');
     // A final with no teams yet is counted, not listed. If it is a best of 5, the header must not say "Best of 3".
@@ -471,7 +484,7 @@ describe('with a follow list', () => {
     const one = (id: number, game: string, status: Match['status'], tier: Match['tier']): Match =>
       ({ ...small, id, status, tier, game: { ...small.game, name: game }, event: { ...small.event, id } });
     const all = [one(1, 'Call of Duty', 'live', 's'), one(2, 'Dota 2', 'upcoming', 'b'), one(3, 'Dota 2', 'live', 'b'), one(4, 'LoL', 'upcoming', 'a')];
-    const order = (following = NOTHING) => scheduleGroups(all, { game: null, low: false, following }).map((g) => g.id);
+    const order = (following = NOTHING) => scheduleGroups(all, { game: null, following }).map((g) => g.id);
     // Someone who follows nothing: live events first, then by size.
     expect(order()).toEqual([1, 3, 4, 2]);
     // Dota 2 first, its live event leading. Then the rest, live first.
@@ -480,14 +493,19 @@ describe('with a follow list', () => {
     expect(order(toggleTeam(NOTHING, { id: 999, name: 'Some Team', short: null, logo: null, logoDark: null, game: 'Dota 2' }))).toEqual([3, 2, 1, 4]);
   });
 
-  it('shows a followed team in the schedule with lower tiers off, and moves its event up', () => {
+  it('moves a followed team\'s smaller event to the top of the schedule', () => {
     // A small Counter-Strike match from the day sample: Iowa Stormboar against Desi Boyz.
     const low = day.find((m) => m.id === 1848679) as Match;
-    expect(scheduleGroups(day, { game: null, low: false }).some((g) => g.id === low.event.id)).toBe(false);
+    expect(isTop(low)).toBe(false);
+    // Without a follow it is listed, below the bigger events.
+    const plain = scheduleGroups(day, { game: null }).map((g) => g.id);
+    expect(plain.indexOf(low.event.id)).toBeGreaterThan(0);
     const following = toggleTeam(NOTHING, teamCard(low.sides[0].competitor, low.game.name));
-    const groups = scheduleGroups(day, { game: null, low: false, following });
+    const groups = scheduleGroups(day, { game: null, following });
     const mine = groups.find((g) => g.id === low.event.id);
-    expect(mine?.matches.map((m) => m.id)).toEqual([low.id]);
+    // The whole event is listed, the followed match among the rest (nothing is hidden any more).
+    expect(mine?.matches.map((m) => m.id)).toContain(low.id);
+    expect(mine?.matches.length).toBe(day.filter((m) => m.event.id === low.event.id && m.sides.length > 0).length);
     expect(mine?.interest).toBe(0);
     // It comes first. Then the other Counter-Strike events, because following the team makes that game the visitor's.
     expect(groups[0].id).toBe(low.event.id);
@@ -496,7 +514,7 @@ describe('with a follow list', () => {
     expect(groups.filter((g) => g.interest === 1).length).toBeGreaterThan(0);
     expect(groups.every((g) => (g.interest === 1) === (g.game === 'Counter-Strike' && g.id !== low.event.id))).toBe(true);
     // Everyone else still sees the same schedule as before.
-    expect(scheduleGroups(day, { game: null, low: false, following: NOTHING })).toEqual(scheduleGroups(day, { game: null, low: false }));
+    expect(scheduleGroups(day, { game: null, following: NOTHING })).toEqual(scheduleGroups(day, { game: null }));
   });
 
   it('adds a followed smaller event to Big events, at the top', () => {
@@ -702,9 +720,12 @@ describe('the games the site shows (Phase 9b)', () => {
     expect(shownGame(null)).toBe(true);
   });
 
-  it('gives every game a tile: its logo for six, its code for the rest, and nothing for a game it does not know', () => {
-    expect(GAMES.filter((g) => gameMark(g.name)?.logo).map((g) => g.label)).toEqual(['CS2', 'LoL', 'Dota 2', 'Valorant', 'Overwatch', 'PUBG']);
-    expect(gameMark('Call of Duty')).toMatchObject({ tile: 'cod lite', code: 'CoD' });
+  it('gives every game a tile: its logo for seven, its code for the rest, and nothing for a game it does not know', () => {
+    expect(GAMES.filter((g) => gameMark(g.name)?.logo).map((g) => g.label)).toEqual(['CS2', 'LoL', 'Dota 2', 'Valorant', 'Call of Duty', 'Overwatch', 'PUBG']);
+    // Call of Duty shows the C of its wordmark (Collin, after Phase 9b).
+    expect(gameMark('Call of Duty')).toMatchObject({ tile: 'cod lite', logo: 'cod' });
+    expect(gameMark('Rocket League')).toMatchObject({ tile: 'rl lite', code: 'RL' });
+    expect(gameMark('Rocket League')?.logo).toBeUndefined();
     expect(gameMark('StarCraft 2')).toBeNull();
   });
 });

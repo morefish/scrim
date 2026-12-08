@@ -262,6 +262,20 @@ export function countryName(code: string | null | undefined): string | null {
   try { return new Intl.DisplayNames(['en'], { type: 'region' }).of(code.toUpperCase()) ?? code; } catch { return code; }
 }
 
+/**
+ * A player's country as a flag (2026-12-08): the flag's file in flag-icons ("ua") and the country's name, for hover and
+ * screen readers. Null when there is no flag for the code: then the name is shown as words, as before.
+ * Every two-letter code the browser names has a flag in flag-icons except those in NO_FLAG (a test checks the files).
+ */
+export function flagOf(code: string | null | undefined): { code: string; name: string } | null {
+  if (!code || !/^[a-z]{2}$/i.test(code) || NO_FLAG.has(code.toUpperCase())) return null;
+  const name = countryName(code);
+  return name && name.toUpperCase() !== code.toUpperCase() ? { code: code.toLowerCase(), name } : null;
+}
+// Codes the browser names but flag-icons does not draw: old ones (SU, YU, DD, ...), special ones (UK, EU's EZ, AC, TA, ...),
+// and test codes (XA, XB, ZZ). Found by the test beside this file, which fails when a new one appears.
+const NO_FLAG = new Set(['AC', 'AN', 'BU', 'CQ', 'CS', 'DD', 'DY', 'EA', 'EZ', 'FX', 'HV', 'NH', 'QO', 'RH', 'SU', 'TA', 'TP', 'UK', 'VD', 'XA', 'XB', 'YD', 'YU', 'ZR', 'ZZ']);
+
 /** "750000 United States Dollar" → "$750,000". Other currencies keep their name: "500,000 Euro". */
 export function prizeText(prize: string | null | undefined): string | null {
   const [, amount, currency] = prize?.match(/^(\d+)\s+(.+)$/) ?? [];

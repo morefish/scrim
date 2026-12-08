@@ -44,6 +44,13 @@ const DEBUG_PORT = 9333;
 const EDGE = process.env.EDGE_PATH ?? 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const killTree = (pid) => { try { execFileSync('taskkill', ['/PID', String(pid), '/T', '/F'], { stdio: 'ignore' }); } catch { /* already gone */ } };
+// The site's rule for showing a country as a flag (`flagOf` in lib/page-rules.ts, its NO_FLAG too), to check pages against the data.
+const REGION = new Intl.DisplayNames(['en'], { type: 'region' });
+const NO_FLAG = new Set(['AC', 'AN', 'BU', 'CQ', 'CS', 'DD', 'DY', 'EA', 'EZ', 'FX', 'HV', 'NH', 'QO', 'RH', 'SU', 'TA', 'TP', 'UK', 'VD', 'XA', 'XB', 'YD', 'YU', 'ZR', 'ZZ']);
+const hasFlag = (code) => {
+  if (!code || !/^[a-z]{2}$/i.test(code) || NO_FLAG.has(code.toUpperCase())) return false;
+  try { const name = REGION.of(code.toUpperCase()); return !!name && name.toUpperCase() !== code.toUpperCase(); } catch { return false; }
+};
 
 await mkdir(OUT, { recursive: true });
 const profile = await mkdtemp(path.join(tmpdir(), 'scrim-check-'));
@@ -248,13 +255,15 @@ try {
   await js(`document.querySelector('.tab').click()`);
 
   await guard('step 3');
-  console.log('=== 4. Tomorrow, with lower tiers ===');
-  await js(`document.querySelectorAll('.day')[2].click(); document.querySelector('.sched .sw').click()`);
+  // Every tier is listed, with no switch (Collin, 2026-12-08: "Just one less button to press").
+  console.log('=== 4. Tomorrow, every tier ===');
+  if (await js(`!!document.querySelector('.sched .sw')`)) throw new Error('the schedule still has a switch for smaller events');
+  await js(`document.querySelectorAll('.day')[2].click()`);
   await until(`!!document.querySelector('.sched .grp:not(.skel), .sched .empty')`, 'tomorrow to load');
   await settle();
   console.log(`  day: ${await js(`document.querySelector('.day[aria-pressed=true]').innerText`)} | events: ${await js(`document.querySelectorAll('.sched .grp').length`)} | rows: ${await js(`document.querySelectorAll('.sched .row').length`)} | rows with a start time: ${await js(`document.querySelectorAll('.sched .row.up').length`)}`);
   await shot('home-desktop-tomorrow-full', true);
-  await js(`document.querySelectorAll('.day')[1].click(); document.querySelector('.sched .sw').click()`);
+  await js(`document.querySelectorAll('.day')[1].click()`);
 
   console.log('=== 5. Phone, 360 wide ===');
   await size(360, 780, true);
@@ -681,7 +690,8 @@ try {
       console.log(`  pressed play | player address: ${frame.src}`);
       console.log(`  player is named "${frame.title}" | allowed: ${frame.allow} | fills the 16:9 panel: ${frame.fills} (${frame.size})`);
       if (!PLAYER.test(frame.src)) throw new Error(`the player address is not a Twitch, YouTube, or Kick player: ${frame.src}`);
-      if (frame.src.includes('twitch.tv') && !frame.src.includes('parent=127.0.0.1')) throw new Error('the Twitch player was not told which site it is shown on');
+      // Twitch needs the address of the site it is shown on: 127.0.0.1 here, the live address with --site.
+      if (frame.src.includes('twitch.tv') && !frame.src.includes(`parent=${new URL(SITE).hostname}`)) throw new Error('the Twitch player was not told which site it is shown on');
       // The play button is gone now. Keyboard focus must not be left nowhere: it moves to the player.
       const focus = await js(`document.activeElement === document.querySelector('.player iframe') ? 'the player' : (document.activeElement?.tagName ?? 'nothing')`);
       console.log(`  keyboard focus after pressing play is on: ${focus}${focus === 'the player' ? '' : ' (bad)'}`);
@@ -826,7 +836,7 @@ try {
   }
 
   await guard('step 13');
-  console.log('=== 14. A match that has not started, and the way back keeps the game, the day, and the switch ===');
+  console.log('=== 14. A match that has not started, and the way back keeps the game and the day ===');
   await tap('.back');
   await until(`location.pathname === '/' && !!document.querySelector('.sched .grp:not(.skel), .sched .empty')`, 'the home page after pressing Scores');
   await wait(800);
@@ -834,9 +844,9 @@ try {
   const homeTitle = await js('document.title');
   console.log(`  "Scores" leads back to: ${await js('location.pathname')} | page title: ${JSON.stringify(homeTitle)}`);
   if (!homeTitle.includes('live esports scores')) throw new Error('the home page kept the match page\'s title');
-  await js(`document.querySelectorAll('.day')[2].click(); document.querySelector('.sched .sw').click()`);
-  await until(`!!document.querySelector('.sched .row.up')`, 'tomorrow, with lower tiers, to show a match that has not started');
-  // Pick the game of the first match that has not started, so three choices are set: a game, a day, and the switch.
+  await js(`document.querySelectorAll('.day')[2].click()`);
+  await until(`!!document.querySelector('.sched .row.up')`, 'tomorrow to show a match that has not started');
+  // Pick the game of the first match that has not started, so two choices are set: a game and a day.
   const chosen = await js(`(() => {
     const game = document.querySelector('.sched .grp:has(.row.up) .grp-n span').innerText.split(' · ')[0];
     const tab = [...document.querySelectorAll('.tab')].find((t) => t.childNodes[0].textContent.trim() === game);
@@ -844,7 +854,7 @@ try {
     return { game, tabFound: !!tab };
   })()`);
   await wait(400);
-  const choices = () => js(`({ tab: document.querySelector('.tab[aria-pressed=true]')?.childNodes[0].textContent.trim() ?? null, day: document.querySelector('.day[aria-pressed=true]')?.innerText ?? null, lowerTiers: document.querySelector('.sched .sw')?.getAttribute('aria-checked') ?? null })`);
+  const choices = () => js(`({ tab: document.querySelector('.tab[aria-pressed=true]')?.childNodes[0].textContent.trim() ?? null, day: document.querySelector('.day[aria-pressed=true]')?.innerText ?? null })`);
   const set = await choices();
   const nextId = await js(`Number(document.querySelector('.sched .row.up')?.dataset.match ?? 0)`);
   console.log(`  chose on the home page: ${JSON.stringify(set)}`);
@@ -866,7 +876,7 @@ try {
     await wait(400);
     const back = await choices();
     console.log(`  after the browser's Back button: ${JSON.stringify(back)} | kept: ${JSON.stringify(back) === JSON.stringify(set) ? 'yes' : 'NO'}`);
-    if (JSON.stringify(back) !== JSON.stringify(set)) throw new Error('the game, day, or lower-tiers choice was lost on the way back from a match page');
+    if (JSON.stringify(back) !== JSON.stringify(set)) throw new Error('the game or day choice was lost on the way back from a match page');
     await tap(`.sched .row.up[data-match="${nextId}"]`);
     await matchReady(nextId);
     await tap('.back');
@@ -874,7 +884,7 @@ try {
     await wait(400);
     const again = await choices();
     console.log(`  after the page's own "Scores" button: ${JSON.stringify(again)} | kept: ${JSON.stringify(again) === JSON.stringify(set) ? 'yes' : 'NO'}`);
-    if (JSON.stringify(again) !== JSON.stringify(set)) throw new Error('the game, day, or lower-tiers choice was lost after pressing Scores');
+    if (JSON.stringify(again) !== JSON.stringify(set)) throw new Error('the game or day choice was lost after pressing Scores');
     // A game tab on a match page leads home with that game chosen.
     await tap(`.sched .row.up[data-match="${nextId}"]`);
     await matchReady(nextId);
@@ -895,7 +905,6 @@ try {
   // live list, and the answer for that match is turned into a finished one. The day's list is left saying "live".
   await send('Page.navigate', { url: SITE });
   await until(`!!document.querySelector('.s-live .hero, .s-live .empty') && !!document.querySelector('.sched .grp:not(.skel), .sched .empty')`, 'the home page');
-  if (!(await js(`!!document.querySelector('.sched .row.live')`))) await js(`document.querySelector('.sched .sw').click()`);
   await wait(600);
   const ending = await js(`(() => {
     const row = document.querySelector('.sched .row.live');
@@ -1157,6 +1166,14 @@ try {
     console.log(`      events: ${tp.events.join(' | ') || 'none'} | Liquipedia link: ${tp.liquipedia}`);
     const active = teamData.team.players.filter((p) => p.active).length;
     if (tp.name !== teamData.team.name || tp.roster.length !== active) throw new Error(`the team page of ${teamData.team.name} does not match the data`);
+    // Each player's country is a flag, named on hover, in place of its name; a player with no photo has the blank picture (2026-12-08).
+    const people = await js(`[...document.querySelectorAll('[data-part=roster] .roster li')].map((li) => ({ flag: li.querySelector('.flag')?.getAttribute('aria-label') ?? null, line: li.querySelector('.pn > span')?.innerText ?? '', photo: !!li.querySelector('.face img'), blank: !!li.querySelector('.face.blank'), initials: !!li.querySelector('.lg.ini') }))`);
+    const flags = people.filter((p) => p.flag);
+    const flagged = teamData.team.players.filter((p) => p.active && hasFlag(p.country)).length;
+    console.log(`      flags: ${flags.length} of ${flagged} players whose country has one (${flags.map((p) => p.flag).join(', ') || 'none'}) | photos: ${people.filter((p) => p.photo).length} | blank pictures: ${people.filter((p) => p.blank).length}`);
+    if (people.some((p) => p.initials || (!p.photo && !p.blank))) throw new Error('a player in the roster has neither a photo nor the blank picture');
+    if (flags.some((p) => p.line.includes(p.flag))) throw new Error('a roster line shows its country both as a flag and in words');
+    if (flags.length !== flagged) throw new Error(`the roster shows ${flags.length} flags where the data has ${flagged} countries with a flag`);
     const last = teamData.results?.[0];
     const i = last ? last.sides.findIndex((s) => s.competitor.kind === 'team' && s.competitor.id === lineup.team.id) : -1;
     if (last && i >= 0 && last.sides.length === 2) {
@@ -1202,6 +1219,11 @@ try {
       console.log(`      teammates (${pp.mates.length}): ${pp.mates.join(', ')}`);
       const mates = (playerData.teammates ?? []).filter((p) => p.active).length;
       if (pp.name !== playerData.player.handle || pp.mates.length !== mates) throw new Error(`the player page of ${playerData.player.handle} does not match the data`);
+      const pf = await js(`({ flag: document.querySelector('.ph-facts .flag')?.getAttribute('aria-label') ?? null, photo: !!document.querySelector('.phead > .face img'), blank: !!document.querySelector('.phead > .face.blank') })`);
+      console.log(`      country: ${pf.flag ? `the flag of ${pf.flag}` : `no flag (the data says ${playerData.player.country ?? 'nothing'})`} | picture: ${pf.photo ? 'a photo' : pf.blank ? 'the blank picture' : 'NONE'}`);
+      if (!pf.photo && !pf.blank) throw new Error('the player page has neither a photo nor the blank picture');
+      if (hasFlag(playerData.player.country) !== !!pf.flag) throw new Error(`the player page ${pf.flag ? 'shows a flag the data does not give' : 'shows no flag for a country that has one'}`);
+      if (pf.flag && pp.facts.includes(pf.flag)) throw new Error('the player page shows the country both as a flag and in words');
       seen.players++;
       await js('scrollTo(0, 0)');
       await shot(`player-${slug}`);
@@ -1531,7 +1553,7 @@ try {
       await shot('hide-event-bracket');
     }
 
-    // The home page: today, then yesterday with lower tiers, where most rows are finished.
+    // The home page: today, then yesterday, where most rows are finished.
     await send('Page.navigate', { url: SITE });
     await homeReady();
     await settle();
@@ -1542,12 +1564,12 @@ try {
     await clean('the home page, today');
     await js('scrollTo(0, 0)');
     await shot('hide-home');
-    await js(`(() => { const days = [...document.querySelectorAll('.days .day')]; days[days.findIndex((d) => d.getAttribute('aria-pressed') === 'true') - 1].click(); if (document.querySelector('.sched .sw').getAttribute('aria-checked') !== 'true') document.querySelector('.sched .sw').click(); })()`);
+    await js(`(() => { const days = [...document.querySelectorAll('.days .day')]; days[days.findIndex((d) => d.getAttribute('aria-pressed') === 'true') - 1].click(); })()`);
     await wait(600);
     await homeReady();
     await settle();
     const finals = await js(`document.querySelectorAll('.sched .row.fin').length`);
-    console.log(`  home, yesterday with lower tiers: ${finals} finished rows, the first reads "${await text('.sched .row.fin')}"`);
+    console.log(`  home, yesterday: ${finals} finished rows, the first reads "${await text('.sched .row.fin')}"`);
     await clean('the home page, yesterday', `${finals} finished rows`);
     await shot('hide-home-yesterday', true);
 

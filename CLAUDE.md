@@ -11,7 +11,7 @@ A website that shows live, recent, and coming esports matches across nine games 
 
 ## Stack
 
-Next.js 16 (App Router), React 19, TypeScript (strict), TanStack Query 5, Vitest. Plain CSS in `app/globals.css`. Fonts through `next/font` (Big Shoulders and Instrument Sans, since Phase 9). No other packages: ask before adding one.
+Next.js 16 (App Router), React 19, TypeScript (strict), TanStack Query 5, Vitest. Plain CSS in `app/globals.css`. Fonts through `next/font` (Big Shoulders and Instrument Sans, since Phase 9). Country flags from `flag-icons` (MIT, since 2026-12-08; its styles are imported by `components/Flag.tsx` only, so the home page does not load them). No other packages: ask before adding one.
 
 ## Commands
 
@@ -58,7 +58,7 @@ The browser check exits 0 on a full pass, 2 when it passed but could not try som
 - **What is saved in the browser is applied before the first paint.** The theme (and Hide scores, while it is on), and the room for the Your teams rows are set on `<html>` by the small script in `app/layout.tsx`. The same sums are in `lib/use-following.ts`. Change both together.
 - **Hide scores is switched off for now (Phase 9b), its code kept.** `HIDE_SCORES` in `lib/hide-scores.ts` says how to bring it back; the browser check has its own `HIDE_SCORES`. When it is on, it must hide every score, winner, game result, and game number on every page: a new place that shows any of these must ask `useHideScores()`, even while it is off, so it comes back whole. Step 22 searches every page for leaks. Kill counts count as results: the Dota 2 details are not even asked for while the switch is on (step 26).
 - **The Dota 2 details panel sits in the Games table's first cell.** It must never set the table's width (`width:0;min-width:100%`), or on a phone the card cuts off its right side while the page itself does not scroll. Step 26 measures the table against its card.
-- **Placeholders are as tall as what replaces them**, so the page does not jump while loading. Step 24 measures this. If a card changes size, change its placeholder. The featured card's slot is 388px, and 440px on phones.
+- **Placeholders are as tall as what replaces them**, so the page does not jump while loading. Step 24 measures this. If a card changes size, change its placeholder. The featured card's slot is 413px (room for a team name on two lines), and 458px on phones (three lines).
 - **Live now shows a fixed amount** (`LIVE_ROOM` and `liveRoom` in `lib/home.ts`, since Phase 7c). The rest waits behind one 48px line, so a busy hour does not push the page down. A followed match always shows. Step 27 checks it with a saved busy hour.
 - **In JSX, put `key` before a `{...spread}`.** After a spread the compiler falls back to `createElement`, and React then warns about keys on the element's own children (only in the dev server, so the browser check cannot see it).
 - **Lighthouse times "the biggest thing drawn".** A shadow filter on a picture makes it count as much bigger, and a picture that needs match data arrives late. So decoration is never a picture or a filter on one: the team light behind big logos and the weave on live cards are CSS layers (`::before`, `::after`). The story is in `docs/BRIEF.md`, "Changes during Phase 7". (The faint giant logos, once painted on a canvas for this reason, were removed in Phase 9.)

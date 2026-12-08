@@ -8,12 +8,13 @@ import { useEffect, useMemo } from 'react';
 import { LIVE, getJson } from '../lib/fetch-json';
 import { followsPlayer, refreshPlayerTeam, togglePlayer } from '../lib/following';
 import { gameLabel } from '../lib/home';
-import { countryName, facing, pageOf, roleName, splitMatches } from '../lib/page-rules';
+import { countryName, facing, flagOf, pageOf, roleName, splitMatches } from '../lib/page-rules';
 import type { Competitor, PlayerPage } from '../lib/types';
 import { useEnded } from '../lib/use-ended';
 import { changeFollowing, useFollowing } from '../lib/use-following';
 import { useNow } from '../lib/use-now';
 import { useTitle } from '../lib/use-title';
+import { Flag } from './Flag';
 import { FollowChip } from './Follow';
 import { Face, Logo, useWash } from './Logo';
 import { Back, Liquipedia, PAGE_QUERY, PageFrame, Waiting } from './PageParts';
@@ -55,7 +56,8 @@ export function PlayerView({ id }: { id: number }) {
   const results = page.results ? splitMatches([...(team ? [] : ended), ...page.results], now).results : null;
   const [next, ...later] = upcoming ?? [];
   const realName = [player.firstName, player.lastName].filter(Boolean).join(' ');
-  const facts = [realName, countryName(player.country), roleName(player.role), game ? gameLabel(game) : null].filter(Boolean);
+  // The country is a flag before the facts, or its name among them when there is no flag for it.
+  const facts = [realName, flagOf(player.country) ? null : countryName(player.country), roleName(player.role), game ? gameLabel(game) : null].filter(Boolean);
   const card = { id: player.id, name: player.handle, realName: realName || null, photo: player.photo, game, team: team && { id: team.id, name: team.name } };
 
   return (
@@ -63,10 +65,10 @@ export function PlayerView({ id }: { id: number }) {
       <div className="wrap mp" data-player={player.id}>
         <nav className="crumbs" aria-label="Breadcrumb"><Back /><span className="ev"><span className="dim kind">Player</span></span></nav>
         <article className="phead wash" style={wash}>
-          <Face name={player.handle} photo={player.photo} />
+          <Face photo={player.photo} />
           <div className="ph-main">
             <h1>{player.handle}</h1>
-            <p className="ph-facts">{facts.map((x) => <span key={x}>{x}</span>)}</p>
+            <p className="ph-facts"><Flag code={player.country} />{facts.map((x) => <span key={x}>{x}</span>)}</p>
             <div className="ph-acts">
               {team ? <Link className="chip" href={pageOf(team)} prefetch={false} data-team={team.id}><Logo of={team} />{team.name}</Link> : null}
               <FollowChip

@@ -10,13 +10,14 @@ import { followsTeam, teamCard, toggleTeam } from '../lib/following';
 import { dayOrDate, fmtTime, until } from '../lib/format';
 import { useHideScores } from '../lib/hide-scores';
 import { formatLabel, gameLabel, liveGame } from '../lib/home';
-import { countryName, eventsOf, facing, form, roleName, splitMatches, type Who } from '../lib/page-rules';
+import { countryName, eventsOf, facing, flagOf, form, roleName, splitMatches, type Who } from '../lib/page-rules';
 import type { Competitor, Match, Player, TeamPage } from '../lib/types';
 import { useEnded } from '../lib/use-ended';
 import { changeFollowing, useFollowing } from '../lib/use-following';
 import { useNow } from '../lib/use-now';
 import { useTitle } from '../lib/use-title';
 import { FollowChip } from './Follow';
+import { Flag } from './Flag';
 import { Face, Logo, useWash } from './Logo';
 import { MatchLink } from './MatchLink';
 import { Back, Liquipedia, PAGE_QUERY, PageFrame, SideRow, Waiting } from './PageParts';
@@ -102,8 +103,8 @@ export function Roster({ players }: { players: Player[] }) {
       {list.map((p) => (
         <li key={p.id}>
           <Link href={`/player/${p.id}`} prefetch={false}>
-            <Face name={p.handle} photo={p.photo} />
-            <span className="pn"><b>{p.handle}</b><span>{[[p.firstName, p.lastName].filter(Boolean).join(' '), countryName(p.country)].filter(Boolean).join(' · ')}</span></span>
+            <Face photo={p.photo} />
+            <span className="pn"><b>{p.handle}</b><span><Flag code={p.country} />{[[p.firstName, p.lastName].filter(Boolean).join(' '), flagOf(p.country) ? null : countryName(p.country)].filter(Boolean).join(' · ')}</span></span>
             {p.role ? <span className="prole">{roleName(p.role)}</span> : null}
           </Link>
         </li>

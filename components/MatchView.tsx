@@ -14,7 +14,7 @@ import { dayOrDate, fmtTime, shortDate, until } from '../lib/format';
 import { useHideScores } from '../lib/hide-scores';
 import { formatLabel, gameLabel, hostName, languageName, liveGame, lost, overlay, shortName } from '../lib/home';
 import { afterLabel, detailsRefreshMs, gameRows, mayHaveDetails, playerAddress, playsHere, refreshMs, streamNames, tally } from '../lib/match-page';
-import { pageOf } from '../lib/page-rules';
+import { countryName, flagOf, pageOf } from '../lib/page-rules';
 import type { Lineup, Match, MatchDetails, MatchMore, Side, Stream } from '../lib/types';
 import { keepIfOver, useEnded } from '../lib/use-ended';
 import { useFollowing } from '../lib/use-following';
@@ -25,6 +25,7 @@ import { GameTabs } from './GameTabs';
 import { GameDetail } from './GameDetail';
 import { GameMark } from './GameMark';
 import { BackIcon, BigPlayIcon, DownIcon, OutIcon } from './icons';
+import { Flag } from './Flag';
 import { Face, Logo, useWash } from './Logo';
 import { Mini, leadOf } from './Mini';
 
@@ -295,8 +296,8 @@ function LineupList({ side, lineup }: { side: Side; lineup: Lineup | null }) {
           {lineup.players.map((p) => (
             <li key={p.id}>
               <Link href={`/player/${p.id}`} prefetch={false}>
-                <Face name={p.handle} photo={p.photo} />
-                <span className="pn"><b>{p.handle}</b><span>{[[p.firstName, p.lastName].filter(Boolean).join(' '), p.country].filter(Boolean).join(' · ')}</span></span>
+                <Face photo={p.photo} />
+                <span className="pn"><b>{p.handle}</b><span><Flag code={p.country} />{[[p.firstName, p.lastName].filter(Boolean).join(' '), flagOf(p.country) ? null : countryName(p.country)].filter(Boolean).join(' · ')}</span></span>
               </Link>
             </li>
           ))}
