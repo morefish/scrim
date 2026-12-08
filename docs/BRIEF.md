@@ -141,7 +141,7 @@ Not building these. Each is a deliberate cut.
 
 - **Native iPhone or Android apps.** Website only. An installable (home-screen) version moved to Later on 2026-12-06.
 - **Accounts and login.** Favorites live on the device in v1.
-- **Advanced stats** (per-map, per-player, K/D, economy, drafts). The data costs about €400 per game per month.
+- **Advanced stats** (per-map, per-player, K/D, economy, drafts). The data costs about €400 per game per month. *(Amended 2026-12-07, Phase 7b: one exception. A finished Dota 2 game shows its draft, each player's hero, the sides, and the kill score, from OpenDota at no cost. Everything else here stays cut.)*
 - **Career history and transfer timelines.** That is Liquipedia's data. We link out instead.
 - **News, articles, editorial.**
 - **Betting odds, predictions, pick'em.**
@@ -167,8 +167,8 @@ Esports data APIs, existing multi-game trackers, open-source tracker repos, Liqu
 | **PandaScore, free "Fixtures" plan** | **Use as the backbone** | €0. 1,000 requests/hour. ~15 titles in one data shape. Schedules, results, brackets, standings, rosters, basic team and player info. |
 | Liquipedia (LPDB API) | Do not use | Free access is only for open-source, non-commercial sites that don't "duplicate Liquipedia features." Paid self-serve plans are paused. Scraping HTML is banned. |
 | PandaScore paid plans | Not now | Historical stats from €400/game/month. Live feeds from €1,000/game/month. |
-| GRID Open Access | Possible later | Free non-commercial tier with official data. Eligibility not checked. |
-| OpenDota | Possible later | Free, no key, 60 calls/min. Dota 2 only. Needs team-ID matching against PandaScore. |
+| GRID Open Access | No | Was a free non-commercial tier. Checked 2026-12-07: the page now lists only paid commercial plans. |
+| OpenDota | **Used from Phase 7b** | Free, no key, 60 calls/min and 3,000/day. Dota 2 only. Finished pro games only, s-tier confirmed, d-tier not listed. Paired with PandaScore by start time and team names (`docs/DATA-NOTES.md`, "Phase 7b checks"). |
 | start.gg | Possible later | Free with a token. Fighting-game brackets. |
 | vlrggapi, lolesports (unofficial) | Avoid | Scrapers and undocumented endpoints. They break without notice. |
 | Abios | No | No public pricing or free tier found. |
@@ -247,6 +247,7 @@ Every package gets proposed with a one-line why before it is installed. Nothing 
 | A match page (Phase 5) | The match itself: 1 min on the server, and the page asks every 10 min until it is played. A live match comes from the running list and costs nothing. Other matches of the stage: 10 min. Lineups and recent meetings: 1 h. | 3 to open a live match, 4 for any other (up to 2 more when the stage has over 100 matches). After that, per match page someone keeps open: about 8 an hour while live, about 14 before it starts, 0 once it is over. |
 | A team page (Phase 6) | The team: 1 h. Its matches: 15 min. The page asks every 10 min. | 2 to open. Up to 5 an hour while someone keeps it open. |
 | A player page (Phase 6) | The player and their team: 1 h. Their matches and the team's: 15 min. | 4 to open for a player on a team, 2 for a solo player. Up to 10 an hour while open. |
+| Dota 2 game details (Phase 7b), from OpenDota, not PandaScore | OpenDota's latest pro games: 5 min. A game: 1 day. Heroes and the list of teams: 1 day. One team's games: 1 hour. The page asks every 5 min while a game is still missing, for 3 hours after the match. | 0 PandaScore calls. OpenDota, from its own allowance of 3,000 a day: about 5 to open a three-game match, 0 to open it again the same day. |
 | An event page (Phase 6) | Its stages: 15 min. The open stage's standings or bracket: 5 min. Its matches: 10 min. A stage that ended over a day ago is loaded once. A stage that has not started is loaded again every 30 min. | 2 to open on a bracket stage, 3 on a table stage (up to 2 more when the stage has over 100 matches). Up to 22 an hour while a stage that is still being played stays open. |
 
 Expected total: about 250–350/hour while people are using the site, and zero when nobody is. Headroom is large.
@@ -530,11 +531,13 @@ Code review (one independent review, read-only, before the gate):
 
 ### Changes during Phase 7 (2026-12-06)
 
-Phase 7 is in progress. The parts below are built and checked. The design review is running; its findings go to Collin to agree on.
+Phase 7 is done. Collin closed it on 2026-12-07. The parts are below, in the order they were built.
 
 **Lighthouse (the done-when measure), 2026-12-06, version 13.7.0, home page:** a slowed phone scores 94, a desktop 99. The first run gave the phone 90: the biggest text on the page, the Your teams first-visit text, was drawn only once the page was running, at 2.7 s. That text is now in the page from the first paint (0.8 s), hidden for a visitor who follows a team. Lighthouse still flags one thing: the page moving when nothing is live (0.157 on its phone). `scripts/lighthouse.mjs` runs it; Lighthouse 13.7.0 is fetched by `npx`, is not installed in the project, and is started without the PandaScore token. How the text is hidden for a follower: `<html>` carries `data-mine` and the height of the followed rows, set before the first paint (`app/layout.tsx`) and kept true after every follow and unfollow (`lib/use-following.ts`). A second independent code review read this fix: no serious defect, eight small findings, four fixed, four left by choice (a damaged saved list, a rare extra row of game chips, one frame after the built-in error page, a Lighthouse run that hangs). They are listed in `PROGRESS.md`.
 
-**Lighthouse after the design fixes, 2026-12-07: a slowed phone 99, a desktop 99.** The "Up next" card first dropped the phone to 86. The browser's "biggest thing drawn" became a team logo on the card, at 4.1 s: a 64px logo that its soft shadow made count as 181px, and that can only be fetched after the match data. The 94 above was measured while nothing was live, so no such logo was on screen. Three changes: on phones the glow under the two big logos is its own layer, not a shadow of the logo; the faint oversized logo behind cards and page headers is painted on a canvas (`Ghost` in `components/Logo.tsx`), which a browser does not time as content; the page connects to the logo host early. Nothing loads faster for it. The number measures the first-visit text again (0.8 s), as it did on 2026-12-06. The card's own content arrives with the data, about 2 seconds on a slowed phone. Movement while loading is now 0.03 to 0.07 everywhere (it was 0.131 on a slowed phone); what is left is the card of other live matches arriving under the big card.
+**Lighthouse after the design fixes, 2026-12-07: a slowed phone 99, a desktop 99.** The "Up next" card first dropped the phone to 86. The browser's "biggest thing drawn" became a team logo on the card, at 4.1 s: a 64px logo that its soft shadow made count as 181px, and that can only be fetched after the match data. The 94 above was measured while nothing was live, so no such logo was on screen. Three changes: on phones the glow under the two big logos is its own layer, not a shadow of the logo; the faint oversized logo behind cards and page headers is painted on a canvas (`Ghost` in `components/Logo.tsx`), which a browser does not time as content; the page connects to the logo host early. Nothing loads faster for it. The number measures the first-visit text again (0.8 s), as it did on 2026-12-06. The card's own content arrives with the data, about 2 seconds on a slowed phone. Movement while loading measured 0.03 to 0.07 everywhere that night (it was 0.131 on a slowed phone); what is left is the cards of other live matches arriving under the big card.
+
+**Corrected on the morning of 2026-12-07: that movement follows how much is live.** With 7 matches live in two games, a slowed phone measured 0.137 in the browser check, and Lighthouse gave the phone 94 (movement 0.148) and the desktop 98. On a phone the Your teams card starts just inside the first screen, and the extra live cards push it off: 539px that morning, 271px the night before. The done-when (90 or more) passed at both hours. By Claude's own sum, not a measurement, a very busy hour would put the phone at about 90, on the bar. Not fixed: the way out changes the approved phone layout (for example, the other live matches as one line of a fixed height that opens on a tap), so it was put to Collin at the gate. Collin closed the phase without picking a way out, so it stays as it is, to be looked at on a real phone in Phase 8.
 
 **Hide scores (the spoiler-free switch).** One switch in the header, on every page. The choice is saved in the browser. It is applied before the page is first drawn, so a score never flashes.
 
@@ -623,6 +626,44 @@ It also says: keep the whole standings table, and do not add a won and lost coun
 - **Third code review (2026-12-07), of these fixes.** No score leak with Hide scores on. Ten findings, eight fixed. Left by choice: on a phone the Tab key reaches search before the Hide scores switch, though the switch is seen first (the order comes from styles); today's matches are asked for every minute also while another day is shown (the server's 60-second cache bounds the cost). The table is in `PROGRESS.md`.
 - **Not built.** Shorter standings rows (offered by the review, not one of the fifteen). The pulsing logo dot (the review itself advised against it for now).
 
+### Changes during Phase 7b (2026-12-07)
+
+Collin OK'd the plan on 2026-12-07, with hero pictures and the kill score. The data check, the pairing rule, and what OpenDota gives are in `docs/DATA-NOTES.md`, "Phase 7b checks".
+
+What a visitor gets:
+
+- **On a finished Dota 2 game, an open button in the Games card** ("Game 1 ⌄"). Open, it shows each side, in the same order as the match header: Radiant or Dire, "First pick", the side's kills, its five players in the order their heroes were picked (hero portrait, player, hero, kills/deaths/assists), and its seven bans. Then the length by the game clock, and "Draft, heroes, and kills from OpenDota".
+- **It works during a live series too**, for the games already played, once OpenDota has them.
+- **Nothing changes for other games**, for d-tier Dota 2 leagues OpenDota does not list, or for a game that does not pair surely. They look as before, with no button and no message.
+- **Hide scores hides it all.** The details are not even asked for while the switch is on.
+
+How it differs from the plan:
+
+- **No draft timeline.** The order of picks shows as the order of each side's players, plus a "First pick" tag. A strip of all 24 picks and bans in order was left out. Say if it is wanted.
+- **Kill scores are in the opened panel only**, not as a column of the Games table.
+- **Player names are Dota's pro names**, from OpenDota. Some players register odd ones ("ɹǝʞɹɐd⚔️"). PandaScore's lineup has plain names, but the two share no player number, so they are not swapped.
+
+Technical choices:
+
+- **A second data source.** `lib/opendota/` is the only code that calls OpenDota. No key. A guard stops at 50 calls a minute and 2,500 a day (OpenDota allows 60 and 3,000, for our whole server). Every answer is trimmed before it is kept: a game from about 300 KB to the fields shown.
+- **One new route:** `/api/match/<number>/details`. Only the number is taken from the visitor. A match that is not Dota 2 answers with no games and causes no OpenDota call.
+- **One new config file, approved by Collin:** `next.config.ts` lets our server resize hero portraits from Valve's hero folder, and nothing else. A game's 24 pictures came to 13 KB. No new package: the resizer ships with Next.
+- **What it costs:** opening a Dota 2 match page with finished games costs 1 call for OpenDota's latest pro games (kept 5 minutes, shared), 1 for the hero list (kept a day), and 1 per game (kept a day). A game older than about three days costs up to 3 more (the list of teams, kept a day, and each team's games, kept an hour). PandaScore calls are unchanged: the details keep a finished match 6 hours, so asking again costs no PandaScore call.
+
+Code review (one independent review, read-only, before the gate): no wrong draft found, no leak with Hide scores on, no server code in the browser. Eight findings, all fixed. The ones that mattered: when two OpenDota games qualified, the nearer won (a remade game, or a main team and its academy at the same hour, could have shown the wrong draft); now an exact name beats a looser one, and a level tie shows nothing. And each re-ask for missing details cost a PandaScore call; now it costs none. The table is in `PROGRESS.md`.
+
+### Changes during Phase 7c (2026-12-07)
+
+Collin OK'd the plan on 2026-12-07 ("Ok with plan 7c").
+
+- **Live now shows a fixed amount.** Phones: the featured card, then one line ("18 more live · CS2 11 · Dota 2 5"). Wider screens: the featured card, at most 2 more cards, at most 3 "Also live" rows, then the line if anything is left. The line is 48px whatever it says. It opens the rest under itself and closes it again. Each visit starts closed. A followed match (team, player, or event) is never behind the line. Rule: `liveRoom` in `lib/home.ts`.
+- **The featured card's slot on phones is 440px** (it was 420px). A two-line team name and its follow star made a real card 439px ("Aurora Gaming" at the CS2 Major).
+- **A busy hour on demand:** `fixtures/live-busy.json` (19 real matches made live) and `--busy` in the browser check. Lighthouse cannot be given it, so Lighthouse at a busy hour needs a real one.
+- **Fixed on the way:** a React warning on the dev server (`key` after a `{...spread}` in three stream links).
+- **Known limits:** a team name of three lines, or a third stream-site button that wraps, still makes a phone's featured card taller than 440px, so the page moves a little when it arrives (as before 7c). The line's game counts are cut short on narrow phones ("Dota 2 5…").
+
+Code review (one independent review, read-only, before the gate): no leak with Hide scores on, no match shown twice or lost. Eight smaller findings: seven fixed (the line could come back already open; "16 matches live" said where "16 more live" was meant; the spoken name left out "Show"; very large text could spill out of the line; step 27 checked only upper bounds, missed game numbers, and counted elements rather than matches), one kept as a known limit (three-line names). The table is in `PROGRESS.md`.
+
 ### Still open (checked in the phase named)
 
 Nothing. The last item, whether group-stage standings include a win-loss record, was answered in Phase 6: they do.
@@ -641,6 +682,7 @@ Nothing. The last item, whether group-stage standings include a win-loss record,
 - PandaScore's terms bar distributing raw data "for commercial purposes." Showing it on a website for information is allowed. Ads are not addressed. Ask PandaScore in writing before earning anything.
 - Team logos and player photos are other people's trademarks and likenesses. Fine for a private tool. Needs a look before going public.
 - Vercel Hobby forbids commercial use.
+- OpenDota's terms (credit, caching, commercial use) were not found as text in Phase 7b. Read them in a browser. Dota 2 hero pictures are Valve's.
 
 ---
 
@@ -692,7 +734,22 @@ Roster, form, history, upcoming. Bracket or standings. Liquipedia link-out.
 ### Phase 7 — Trending, spoiler-free, polish
 Trending rule. Spoiler toggle. Empty, loading, and error states. Performance pass.
 - **Done when:** Lighthouse performance ≥ 90 on home; spoiler mode hides every score on every page.
-- **In progress (2026-12-06).** Spoiler mode, the trending rule, and the loading and failure states are built and checked. Lighthouse: 94 on a slowed phone, 99 on a desktop. The design review is running. Details are in section 8, "Changes during Phase 7".
+- **Done 2026-12-07.** Collin: "Ok to close phase 7." Both checks pass. Lighthouse on the home page: 99 on a slowed phone and 99 on a desktop at a quiet hour, 94 and 98 with 7 matches live. Hide scores: the browser check finds nothing that gives a result away on any page, real live matches included. The design review ran, and its fifteen fixes are built. Details are in section 8, "Changes during Phase 7". Evidence is in `PROGRESS.md` and `docs/evidence/phase-7/`.
+- **STOP.**
+
+### Phase 7b — In-game match details (Dota 2)
+Added 2026-12-07. Collin asked for it on 2026-12-06 and approved the plan on 2026-12-07, with hero pictures and the kill score. A finished Dota 2 game on the match page opens to show the draft, each player's hero with its picture, Radiant or Dire, and the kill score. The data comes from OpenDota (free, no key), behind its own adapter (`lib/opendota/`). It is the site's second data source. A match page must look as it does today when there are no details. Steps: a data check with no UI, the adapter, a route, the page, Hide scores, the gate. The tick list is in `PROGRESS.md`.
+- **Done when:** a finished Dota 2 match page shows every game's draft, heroes, sides, and kill score, the same as OpenDota says; a CS2 match page is unchanged; Hide scores leaks nothing; the PandaScore budget is unchanged.
+- **Not in it:** live Dota 2 games (they need a Steam key) and CS2 (no free source found). Both are decided at this phase's gate.
+- **Done 2026-12-07** (Collin: "OK to close"). The done-when passes. Evidence is in `PROGRESS.md` and `docs/evidence/phase-7b/`. What was decided while building is in section 8, "Changes during Phase 7b". Found at the gate and not caused by this phase: with 19 matches live, the home page scores 71 to 75 on Lighthouse's phone (Phase 7's bar is 90), because of the live cards. Collin agreed to fix that before Phase 8. The plan is in `PROGRESS.md`, "Phase 7c plan", and goes into this section once approved.
+- Live Dota 2 and CS2 details: not scheduled. Live Dota 2 needs Collin's own Steam key (Collin added one to `.env.local` on 2026-12-07).
+- **STOP.**
+
+### Phase 7c — The home page at a busy hour
+Added 2026-12-07. Collin agreed to it at the 7b gate ("Sure") and OK'd the plan ("Ok with plan 7c"). With 19 matches live, the live cards arriving after the page loads pushed the rest of the page down, and Lighthouse gave the phone 71 to 75. Now "Live now" shows a fixed amount and the rest waits behind one line of a fixed height ("18 more live · CS2 11 · Dota 2 5"), which opens in place. Phones: the featured card and the line. Desktop: the featured card, at most 2 more cards, at most 3 "Also live" rows, then the line. A live match of a followed team always shows. The plan and its steps are in `PROGRESS.md`.
+- **Done when:** with 12 or more matches live, Lighthouse gives 90 or more on phone and desktop, and step 24 moves 0.1 or less on a desktop, a desktop with followed teams, and a slowed phone. With 2 or fewer extra matches the desktop looks as it does today. Hide scores leaks nothing. The whole browser check exits 0.
+- **Changes the approved layout** on phones, and on desktops at busy hours.
+- **Done 2026-12-07** (Collin: "Close phase 7c."). The done-when passes, except Lighthouse with 12 or more really live: not measured, because none was live, and the saved busy hour cannot be given to Lighthouse. Collin paused Lighthouse until the site is live ("is it really necessary at this point?"); it is then run against the real address. Evidence is in `PROGRESS.md` and `docs/evidence/phase-7c/`. What was decided while building is in section 8, "Changes during Phase 7c".
 - **STOP.**
 
 ### Phase 8 — Deploy for friends
@@ -709,7 +766,7 @@ Installable (home-screen) app. Push notifications. Accounts and favorite sync. F
 - Dota 2, live games: probably free from Valve, with a Steam key. Not tested.
 - CS2: not free from PandaScore (from about €400 a month). GRID's free tier for non-commercial projects is the one lead, and is not checked.
 
-**Scheduled as its own phase right after Phase 7** (Collin, 2026-12-06: "Let's go with phase 7 first"). Its details are not approved yet: it opens with a plan for Collin to OK, and a short data check: Dota 2 first, then a decision on CS2. It breaks the "one data source" rule of this brief, so each game's details would sit behind their own adapter, and a match page must still work when they are missing.
+**Now Phase 7b, approved 2026-12-07** (see section 9): finished Dota 2 games first, then a decision on live Dota 2 and on CS2. The plan as it was first written: its own phase right after Phase 7 (Collin, 2026-12-06: "Let's go with phase 7 first"), opening with a plan for Collin to OK, and a short data check. It breaks the "one data source" rule of this brief, so each game's details would sit behind their own adapter, and a match page must still work when they are missing.
 
 ---
 

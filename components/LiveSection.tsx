@@ -3,15 +3,16 @@
 // "Live now": one featured match, a card for each other bigger match, and a compact list for the rest.
 
 import Link from 'next/link';
+import { useState, useSyncExternalStore } from 'react';
 import { useView } from '../app/providers';
 import { NOTHING, starred, type Following } from '../lib/following';
 import { dayOrDate, fmtTime, until } from '../lib/format';
 import { useHideScores } from '../lib/hide-scores';
-import { formatLabel, gameCode, gameLabel, hostName, languageName, liveGame, seriesLength, shortName, splitLive, streamText, watchLinks } from '../lib/home';
+import { formatLabel, gameCode, gameLabel, hostName, languageName, liveGame, liveRoom, seriesLength, shortName, splitLive, streamText, watchLinks } from '../lib/home';
 import { playsHere } from '../lib/match-page';
 import type { Competitor, Match } from '../lib/types';
 import { Star, StarButton, toggleSide } from './Follow';
-import { OutIcon, PlayIcon } from './icons';
+import { DownIcon, OutIcon, PlayIcon } from './icons';
 import { Ghost, Logo, useWash } from './Logo';
 import { MatchLink } from './MatchLink';
 
@@ -110,7 +111,8 @@ function Hero({ m, following, up = null }: { m: Match; following: Following; up?
               <a className="btn pri" href={main.url} {...OUT}><PlayIcon />Watch on {hostName(main.host)}<OutIcon /></a>
             )}
             {(playsHere(m, main) ? [main, ...more] : more).map((s) => (
-              <a className="btn" href={s.url} {...OUT} key={s.url} aria-label={`Watch on ${hostName(s.host)}`}>{hostName(s.host)}<OutIcon /></a>
+              // The key goes before the spread: after it, React asks for keys on the link's own children (see MatchView's stream bar).
+              <a key={s.url} className="btn" href={s.url} {...OUT} aria-label={`Watch on ${hostName(s.host)}`}>{hostName(s.host)}<OutIcon /></a>
             ))}
           </span>
         ) : null}
@@ -141,7 +143,7 @@ function LiveCard({ m, following }: { m: Match; following: Following }) {
         {main ? (
           <span className="lc-w">
             <PlayIcon />
-            {[main, ...more].map((s) => <a href={s.url} {...OUT} key={s.url} aria-label={`Watch on ${hostName(s.host)}`}>{hostName(s.host)}</a>)}
+            {[main, ...more].map((s) => <a key={s.url} href={s.url} {...OUT} aria-label={`Watch on ${hostName(s.host)}`}>{hostName(s.host)}</a>)}
             <span>{languageName(main.language)}</span>
           </span>
         ) : (
@@ -153,12 +155,15 @@ function LiveCard({ m, following }: { m: Match; following: Following }) {
   );
 }
 
-/** The smaller live matches, as a list. "Also live" under a live card. Under an "Up next" card they are all that is live. */
-function AlsoLive({ matches, alone }: { matches: Match[]; alone: boolean }) {
+/**
+ * The smaller live matches, as a list. "Also live" under a live card. Under an "Up next" card they are all that is live.
+ * `cont`: the rest of a list whose first rows show above the "more live" line. It has no heading of its own.
+ */
+function AlsoLive({ matches, alone, cont = false }: { matches: Match[]; alone: boolean; cont?: boolean }) {
   const hide = useHideScores();
   return (
-    <div className="card low">
-      <header className="card-h"><h3>{alone ? <><i className="pulse s" />Live now</> : 'Also live'}</h3><span>Lower tiers</span></header>
+    <div className={`card low${cont ? ' cont' : ''}`}>
+      {cont ? null : <header className="card-h"><h3>{alone ? <><i className="pulse s" />Live now</> : 'Also live'}</h3><span>Lower tiers</span></header>}
       {matches.map((m) => {
         const [a, b] = [m.sides[0], m.sides[1]];
         return (
@@ -175,6 +180,41 @@ function AlsoLive({ matches, alone }: { matches: Match[]; alone: boolean }) {
   );
 }
 
+/** Phones get less of Live now at once (`LIVE_ROOM` in `lib/home.ts`). The same width as the phone layout in `globals.css`. */
+const NARROW = '(max-width: 720px)';
+const watchWidth = (change: () => void) => {
+  const q = window.matchMedia(NARROW);
+  q.addEventListener('change', change);
+  return () => q.removeEventListener('change', change);
+};
+/** False on the server. The live matches are only drawn once they have loaded in the browser, so the first paint is the same. */
+const useNarrow = () => useSyncExternalStore(watchWidth, () => window.matchMedia(NARROW).matches, () => false);
+
+/**
+ * The line that holds the rest of Live now: "18 more live · CS2 11 · Dota 2 5". One height, whatever it says,
+ * so the page knows its room. It opens the rest just under itself, and closes it again.
+ */
+function MoreLive({ n, byGame, after, open, onToggle }: { n: number; byGame: { name: string; count: number }[]; after: boolean; open: boolean; onToggle: () => void }) {
+  const word = n === 1 ? 'match' : 'matches';
+  const said = after ? `${n} more live` : `${n} ${word} live`;
+  const games = byGame.length > 1 ? byGame : [];
+  return (
+    <button
+      className="livemore"
+      type="button"
+      aria-expanded={open}
+      aria-controls={open ? 'live-rest' : undefined}
+      // The spoken name holds the visible words too ("Show"), so voice control can find the button by what it says.
+      aria-label={`${after ? `${n} more live ${word}` : said}${games.length ? `: ${games.map((g) => `${gameLabel(g.name)} ${g.count}`).join(', ')}` : ''}. ${open ? 'Hide' : 'Show'}`}
+      onClick={onToggle}
+    >
+      <b>{said}</b>
+      {games.length ? <span className="lm-g">{games.map((g) => <span key={g.name}>{gameLabel(g.name)} {g.count}</span>)}</span> : null}
+      <span className="lm-a">{open ? 'Hide' : 'Show'}<DownIcon /></span>
+    </button>
+  );
+}
+
 interface Props {
   /** Undefined while the first load is running. */
   live: Match[] | undefined;
@@ -188,6 +228,8 @@ interface Props {
 }
 
 export function LiveSection({ live, failed, updatedAt, game, next, now, following = NOTHING }: Props) {
+  const narrow = useNarrow();
+  const [open, setOpen] = useState(false);
   // The placeholder is as tall as the card that takes its place, so the schedule under it does not move.
   const waiting = (
     <section className="s-live" aria-busy="true">
@@ -206,6 +248,11 @@ export function LiveSection({ live, failed, updatedAt, game, next, now, followin
   }
 
   const { count, top, low } = splitLive(live, game, following);
+  // Only so much shows at once; the rest waits behind one line (Phase 7c). A followed match always shows.
+  const { cards, rows, moreCards, moreRows, byGame } = liveRoom(top, low, following, narrow);
+  const behind = moreCards.length + moreRows.length;
+  // Once nothing is behind the line, it is gone, and it starts closed when it comes back. Opened, it would push the page down with no tap.
+  if (open && !behind) setOpen(false);
   // No bigger match is live, and the next one is still being looked for. The placeholder stays, so the page settles once.
   if (!top.length && (next === undefined || !now)) return waiting;
   const up = top.length ? null : next ?? null;
@@ -235,10 +282,18 @@ export function LiveSection({ live, failed, updatedAt, game, next, now, followin
           Pick a day in the schedule below to see what is coming.
         </div>
       )}
-      {top.length > 1 || low.length ? (
+      {cards.length || rows.length ? (
         <div className="live-more">
-          {top.slice(1).map((m) => <LiveCard m={m} following={following} key={m.id} />)}
-          {low.length ? <AlsoLive matches={low} alone={!top.length} /> : null}
+          {cards.map((m) => <LiveCard m={m} following={following} key={m.id} />)}
+          {rows.length ? <AlsoLive matches={rows} alone={!top.length} /> : null}
+        </div>
+      ) : null}
+      {/* "More" when a live match shows above the line: a featured card, or "Also live" rows under an "Up next" card. */}
+      {behind ? <MoreLive n={behind} byGame={byGame} after={top.length > 0 || rows.length > 0} open={open} onToggle={() => setOpen(!open)} /> : null}
+      {behind && open ? (
+        <div className="live-more" id="live-rest">
+          {moreCards.map((m) => <LiveCard m={m} following={following} key={m.id} />)}
+          {moreRows.length ? <AlsoLive matches={moreRows} alone={!top.length} cont={rows.length > 0} /> : null}
         </div>
       ) : null}
     </section>

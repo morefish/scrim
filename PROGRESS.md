@@ -4,17 +4,209 @@ Read `docs/BRIEF.md` first. Work one phase at a time. Stop at every gate.
 
 ## Current state
 
-**Phase 7 (trending, hide scores, polish) is built and checked, but its gate report has NOT been given to Collin yet. Work stopped for the night on 2026-12-07 at Collin's ask ("pick this up tomorrow"). Do not start match details or Phase 8.**
+**Phase 7 (trending, hide scores, polish) is CLOSED. Collin, 2026-12-07: "Ok to close phase 7."**
 
-**Pick up here, in this order:**
+**Phase 7b (in-game match details) is CLOSED. Collin, 2026-12-07: "OK to close".** Collin OK'd the plan on 2026-12-07 ("1. OK"), with hero pictures ("Yes hero pictures also") and the kill score ("Yes kill score per game also"). The plan and its tick list are under "Phase 7b plan" below.
 
-1. `npm run build`, then `node --env-file-if-exists=.env.local scripts/browser-check.mjs docs/evidence/phase-7 --pages`. The check holds one step that was written but never run: at the end of step 23, the "live now" line of a big event (design fix 7), shown with a stand-in when no big event has a live match. Fix the step if it fails. Look at `docs/evidence/phase-7/events-live-line.png`. Fix 7 is the one fix of the fifteen not yet seen in a browser.
-2. Look at `docs/evidence/phase-7/home-phone-360-full.png` for the five day buttons and wrapped event names (fix 13), and `state-home-loading.png` for the placeholders (fix 15). Neither was opened after the last build.
-3. Give Collin the Phase 7 gate report: the evidence below, the choices made while building (listed under the build-state table), what the Lighthouse fix really is, and what the third code review left. Then STOP and wait for the OK.
+**Phase 7c (the home page at a busy hour) is CLOSED. Collin, 2026-12-07: "Close phase 7c."** Collin agreed to it at the 7b gate ("Sure") and OK'd the plan ("Ok with plan 7c"). The plan, step results, and review are under "Phase 7c plan" below.
+
+**Lighthouse is paused until the site is live.** Collin, 2026-12-07: "I think we can stop on running lighthouse until the site is live. It's a nice addition, but is it really necessary at this point?" So no Lighthouse runs in the gates before then. Once the site is live, it is run against the real address, at a busy hour too.
+
+**Now: Phase 8, deploy for friends. Collin answered the plan's questions on 2026-12-07 (taken as the OK): "1. Free is ok, but can I make a vanity url for mine? 2. Github is fine. 3. Sure 4. If scrim is taken then try scrim-esports".** So: Vercel's free plan; the GitHub route; kept out of search engines; the address `scrim.vercel.app`, or `scrim-esports.vercel.app` if taken. Collin's own domain: possible on the free plan, Collin buys it; added as an optional step once the vercel.app address works. Building step 1.
+
+**7c gate evidence (2026-12-07, final code):** `npx tsc --noEmit` exit 0. `npx vitest run`: 287 tests pass. `npm run build`: compiled. `scripts/check-bundle.mjs`: the key is in none of 1,151 build files (and the Steam key, checked separately without printing it, in none). The whole browser check: exit 0, "passed, and every part was tried", console clean, 124 PandaScore calls. `--busy`: exit 0, every part tried. Lighthouse at a quiet hour (3 lower-tier matches live): phone 100, desktop 96, both over 90 (the first desktop run crashed inside Lighthouse, exit 3221226505, and wrote no report; the second ran clean). Outputs in `docs/evidence/phase-7c/` (`busy-check.txt`, `busy-ab-old-live-now.txt`, `final-browser-check.txt`, `final-lighthouse.txt`, `final-bundle-check.txt`, screenshots `busy-*.png`).
+
+**Not yet measured: Lighthouse with 12 or more really live.** Lighthouse runs its own browser and cannot be given the saved busy hour. At 2:35 PM only 3 were live, and the schedule shows no hour with 12 or more in the next 36 hours (an estimate: at most about 9, Tuesday around 7 AM; today at 11:20 there were 19). What stands in for it: with the saved busy hour, a slowed phone moves 0.023 (0.181 with the old Live now), with no time too busy to respond, and it draws the featured card and one line, as at a quiet hour, where Lighthouse gives the phone 100.
+
+**Gate evidence (2026-12-07, final code):** `npx tsc --noEmit` exit 0. `npx vitest run`: 281 tests pass. `npm run build`: compiled. `scripts/check-bundle.mjs`: the key is in none of 1,112 build files; no OpenDota or PandaScore server code in the browser files. `scripts/browser-check.mjs`, the whole thing: exit 0, "passed, and every part was tried", console clean, 117 PandaScore calls. Step 26 on real data: PlayTime vs DO KONCA, both games the same as OpenDota says (an earlier full run: Natus Vincere vs Team Liquid, three games, the same). `scripts/check-details-route.mjs`: passed. Outputs in `docs/evidence/phase-7b/` (`final-*.txt`, `route-check.txt`, `data-check.txt`, `busy-hour-ab.txt`, screenshots `details-*.png`).
+
+**Found at the gate, not caused by 7b: at a busy hour the home page misses Phase 7's Lighthouse bar.** With 19 matches live: phone 71 to 75, desktop 91 to 92 (last night with 4 small matches: 99 and 99). Measured with and without 7b's only home-page change, the same (`busy-hour-ab.txt`). Cause: the live cards. Movement 0.233 on the phone, and twice the main-thread work (5.3 s, longest task 508 ms, as 19 live cards with their logos, glows, and painted background logos are drawn). Recommended to Collin: a short fix before Phase 8.
+
+Waiting on Collin: the Phase 8 plan, once written. **Live Dota 2:** Collin got a Steam key and added it to `.env.local` (2026-12-07, "I also added the steam key"). Claude never opens that file; `.env*` is ignored by git (checked). Not scheduled: after 7c, a plan for live Dota 2 whose first step is one test call with the key. CS2 details: not now (no free source).
+
+**Phone movement on a busy hour: now being fixed in Phase 7c.** At the Phase 7 gate it was left as it was. At the 7b gate it was over the bar on a desktop too, and Lighthouse's phone score fell to 71 to 75, so Collin agreed to fix it before Phase 8.
+
+## Phase 8 plan (written 2026-12-07; Collin's answers taken as the OK the same day)
+
+**Goal.** Friends open a real web address on their own phone or computer, use the site, and star a team. PandaScore stays under 1,000 calls an hour.
+
+**Host: Vercel's free plan**, as the brief chose (section 6). Checked 2026-12-07: personal, non-commercial use only; 1 million requests a month, 4 hours of processor time, 5,000 picture resizes. Twenty friends use a small share of that. The address is `<name>.vercel.app`, free, with HTTPS (Twitch needs it).
+
+**The known risk (since Phase 2).** Vercel can run more than one copy of the server. Each copy has its own memory cache, and its own 300-an-hour share for optional pages. The stop at 800 calls reads PandaScore's own count from each answer, so it holds across copies. Measure the calls per hour after deploying; add a shared cache only if the count is too high.
+
+**Steps** (each ends with a check):
+
+1. **Security review**, as the brief asks before deploying: the `security-review` skill over the whole site (the key, the data routes' inputs, picture resizing, stream embeds, response headers). Fix what it finds; anything big goes to Collin first.
+2. **Ready for Linux.** Vercel builds on Linux, where file names are case-sensitive: check every import. Pin Node 24, what runs here. Keep the site out of search engines (`noindex` and a robots file): the address is for friends.
+3. **Save the work.** Commit everything since the first commit (Phases 7b and 7c), only when Collin says so.
+4. **Collin's part, with Claude guiding each click:** a private GitHub repository; a Vercel project imported from it; `PANDASCORE_TOKEN` pasted into Vercel's settings by Collin (Claude never sees it). Then Claude pushes, and Vercel builds.
+5. **Checks on the real address:** the home page, a match page, following, Hide scores, a Twitch stream playing; the key in no file the site sends; Lighthouse on phone and desktop (resumed, since the site is live); PandaScore calls per hour from Vercel's log.
+6. **Gate.** A friend opens the address and stars a team; the log shows the calls under budget. STOP.
+
+**Done when** (brief, section 9): a friend opens the URL in their own browser and stars a team, and the server log shows requests under budget. Also: Twitch plays on the real address, and Lighthouse gives 90 or more on phone and desktop there.
+
+**Not in it:** a limit per visitor and caching per team (both "before going public"); live Dota 2 (the Steam key stays on this machine until that plan); a custom domain; a password on the site.
+
+**Costs:** $0. Nothing installed on this machine on the GitHub route. About 15 minutes of Collin's clicks.
+
+### Phase 8 step results (2026-12-07)
+
+- [x] **Step 1, security review.** The `security-review` skill needs a git remote, which does not exist yet, so the same review was done by one independent agent over the whole site, read-only. No way for the key to leak, no XSS, no SSRF. Four findings, all about a stranger with the address using up allowances:
+
+| # | Finding | Done |
+|---|---|---|
+| 1 | The schedule is never held back. A script asking for every allowed day as fast as the cache lets it, plus a second server copy, could pass 1,000 calls; PandaScore would then refuse the live list too. | Fixed: past 880 used this hour, only the live list still calls PandaScore (it needs at most 120 an hour). `LIVE_ONLY_LIMIT` in `lib/pandascore/client.ts`. Tested. |
+| 2 | No limit per visitor on any `/api` route: a script could use up the optional 300, OpenDota's day, or Vercel's free-plan requests. | Not code: a Vercel Firewall rate-limit rule on `/api/` per address (the free plan has one such rule). Collin sets it in Vercel's dashboard, guided, in step 4. |
+| 3 | The picture resizer took any width, and the hero rule ("heroes/**") let through more than portraits. **Checked: Valve's server reads "%2F" as "/"**, so "heroes/..%2F.." reached any picture there (answered 200). One script could use up the free plan's 5,000 resizes a month. | Fixed in `next.config.ts`: only a plain file name in the hero folder (all 127 heroes pass; the tricks are refused, tested with Next's own matcher), only the two widths drawn (48 and 96), kept 31 days. Step 26 after the change: 24 of 24 pictures resized, 13 KB. |
+| 4 | Other sites could show our pages in a hidden frame. | Fixed: `frame-ancestors 'none'` and `nosniff` headers in `next.config.ts`. The stream players we embed are not affected. |
+
+Not confirmed: whether Vercel's own resizer honours `maximumRedirects: 0`. Low risk: only Valve's server is allowed, and it does not redirect.
+
+- [x] **Step 2, ready for Linux.** All 305 relative imports and all 354 tracked file names match the disk in exact case. Node pinned to `24.x` in `package.json` (Vercel offers 26, 24, 22). Pages carry `noindex, nofollow`; `app/robots.ts` keeps crawlers off `/api/` (pages stay open to crawlers, or they could not read the noindex).
+- Evidence after both: tsc exit 0, 288 tests, build compiled, browser check step 26 exit 0 (`docs/evidence/phase-8/`).
+- Next: step 3 (commit, waiting for Collin's word) and step 4 (Collin creates the GitHub repository).
+
+**To watch:** OpenDota limits each internet address to 60 calls a minute. Vercel's servers likely share addresses with other sites, so Dota 2 details may pause more often there. They never break the match page.
+
+## Phase 7c plan (approved by Collin, 2026-12-07: "Ok with plan 7c")
+
+**Goal.** At a busy hour (12 or more matches live) the home page meets Phase 7's bars again: Lighthouse 90 or more on phone and desktop, and movement while loading 0.1 or less (step 24).
+
+**Why it fails now.** The live cards arrive after the page asks for them, and push everything under them down. With 19 live, "Live now" grew to 1,385px on a desktop and 1,859px on a phone. Drawing 19 cards also doubled the phone's work.
+
+**Approach.** "Live now" gets a fixed most-it-can-show. The rest goes behind one line of a fixed height.
+
+- **Phone (720px wide or less):** the featured card, then one line, for example "18 more live · CS2 11 · Dota 2 5 · Valorant 2". A tap opens the rest in place, laid out as today. A second tap closes it.
+- **Desktop:** the featured card, at most 2 more cards (one row), and at most 3 rows of "Also live". If anything is left, the same line under them. With few matches live, the desktop looks as it does today.
+- **A live match of a team you follow is always shown as a card**, on both, never behind the line.
+- Open or closed is not remembered. Each visit starts closed.
+- Hide scores: the line gives counts of matches, never scores. The opened part is today's cards, which already hide scores.
+- The page learns the screen width only after the matches arrive, so the first paint does not change. This needs a small new hook in `components/` (about 10 lines, no package).
+
+**Steps** (each ends with a check):
+
+1. **The rule**, in `lib/home.ts`, with tests: what shows, what goes behind the line, the counts by game. Done when: tests pass for 0, 1, 2, and 19 extra matches, a followed match, and a game tab chosen.
+2. **The page:** the line is a button of one height that names what it opens. Done when: in a real browser it opens and closes by mouse and keyboard, and a screen reader hears "Show 18 more live matches".
+3. **A busy hour on demand.** The browser check gets a switch that gives the page a saved answer with 12 or more matches live, saved from a real busy hour. Then step 24 can measure a busy hour at any time. Lighthouse runs its own browser and cannot be given the saved answer, so it is run when 12 or more are really live.
+4. **Also:** the dev server shows a React warning on the match page ("Each child in a list should have a unique key", in `Watch`, `components/MatchView.tsx`). Seen on 2026-12-07 after Collin restarted the dev server. The production build does not show such warnings, so the browser check could not see it. Find it and fix it. Done when: that page opens on the dev server with no warning.
+5. **Gate.** tsc, tests, build, bundle check, the whole browser check, Lighthouse at a real busy hour, an independent code review, docs. STOP.
+
+**Done when:** with 12 or more live, Lighthouse gives 90 or more on phone and desktop, and step 24 moves 0.1 or less on a desktop, a desktop with followed teams, and a slowed phone. With 2 or fewer extra matches, the desktop looks as it does today. Hide scores leaks nothing (step 22). The whole browser check exits 0.
+
+**Not in it:** making the logos or the cards load faster; drawing the live matches on the server.
+
+**Changes the approved layout** (Phase 1 mockups, design review): yes, on phones and on busy desktops. That is why it waits for the OK.
+
+### Phase 7c step results (2026-12-07)
+
+- [x] **Step 1, the rule.** `LIVE_ROOM` and `liveRoom()` in `lib/home.ts`. 6 new tests (a quiet hour shows everything on a desktop; one extra match on a phone goes behind the line; 19 live: 2 cards, 3 rows, 13 behind on a desktop, 18 on a phone; followed matches never hidden; a game tab; ties in tab order). 287 tests pass.
+- [x] **Step 2, the page.** `MoreLive` in `components/LiveSection.tsx`: a button, 48px whatever it says, `aria-expanded`, a screen reader hears "18 more live matches: CS2 11, Dota 2 5, Valorant 2". The rest opens under it (`#live-rest`); on a desktop the rest of "Also live" has no second heading. `useNarrow()` reads the screen width (720px, the phone layout's own width) with `useSyncExternalStore`; it is false on the server, and the live matches are drawn only after they load in the browser.
+  - The plan said a screen reader would hear "Show 18 more live matches". Built as the usual disclosure instead: the name stays the same and the state is read as "collapsed" or "expanded".
+- [x] **Step 3, a busy hour on demand.** `--busy` in `scripts/browser-check.mjs`, and a new step 27 that always uses it. **Not as planned:** no busy answer had been saved (the 11:20 one was not kept), and only 2 matches were live at 2 PM. So `scripts/make-busy-live.mjs` built one from real matches of yesterday and today (real teams, logos, streams, tiers), in the 11:20 mix (CS2 12, Dota 2 5, Valorant 2), each made live in game 2: `fixtures/live-busy.json`. It is a little busier than the real 11:20: the old Live now is 1,689px tall on a desktop with it (1,385px at 11:20). 2 PandaScore calls.
+- [x] **Step 4, the dev server warning.** Reproduced in a locked-down hidden Edge on the dev server. Cause: `<a ... {...OUT} key={...}>`. With the key after a spread, the compiler falls back to `createElement`, and React then asks for keys on the link's own children (its text and arrow icon). Fixed by putting the key first, in `Watch` (`components/MatchView.tsx`) and in two links in `components/LiveSection.tsx` (one of them warned on the home page whenever the featured match had a second stream site). The match page and the home page now load on the dev server with no warning.
+- **Found on the way: the featured card on a phone could be taller than its slot.** The busy hour's featured match, Natus Vincere vs Aurora Gaming at the CS2 Major, is 439px on a 360px phone: "Aurora Gaming" takes two lines and its follow star a third. The slot was 420px (the design fixes measured 418 to 438px and chose 420). Step 24 failed on it. **The phone slot is now 440px** (`.hero` and `.s-live > .skel, .empty` in the phone styles). A card with a short name has 20px more room inside.
+
+**Movement while loading, the same saved busy hour (19 live), the old and the new Live now, minutes apart** (`docs/evidence/phase-7c/busy-check.txt`, `busy-ab-old-live-now.txt`):
+
+| | Old Live now | New Live now |
+|---|---|---|
+| A desktop | 0.175 | **0.067** |
+| A slowed phone | 0.181 | **0.023** |
+| A desktop, two teams followed | 0.197 | **0.096** |
+| Live now under its title, desktop / phone | 1,689px / 2,403px | 897px / 520px |
+
+The saved answer reaches the page at once (it does not wait for the server), so the push happens in the first frames; the size of the push is the same as with a real answer. Step 27 on the same answer: the line 48px on both screens, 19 of 19 shown once opened, the line did not move when opened, Enter and Space work and the focus stays, Hide scores on shows no score (26 with it off). Screenshots: `busy-desktop.png`, `busy-desktop-open.png`, `busy-desktop-light.png`, `busy-phone-360.png`, `busy-phone-360-open.png`.
+
+**Code review of Phase 7c (one independent review, read-only, 2026-12-07).** Verdict: no leak with Hide scores on; `liveRoom` cannot show a match twice or lose one; no hydration problem (the live list is never there on the first render; coming back to the page by a link is a fresh start, not hydration); the key fix is complete. Eight smaller findings, checked against the code:
+
+| # | Finding | Done |
+|---|---|---|
+| 1 | Left open, the line goes when nothing is behind it; when matches are hidden again on a later refresh, the rest showed already open, pushing the page with no tap. | Fixed: it closes when nothing is behind it. Step 27 now tries it (open, the LoL tab, back to All games). |
+| 2 | With no bigger match live, a desktop shows 3 rows above the line, yet it said "16 matches live". | Fixed: "16 more live" whenever a live match shows above it. |
+| 3 | The spoken name left out the visible "Show" or "Hide" (voice control finds buttons by what they say). | Fixed: it ends with the word shown. |
+| 4 | With very large text, "18 more live" and "Show" could spill out of the line sideways (an estimate). | Fixed: the game counts give way first, then "18 more live" is cut short. |
+| 5 | A three-line team name, or a third stream-site button, still makes a phone's featured card taller than 440px (an estimate). | Kept, as before 7c. Cutting names to two lines would hide part of a name and could hide the follow star. A known limit in the brief. |
+| 6 | Step 27 checked only that the room was not exceeded: a desktop using the phone's room would pass. | Fixed: exact counts on the saved hour (2 cards and 3 rows; 0 and 0). |
+| 7 | Step 27's Hide scores search did not look for game numbers. | Fixed: it also looks for "Game N" (any case) and the game pills, and proves it finds them with the switch off. |
+| 8 | Step 27 counted elements, not matches, and did not check the counts by game. | Fixed: distinct match numbers against the saved list; the counts by game against the matches not shown. |
+
+## Phase 7b plan (approved by Collin, 2026-12-07)
+
+Goal: a finished Dota 2 match page shows, for each game, the draft, each player's hero (with its picture), which side was Radiant or Dire, and the kill score. A match with no details looks as it does today.
+
+Tick each step when it is done and checked: step 1 [x] · step 2 [x] · step 3 [x] · step 4 [x] · step 5 [x] · step 6 [x] (gate report given; waiting for the OK)
+
+**Step 4 result (2026-12-07): the page.** In the Games card, each finished Dota 2 game that OpenDota has gets an open button ("Game 1 ⌄"). Open, it shows each side in the match's order: Radiant or Dire, "First pick", the side's kills, its five players in the order their heroes were picked (portrait, pro name, hero, kills/deaths/assists), and its seven bans (grey). Under them: the game-clock length and "Draft, heroes, and kills from OpenDota". Collin chose the hero portraits resized by our server (asked 2026-12-07): `next.config.ts` is new and allows Valve's hero folder only; the 24 pictures of a game came to 13 KB. Files: `components/GameDetail.tsx`, `components/MatchView.tsx` (`Games`, and one request for the details), `lib/match-page.ts` (`mayHaveDetails`, `detailsRefreshMs`, `firstPick`), styles after `.gtab` in `app/globals.css`. The details are asked for once a Dota 2 match has a finished game, again every 5 minutes while a game is missing for 3 hours after the end, and every 5 minutes while the match is live. Seen in `docs/evidence/phase-7b/details-desktop.png`, `details-desktop-light.png`, `details-phone-360.png` (and `-light`), `details-desktop-page.png`. Found and fixed by looking: on a phone the open panel made the table wider than its card and the card cut off the kill counts (the page did not scroll sideways, so the check had passed); the panel inherited the first column's no-wrap and bold; seven bans wrapped onto two lines; "1 kills". The check now measures the table against its card.
+
+**Step 5 result (2026-12-07): Hide scores.** The details are inside the Games card, which hides itself whole. They are also never asked for while the switch is on. Step 26 of the browser check turns the switch on, reloads, and finds no details on the page and no request for them. Step 22's search for anything that gives a result away now also looks for the panel (`.gd`).
+
+New browser check step 26 (`--details` runs it alone, about 40 seconds, 7 PandaScore calls, about 12 OpenDota calls): picks the biggest finished Dota 2 match of the last three days that has details; compares each game with OpenDota's own answer, asked directly (kills, winner, Radiant side, heroes, players, draft); holds the details back to prove the table does not move when they arrive; opens a game with a real click and compares the panel with the site's answer; checks every hero picture was resized by our server; screenshots at 1440 and 360, both themes; Hide scores. Last run: PlayTime vs DO KONCA (DreamLeague Season 30), 2 of 2 games, both the same as OpenDota says; exit 0, every part tried, console clean.
+
+Known limit seen: the player names are what Dota's pro list has, and some players register odd ones ("ɹǝʞɹɐd⚔️", "SLATEM$"). PandaScore's lineup has the plain names, but the two lists share no player number, so they are not swapped.
+
+**Code review of Phase 7b (one independent review, read-only, 2026-12-07).** Verdict: no confirmed wrong draft today; no leak with Hide scores on; no server code or key reaches the browser; an OpenDota failure never breaks the match page. Findings and what was done:
+
+| # | Finding | What was done |
+|---|---|---|
+| 1 | When two OpenDota games both qualified, the nearer one won. A remade game, or a main team and its academy playing at the same hour, could give the wrong draft. Two games of a match could pair with the same OpenDota game. | Fixed. A name that matches exactly beats one that only contains the other; two different games still level give no pair; an OpenDota game paired with two games of the match is left out of both. Tested (remake, academy, "Alpha" vs "Alpha Academy", two games on one). |
+| 2 | Each re-ask for details (every 5 minutes for 3 hours while a game is missing, as on every d-tier match) cost a PandaScore call from the 300 optional calls an hour: 36 per open tab. | Fixed. The details keep a finished match for 6 hours (`matchFor` in `lib/details.ts`), so a re-ask costs no PandaScore call. A game with no winner or no start time no longer counts as "still to come". Tested. The shared cache (`lib/cache.ts`) got one optional argument for this: how long to keep an answer, decided from the answer. |
+| 3 | A table row was numbered by its place, the details by the game's own number. If the numbers skipped, a panel could open under the wrong row. | Fixed. A row carries its game's own number. |
+| 4 | A picture address with capital letters or "//" passed our check but not Next's exact rule, which would break the page in development. Next follows redirects without checking the rule again. | Fixed. Small letters only, no empty folder; a test checks every hero picture against `next.config.ts` with Next's own matcher. `maximumRedirects: 0` added to `next.config.ts` (it only narrows what Collin approved). |
+| 5 | The older-game lookup stopped at the first team found; a tag could beat a name. | Fixed. Both teams' lists are read; a name beats a tag. Tested. |
+| 6 | A failed hero list failed the whole answer; a network error was logged as a match failure. | Fixed. Heroes fall back to "Hero 12" with no picture; the error answers say "Game details are unavailable". Tested. |
+| 7 | List keys by hero could repeat; the panel heading skipped a level. | Fixed. Keys by place; `h3` under the card's `h2`. |
+| 8 | A game answered before OpenDota had read it (no draft) was kept a day. | Fixed. Such an answer is kept 10 minutes. Tested. |
+| Tests | No test of the 2,500-a-day guard, of two games on one, of a game with no winner, of pictures against the config. | All added (12 new tests, 281 in all). |
+
+Not changed: Hide scores is checked by the browser check only (step 26), not by a unit test. A crawler could use up the 2,500 OpenDota calls a day; details then pause for everyone until the next day, and nothing else is affected.
+
+**Step 3 result (2026-12-07): `GET /api/match/<number>/details` works on the built site with real data** (`scripts/check-details-route.mjs`, output in `docs/evidence/phase-7b/route-check.txt`). GamerLegion vs Team Nemesis: all three games, with draft (24 steps), heroes, sides, kill score (27–27, 33–8, 21–31), 28 KB before compression, 2 PandaScore and 5 OpenDota calls; asked again, no call at all. A finished CS2 match: no games and no OpenDota call. "abc" answers 400, an unknown number 404. **Found on the way: the dev server on port 3000 answers 500 on every data route, the old ones too** ("static paths worker exited with code 3221225794", a Windows process start failure, logged at 23:08 the night before). Not caused by this work. It was left running: Collin's to restart.
+
+**Step 2 result (2026-12-07): the adapter is written and tested.** `npx tsc --noEmit` exit 0; `npx vitest run` 263 tests pass (30 new). Files: `lib/opendota/raw.ts`, `client.ts` (the only code that calls OpenDota; a guard at 50 calls a minute and 2,500 a day; every answer trimmed before it is kept: a game from about 300 KB to the fields read), `normalize.ts` (the pairing rule, team lookup, hero pictures, our shape), `lib/details.ts` (`getMatchDetails`), and our shapes in `lib/types.ts` (`MatchDetails`, `GameDetails`, `DraftStep`, `GamePlayer`, `Hero`). Tests pin: all 10 finished games of the four DreamLeague series pair, with the right Radiant side; the d-tier games pair with nothing; the winner check; both names needed, one way round only, within 10 minutes; the account name is never kept; a picture address only from a path of the expected shape on Valve's host; an older game found through the team's own list; a game OpenDota cannot give is left out and the rest still show.
+
+**Step 1 result (2026-12-07): 8 of 10 games paired, all on both team names; the 2 misses are d-tier games OpenDota does not list. Every s-tier match of the last 3 days paired (36 of 36). Winners and lengths agree in all 8.** Full write-up: `docs/DATA-NOTES.md`, "Phase 7b checks". Output: `docs/evidence/phase-7b/data-check.txt`. Samples: `fixtures/opendota/` and `fixtures/pandascore/dota2-past.json`. What it settles for the next steps:
+
+- Pairing rule: start within 10 minutes, both names match either way round, and the winner must agree, or nothing is shown. One paired game gives the series (`series_id`).
+- Recent games come from OpenDota's pro list (one page is about 3 days). Older ones from the team's own OpenDota list.
+- Show the pro `name`, never `personaname`.
+- A game's answer is about 300 KB: the server keeps about 6 KB of it.
+- OpenDota allows 3,000 calls a day for all visitors together: the adapter needs a daily guard.
+- d-tier leagues are not in OpenDota: the page must show nothing there, not an error. Where cover stops between s and d is not known (no a to c match was played that week).
+- No free CS2 source: GRID's page now lists only paid plans. OpenDota's terms could not be read as text; the page will credit OpenDota.
+- Open for step 4: hero pictures as Valve's 32px icons (5 KB each) or the 256 × 144 portraits shrunk by our server (61 KB each before shrinking).
+
+Source: OpenDota. Free, no key, 60 calls a minute and 3,000 a day. Confirmed with 2 real calls on 2026-12-06 (`docs/DATA-NOTES.md`, "In-game details"). No new package: three plain web calls, like the PandaScore client.
+
+Steps, one at a time:
+
+1. **Data check, no UI.** A script pairs about 10 finished PandaScore Dota 2 games with OpenDota matches, by team names and start time. It also measures how soon after a game ends OpenDota has it, reads OpenDota's terms (credit, limits), and saves samples to `fixtures/opendota/`. About 30 OpenDota calls and 3 PandaScore calls. Also: read GRID's free-tier terms for CS2 and report. No sign-up. Done when: `docs/DATA-NOTES.md` says how many of the 10 were paired and what the pairing rule is. If fewer than 8 pair, stop and re-scope.
+2. **Adapter.** `lib/opendota/`, the only code that talks to OpenDota, behind our own shape in `lib/types.ts`. Answers kept in `lib/cache.ts` (a finished game does not change). A counter keeps calls under the daily limit. Done when: tests pass against the saved samples, a game with no pair included.
+3. **Route.** `/api/match/<number>/details`. Takes only the match number. A match that is not Dota 2 answers empty with no outside call. Done when: a real finished Dota 2 match returns its details; a bad number answers 400.
+4. **The page.** In the Games card, a finished Dota 2 game opens to show Radiant or Dire, five heroes with player names per side, and the bans. Loaded only when a game is opened, so nothing jumps. Done when: seen in screenshots, desktop and 360px, both themes.
+5. **Hide scores.** The details sit inside the Games card, which is already hidden whole. Step 22 of the browser check gets a Dota 2 match with details. Done when: it finds no leak.
+6. **Gate.** A new browser-check step compares the page with OpenDota's own answer. Independent code review. Docs. STOP.
+
+Done when (the phase): a finished Dota 2 match page shows every game's draft, heroes, and sides, the same as OpenDota says; a CS2 match page is unchanged; Hide scores leaks nothing; the PandaScore budget is unchanged.
+
+Collin's answers (2026-12-07): the plan is OK. Hero pictures: yes, small pictures with names. The kill score per game (for example 39–24): yes.
+
+Not in this plan: live Dota 2 games (needs a Steam key from Collin's own Steam account; not confirmed to work) and CS2 (no free source found). Both are decided at the 7b gate, with the data check's findings.
+
+## The Phase 7 record
+
+**Done on the morning of 2026-12-07, on a fresh build. No site code changed.**
+
+1. The page steps of the browser check (`--pages`): exit 0, "passed, and every part was tried", console clean, 71 PandaScore calls. The step that had never run (fix 7) passed on a real event, with no stand-in: DreamLeague had 2 matches live, and its row read "DreamLeague Season 30 2026 | Dota 2 · S-tier · Group Stage | 2 live now". The row was 81px, the same as a row with no live match, and no line was cut short. Seen in `docs/evidence/phase-7/events-live-line.png`. All fifteen fixes are now seen in a browser.
+2. Fix 13 seen in `home-phone-360-full.png`: Hide scores first, the two icons side by side, all five days fit, event names wrap. Fix 15 seen in `state-home-loading.png`, as a still: the placeholders have the right sizes. The breathing is in the styles (1.8 s, off for people who ask for less motion). It was not seen moving.
+3. **New finding: on a phone, how much the page moves while loading depends on how many matches are live.** See "Movement while loading" below. It changes two numbers in the record. The done-when still passes.
+
+**What Collin answered at the gate (2026-12-07):** the phase is closed. Nothing was said about the phone movement, the two Hide scores choices, or the choices made while building, so all of them stand as built.
 
 The project got a `CLAUDE.md` and a git repository on 2026-12-07 (branch `main`, one first commit, nothing pushed, no remote). Collin gave the OK for Lighthouse and reconnected Open Design on 2026-12-06. Collin started the phase on 2026-12-06 with "Let's go with phase 7 first." That message was taken as the OK on Phase 6. Collin said "All" to the fifteen design fixes late on 2026-12-06. In-game match details become their own phase right after Phase 7.
 
 **Gate evidence (2026-12-07, final code):** `npx tsc --noEmit` exit 0. `npx vitest run`: 233 tests pass. `npm run build`: compiled. `scripts/check-bundle.mjs`: the key is in none of 932 build files. `scripts/lighthouse.mjs` (Lighthouse 13.7.0, home page): a slowed phone 99, a desktop 99. `scripts/browser-check.mjs`, the whole thing: exit 0, "passed, and every part was tried", console clean. Real matches were live during the runs, so the live pages and Hide scores on a live match were checked on real data this time. The outputs are kept as `docs/evidence/phase-7/final-browser-check.txt`, `final-lighthouse.txt`, and `final-bundle-check.txt`, beside the screenshots and the two Lighthouse reports.
+
+**Gate evidence, second run (2026-12-07, about 9:45 AM, same code, fresh build, 7 matches live in two games):** `npx tsc --noEmit` exit 0. `npx vitest run`: 233 tests pass. `npm run build`: exit 0. `scripts/check-bundle.mjs`: the key is in none of 1,014 build files. `scripts/browser-check.mjs --pages`: exit 0, every part tried, console clean. `scripts/lighthouse.mjs`: **a slowed phone 94, a desktop 98.** The phone lost 5 points to movement while loading (0.148; it was 0.065 the night before). The outputs are kept as `busy-pages-check.txt`, `busy-lighthouse.txt`, and `busy-lighthouse-mobile.report.html` in the same folder. The whole browser check (steps 1 to 16) was not run again: nothing in the site changed.
 
 Done when (from the brief): Lighthouse performance is 90 or more on the home page; spoiler mode hides every score on every page. Then STOP.
 
@@ -23,7 +215,7 @@ Phase 7 plan, as told to Collin. Tick each line when it is done and checked:
 - [x] 1. Hide scores switch in the header. Checked in the browser (step 22): no score, winner, standings, game result, or game number on a finished match page, a live match page, the team, player, and event pages (standings and bracket), and the home page today and yesterday; it survives a reload with no score drawn at any moment; a second tab follows. The gap of 2026-12-06 (no match was live that evening, so stand-ins were used) is closed: on 2026-12-07 real matches were live, and the same step passed on a real live match page and a real featured card.
 - [x] 2. Trending rule for Big events. Written in the brief ("Changes during Phase 7") and pinned by tests.
 - [x] 3. Empty, loading, and error states. Each seen in the browser (step 23), and one added: "no update since 9:09 PM, still trying" beside Live now when scores stop arriving.
-- [x] 4. Performance: Lighthouse 90 or more on home. **Final run, 2026-12-07, after the design fixes: a slowed phone 99, a desktop 99.** The "Up next" card first dropped the phone to 86: see "What the design fixes did to the Lighthouse score" below. The rest of this line is the record from before the design fixes. **Run on 2026-12-06 with Lighthouse 13.7.0 (`scripts/lighthouse.mjs`): a slowed phone 94, a desktop 99.** The first run gave the phone 90, exactly on the bar: the biggest text on the page (the Your teams first-visit text) was drawn only once the page was running, at 2.7 s. It is now in the page from the first paint, at 0.8 s. What still costs the phone points: the jump when nothing is live (movement 0.157, the only thing Lighthouse flags). With a match live the jump is not there. Reports: `docs/evidence/phase-7/lighthouse-mobile.report.html` and `lighthouse-desktop.report.html`. Also measured with the browser's own numbers (step 24): the page weighs about 910 KB on a desktop and 650 KB on a phone (scripts 169 KB, images most of the rest); the biggest thing is drawn at about 1.8 seconds on a slowed phone; the page is never too busy to respond. Movement while loading: 0.058 on a desktop (was 0.095), **0.131 on a slowed phone when nothing is live** (good is 0.1 or less). See "Open choice" below.
+- [x] 4. Performance: Lighthouse 90 or more on home. **Final run, 2026-12-07, after the design fixes: a slowed phone 99, a desktop 99. Run again that morning with 7 matches live: 94 and 98** (see "Movement while loading" below). The "Up next" card first dropped the phone to 86: see "What the design fixes did to the Lighthouse score" below. The rest of this line is the record from before the design fixes. **Run on 2026-12-06 with Lighthouse 13.7.0 (`scripts/lighthouse.mjs`): a slowed phone 94, a desktop 99.** The first run gave the phone 90, exactly on the bar: the biggest text on the page (the Your teams first-visit text) was drawn only once the page was running, at 2.7 s. It is now in the page from the first paint, at 0.8 s. What still costs the phone points: the jump when nothing is live (movement 0.157, the only thing Lighthouse flags). With a match live the jump is not there. Reports: `docs/evidence/phase-7/lighthouse-mobile.report.html` and `lighthouse-desktop.report.html`. Also measured with the browser's own numbers (step 24): the page weighs about 910 KB on a desktop and 650 KB on a phone (scripts 169 KB, images most of the rest); the biggest thing is drawn at about 1.8 seconds on a slowed phone; the page is never too busy to respond. Movement while loading: 0.058 on a desktop (was 0.095), **0.131 on a slowed phone when nothing is live** (good is 0.1 or less). See "Open choice" below.
 - [x] 5. Design review with Open Design, then the agreed fixes and the carried Phase 7 items. **All fifteen fixes are built and each was looked at in a screenshot (table "Design review fixes: build state" below).** The record of the review itself: **Started 2026-12-06: project `scrim-review`, skill `plan-design-review`, the Claude agent. It was given 18 real screenshots, the stylesheet, the components, and a brief (`REVIEW-BRIEF.md` in that project) with eight open questions. It is asked for `review.md` and one page, `home-up-next.html`.** **The review came back after 24 minutes. Both files, the page's logos and font, and the brief are copied to `docs/design-review/phase-7/`. Open `docs/design-review/phase-7/home-up-next.html` in a browser to see the page.** The findings are in "Design review findings" below. Collin's say: "All."
 - [x] 6. Independent code review, evidence, docs, gate report. STOP. Three reviews: parts 1 to 3, part 4's fix, and the fifteen design fixes (all below).
 
@@ -97,9 +289,28 @@ Choices made while building, to tell Collin at the gate:
 2. The faint oversized logo behind a card or a page header is painted on a canvas. It is decoration, and a browser does not time a canvas as content. It looks the same.
 3. The page opens its connection to the logo host early (`preconnect` in `app/layout.tsx`).
 
-Result: phone 99, desktop 99. On a phone the first-visit text is again the biggest thing (0.8 s). **Be plain about what this is: the number now measures the text again, as it did on 2026-12-06. The card's own text and logos still arrive when the data does, about 2 seconds on a slowed phone.** A returning visitor who follows a team has no first-visit text; Lighthouse always runs as a new visitor.
+Result: phone 99, desktop 99, at a quiet hour (94 and 98 at a busy one: see "Movement while loading" below). On a phone the first-visit text is again the biggest thing (0.8 s). **Be plain about what this is: the number now measures the text again, as it did on 2026-12-06. The card's own text and logos still arrive when the data does, about 2 seconds on a slowed phone.** A returning visitor who follows a team has no first-visit text; Lighthouse always runs as a new visitor.
 
-Movement while loading, final (step 24; good is 0.1 or less): desktop 0.035, desktop with two teams followed 0.057, slowed phone 0.067. What is left is the card of other live matches, which arrives under the big card and pushes the rest down. The page cannot know how many there are before it asks. Also fixed on the way: the Your teams card now holds room for its four suggested teams (it grew by 287px when they arrived).
+**Movement while loading** (step 24; good is 0.1 or less, over 0.25 is poor). What is left is the cards of other live matches, which arrive under the big card and push the rest down. The page cannot know how many there are before it asks. So the number follows how much is live:
+
+| When | Live then | Desktop | Desktop, two teams followed | Slowed phone | Lighthouse phone score |
+|---|---|---|---|---|---|
+| 2026-12-07, about 2:30 AM | An "Up next" card and 4 lower-tier matches. The extra cards were 271px tall on a phone. | 0.035 | 0.057 | 0.067 | 99 (movement 0.065) |
+| 2026-12-07, about 9:45 AM | 7 matches in two games. The extra cards were 539px tall on a phone. | 0.041 | 0.069 | **0.137** | 94 (movement 0.148) |
+| 2026-12-07, about 11:20 AM (during Phase 7b) | 19 matches in three games (CS2 12, Dota 2 5, Valorant 2). Live now was 1,385px tall on a desktop (705px at 9:45), 1,859px on a phone. | **0.134** | **0.186** | **0.205** | see the Phase 7b gate |
+| 2026-12-07, about 2:20 PM, Phase 7c, the saved busy hour (19 live), old Live now | as above, a little busier: Live now 1,689px on a desktop, 2,403px on a phone | 0.175 | 0.197 | 0.181 | not possible (saved answer) |
+| the same, new Live now (Phase 7c) | Live now 897px on a desktop, 520px on a phone | **0.067** | **0.096** | **0.023** | not possible (saved answer) |
+| 2026-12-07, about 2:35 PM, Phase 7c final | 3 lower-tier matches | 0.049 | 0.054 | 0.021 | 100 (movement 0.015); desktop 96 |
+
+**Checked that Phase 7b did not cause the 11:20 numbers:** the same build was measured with and without the new picture rule in `next.config.ts` (the only Phase 7b change that reaches the home page), minutes apart: 0.134, 0.205, and 0.186 both times. The new styles are scoped to the Games table. The cause is the live cards: the more matches live, the further they push the schedule down. **At a busy hour this is now over the bar on a desktop too.**
+
+On a phone the Your teams card starts just inside the first screen, and the extra cards push it off. The further it is pushed, the higher the number. Two game tabs also grew when their live counts arrived. The record used to say "0.03 to 0.07 everywhere". That was true only of the quiet hour.
+
+How bad can it get: the push stops counting once it is as tall as the screen. By Claude's own sum, not a measurement, a very busy hour gives about 0.2 on Lighthouse's phone, and a score of about 90. That is on the bar, not safely over it.
+
+Ways out, for Collin (not built): leave it; or, on phones only, show the other live matches as one line of a fixed height ("6 more live") that opens on a tap, so the room is known before the data arrives. The second changes the approved phone layout.
+
+Also fixed on the way: the Your teams card now holds room for its four suggested teams (it grew by 287px when they arrived).
 
 Third code review, of the fifteen design fixes (one independent review, read-only, 2026-12-07). Verdict: no score leak with Hide scores on, in any changed part, screen-reader text included. No serious defect. Ten findings:
 
@@ -319,7 +530,7 @@ The folder is not a git repo yet.
 
 Home page: game tabs with live counts, Live now (featured match, cards, a compact list for lower tiers), the schedule with day buttons and a Lower tiers switch, Your teams, Big events, search, stars, links to every site a match is streamed on, the light and dark switch, loading and error states, auto-refresh. Every match row and card opens its match page.
 
-Match page (`/match/<number>`): the two sides with the score or the start time, a Follow button for each side, the stream (plays inside the page for Twitch, YouTube, and Kick, after one press), a button for every listed stream including other languages, a Games table, the lineups entered for the event, the other matches of the stage, and recent meetings.
+Match page (`/match/<number>`): the two sides with the score or the start time, a Follow button for each side, the stream (plays inside the page for Twitch, YouTube, and Kick, after one press), a button for every listed stream including other languages, a Games table, the lineups entered for the event, the other matches of the stage, and recent meetings. A finished Dota 2 game that OpenDota has opens to show the draft, each player's hero, Radiant or Dire, and the kills (Phase 7b).
 
 Team page (`/team/<number>`): the next or live match, the matches after it, results with a win or loss, the last five as squares, the roster, the team's events, a Follow button, and a link out to Liquipedia.
 
@@ -335,7 +546,6 @@ Not yet, by plan:
 
 | Missing | Arrives in |
 |---|---|
-| The Lighthouse score. The design review and its fixes. | Phase 7, waiting on Collin |
 | In-game match details (maps, rounds, drafts). | Its own phase, right after Phase 7 (7b). |
 
 The differences from the mockup and from the brief are listed in brief section 8, "Changes during Phase 3" to "Phase 7".
@@ -357,6 +567,10 @@ The differences from the mockup and from the brief are listed in brief section 8
 | `lib/home.ts` | The home page's rules: tab order, what counts as a top match, how Live now, the schedule, Big events, and Your teams are picked and ordered, with and without a follow list. No UI code. Tested. |
 | `lib/match.ts` | Server side of the match page: `getMatch(id)` (a live match comes from the running list), `getMatchMore(id)` (lineups, stage, meetings; each part can fail alone), and the routes' error answers. |
 | `lib/match-page.ts` | The match page's rules, no UI and no network: which stream addresses may play inside the page, the Games table rows, how often to ask again, which stage matches to show, picking out past meetings. Tested. |
+| `lib/opendota/` | The only code that calls OpenDota (Phase 7b): `client.ts` (a guard at 50 calls a minute and 2,500 a day; every answer trimmed), `raw.ts`, `normalize.ts` (pairing a PandaScore game with its OpenDota game, team lookup, hero pictures). Tested. |
+| `lib/details.ts` | Server side of the Dota 2 game details: `getMatchDetails(id)` and the route's error answers. Tested with both clients faked. |
+| `components/GameDetail.tsx` | The opened panel of one Dota 2 game. |
+| `next.config.ts` | Lets our server resize hero portraits from Valve's hero folder, and nothing else. Approved by Collin, 2026-12-07. |
 | `lib/use-ended.ts` | Asks for a match by its number when it has just left the live list, so slower lists turn it to Final at once. Used by the home page, the match page, and the team, player, and event pages. |
 | `lib/pages.ts` | Server side of the team, player, and event pages: `getTeamPage`, `getPlayerPage`, `getEvent`, `getStagePage`, and the routes' error answers. Each part of a page can fail alone. Tested with the client mocked. |
 | `lib/page-rules.ts` | The rules of those pages, no UI and no network: splitting matches into coming and played, a match seen from one side, form, the stage to open, laying a bracket out as rounds with their lines, what an empty bracket slot says, the Liquipedia link, role, country, and prize words. Tested against real samples. |
@@ -381,12 +595,15 @@ npm run build        # production build
 node --env-file-if-exists=.env.local scripts/browser-check.mjs docs/evidence/phase-7   # after a build: screenshots, auto-refresh, search, following, match pages and streams, team, player, and event pages, console check
 node --env-file-if-exists=.env.local scripts/browser-check.mjs docs/evidence/phase-7 --pages   # only steps 17 on (team, player, and event pages, Hide scores, loading and failure, load measuring): about 5 minutes
 node --env-file-if-exists=.env.local scripts/browser-check.mjs docs/evidence/phase-7 --load    # only step 24, the home page as it loads: about 30 seconds
+node --env-file-if-exists=.env.local scripts/browser-check.mjs docs/evidence/phase-7b --details   # only step 26, Dota 2 game details: about 40 seconds, 7 PandaScore calls, about 12 OpenDota calls
+node --env-file-if-exists=.env.local scripts/check-details-route.mjs   # after a build: the details route on real data, 400, 404, and a match of another game
 node --env-file-if-exists=.env.local scripts/check-bundle.mjs       # after a build: is the key in the output?
 node --env-file-if-exists=.env.local scripts/lighthouse.mjs docs/evidence/phase-7   # after a build: Lighthouse on the home page, phone and desktop. Fetched by npx, not installed. About 1 minute
 node --env-file-if-exists=.env.local scripts/verify-filters.mjs     # 10 API calls; rewrites three samples
 node --env-file-if-exists=.env.local scripts/verify-search.mjs      # 12 API calls; rewrites the search samples
 node --env-file-if-exists=.env.local scripts/verify-match.mjs       # 5 API calls; rewrites the match-page samples
 node --env-file-if-exists=.env.local scripts/verify-pages.mjs       # 22 API calls; rewrites the team, player, event, standings, and bracket samples
+node --env-file-if-exists=.env.local scripts/verify-details.mjs     # 2 PandaScore calls, about 13 OpenDota calls; pairs Dota 2 games with OpenDota; rewrites fixtures/opendota/ and fixtures/pandascore/dota2-past.json
 node --env-file-if-exists=.env.local scripts/spike-pandascore.mjs   # 13 API calls; rewrites the Phase 0 samples
 ```
 
@@ -419,12 +636,18 @@ Re-capturing the samples will break the few tests that pin one known match (1834
 ## Waiting on Collin
 
 - [x] **Which design review fixes to build** (asked 2026-12-06). **Collin: "All."** So: all fifteen, and the tier labels stay. Fifteen are proposed, in "Design review findings" near the top. Claude recommends all fifteen, keeping the tier labels. The page to open: `docs/design-review/phase-7/home-up-next.html`.
-- [ ] **The jump when nothing is live** (see "Open choice" under Current state): remember the last visit, fill the slot with the next big match, or leave it. Recommended: the next big match, decided in the design review.
-- [ ] Nothing to decide, only to know: Hide scores was checked on live matches with a stand-in, because none was live that evening. `--pages` run during a live match closes that.
+- [x] **The Phase 7b plan**: OK'd 2026-12-07, with hero pictures and the kill score.
+- [x] **The Phase 7 gate**: Collin, 2026-12-07: "Ok to close phase 7."
+- [x] **Phone movement on a busy hour** (asked 2026-12-07). Left as it was at the Phase 7 gate. Raised again at the 7b gate (desktop 0.134, Lighthouse phone 71 to 75 with 19 live). Collin, 2026-12-07: "Sure" to fixing it before Phase 8. It becomes Phase 7c.
+- [x] **The Phase 7b gate**: Collin, 2026-12-07: "OK to close".
+- [x] **The Phase 7c plan** (the home page at a busy hour): Collin, 2026-12-07: "Ok with plan 7c".
+- [ ] **Live Dota 2.** Collin added a Steam key to `.env.local` on 2026-12-07. Not scheduled: a plan comes after 7c. **CS2 details**: not now, no free source.
+- [x] **The jump when nothing is live**: settled. The "Up next" card was built as design fix 1.
+- [x] Hide scores on a real live match: checked on 2026-12-07, twice, with real live matches and no stand-in.
 - [ ] In-game match details (Collin asked on 2026-12-06: CS2 map, round score, sides; Dota 2 draft, heroes, Radiant or Dire; "maybe that's something down the line"). Not scheduled. Findings: `docs/DATA-NOTES.md`, "In-game details". To decide when it is scheduled: do Dota 2 first (free, confirmed for finished games)? Get a free Steam key for live Dota 2? Look into GRID's free tier for CS2, or leave CS2 out?
-- [ ] Open Design review: Collin said on 2026-12-06 that some design points will be handled in that review "when we get to that". It stays planned before the Phase 7 gate. It has a `design-review` skill; a run takes 5 to 30 minutes and needs a new project in the Open Design workspace. The server dropped its connection again during Phase 5, so it will need reconnecting (`/mcp`) first.
+- [x] Open Design review: ran on 2026-12-06. Its fifteen fixes are built.
 - [ ] Review of "Your games first" (built 2026-12-06). Say if a small match in your game should not take the featured card from a big match in another game.
-- [ ] Optional: `git init` so there is a history to roll back to. Nothing is committed without being asked.
+- [x] `git init`: done 2026-12-07 at Collin's ask. One first commit on `main`. Nothing since is committed, and nothing is committed without being asked.
 - [ ] Optional: the name. The site uses "Scrim" as a placeholder.
 - [ ] Later: a Vercel account or another host (Phase 8).
 
@@ -439,9 +662,10 @@ Re-capturing the samples will break the few tests that pin one known match (1834
 | 4 | Favorites and search | **Done 2026-12-06** |
 | 5 | Match page and streams | **Done 2026-12-06** (Collin: "Good to go") |
 | 6 | Team, player, tournament pages | **Done 2026-12-06** (Collin: "Let's go with phase 7 first") |
-| 7 | Trending, spoiler-free, polish | In progress since 2026-12-06. Hide scores, the trending rule, and the loading and failure states are built and checked. Lighthouse and the design review wait on Collin |
-| 7b | In-game match details (Dota 2 first, then a decision on CS2) | Not started. Comes after Phase 7 |
-| 8 | Deploy for friends | Not started |
+| 7 | Trending, spoiler-free, polish | **Done 2026-12-07** (Collin: "Ok to close phase 7.") |
+| 7b | In-game match details (Dota 2 first, then a decision on CS2) | **Done 2026-12-07** (Collin: "OK to close") |
+| 7c | The home page at a busy hour | **Done 2026-12-07** (Collin: "Close phase 7c.") |
+| 8 | Deploy for friends | **Building** (plan OK'd 2026-12-07) |
 
 ## Carry into later phases
 
@@ -456,6 +680,7 @@ Re-capturing the samples will break the few tests that pin one known match (1834
 - Phase 7: the hide-scores switch must cover the match page: the header score, the Games table, "More from the stage", and "Recent meetings".
 - Phase 7: on a wide screen the left column of a finished match page is short, and leaves empty space beside the side column. For the design review.
 - Phase 7: a "my language first" setting for streams. Collin may want it; not scheduled. Today the order is official, then English, then the rest.
+- Phase 8: on a real phone, at an hour with many matches live, look at how far the page moves while it loads (0.137 in the check and Lighthouse 94 with 7 live on 2026-12-07). The fix itself (the one line of a fixed height) moved forward into Phase 7c; this real-phone look stays for Phase 8.
 - Phase 8: after deploying, play one Twitch stream on the real address. Twitch only plays when told the host name it is shown on, and outside `localhost` it wants HTTPS. The page sends its own host name, so no setting is needed.
 - Phase 8: match pages share the 300 optional calls an hour with search and followed teams. Before going public, add a limit per visitor, so one person opening many match pages cannot pause them for everyone.
 - Search finds events that are under way or coming up. A past event has a page, but it can only be reached from a team's or a player's results, or by its address.
@@ -537,3 +762,11 @@ Re-capturing the samples will break the few tests that pin one known match (1834
 - 2026-12-07 — STOPPED MID-WORK (usage limit). State: all fifteen design fixes are written; type-check clean, 231 tests pass, the build before the last edit succeeded. Load step on that build: layout shift 0.000 on a desktop (was 0.058), 0.042 on a slowed phone (was 0.131), 0.021 with two teams followed. Seen in screenshots so far: fixes 1, 2, 5, 8, 13 (home page, desktop and phone, real data). NOT DONE: (a) `app/layout.tsx` got a preconnect line for the logo host after the last build: rebuild. (b) The full browser check failed at step 6 only because the check took the "Up next" card for a live match; the check is fixed but not re-run: run `scripts/browser-check.mjs` whole, fix what else it finds. (c) Look at the screenshots for fixes 3, 6, 7, 9, 10, 11, 12, 14, 15 and tick "Seen" in the build-state table. (d) Lighthouse on the new build: the faint logo on the "Up next" card is now the biggest thing drawn (about 2.8 s on a slowed phone), so check the score is still 90 or more. (e) Independent code review of the fifteen fixes. (f) Update `docs/BRIEF.md` (the design review section still says "nothing built"), then the gate report. STOP at the gate.
 - 2026-12-07 — Design fixes finished and checked. Phone Lighthouse fell to 86 with the "Up next" card (a logo with a shadow became the biggest thing drawn, at 4.1 s); fixed by drawing the phone glow as its own layer and the faint logos on a canvas: phone 99, desktop 99. Third code review: no score leak, ten findings, eight fixed. Final evidence on the final code: tsc exit 0, 233 tests, build compiled, key in none of 932 files, browser check exit 0 with every part tried (real live matches this time). Outputs saved as `docs/evidence/phase-7/final-*.txt`.
 - 2026-12-07 — Collin: "Can we stop for now and pick this up tomorrow ... I think this project needs a CLAUDE.md and a git started." Done: `CLAUDE.md` written; `git init` on branch `main` with one first commit; nothing pushed, no remote. STOPPED before the gate report. What is left is the "Pick up here" list at the top: one unrun check step (fix 7), two screenshots to open, then the gate report.
+- 2026-12-07 (morning) — Collin: "continue". Fresh build, then the page steps of the browser check: exit 0, every part tried. The unrun step (fix 7) passed on a real event with 2 matches live. Fixes 13 and 15 seen in their screenshots. Found: with 7 matches live, a slowed phone moves 0.137 while loading, not the 0.067 of the quiet hour. Lighthouse run again at that busy hour: phone 94, desktop 98, both over the bar. The record is corrected here and in the brief. tsc exit 0, 233 tests, key in none of 1,014 build files. No site code changed. Gate report given. STOPPED at the gate.
+- 2026-12-07 — Collin: "Ok to close phase 7." Phase 7 closed. The phone movement was not answered and stays as it is. Wrote the Phase 7b plan (in-game match details, finished Dota 2 games from OpenDota) and told it to Collin. STOPPED: waiting for the OK on the plan. Nothing built, no outside call made.
+- 2026-12-07 — Collin OK'd the 7b plan, with hero pictures and the kill score. Brief amended (section 3 non-goal, section 9 Phase 7b, section 4 sources). Collin switched the session to Opus 5.5. Step 1, the data check (`scripts/verify-details.mjs`): the first run paired 0 of 10, because PandaScore's newest-first list puts matches with no end time first (fixed with a date range). Then 8 of 10 paired, 36 of 36 s-tier matches over 3 days; the misses are d-tier, not in OpenDota. 6 PandaScore calls and 31 OpenDota calls in all. GRID has no free tier any more. OpenDota's terms could not be read as text. Data notes written. Step 1 done.
+- 2026-12-07 — Steps 2 to 5: the OpenDota adapter, the route, the page, Hide scores, browser check step 26. Collin chose hero portraits resized by our server (new `next.config.ts`). Fixed on the way: the panel widened the table past its card on a phone; it inherited no-wrap and bold; "1 kills"; step 13 read the button's hidden words. The dev server on port 3000 answers 500 on every data route (a Windows process start failure since 23:08 the night before); left running, Collin's to restart.
+- 2026-12-07 — Step 6, the gate. Independent code review: eight findings, all fixed (pairing ties, re-asks costing PandaScore calls, row numbers, picture addresses, older lookup, failure answers, keys and heading, a game with no draft), 12 new tests. Final evidence: tsc 0, 281 tests, build, key in none of 1,112 files, whole browser check exit 0 with every part tried, route check passed. Found: at a busy hour (19 live) the home page moves 0.134 on a desktop and Lighthouse gives the phone 71 to 75; measured with and without 7b's change, the same, so the live cards cause it, not 7b. Gate report given. STOPPED.
+- 2026-12-07 — Collin: "1. OK to close 2. Sure 3. Where do I get the Steam key?" Phase 7b closed. Collin restarted the dev server on port 3000; it answers again, and its log shows a React key warning on the match page (in `Watch`), now step 4 of the 7c plan. Wrote the Phase 7c plan (the home page at a busy hour) and told it to Collin. Answered where a Steam key comes from; live Dota 2 stays unscheduled. STOPPED: waiting for the OK on the 7c plan. No site code changed.
+- 2026-12-07 — Collin: "Ok with plan 7c", and "I also added the steam key" (in `.env.local`, as `STEAM_API_KEY`; not opened, not used, in no build file). Built 7c: `liveRoom` and the "more live" line, `--busy` with a saved busy hour built from real matches (none had been saved), step 27, the dev warning (`key` after a spread). Found and fixed: the phone's featured card could be 439px in a 420px slot; now 440px. Same busy hour, old against new: desktop 0.175 to 0.067, phone 0.181 to 0.023, followed 0.197 to 0.096. Independent review: eight findings, seven fixed, one kept as a known limit. Final: tsc 0, 287 tests, build, bundle check, whole browser check exit 0 with every part tried, Lighthouse at a quiet hour 100 and 96. Not measured: Lighthouse with 12 or more really live (none expected in the next 36 hours). About 345 PandaScore calls this hour at the end. Gate report given. STOPPED.
+- 2026-12-07 — Collin: "Close phase 7c. I think we can stop on running lighthouse until the site is live." Phase 7c closed; Lighthouse paused until the site is live (noted in `CLAUDE.md` too). Checked Vercel's free plan and how it runs servers (sources in the Phase 8 plan's reply). Found: the 800-call stop reads PandaScore's own count, so it holds across server copies; the 300 optional share does not. No git remote, no GitHub tool installed, Node 24 here. Wrote the Phase 8 plan. STOPPED: waiting for the OK. No site code changed.

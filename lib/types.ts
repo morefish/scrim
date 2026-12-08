@@ -138,6 +138,57 @@ export interface MatchMore {
   meetings: Match[] | null;
 }
 
+// In-game details of finished Dota 2 games (Phase 7b). They come from OpenDota, not PandaScore, and only some games have them.
+
+export interface Hero {
+  id: number;
+  name: string;
+  /** The wide portrait, 256 × 144. Null when the data has no safe address for it. */
+  picture: string | null;
+  /** The small square icon, 32 × 32. */
+  icon: string | null;
+}
+
+/** One pick or ban of a draft. */
+export interface DraftStep {
+  pick: boolean;
+  /** Index into Match.sides: the side that picked or banned. */
+  side: 0 | 1;
+  hero: Hero;
+}
+
+export interface GamePlayer {
+  /** The player's pro name. Null when the data has none: their account name is not shown. */
+  name: string | null;
+  hero: Hero;
+  kills: number;
+  deaths: number;
+  assists: number;
+}
+
+/** What OpenDota adds to one finished game of a series. */
+export interface GameDetails {
+  /** The game's number in the series, as in Match.games. */
+  number: number;
+  /** OpenDota's number for this game. */
+  sourceId: number;
+  /** Index into Match.sides: the side that played Radiant. The other played Dire. */
+  radiant: 0 | 1;
+  /** Kills of each side, in Match.sides order. */
+  kills: [number, number];
+  /** Picks and bans, in the order they were made. Empty when the data has no draft. */
+  draft: DraftStep[];
+  /** The five players of each side, in Match.sides order. Each side's in the order its heroes were picked. */
+  players: [GamePlayer[], GamePlayer[]];
+  /** Length by the game clock, which stops for pauses. */
+  minutes: number;
+}
+
+/** The details found for a match's finished games. A game that was not found is missing from the list. */
+export interface MatchDetails {
+  games: GameDetails[];
+}
+
 /** One row of a stage's standings table. */
 export interface StandingRow {
   rank: number;

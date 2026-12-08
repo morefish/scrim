@@ -1,9 +1,12 @@
 // Opens the built site in a headless browser and checks the home page the way a visitor would see it.
 // Run from the project root, after "npm run build":
-//   node scripts/browser-check.mjs [output-folder] [--pages | --load]
+//   node scripts/browser-check.mjs [output-folder] [--pages | --load | --details | --busy]
 // It starts the site on port 3210, drives Microsoft Edge through its debugging port, and then stops both.
 // "--pages" runs only the steps for the team, player, and event pages (17 on).
 // "--load" runs only the step that measures the home page as it loads (24).
+// "--details" runs only the step for the draft, heroes, and kills of a finished Dota 2 game (26). It also asks OpenDota itself.
+// "--busy" runs the load step (24) and the Live now step (27) with a saved busy hour, 19 live (fixtures/live-busy.json),
+//   given to the test browser in place of what is live now. Step 27 always uses it; step 24 only with this switch.
 // It writes screenshots (desktop, light theme, one game, phone at 360px, search, following, match pages,
 // team, player, and event pages) and prints:
 //   - whether the event, team, and player pages show what the data says, for two events in two games,
@@ -17,13 +20,15 @@
 // Nothing is installed. It uses the Edge that ships with Windows and Node's built-in WebSocket.
 
 import { spawn, execFileSync } from 'node:child_process';
-import { mkdir, mkdtemp, readdir, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
 const OUT = path.resolve(process.argv[2] ?? 'docs/evidence');
 const LOAD_ONLY = process.argv.includes('--load');
-const PAGES_ONLY = process.argv.includes('--pages') || LOAD_ONLY;
+const DETAILS_ONLY = process.argv.includes('--details');
+const BUSY = process.argv.includes('--busy');
+const PAGES_ONLY = process.argv.includes('--pages') || LOAD_ONLY || DETAILS_ONLY || BUSY;
 const SITE = 'http://127.0.0.1:3210';
 const DEBUG_PORT = 9333;
 const EDGE = process.env.EDGE_PATH ?? 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
@@ -177,6 +182,15 @@ try {
     for (const type of ['mousePressed', 'mouseReleased']) await send('Input.dispatchMouseEvent', { type, x: at.x, y: at.y, button: 'left', clickCount: 1 });
   };
   const api = (url) => fetch(SITE + url).then((r) => r.json());
+  // Phase 7c: a saved busy hour (19 live) is given to the test browser in place of what is live now. Only the answers
+  // this browser receives are changed; the site and its data are not touched. Made by scripts/make-busy-live.mjs.
+  const busyLive = async (on) => {
+    if (!on) { standIn = null; await send('Fetch.disable'); return 0; }
+    const saved = JSON.parse(await readFile('fixtures/live-busy.json', 'utf8'));
+    standIn = (address) => (address.endsWith('/api/live') ? JSON.stringify({ ...saved, generatedAt: new Date().toISOString() }) : null);
+    await send('Fetch.enable', { patterns: [{ urlPattern: `${SITE}/api/live*` }] });
+    return saved.matches.length;
+  };
 
   await Promise.all(['Page.enable', 'Runtime.enable', 'Log.enable', 'Network.enable'].map((m) => send(m)));
 
@@ -971,7 +985,7 @@ try {
   await guard('step 16');
   } // the end of steps 1 to 16
 
-  if (!LOAD_ONLY) {
+  if (!LOAD_ONLY && !DETAILS_ONLY && !BUSY) {
   console.log('=== 17. Event, team, and player pages, for two events that are on now in two different games ===');
   // No number here is fixed. The events are found through the site's own routes, so the check keeps working
   // once today's events are over. Dota 2 and CS2 are tried first.
@@ -1362,7 +1376,7 @@ try {
         else if (/\\bGame \\d/.test(t)) found.push('a game number: ' + t.slice(0, 70));
       }
       // 2. Marks that give a result away without a number: a dimmed loser, a W or L, the form squares, a standings or games table.
-      for (const e of document.querySelectorAll('main :is(.lose, .srow.lost, .smark.wl, .form, .stab, .gtab, .gms)')) found.push('a result mark (' + e.className + '): ' + flat(e.innerText).slice(0, 50));
+      for (const e of document.querySelectorAll('main :is(.lose, .srow.lost, .smark.wl, .form, .stab, .gtab, .gms, .gd)')) found.push('a result mark (' + e.className + '): ' + flat(e.innerText).slice(0, 50));
       // 3. Words read out by a screen reader.
       for (const e of document.querySelectorAll('main [aria-label]')) if (${SCORE}.test(e.getAttribute('aria-label'))) found.push('a spoken score: ' + e.getAttribute('aria-label').slice(0, 70));
       return [...new Set(found)];
@@ -1731,6 +1745,7 @@ try {
 
   await guard('step 23');
   } // the end of steps 17 to 23
+  if (!DETAILS_ONLY) {
   console.log('=== 24. The home page as it loads: how much moves, when the biggest thing is drawn, and what it weighs ===');
   {
     // Measured by the browser itself, on this machine, with nothing slowed down. Lighthouse slows things down and scores them; this does not.
@@ -1744,6 +1759,7 @@ try {
       new PerformanceObserver((list) => { for (const e of list.getEntries()) window.__perf.blocked += Math.max(0, e.duration - 50); }).observe({ type: 'longtask', buffered: true });
     ` });
     await send('Network.setCacheDisabled', { cacheDisabled: true });
+    if (BUSY) console.log(`  A SAVED BUSY HOUR: ${await busyLive(true)} live matches are given to this test browser in place of what is live now (fixtures/live-busy.json).`);
     const loaded = () => until(`!document.querySelector('.s-live .skel, .sched .skel') && !!document.querySelector('.sched .grp, .sched .empty') && !!document.querySelector('.s-events .erow, .s-events .quiet')`, 'the home page', 30_000);
     // The phone pass is slowed the way Lighthouse slows a phone: every request waits 150 ms, 1.6 Mbit/s down, and the processor runs four times slower.
     // On a fast connection the data can arrive before the page is first drawn, and then nothing is seen to move.
@@ -1847,12 +1863,278 @@ try {
       }
     }
     await send('Network.setCacheDisabled', { cacheDisabled: false });
+    if (BUSY) await busyLive(false);
     await send('Page.removeScriptToEvaluateOnNewDocument', { identifier });
     await js(`localStorage.removeItem('following')`);
     await size(1440, 900);
   }
 
   await guard('step 24');
+  } // the end of step 24
+
+  if (!LOAD_ONLY && !BUSY) {
+  console.log('=== 26. The draft, heroes, and kills of a finished Dota 2 game (Phase 7b) ===');
+  {
+    const dayOf = async (offset) => { const from = new Date(); from.setHours(0, 0, 0, 0); from.setDate(from.getDate() + offset); const to = new Date(from); to.setDate(to.getDate() + 1); return (await api(`/api/matches?from=${from.toISOString()}&to=${to.toISOString()}`)).matches ?? []; };
+    const rank = (m) => ['s', 'a', 'b', 'c', 'd'].indexOf(m.tier ?? 'd');
+    const dota = (m) => m.game.slug === 'dota-2' && m.status === 'finished' && m.sides.length === 2 && m.games.filter((g) => g.status === 'finished').length >= 2;
+    // The biggest finished Dota 2 match of the last three days that OpenDota has details for, asked through the site's own route.
+    let pick = null;
+    let details = null;
+    for (const offset of [0, -1, -2]) {
+      for (const m of (await dayOf(offset)).filter(dota).sort((a, b) => rank(a) - rank(b)).slice(0, 3)) {
+        const d = await api(`/api/match/${m.id}/details`);
+        if (d.games?.length) { pick = m; details = d; break; }
+      }
+      if (pick) break;
+    }
+    if (!pick) {
+      console.log('  NOT TESTED: no finished Dota 2 match of the last three days has details on OpenDota.');
+    } else {
+      const names = pick.sides.map((s) => s.competitor.name);
+      console.log(`  ${names.join(' vs ')} (${pick.event.name}, ${pick.tier}-tier, match ${pick.id}): ${details.games.length} of ${pick.games.filter((g) => g.status === 'finished').length} finished games have details`);
+
+      // 1. The site's answer against OpenDota's own, game by game. Asked of OpenDota directly, not through the site.
+      const plain = (s) => (s ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
+      const loose = (a, b) => !!plain(a) && !!plain(b) && (plain(a).includes(plain(b)) || plain(b).includes(plain(a)));
+      for (const g of details.games) {
+        const od = await fetch(`https://api.opendota.com/api/matches/${g.sourceId}`, { signal: AbortSignal.timeout(20_000) }).then((r) => r.json());
+        const dire = 1 - g.radiant;
+        const kills = []; kills[g.radiant] = od.radiant_score; kills[dire] = od.dire_score;
+        const of = (side) => od.players.filter((p) => p.isRadiant === (side === g.radiant));
+        const sorted = (list) => [...list].sort().join();
+        const radiantName = od.radiant_team?.name ?? od.radiant_name;
+        const checks = {
+          'kills': kills.join() === g.kills.join(),
+          'winner': (od.radiant_win ? g.radiant : dire) === pick.games.find((x) => x.number === g.number)?.winner,
+          'Radiant side': loose(radiantName, names[g.radiant]) || loose(radiantName, pick.sides[g.radiant].competitor.short),
+          'heroes': [0, 1].every((s) => sorted(of(s).map((p) => p.hero_id)) === sorted(g.players[s].map((p) => p.hero.id))),
+          'players': [0, 1].every((s) => sorted(of(s).map((p) => p.name ?? '')) === sorted(g.players[s].map((p) => p.name ?? ''))),
+          'draft': (od.picks_bans ?? []).length === g.draft.length,
+        };
+        const off = Object.entries(checks).filter(([, ok]) => !ok).map(([k]) => k);
+        console.log(`    game ${g.number} = OpenDota ${g.sourceId}: ${names[g.radiant]} played Radiant ("${radiantName}" on OpenDota) | kills ${g.kills.join('-')} | draft ${g.draft.length} | ${off.length ? `DIFFERS FROM OPENDOTA: ${off.join(', ')}` : 'the same as OpenDota says'}`);
+        if (off.length) throw new Error(`game ${g.number}'s details differ from OpenDota: ${off.join(', ')}`);
+      }
+
+      // The Games card on its own, the whole of it, wherever it is on the page. The page is scrolled to the top first,
+      // so the pinned game tabs are not drawn over it.
+      const shotCard = async (name) => {
+        await js('scrollTo(0, 0)');
+        await wait(300);
+        const box = await js(`(() => { const r = document.querySelector('[data-part=games]').getBoundingClientRect(); return { x: r.left + scrollX, y: r.top + scrollY, width: r.width, height: r.height }; })()`);
+        const { data } = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { ...box, scale: 1 } });
+        await writeFile(path.join(OUT, `${name}.png`), Buffer.from(data, 'base64'));
+        console.log(`  saved ${name}.png`);
+      };
+      // Whether the Games table fits inside its card. A card cuts off what sticks out, so the page itself does not scroll sideways.
+      const fits = () => js(`(() => { const t = document.querySelector('.gtab'); const c = document.querySelector('[data-part=games]'); const edge = c.getBoundingClientRect().right; return { table: Math.round(t.getBoundingClientRect().width), card: c.clientWidth, cut: [...c.querySelectorAll('.gd-kda, .gd-k, .gd-src, .gd-bans li')].filter((e) => e.getBoundingClientRect().right > edge).length, banLines: Math.max(...[...c.querySelectorAll('.gd-bans ul')].map((u) => new Set([...u.children].map((li) => Math.round(li.getBoundingClientRect().top))).size)) }; })()`);
+
+      // 2. On the page. The details are held back at first, to see that the Games table does not move when they arrive.
+      held.length = 0;
+      await send('Fetch.enable', { patterns: [{ urlPattern: `${SITE}/api/match/${pick.id}/details*` }] });
+      await send('Page.navigate', { url: `${SITE}/match/${pick.id}` });
+      await until(`document.querySelector('.mp')?.dataset.match === '${pick.id}' && !!document.querySelector('.gtab')`, 'the Games table', 30_000);
+      for (let i = 0; i < 50 && !held.length; i++) await wait(200);
+      const where = () => js(`(() => { const t = document.querySelector('.gtab'); return { height: Math.round(t.getBoundingClientRect().height), cells: [...t.querySelectorAll('tbody tr td:nth-child(2)')].map((c) => Math.round(c.getBoundingClientRect().left)).join(), open: t.querySelectorAll('.gopen').length, room: t.querySelectorAll('.chev').length }; })()`);
+      const before = await where();
+      const wasHeld = held.length > 0;
+      for (const requestId of held.splice(0)) await send('Fetch.continueRequest', { requestId }).catch(() => {});
+      await send('Fetch.disable');
+      await until(`document.querySelectorAll('.gtab .gopen').length === ${details.games.length}`, 'an open button on each game with details');
+      const after = await where();
+      const moved = before.cells !== after.cells || before.height !== after.height;
+      if (!wasHeld || before.open) console.log('  NOT TESTED: the details were not held back, so the table could not be seen before they arrived.');
+      else console.log(`  the Games table before the details arrived: ${before.room} rows keeping room for the button | after: ${after.open} open buttons | the table moved: ${moved ? `YES (${before.cells} / ${before.height}px, then ${after.cells} / ${after.height}px)` : 'no'}`);
+      if (wasHeld && moved) throw new Error('the Games table moved when the details arrived');
+
+      // 3. Open the first game with a real click, as a visitor would, and read what the panel says.
+      const first = details.games[0];
+      await tap('.gtab .gopen');
+      await until(`!!document.querySelector('.gtab .gd')`, 'the details of the first game');
+      await js(`document.querySelector('.gtab').scrollIntoView({ block: 'start' }); scrollBy(0, -90)`);
+      await until(`[...document.querySelectorAll('.gd img')].every((i) => i.complete && i.naturalWidth > 0)`, 'the hero pictures', 20_000);
+      const panel = await js(`(() => {
+        const flat = (s) => s.replace(/\\s+/g, ' ').trim();
+        const gd = document.querySelector('.gd');
+        const sides = [...gd.querySelectorAll('.gd-side')].map((s) => ({ head: flat(s.querySelector('h3').innerText), players: [...s.querySelectorAll('.gd-pl li')].map((li) => flat(li.querySelector('.gd-who b').innerText + ' ' + li.querySelector('.gd-who span').innerText + ' ' + li.querySelector('.gd-kda').innerText)), bans: s.querySelectorAll('.gd-bans li').length }));
+        // Hero pictures only: the two team logos in the panel's headings are loaded as they are, like every logo on the site.
+        const imgs = [...gd.querySelectorAll('img.hp')];
+        const sent = performance.getEntriesByType('resource').filter((r) => r.name.includes('/_next/image'));
+        return { sides, expanded: document.querySelector('.gtab .gopen').getAttribute('aria-expanded'), pictures: imgs.length, resized: imgs.filter((i) => (i.currentSrc || i.src).includes('/_next/image')).length, widest: Math.max(...imgs.map((i) => i.naturalWidth)), kb: Math.round(sent.reduce((s, r) => s + (r.encodedBodySize || r.transferSize || 0), 0) / 1024), files: sent.length };
+      })()`);
+      for (const s of panel.sides) console.log(`    ${s.head} | ${s.players.join(' · ')} | ${s.bans} bans`);
+      console.log(`  ${panel.pictures} hero pictures, ${panel.resized} resized by our server, the widest ${panel.widest}px | ${panel.files} picture files, ${panel.kb} KB | the open button says expanded: ${panel.expanded}`);
+      const want = [0, 1].map((s) => first.players[s].map((p) => `${p.name ?? 'Player not named'} ${p.hero.name} ${p.kills}/${p.deaths}/${p.assists}`).join(' · '));
+      if (want.join(' | ') !== panel.sides.map((s) => s.players.join(' · ')).join(' | ')) throw new Error(`the panel does not show the site's answer: expected ${want.join(' | ')}`);
+      if (!panel.sides.every((s, i) => s.head.includes(`${first.kills[i]} ${first.kills[i] === 1 ? 'kill' : 'kills'}`) && s.head.includes(first.radiant === i ? 'Radiant' : 'Dire'))) throw new Error('the panel shows the wrong kills or the wrong side');
+      if (panel.resized !== panel.pictures || panel.expanded !== 'true') throw new Error('a hero picture was not resized by our server, or the open button does not say it is open');
+      const desk = await fits();
+      console.log(`  at 1440px: the Games table is ${desk.table}px in a card ${desk.card}px wide | things cut off: ${desk.cut} | lines of bans: ${desk.banLines}`);
+      if (desk.table > desk.card || desk.cut) throw new Error('with a game opened, the Games table is wider than its card');
+      await wait(400);
+      await shot('details-desktop-page', true);
+      await shotCard('details-desktop');
+      await js(`document.querySelector('.ib').click()`);
+      await settle();
+      await shotCard('details-desktop-light');
+      await js(`document.querySelector('.ib').click()`);
+
+      // 4. A phone, 360 wide.
+      await size(360, 800, true);
+      await send('Page.reload');
+      await until(`document.querySelector('.mp')?.dataset.match === '${pick.id}' && document.querySelectorAll('.gtab .gopen').length === ${details.games.length}`, 'the match page on a phone', 30_000);
+      await tap('.gtab .gopen');
+      await until(`!!document.querySelector('.gtab .gd')`, 'the details on a phone');
+      await js(`document.querySelector('.gtab').scrollIntoView({ block: 'start' }); scrollBy(0, -70)`);
+      await until(`[...document.querySelectorAll('.gd img')].filter((i) => i.getBoundingClientRect().top < innerHeight).every((i) => i.complete && i.naturalWidth > 0)`, 'the hero pictures on a phone', 20_000);
+      const phone = await js(`({ page: document.documentElement.scrollWidth, cut: [...document.querySelectorAll('.gd-who b, .gd-who span, .gd-n')].filter((b) => b.scrollWidth > b.clientWidth + 1).map((b) => b.innerText) })`);
+      const narrow = await fits();
+      console.log(`  at 360px: page width ${phone.page}px | the Games table is ${narrow.table}px in a card ${narrow.card}px wide | things cut off: ${narrow.cut} | lines of bans: ${narrow.banLines} | names cut short with "…": ${phone.cut.length ? phone.cut.join(', ') : 'none'}`);
+      if (phone.page > 360) throw new Error('the match page scrolls sideways at 360px with a game opened');
+      if (narrow.table > narrow.card || narrow.cut) throw new Error('at 360px, with a game opened, the Games table is wider than its card');
+      await wait(400);
+      await shotCard('details-phone-360');
+      await js(`document.querySelector('.ib').click()`);
+      await settle();
+      await shotCard('details-phone-360-light');
+      await js(`document.querySelector('.ib').click()`);
+      await size(1440, 900);
+
+      // 5. Hide scores on: no details on the page, and none asked for.
+      if (!(await js(`document.documentElement.hasAttribute('data-noscores')`))) await tap('.top .sw');
+      await until(`document.documentElement.hasAttribute('data-noscores')`, 'Hide scores to turn on');
+      const from = apiCalls.length;
+      await send('Page.reload');
+      await until(`document.querySelector('.mp')?.dataset.match === '${pick.id}' && !document.querySelector('.mgrid [aria-busy=true]')`, 'the match page with Hide scores on', 30_000);
+      await wait(2000);
+      const hidden = await js(`({ shown: document.querySelectorAll('.gd, .gopen').length, games: (document.querySelector('[data-part=games]')?.innerText ?? '').replace(/\\s+/g, ' ').trim() })`);
+      const asked = apiCalls.slice(from).filter((c) => c.url.endsWith('/details')).length;
+      console.log(`  with Hide scores on: details on the page ${hidden.shown} | details asked for ${asked} times | the Games card reads "${hidden.games}"`);
+      if (hidden.shown || asked) throw new Error('with Hide scores on, game details are shown or asked for');
+      await tap('.top .sw');
+      await until(`!document.documentElement.hasAttribute('data-noscores')`, 'Hide scores to turn off');
+    }
+  }
+  await guard('step 26');
+  }
+
+  if (!LOAD_ONLY && !DETAILS_ONLY) {
+  console.log('=== 27. Live now at a busy hour: a fixed room, and one line for the rest (Phase 7c) ===');
+  {
+    // Run at any hour: the saved busy hour is given to this test browser in place of what is live now.
+    const total = await busyLive(true);
+    const saved = JSON.parse(await readFile('fixtures/live-busy.json', 'utf8')).matches;
+    console.log(`  A SAVED BUSY HOUR: ${total} live matches are given to this test browser in place of what is live now (fixtures/live-busy.json).`);
+    const SCORE = String.raw`/\b\d{1,3} ?– ?\d{1,3}\b/`;
+    // A key as a person presses it: the typed character is sent too, which is what makes a button act on Enter.
+    const press = async (name, code, vk, text) => {
+      await send('Input.dispatchKeyEvent', { type: 'keyDown', key: name, code, windowsVirtualKeyCode: vk, text });
+      await send('Input.dispatchKeyEvent', { type: 'keyUp', key: name, code, windowsVirtualKeyCode: vk });
+    };
+    const look = () => js(`(() => {
+      const s = document.querySelector('.s-live'), rest = document.getElementById('live-rest'), b = s.querySelector('.livemore');
+      const count = (sel) => s.querySelectorAll(sel).length - (rest ? rest.querySelectorAll(sel).length : 0);
+      const r = b?.getBoundingClientRect(), g = b?.querySelector('.lm-g');
+      const ids = [...s.querySelectorAll(':is(.hero:not(.up), .lc, .mini)[data-match]')].map((e) => Number(e.dataset.match));
+      return {
+        featured: count('.hero:not(.up)'), cards: count('.lc'), rows: count('.mini'), shown: new Set(ids).size, ids, twice: ids.length - new Set(ids).size,
+        gameNumbers: /\\bgame \\d/i.test(s.innerText) || !!s.querySelector('.gms'),
+        line: b ? { text: b.innerText.replace(/\\s+/g, ' ').trim(), label: b.getAttribute('aria-label'), expanded: b.getAttribute('aria-expanded'), height: Math.round(r.height), top: Math.round(r.top + scrollY), right: Math.round(r.right), cut: !!g && g.scrollWidth > g.clientWidth } : null,
+        rest: !!rest, pageWidth: document.documentElement.scrollWidth, screen: innerWidth,
+        scores: [...s.querySelectorAll('.big b, .lc .s, .msc')].map((e) => e.innerText.trim()).filter((t) => /\\d/.test(t)).length,
+        scoreText: ${SCORE}.test(s.innerText.replace(/\\s+/g, ' ')),
+      };
+    })()`);
+    const home = async () => {
+      await send('Page.navigate', { url: SITE });
+      await until(`!!document.querySelector('.s-live .hero, .s-live .empty') && !document.querySelector('.s-live .skel')`, 'the home page with the busy hour');
+      await settle();
+    };
+    for (const [what, width, height, mobile, room, name] of [['a desktop, 1440 wide', 1440, 900, false, { cards: 2, rows: 3 }, 'busy-desktop'], ['a phone, 360 wide', 360, 780, true, { cards: 0, rows: 0 }, 'busy-phone-360']]) {
+      await size(width, height, mobile);
+      await wait(600);
+      await home();
+      const closed = await look();
+      const said = Number(closed.line?.text.match(/^(\d+)/)?.[1]);
+      console.log(`  on ${what}: the featured card, ${closed.cards} more card(s), ${closed.rows} "Also live" row(s) | the line reads "${closed.line?.text}", ${closed.line?.height}px tall${closed.line?.cut ? ', its game counts cut short to fit' : ''} | a screen reader hears "${closed.line?.label}", ${closed.line?.expanded === 'false' ? 'collapsed' : closed.line?.expanded}`);
+      // The saved hour has 7 bigger matches and 12 lower-tier ones, so the room is filled exactly.
+      if (!closed.line || closed.featured !== 1 || closed.cards !== room.cards || closed.rows !== room.rows) throw new Error(`on ${what}, Live now shows ${closed.cards} cards and ${closed.rows} rows, not ${room.cards} and ${room.rows}, or has no line`);
+      if (closed.line.height !== 48) throw new Error(`on ${what}, the line is ${closed.line.height}px tall, not 48`);
+      if (said !== total - closed.shown || closed.twice) throw new Error(`on ${what}, the line says ${said} more, but ${total - closed.shown} are not shown${closed.twice ? `, and ${closed.twice} shown twice` : ''}`);
+      // The counts by game are those of the matches not shown, most first.
+      const hiddenByGame = {};
+      for (const m of saved.filter((x) => !closed.ids.includes(x.id))) hiddenByGame[m.game.name] = (hiddenByGame[m.game.name] ?? 0) + 1;
+      const expect = Object.values(hiddenByGame).sort((a, b) => b - a).join(' ');
+      // "13 more live matches: CS2 9, Dota 2 3, Valorant 1. Show": each count is the number before a comma or the full stop.
+      const heard = (closed.line.label.split(':')[1] ?? '').match(/\d+(?=[,.])/g)?.join(' ') ?? '';
+      console.log(`    the counts by game it gives: ${heard} | of the matches not shown: ${expect}`);
+      if (heard !== expect) throw new Error(`on ${what}, the line's counts by game (${heard}) are not those of the matches behind it (${expect})`);
+      if (closed.rest || closed.line.expanded !== 'false') throw new Error(`on ${what}, the line starts open`);
+      if (closed.pageWidth > closed.screen || closed.line.right > closed.screen) throw new Error(`on ${what}, the line is wider than the screen`);
+      await shot(name);
+
+      // A real tap opens the rest under the line. The line stays where it was.
+      await tap('.livemore');
+      await until(`document.querySelector('.livemore')?.getAttribute('aria-expanded') === 'true'`, 'the line to open');
+      await settle();
+      const opened = await look();
+      console.log(`    tapped: ${opened.shown} of ${total} live matches shown | the line moved ${opened.line.top - closed.line.top}px | it reads "${opened.line.text}" | sideways scrolling: ${opened.pageWidth > opened.screen ? 'YES (bad)' : 'none'}`);
+      if (opened.shown !== total || opened.twice || !saved.every((m) => opened.ids.includes(m.id)) || !opened.rest) throw new Error(`on ${what}, opening the line did not show every live match once`);
+      if (opened.line.top !== closed.line.top) throw new Error(`on ${what}, the line moved when it opened`);
+      if (opened.pageWidth > opened.screen) throw new Error(`on ${what}, the opened matches are wider than the screen`);
+      await shot(`${name}-open`, true);
+
+      // The keyboard: Enter closes it, Space opens it again, and the focus stays on the line.
+      await js(`document.querySelector('.livemore').focus()`);
+      await press('Enter', 'Enter', 13, '\r');
+      await until(`document.querySelector('.livemore').getAttribute('aria-expanded') === 'false' && !document.getElementById('live-rest')`, 'Enter to close the line');
+      await press(' ', 'Space', 32, ' ');
+      await until(`document.querySelector('.livemore').getAttribute('aria-expanded') === 'true' && !!document.getElementById('live-rest')`, 'Space to open the line');
+      const focused = await js(`document.activeElement?.classList.contains('livemore')`);
+      console.log(`    by keyboard: Enter closed it, Space opened it | focus stayed on the line: ${focused ? 'yes' : 'NO'}`);
+      if (!focused) throw new Error(`on ${what}, the focus left the line when it was used by keyboard`);
+
+      // Hide scores on, with everything open: the line gives counts only, and no score shows anywhere in Live now.
+      const before = await look();
+      if (!before.scores) throw new Error(`on ${what}, no score was found with Hide scores off, so the search below proves nothing`);
+      await tap('.top .sw');
+      await until(`document.documentElement.hasAttribute('data-noscores')`, 'Hide scores to turn on');
+      await settle();
+      const hidden = await look();
+      console.log(`    Hide scores on: scores in Live now ${hidden.scores} (${before.scores} with it off) | score-like text: ${hidden.scoreText ? 'YES (bad)' : 'none'} | game numbers or game pills: ${hidden.gameNumbers ? 'YES (bad)' : 'none'} (${before.gameNumbers ? 'found' : 'NOT found'} with it off) | the line reads "${hidden.line.text}"`);
+      if (!before.gameNumbers) throw new Error(`on ${what}, no game number was found with Hide scores off, so the search below proves nothing`);
+      if (hidden.scores || hidden.scoreText || hidden.gameNumbers || hidden.line.text !== before.line.text) throw new Error(`on ${what}, Live now shows a score or a game number with Hide scores on`);
+      await tap('.top .sw');
+      await until(`!document.documentElement.hasAttribute('data-noscores')`, 'Hide scores to turn off');
+
+      // Left open, the line goes when nothing is behind it (a game with nothing live), and comes back closed.
+      // Open, it would push the page down with no tap.
+      const lol = await js(`(() => { const t = [...document.querySelectorAll('.tab')].find((b) => b.firstChild?.textContent.trim() === 'LoL'); if (t) t.click(); return !!t; })()`);
+      if (!lol) console.log('    NOT TESTED: no LoL tab, so the line coming back closed was not tried');
+      else {
+        await until(`!document.querySelector('.livemore')`, 'the line to go in a game with nothing live');
+        await js(`document.querySelector('.tab').click()`);
+        await until(`!!document.querySelector('.livemore')`, 'the line to come back under All games');
+        const back = await js(`({ expanded: document.querySelector('.livemore').getAttribute('aria-expanded'), rest: !!document.getElementById('live-rest') })`);
+        console.log(`    left open, then a game with nothing live, then All games again: the line comes back ${back.expanded === 'false' && !back.rest ? 'closed' : 'OPEN (bad)'}`);
+        if (back.expanded !== 'false' || back.rest) throw new Error(`on ${what}, the line came back open with no tap`);
+      }
+    }
+
+    // The light theme, on a desktop, closed.
+    await size(1440, 900);
+    await wait(600);
+    await home();
+    await js(`document.querySelector('.ib').click()`);
+    await settle();
+    await shot('busy-desktop-light');
+    await js(`document.querySelector('.ib').click()`);
+    await busyLive(false);
+  }
+  await guard('step 27');
+  }
+
   console.log('=== 25. Requests the page made to our own server ===');
   const tally = {};
   for (const c of apiCalls) tally[c.url] = (tally[c.url] ?? 0) + 1;

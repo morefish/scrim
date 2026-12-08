@@ -24,7 +24,9 @@ Next.js 16 (App Router), React 19, TypeScript (strict), TanStack Query 5, Vitest
 | Whole site in a real browser | `node --env-file-if-exists=.env.local scripts/browser-check.mjs docs/evidence/phase-N` |
 | Only the page-load step (about 35 s) | add `--load` |
 | Only steps 17 and later | add `--pages` |
-| Lighthouse, phone and desktop | `node --env-file-if-exists=.env.local scripts/lighthouse.mjs docs/evidence/phase-N` |
+| Only step 26, Dota 2 game details (about 40 s) | add `--details` |
+| Steps 24 and 27 with a saved busy hour, 19 live (about 90 s) | add `--busy` (with `--load` too: step 24 only) |
+| Lighthouse, phone and desktop | `node --env-file-if-exists=.env.local scripts/lighthouse.mjs docs/evidence/phase-N`. **Paused until the site is live** (Collin, 2026-12-07); then run against the real address. |
 
 The browser check exits 0 on a full pass, 2 when it passed but could not try something ("NOT TESTED"), 1 on a failure.
 
@@ -42,9 +44,11 @@ The browser check exits 0 on a full pass, 2 when it passed but could not try som
 
 - `lib/*.ts`: the rules, as plain functions with tests beside them (`home.ts` for the home page, `page-rules.ts` for team, player, and event pages, `following.ts`, `match-page.ts`). Put logic here, not in components.
 - `lib/pandascore/`: the only code that talks to PandaScore. `lib/cache.ts` keeps answers so visitors share calls.
+- `lib/opendota/`: the only code that talks to OpenDota (Dota 2 drafts and heroes, since Phase 7b). No key, but 3,000 calls a day for the whole server: its guard stops at 2,500.
 - `app/api/`: the site's own data routes. Browsers only ever call these.
 - `components/`: client components. `Home.tsx` loads the home page's data and hands it down.
 - `fixtures/pandascore/`: saved real answers, used by the tests.
+- `fixtures/live-busy.json`: a busy hour (19 live) for the browser check's `--busy` and step 27. Real matches made live by `scripts/make-busy-live.mjs`.
 - `docs/evidence/phase-N/`: screenshots and check outputs for each gate.
 - `docs/design-review/`: the design review and its drawn page.
 - `mockups/`: the approved look, as static pages.
@@ -52,6 +56,9 @@ The browser check exits 0 on a full pass, 2 when it passed but could not try som
 ## Things that are easy to break
 
 - **What is saved in the browser is applied before the first paint.** The theme, Hide scores, and the room for the Your teams rows are set on `<html>` by the small script in `app/layout.tsx`. The same sums are in `lib/use-following.ts`. Change both together.
-- **Hide scores must hide every score, winner, game result, and game number on every page.** A new place that shows any of these must ask `useHideScores()`. Step 22 of the browser check searches every page for leaks.
-- **Placeholders are as tall as what replaces them**, so the page does not jump while loading. Step 24 measures this. If a card changes size, change its placeholder.
+- **Hide scores must hide every score, winner, game result, and game number on every page.** A new place that shows any of these must ask `useHideScores()`. Step 22 of the browser check searches every page for leaks. Kill counts count as results: the Dota 2 details are not even asked for while the switch is on (step 26).
+- **The Dota 2 details panel sits in the Games table's first cell.** It must never set the table's width (`width:0;min-width:100%`), or on a phone the card cuts off its right side while the page itself does not scroll. Step 26 measures the table against its card.
+- **Placeholders are as tall as what replaces them**, so the page does not jump while loading. Step 24 measures this. If a card changes size, change its placeholder. The featured card's slot is 388px, and 440px on phones.
+- **Live now shows a fixed amount** (`LIVE_ROOM` and `liveRoom` in `lib/home.ts`, since Phase 7c). The rest waits behind one 48px line, so a busy hour does not push the page down. A followed match always shows. Step 27 checks it with a saved busy hour.
+- **In JSX, put `key` before a `{...spread}`.** After a spread the compiler falls back to `createElement`, and React then warns about keys on the element's own children (only in the dev server, so the browser check cannot see it).
 - **Lighthouse times "the biggest thing drawn".** A shadow filter on a picture makes it count as much bigger, and a picture that needs match data arrives late. Decoration is drawn on a canvas for this reason (`Ghost` in `components/Logo.tsx`). The story is in `docs/BRIEF.md`, "Changes during Phase 7".

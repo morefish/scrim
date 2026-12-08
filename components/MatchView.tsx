@@ -6,23 +6,24 @@
 import { useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useView } from '../app/providers';
 import { LIVE, LoadError, getJson, loadMatch } from '../lib/fetch-json';
 import { starred, type Following } from '../lib/following';
 import { dayOrDate, fmtTime, shortDate, until } from '../lib/format';
 import { useHideScores } from '../lib/hide-scores';
 import { formatLabel, gameLabel, hostName, languageName, liveGame, lost, overlay, shortName } from '../lib/home';
-import { afterLabel, gameRows, playerAddress, playsHere, refreshMs, streamNames, tally } from '../lib/match-page';
+import { afterLabel, detailsRefreshMs, gameRows, mayHaveDetails, playerAddress, playsHere, refreshMs, streamNames, tally } from '../lib/match-page';
 import { pageOf } from '../lib/page-rules';
-import type { Lineup, Match, MatchMore, Side, Stream } from '../lib/types';
+import type { Lineup, Match, MatchDetails, MatchMore, Side, Stream } from '../lib/types';
 import { keepIfOver, useEnded } from '../lib/use-ended';
 import { useFollowing } from '../lib/use-following';
 import { useNow } from '../lib/use-now';
 import { useTitle } from '../lib/use-title';
 import { FollowChip, toggleSide } from './Follow';
 import { GameTabs } from './GameTabs';
-import { BackIcon, BigPlayIcon, OutIcon } from './icons';
+import { GameDetail } from './GameDetail';
+import { BackIcon, BigPlayIcon, DownIcon, OutIcon } from './icons';
 import { Face, Ghost, Logo, useWash } from './Logo';
 import { Mini, leadOf } from './Mini';
 
@@ -203,7 +204,8 @@ function Watch({ m, now }: { m: Match; now: Date }) {
             return playsHere(m, s) ? (
               <button className={`chip${playing?.url === s.url ? ' on' : ''}`} type="button" aria-pressed={playing?.url === s.url} onClick={() => setPlaying(s)} key={`${s.url} ${i}`}><span className="ct">{text}</span></button>
             ) : (
-              <a className="chip" href={s.url} {...OUT} key={`${s.url} ${i}`}><span className="ct">{text}</span><OutIcon /></a>
+              // The key goes before the spread. After it, the compiler falls back to createElement, and React then asks for keys on the link's own children.
+              <a key={`${s.url} ${i}`} className="chip" href={s.url} {...OUT}><span className="ct">{text}</span><OutIcon /></a>
             );
           })}
           {m.status === 'live' ? <span className="sp">Scores can run a few minutes behind the stream.</span> : null}
@@ -215,10 +217,16 @@ function Watch({ m, now }: { m: Match; now: Date }) {
 
 /* ---------- the games of the series ---------- */
 
-function Games({ m }: { m: Match }) {
+/**
+ * `details`: the in-game details of a Dota 2 match, once loaded. A game that has them opens under its row.
+ * `room`: a Dota 2 match, which may get details. Its rows keep room for the open button from the start, so nothing moves when it arrives.
+ */
+function Games({ m, details, room }: { m: Match; details: MatchDetails | undefined; room: boolean }) {
   const hide = useHideScores();
+  const [open, setOpen] = useState<number[]>([]);
   if (m.status !== 'live' && m.status !== 'finished') return null;
   const rows = gameRows(m);
+  const detailOf = (n: number) => details?.games.find((g) => g.number === n);
   return (
     <section className="card" data-part="games">
       <header className="card-h"><h2>Games</h2><span>{formatLabel(m)}</span></header>
@@ -233,13 +241,26 @@ function Games({ m }: { m: Match }) {
               const started = <td className="r num opt">{r.startedAt ? fmtTime(r.startedAt) : ''}</td>;
               if (r.state === 'finished') {
                 const winner = r.winner === null ? undefined : m.sides[r.winner]?.competitor;
+                const d = detailOf(r.number);
+                const id = `gd-${m.id}-${r.number}`;
+                const isOpen = !!d && open.includes(r.number);
                 return (
-                  <tr key={r.number}>
-                    <td>Game {r.number}</td>
-                    <td>{winner ? <span className="w"><Logo of={winner} />{winner.name}</span> : <span className="dim">Played</span>}</td>
-                    <td className="r num">{r.minutes ? `${r.minutes} min` : ''}</td>
-                    {started}
-                  </tr>
+                  <Fragment key={r.number}>
+                    <tr className={isOpen ? 'on' : undefined}>
+                      <td>
+                        {d ? (
+                          <button type="button" className="gopen" aria-expanded={isOpen} aria-controls={isOpen ? id : undefined} aria-label={`Game ${r.number}: draft and heroes`}
+                            onClick={() => setOpen((o) => (o.includes(r.number) ? o.filter((n) => n !== r.number) : [...o, r.number]))}>
+                            Game {r.number}<DownIcon />
+                          </button>
+                        ) : <>Game {r.number}{room ? <span className="chev" aria-hidden="true" /> : null}</>}
+                      </td>
+                      <td>{winner ? <span className="w"><Logo of={winner} />{winner.name}</span> : <span className="dim">Played</span>}</td>
+                      <td className="r num">{r.minutes ? `${r.minutes} min` : ''}</td>
+                      {started}
+                    </tr>
+                    {isOpen ? <tr className="gdrow"><td colSpan={4}><GameDetail m={m} d={d} id={id} /></td></tr> : null}
+                  </Fragment>
                 );
               }
               if (r.state === 'live') {
@@ -373,6 +394,19 @@ export function MatchView({ id }: { id: number }) {
     retry: (count, err) => count < 1 && !missing(err),
   });
 
+  // The draft, heroes, and kills of each finished Dota 2 game, from OpenDota. Asked for once the match has a finished game,
+  // and never while Hide scores is on: they would give results away, and the Games card is hidden then anyway.
+  const hide = useHideScores();
+  const detailsQ = useQuery({
+    queryKey: ['match-details', id],
+    queryFn: ({ signal }) => getJson<MatchDetails>(`/api/match/${id}/details`, signal),
+    enabled: !!m && !hide && mayHaveDetails(m),
+    refetchInterval: (q) => (m ? detailsRefreshMs(m, q.state.data, new Date()) : false),
+    staleTime: (q) => (m && q.state.data && detailsRefreshMs(m, q.state.data, new Date()) === false ? Infinity : 60_000),
+    refetchOnWindowFocus: false,
+    retry: (count, err) => count < 1 && !missing(err),
+  });
+
   // The other matches of the stage are loaded rarely. Their live scores come from the live list, which this page already has.
   // One that has just ended is asked for by its number, so it turns to Final instead of staying "Live".
   const live = liveQ.data?.matches;
@@ -437,7 +471,7 @@ export function MatchView({ id }: { id: number }) {
           <div className="mgrid">
             <div className="mcol">
               <Watch m={m} now={now} key={m.id} />
-              <Games m={m} />
+              <Games m={m} details={detailsQ.data} room={mayHaveDetails(m)} />
               {/* Who is playing is read in the main column, where every name has room. */}
               <Lineups {...part} />
             </div>

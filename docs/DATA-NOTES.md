@@ -277,7 +277,7 @@ Collin asked on 2026-12-06 for details inside a match: for CS2 the map, the roun
 | Any of it from PandaScore | Their paid plans | **No.** The free plan gives a game's winner, length, and start time (finding 9). PandaScore does hold the rest: `detailed_stats` is true for 112 of 123 CS2 games and 28 of 29 Dota 2 games in our samples. Their plan reference puts CS2 game details in "Historical" and rounds in "Basic Live". The brief's research priced those from €400 and €1,000 a month per game. | Read from the samples and the plan reference. Prices not checked again. |
 | Dota 2, finished games | OpenDota, `GET /api/proMatches` then `GET /api/matches/{match_id}` | **Yes.** No key. The answer's headers allow 60 calls a minute and 3,000 a day. | **Yes, 2 real calls.** A DreamLeague game from the same day (Froglings against Team Resilience, match 9124853730) came back with the whole draft in order (24 picks and bans, each with hero and team), each player's hero, Radiant or Dire, kills, deaths and assists, the kill score (39–24), and the length. |
 | Dota 2, live games | Valve's Steam Web API, `GetLiveLeagueGames` | Free, but it needs a Steam key, which belongs to a Steam account. | **No.** Old examples show picks, bans, heroes, and the score for both sides. Whether it still answers that way is not confirmed. |
-| CS2, live or finished | No free official source was found. HLTV has no API, and copying its pages is against its terms. GRID has a free tier for non-commercial projects ("Open Access"); whether this site qualifies, and which events it covers, is not checked. A few small third-party services advertise free CS2 data; none is verified. | **Not found.** | Search only. |
+| CS2, live or finished | No free official source was found. HLTV has no API, and copying its pages is against its terms. GRID had a free tier for non-commercial projects ("Open Access"); **checked 2026-12-07: its page now lists only paid commercial plans** (see "Phase 7b checks"). A few small third-party services advertise free CS2 data; none is verified. | **Not found.** | Search only. |
 
 Two things a build would need to solve:
 
@@ -345,6 +345,69 @@ Compared on 2026-12-06, each player's latest 40 matches with their team's:
 
 The site links to Liquipedia's own search for the name, in that game's wiki: `https://liquipedia.net/<wiki>/index.php?search=<name>`. Nothing is read from Liquipedia. King of Glory and Wild Rift have no link, because their wiki names were not confirmed.
 
+## Phase 7b checks: pairing PandaScore's Dota 2 games with OpenDota (2026-12-07)
+
+`scripts/verify-details.mjs`, run three times: 2 PandaScore calls and up to 13 OpenDota calls a run, no key for OpenDota. The first run paired nothing, because of a slip in the script, not the data (see "PandaScore's newest-first list" below).
+
+### The answer
+
+**8 of 10 finished games paired, all 8 on both team names.** The 2 that did not pair are d-tier games (Esports Pro Circuit), from a league OpenDota does not list at all. Counted another way, every finished match of the last 3 days that OpenDota's list reaches back to: **s-tier, 36 of 36 paired** (all DreamLeague Season 30); **d-tier, 0 of 1**. In the first run, 10 d-tier games of EPL World Series Southeast Asia (November) found no OpenDota match at all within 30 minutes. No a-, b-, or c-tier Dota 2 match was played in those 3 days, so where OpenDota's cover stops between s and d is not known.
+
+For the 8 paired games, OpenDota and PandaScore agree on the winner in all 8, and on the length in all 8 (once PandaScore had corrected two of its own; see below).
+
+### The pairing rule
+
+1. Take OpenDota's matches that began within 10 minutes of the PandaScore game. All 8 pairs began between 177 seconds before and 4 seconds after PandaScore's time. The script looked within 30 minutes; other matches of the same DreamLeague round began within seconds of each other, so time alone is not enough.
+2. Of those, the one whose two team names match PandaScore's two sides, either way round (OpenDota names the Radiant and Dire teams, which swap between games). A name matches when, ignoring case, punctuation, and the words team, esports, gaming, and club, one contains the other. "Aurora" matched "Aurora Gaming".
+3. Check: OpenDota's winner must be PandaScore's winner. If not, show nothing. A wrong draft is worse than none.
+
+OpenDota also numbers each series (`series_id`). The games of one PandaScore match share one number (4 matches checked: 3, 3, 2, and 2 games, all the same as PandaScore). Pairing one game finds the rest.
+
+### What OpenDota gives for one game (`GET /matches/{match_id}`)
+
+- **The draft:** `picks_bans`, 24 rows in order: 10 picks and 14 bans, each with the hero and the team (0 is Radiant, 1 is Dire). Captains Mode (`game_mode` 2) in all 8.
+- **Each player:** `hero_id`, Radiant or Dire, kills, deaths, assists, and `name`, the pro name ("Yuma", "Fayde"). `personaname` is the Steam account name ("oooohoooyyyy"): do not show it. All 80 players had a pro name.
+- **The kill score:** `radiant_score` and `dire_score` (27–27, 31–21, 14–39).
+- **The teams:** `radiant_team` and `dire_team`, each with OpenDota's own team number, name, and tag.
+- **Size:** 260 to 314 KB a game, mostly a minute-by-minute record we do not need. Our server must keep only the fields above (the saved samples are about 6 KB) and send the page less.
+- All 8 had their replay read by OpenDota (`version` set). A match whose replay is not read yet still has the draft and heroes from Valve; this was not seen, so it is not confirmed.
+
+### Heroes
+
+`GET /constants/heroes`: 127 heroes, with the name and two pictures. All 54 heroes seen in the 8 games are in it. The pictures are on Valve's image host:
+
+| Picture | Size | Weight |
+|---|---|---|
+| `img`, the wide portrait | 256 × 144 | 61 KB |
+| `icon` | 32 × 32 | 5 KB |
+
+Valve's host sends no cache rule and no rule against being shown on other sites. Twenty wide portraits for one game would weigh about 1.2 MB, too much to show at a small size. To decide in step 4: the 32px icon, or the portrait shrunk by our own server.
+
+### Finding older games
+
+OpenDota's pro list (`/proMatches`) gives 100 matches a page, newest first. That was 31 pro matches a day this week, so one page covers about 3 days. Older games can be found in a team's own list (`/teams/{team_id}/matches`: Team Nemesis has 306 matches, back to March 2025), with OpenDota's team number taken from a paired game or from its list of teams (`/teams`: 1,000 teams, 10 of the 12 PandaScore teams found by name or tag; the 2 not found are d-tier). A query route (`/explorer`, SQL by start time) also works; not planned.
+
+### How soon OpenDota has a game
+
+Three games that ended 46 to 127 minutes before the run were all there, with the replay read. Not measured more closely: how soon after the end a game first appears. The page must say "not ready yet" for a game that just ended.
+
+### PandaScore's newest-first list
+
+`/dota2/matches/past?sort=-end_at` with no range puts matches with no end time first: the first run got 40 stale d-tier rows from November (status finished, no start or end time). With `range[end_at]=<from>,<to>` it gives the latest finished matches. Use a range whenever sorting by a time that can be empty.
+
+### PandaScore's game length can be wrong for a few minutes
+
+Two games 3 read 66 and 56 minutes on PandaScore at 18:43 UTC; OpenDota said 48 and 39. Two minutes later PandaScore said 48 and 39. The pauses in those games were 0 and 1 minute, so it was not pauses. PandaScore seems to set a game's end late when the series ends, then correct it. The match page asks for a finished match only once, so a visitor who opens it in those minutes keeps the wrong length until a reload.
+
+### Terms
+
+- **Limits:** OpenDota's answers say 60 calls a minute and 3,000 a day without a key (`x-rate-limit-remaining-minute`, `x-rate-limit-remaining-day`). The limit is per caller: our server's calls for all visitors share it.
+- **Terms of use, credit, caching, commercial use:** not found. The API page and the docs are drawn by script and could not be read as text. The site's language file has the page's wording with the numbers left out. The API's own description says only that a key raises the limits. The code is MIT; nothing says what licence covers the data. **The site will say "Dota 2 details: OpenDota" beside "Source: PandaScore".** Read the terms in a browser before going public.
+
+### CS2 (GRID)
+
+`grid.gg/open-access/` no longer describes a free tier. The page is now "Plans & Pricing" and says "Every plan on this page is commercial and custom-priced to the use case." The only free access it mentions is for professional LoL and Valorant teams. Its CS2 data covers the events in its rights deals (IEM, ESL Pro League, BLAST, CCT), live and past. **No free CS2 source is known.**
+
 ## Not yet verified
 
 | Item | Check in |
@@ -355,3 +418,5 @@ The site links to Liquipedia's own search for the name, in that game's wiki: `ht
 ## Licensing reminder
 
 `fixtures/pandascore/` holds raw API responses. PandaScore's terms bar passing raw data to third parties. Keep the repository private while these files are in it.
+
+`fixtures/opendota/` holds OpenDota answers, trimmed to the fields the site reads. Their terms were not found (see "Phase 7b checks"). Hero pictures are Valve's. Both need a look before going public.

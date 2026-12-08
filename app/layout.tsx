@@ -11,6 +11,8 @@ const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font'
 export const metadata: Metadata = {
   title: 'Scrim · live esports scores',
   description: 'Live scores and the day’s schedule across every major esport, on one page.',
+  // The site is for friends with the address (Phase 8): no page goes into search results. `app/robots.ts` keeps crawlers off the data routes.
+  robots: { index: false, follow: false },
 };
 
 // Applies a stored light-theme choice before the first paint, so the page never flashes dark first.

@@ -1,0 +1,23 @@
+Phase 7b gate, 2026-12-07, about 11:20 to 11:45 AM. Written by Claude from the runs below; the raw outputs are in this folder.
+19 matches were live (CS2 12, Dota 2 5, Valorant 2). This morning at 9:45, 7 were live; last night, 4 small ones.
+
+Question: did Phase 7b make the home page move more, or score lower? Its only change that reaches the home page is the
+picture rule in next.config.ts. The same final code was built with that rule and with an empty one, minutes apart.
+
+Browser check, step 24 (movement while loading; good is 0.1 or less):
+  with the rule:     desktop 0.134 | slowed phone 0.205 | desktop with two teams followed 0.186 | Live now 1,385px tall on a desktop
+  without the rule:  desktop 0.134 | slowed phone 0.205 | desktop with two teams followed 0.186 | Live now 1,385px tall on a desktop
+
+Lighthouse 13.7.0, home page:
+  with the rule, run 1:  phone 73 (too busy 610 ms, movement 0.233) | desktop 91 (movement 0.161)   -> final-lighthouse.txt
+  without the rule:      phone 75 (too busy 540 ms, movement 0.233) | desktop 92 (movement 0.161)
+  with the rule, run 2:  phone 71 (too busy 720 ms, movement 0.233) | desktop 91 (movement 0.161)
+  last night (phase-7), 4 small matches live: phone 99 (too busy 20 ms, movement 0.065) | desktop 99
+
+Answer: no. Movement is identical with and without the rule; the busy time varies by about 180 ms between runs either way.
+The home page's scripts weigh the same as this morning (170 KB).
+
+What the phone report says (lighthouse-mobile.report.html, compared with last night's):
+  main-thread work 5.3 s (was 2.5 s): style and layout 1,243 ms (was 380), drawing 1,421 ms (was 710), scripts 772 ms (was 395)
+  longest task 508 ms, as the live cards are drawn (was 75 ms)
+  the one thing that moves: the Your teams card, pushed down by the live cards as they arrive

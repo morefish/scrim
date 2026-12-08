@@ -1,7 +1,7 @@
 // The match page's rules, worked out from plain match data. No React, no network.
 
 import { hostName, languageName, seriesLength } from './home';
-import type { Lineup, Match, Stream } from './types';
+import type { GameDetails, Lineup, Match, MatchDetails, Stream } from './types';
 
 /** A match number from a page address. Null unless it is a whole number of 1 to 9 digits. */
 export function parseMatchId(text: string | null | undefined): number | null {
@@ -92,7 +92,8 @@ export interface GameRow {
 export function gameRows(m: Match): GameRow[] {
   if (m.status !== 'live' && m.status !== 'finished') return [];
   const games = m.games.slice(0, seriesLength(m));
-  const row = (i: number, state: GameRow['state']): GameRow => ({ number: i + 1, state, winner: games[i]?.winner ?? null, minutes: games[i]?.minutes ?? null, startedAt: games[i]?.startedAt ?? null });
+  // A row carries its game's own number, which the game's details are found by. A game still to play is numbered by its place.
+  const row = (i: number, state: GameRow['state']): GameRow => ({ number: games[i]?.number ?? i + 1, state, winner: games[i]?.winner ?? null, minutes: games[i]?.minutes ?? null, startedAt: games[i]?.startedAt ?? null });
   if (m.status === 'finished') return games.flatMap((g, i) => (g.status === 'finished' ? [row(i, 'finished')] : []));
 
   // Wins that end the series. A best of 2 is never over early, so both of its games count as certain.
@@ -117,6 +118,34 @@ export function gameRows(m: Match): GameRow[] {
 export function refreshMs(m: Match | undefined): number | false {
   if (!m || m.status === 'finished' || m.status === 'canceled') return false;
   return m.status === 'live' ? 30_000 : 600_000;
+}
+
+/** Whether OpenDota could have in-game details for this match: Dota 2, two teams, at least one finished game. */
+export function mayHaveDetails(m: Match): boolean {
+  return m.game.slug === 'dota-2'
+    && m.sides.length === 2
+    && m.sides.every((s) => s.competitor.kind === 'team')
+    && m.games.some((g) => g.status === 'finished' && !!g.startedAt && g.winner !== null);
+}
+
+/**
+ * How long to wait before asking for a match's in-game details again, in milliseconds. False when they will not change any more.
+ * While the match is live: every 5 minutes, as its games end. Once it is over: every 5 minutes while a finished game still has none,
+ * for 3 hours after the end. OpenDota had every game checked within an hour; one that is still missing after 3 hours never comes.
+ */
+export function detailsRefreshMs(m: Match, details: MatchDetails | undefined, now: Date): number | false {
+  if (m.status === 'live') return 300_000;
+  if (m.status !== 'finished') return false;
+  // The games the server can look for: a game with no start time or no winner can never have details.
+  const done = m.games.filter((g) => g.status === 'finished' && !!g.startedAt && g.winner !== null).length;
+  if (details && details.games.length >= done) return false;
+  const ended = Date.parse(m.endedAt ?? '');
+  return Number.isFinite(ended) && now.getTime() - ended < 3 * 3_600_000 ? 300_000 : false;
+}
+
+/** The side that made the first pick of a game's draft. Index into Match.sides. Null when the draft is not known. */
+export function firstPick(d: GameDetails): 0 | 1 | null {
+  return d.draft.find((s) => s.pick)?.side ?? null;
 }
 
 /** Up to `limit` matches: the ones that start nearest to now, in start order. A match with no start time counts as far away. */

@@ -25,6 +25,13 @@ let used = 0;
 let usedAt = 0;
 /** Optional calls stop here, so that scores always keep a share of the allowance. */
 const SPARE_LIMIT = 800;
+/**
+ * Past this, only the live list still calls PandaScore (Phase 8 security review). A stranger asking for every day the
+ * schedule allows, as fast as the cache lets them, could otherwise reach 1,000, and PandaScore would then refuse the
+ * live list too. The live list needs at most 120 calls an hour, so this leaves it a full hour.
+ */
+const LIVE_ONLY_LIMIT = 880;
+const LIVE_LIST = '/matches/running';
 /** Optional calls also have a share of their own: this many in any 60 minutes. A burst of searches cannot use up what scores need later. */
 const OPTIONAL_PER_HOUR = 300;
 /** When each optional call of the last 60 minutes was made. */
@@ -39,6 +46,9 @@ let optionalAt: number[] = [];
 async function request<T>(path: string, optional = false): Promise<Page<T>> {
   const token = process.env.PANDASCORE_TOKEN;
   if (!token) throw new PandaScoreError('PANDASCORE_TOKEN is not set. See .env.example.', 500);
+  if (!path.startsWith(LIVE_LIST) && used >= LIVE_ONLY_LIMIT && Date.now() - usedAt < 3_600_000) {
+    throw new PandaScoreError(`Held back ${path.split('?')[0]}: ${used} of 1000 calls used this hour, the rest is kept for live scores`, 429);
+  }
   if (optional) {
     const now = Date.now();
     optionalAt = optionalAt.filter((t) => now - t < 3_600_000);

@@ -1,0 +1,46 @@
+
+1. A finished Dota 2 match: GamerLegion vs Team Nemesis, DreamLeague Season 30, three games
+  GET /api/match/1847928/details -> 200 in 1808 ms
+    calls made:
+      [pandascore] GET /matches/running?per_page=100 -> 200 | 330 of 1000 used this hour
+      [pandascore] GET /matches/1847928 -> 200 | 331 of 1000 used this hour
+      [opendota] GET /proMatches -> 200 | 2893 left today | 2 in our last 24 hours
+      [opendota] GET /constants/heroes -> 200 | 2892 left today | 2 in our last 24 hours
+      [opendota] GET /matches/9126424695 -> 200 | 2890 left today | 5 in our last 24 hours
+      [opendota] GET /matches/9126223192 -> 200 | 2891 left today | 5 in our last 24 hours
+      [opendota] GET /matches/9126560679 -> 200 | 2889 left today | 5 in our last 24 hours
+    game 1: OpenDota 9126223192 | side 1 played Radiant | kills 27-27 | 56 min | draft 24 (10 picks)
+      side 0: Fayde (Magnus), Speeed (Witch Doctor), Bignum (Windranger), RCY (Primal Beast), Yuma (Alchemist)
+      side 1: NARMAN (Techies), J (Dragon Knight), Jhocam (Ring Master), Ken (Pangolier), JACKBOYS (Luna)
+    game 2: OpenDota 9126424695 | side 0 played Radiant | kills 33-8 | 32 min | draft 24 (10 picks)
+      side 0: Fayde (Magnus), Bignum (Bounty Hunter), Speeed (Witch Doctor), Yuma (Lone Druid), RCY (Slark)
+      side 1: J (Dragon Knight), NARMAN (Warlock), Jhocam (Grimstroke), Ken (Void Spirit), JACKBOYS (Phantom Lancer)
+    game 3: OpenDota 9126560679 | side 1 played Radiant | kills 21-31 | 48 min | draft 24 (10 picks)
+      side 0: RCY (Magnus), Bignum (Dark Willow), Speeed (Warlock), Yuma (Lone Druid), Fayde (Enigma)
+      side 1: Jhocam (Ring Master), NARMAN (Witch Doctor), JACKBOYS (Luna), Ken (Sand King), J (Abaddon)
+    answer size: 28122 bytes
+
+2. The same match again: everything should come from memory
+  GET /api/match/1847928/details -> 200 in 309 ms
+    calls made: none
+
+3. A finished Counter-Strike match: Marsborne vs Detonate
+  GET /api/match/1848684/details -> 200 in 471 ms
+    calls made:
+      [pandascore] GET /matches/1848684 -> 200 | 333 of 1000 used this hour
+    games: []
+
+4. A match asked for by something that is not a number
+  GET /api/match/abc/details -> 400 in 309 ms
+    calls made: none
+    {"error":"A match is asked for by its number."}
+
+5. A number no match has
+  GET /api/match/999999999/details -> 404 in 467 ms
+    calls made:
+      [pandascore] GET /matches/999999999 -> 404 | 334 of 1000 used this hour
+    {"error":"There is no match with that number."}
+
+server errors: none
+
+passed

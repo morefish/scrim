@@ -1,0 +1,12 @@
+=== Lighthouse 13.7.0, a slowed phone (Lighthouse's default) ===
+  performance: 73 of 100 (the bar is 90)
+  first thing drawn 0.8 s | biggest thing drawn 0.8 s | time too busy to respond 610 ms | movement while loading 0.233 | speed index 1.6 s
+  report: docs\evidence\phase-7b\lighthouse-mobile.report.html
+=== Lighthouse 13.7.0, a desktop ===
+  performance: 91 of 100 (the bar is 90)
+  first thing drawn 0.2 s | biggest thing drawn 1.1 s | time too busy to respond 0 ms | movement while loading 0.161 | speed index 0.3 s
+  report: docs\evidence\phase-7b\lighthouse-desktop.report.html
+=== PandaScore calls made by the server ===
+  5 calls, 0 failed | 329 of 1000 used this hour
+=== Result ===
+  FAILED

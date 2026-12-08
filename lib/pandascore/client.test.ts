@@ -171,6 +171,20 @@ describe('search and followed teams', () => {
     expect((await fetchSearch('falcons')).players).toHaveLength(3);
   });
 
+  it('keeps the last of the hour for live scores: past 880 used, only the live list still calls (Phase 8)', async () => {
+    vi.resetModules(); // a fresh copy of the client, with its counters at zero
+    const fresh = await import('./client');
+    network.mockImplementation(async () => new Response(JSON.stringify(rows(3)), { status: 200, headers: { 'x-total': '3', 'x-rate-limit-used': '880' } }));
+    expect(await fresh.fetchDay('2031-06-01', 60)).toHaveLength(3); // this call learns that 880 of 1000 are used
+    network.mockClear();
+    await expect(fresh.fetchDay('2031-06-02', 60)).rejects.toMatchObject({ status: 429 });
+    await expect(fresh.fetchRunningSeries()).rejects.toMatchObject({ status: 429 });
+    expect(network).not.toHaveBeenCalled();
+    expect(await fresh.fetchRunning()).toHaveLength(3);
+    expect(network).toHaveBeenCalledTimes(1);
+    expect(String(network.mock.calls[0][0])).toContain('/matches/running');
+  });
+
   it('gives search and followed teams 300 calls an hour of their own, so a burst cannot starve scores', async () => {
     vi.resetModules(); // a fresh copy of the client, with its counters at zero
     const fresh = await import('./client');

@@ -114,6 +114,31 @@ export function splitLive(live: Match[], game: string | null, f: Following = NOT
   return { count: mine.length, top, low };
 }
 
+/** How many of the other live matches show before the "more live" line: as cards, and as "Also live" rows. */
+export const LIVE_ROOM = { wide: { cards: 2, rows: 3 }, narrow: { cards: 0, rows: 0 } } as const;
+
+/**
+ * How much of Live now shows at once (Phase 7c). The live matches arrive after the page has loaded, and at a busy hour
+ * their cards pushed the rest of the page far down. So only a fixed amount shows. The rest waits behind one line.
+ * `top` and `low` are from `splitLive`; `top[0]` is the featured card and always shows. `narrow` is a phone screen.
+ * A match the visitor follows always shows, whatever the room. `byGame` counts what is behind the line, most first.
+ */
+export function liveRoom(top: Match[], low: Match[], f: Following, narrow: boolean) {
+  const room = narrow ? LIVE_ROOM.narrow : LIVE_ROOM.wide;
+  // Followed matches are first in both lists (see `splitLive`), so they are never the ones cut.
+  const keep = (list: Match[], n: number) => list.filter((m, i) => i < n || followsMatch(f, m));
+  const others = top.slice(1);
+  const cards = keep(others, room.cards);
+  const rows = keep(low, room.rows);
+  const moreCards = others.filter((m) => !cards.includes(m));
+  const moreRows = low.filter((m) => !rows.includes(m));
+  const counts = new Map<string, number>();
+  for (const m of [...moreCards, ...moreRows]) counts.set(m.game.name, (counts.get(m.game.name) ?? 0) + 1);
+  const tab = (name: string) => { const i = GAMES.findIndex((g) => g.name === name); return i < 0 ? GAMES.length : i; };
+  const byGame = [...counts].map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count || tab(a.name) - tab(b.name));
+  return { cards, rows, moreCards, moreRows, byGame };
+}
+
 /**
  * The match for the "Up next" card, which takes the place of the featured live match when no bigger match is live.
  * It is the next match that has not started, with both sides known. A match the visitor follows comes first,

@@ -55,6 +55,20 @@ describe('remember', () => {
     expect(load).toHaveBeenCalledTimes(2);
   });
 
+  it('keeps an answer as long as the answer itself says, when asked to', async () => {
+    let n = 0;
+    const load = vi.fn(async () => ({ n: ++n, done: n > 1 }));
+    const keepFor = (v: { done: boolean }) => (v.done ? 3600 : 60);
+    // The first answer is not done: kept 60 seconds, not 3,600.
+    expect((await remember('by-answer', 3600, load, undefined, keepFor)).n).toBe(1);
+    vi.advanceTimersByTime(61_000);
+    // The second is done: kept an hour.
+    expect((await remember('by-answer', 3600, load, undefined, keepFor)).n).toBe(2);
+    vi.advanceTimersByTime(3_000_000);
+    expect((await remember('by-answer', 3600, load, undefined, keepFor)).n).toBe(2);
+    expect(load).toHaveBeenCalledTimes(2);
+  });
+
   it('keeps different keys apart', async () => {
     expect(await remember('key-a', 30, async () => 'a')).toBe('a');
     expect(await remember('key-b', 30, async () => 'b')).toBe('b');

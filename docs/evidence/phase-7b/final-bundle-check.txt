@@ -1,0 +1,7 @@
+Browser files (.next/static): 23 files searched
+  files containing the key value: 0
+  files containing the key name: 0
+  files containing the API address: 0
+Whole build (.next): 1112 files searched
+  files containing the key value: 0
+PASS: the key is not in the build output.

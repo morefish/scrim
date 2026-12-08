@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { NOTHING, teamCard, toggleEvent, toggleGame, togglePlayer, toggleTeam } from './following';
 import { addDays, dayKey, dayName, dayOrDate, dayRange, shortDate, until } from './format';
-import { eventRows, eventStage, followRows, formatLabel, gameCode, gameLabel, isTop, justEnded, languageName, liveCounts, liveGame, lost, nextUp, overlay, scheduleGroups, seriesLength, splitLive, stageLabel, streamText, suggestTeams, tabOrder, visibleRows, watchLinks } from './home';
+import { eventRows, eventStage, followRows, formatLabel, gameCode, gameLabel, isTop, justEnded, languageName, liveCounts, liveGame, liveRoom, lost, nextUp, overlay, scheduleGroups, seriesLength, splitLive, stageLabel, streamText, suggestTeams, tabOrder, visibleRows, watchLinks } from './home';
 import { seriesToEvents, toMatch } from './pandascore/normalize';
 import type { RawMatch, RawSerieFull } from './pandascore/raw';
 import type { EventSummary, Match } from './types';
@@ -374,6 +374,77 @@ describe('with a follow list', () => {
     it('counts the game of a followed team, with no game picked', () => {
       const team = { id: 999, name: 'Some Team', short: null, logo: null, logoDark: null, game: 'Counter-Strike' };
       expect(ids(splitLive(all, null, toggleTeam(NOTHING, team)).top)).toEqual([2, 1]);
+    });
+  });
+
+  describe('the room for live matches (Phase 7c)', () => {
+    // Each made-up match has its own two teams and its own event, so following one follows nothing else.
+    const side = (s: Match['sides'][number], id: number) => ({ ...s, competitor: { ...s.competitor, id, name: `Team ${id}` } });
+    const make = (id: number, game: string, tier: Match['tier']): Match => ({
+      ...small, id, status: 'live', tier, startsAt: `2026-12-07T10:${String(id).padStart(2, '0')}:00Z`,
+      game: { ...small.game, name: game }, event: { ...small.event, id: 1000 + id },
+      sides: [side(small.sides[0], id * 10), side(small.sides[1], id * 10 + 1)],
+    });
+    /** 2026-12-07 at 11:20: 19 live. CS2 12, Dota 2 5, Valorant 2. Eight bigger matches and eleven lower-tier ones. */
+    const busy = [
+      ...[1, 2, 3, 4, 5].map((id) => make(id, 'Counter-Strike', 'b')),
+      ...[6, 7, 8, 9, 10, 11, 12].map((id) => make(id, 'Counter-Strike', 'c')),
+      make(13, 'Dota 2', 'a'), make(14, 'Dota 2', 'a'),
+      ...[15, 16, 17].map((id) => make(id, 'Dota 2', 'd')),
+      make(18, 'Valorant', 's'), make(19, 'Valorant', 'c'),
+    ];
+    const room = (live: Match[], narrow: boolean, f = NOTHING, game: string | null = null) => {
+      const { top, low } = splitLive(live, game, f);
+      return liveRoom(top, low, f, narrow);
+    };
+    const behind = (r: ReturnType<typeof room>) => r.moreCards.length + r.moreRows.length;
+
+    it('shows everything on a desktop when little is live, as before', () => {
+      // The featured card, two more cards, and three lower-tier rows: all of it fits, and there is no line.
+      const few = [make(1, 'Counter-Strike', 's'), make(2, 'Counter-Strike', 'a'), make(3, 'Dota 2', 'b'), ...[4, 5, 6].map((id) => make(id, 'Dota 2', 'c'))];
+      const r = room(few, false);
+      expect([r.cards.map((m) => m.id), r.rows.map((m) => m.id), behind(r), r.byGame]).toEqual([[2, 3], [4, 5, 6], 0, []]);
+      expect(behind(room(few.slice(0, 1), false))).toBe(0);
+      expect(behind(room(few.slice(0, 1), true))).toBe(0);
+    });
+
+    it('puts every other match behind the line on a phone, even one', () => {
+      const r = room([make(1, 'Counter-Strike', 's'), make(2, 'Dota 2', 'c')], true);
+      expect([r.cards, r.rows, r.moreRows.map((m) => m.id)]).toEqual([[], [], [2]]);
+    });
+
+    it('caps a busy hour at two cards and three rows on a desktop, and none on a phone', () => {
+      const wide = room(busy, false);
+      expect([wide.cards.length, wide.rows.length, behind(wide)]).toEqual([2, 3, 13]);
+      // The featured card is the Valorant s-tier match; the cards are the next biggest, the two Dota 2 a-tier matches.
+      expect(wide.cards.map((m) => m.id)).toEqual([13, 14]);
+      expect(wide.byGame.reduce((n, g) => n + g.count, 0)).toBe(13);
+      const narrow = room(busy, true);
+      expect([narrow.cards.length, narrow.rows.length, behind(narrow)]).toEqual([0, 0, 18]);
+      expect(narrow.byGame).toEqual([{ name: 'Counter-Strike', count: 12 }, { name: 'Dota 2', count: 5 }, { name: 'Valorant', count: 1 }]);
+    });
+
+    it('never hides a followed match behind the line', () => {
+      // Two followed matches: one gets the featured card, the other a card of its own, on a phone too.
+      const f = toggleTeam(toggleTeam(NOTHING, teamCard(busy[8].sides[0].competitor, 'Counter-Strike')), teamCard(busy[16].sides[1].competitor, 'Dota 2'));
+      for (const narrow of [true, false]) {
+        const { top, low } = splitLive(busy, null, f);
+        const r = liveRoom(top, low, f, narrow);
+        expect(top[0].id).toBe(9);
+        expect(r.cards.map((m) => m.id)).toContain(17);
+        expect([...r.moreCards, ...r.moreRows].map((m) => m.id)).not.toContain(17);
+        expect(r.cards.length + r.rows.length + behind(r)).toBe(18);
+      }
+    });
+
+    it('with a game tab chosen, counts only that game', () => {
+      const r = room(busy, true, NOTHING, 'Dota 2');
+      expect(r.byGame).toEqual([{ name: 'Dota 2', count: 4 }]);
+    });
+
+    it('lists games with the same count in tab order', () => {
+      const r = room([make(1, 'Valorant', 's'), make(2, 'Valorant', 'c'), make(3, 'Dota 2', 'c')], true);
+      expect(r.byGame.map((g) => g.name)).toEqual(['Dota 2', 'Valorant']);
     });
   });
 

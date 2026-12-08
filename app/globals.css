@@ -192,6 +192,20 @@ kbd{font:600 13px/1 var(--font),sans-serif;padding:4px 7px;border-radius:6px;bor
 .low .card-h h3{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px}
 /* A lower-tier card left alone on its row takes the whole row. */
 .live-more > .low:last-child:nth-child(odd){grid-column:1 / -1}
+/* The line that holds the rest of Live now (Phase 7c): "18 more live · CS2 11 · Dota 2 5". One height whatever it says,
+   so a busy hour pushes the page down by one line, not by every card. The game counts are cut short on a narrow screen. */
+.livemore{display:flex;align-items:center;gap:10px;width:100%;height:48px;margin-top:16px;padding:0 20px;border-radius:16px;background:var(--sf);border:1px solid var(--ln);font-size:14px;color:var(--t2);white-space:nowrap;text-align:left}
+.livemore:hover{color:var(--tx)}
+/* The game counts give way first. Only with very large text is "18 more live" cut short too, so the line keeps its height and width. */
+.livemore b{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;font-weight:680;color:var(--tx)}
+.lm-g{flex:0 1000 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.lm-g > span::before{content:"·";margin-right:.45em;color:var(--t3)}
+.lm-g > span + span{margin-left:.45em}
+.lm-a{flex:none;display:inline-flex;align-items:center;gap:6px;margin-left:auto;font-weight:600}
+.livemore svg{transition:transform .18s}
+.livemore[aria-expanded=true] svg{transform:rotate(180deg)}
+/* The rest of an "Also live" list, opened under the line. Its heading is on the first part, above the line. */
+.low.cont{padding-top:8px}
 .mini{display:grid;grid-template-columns:62px minmax(0,1fr) 52px minmax(0,1fr);align-items:center;gap:8px;min-height:46px;padding:0 20px;font-weight:600;font-size:15px}
 .mlead{font-weight:500;font-size:13px;color:var(--t3);white-space:nowrap}
 .mt{display:flex;align-items:center;gap:8px;min-width:0}
@@ -327,6 +341,38 @@ a.inline{font-weight:600;color:var(--tx);text-decoration:underline;text-underlin
 .gtab .lg{--s:24px}
 .gtab .r,.gtab th.r{text-align:right;color:var(--t2);white-space:nowrap}
 .gtab tr.idle td{color:var(--t3);font-weight:500}
+/* A finished Dota 2 game opens under its row: the draft, heroes, and kills (Phase 7b). The room for the open button is kept
+   from the start, so the table does not move when the details arrive. */
+.gtab .gopen{display:inline-flex;align-items:center;gap:6px;margin:-5px -8px;padding:5px 8px;border-radius:9px;font-weight:650}
+.gtab .gopen:hover{background:color-mix(in srgb,var(--tx) 6%,transparent)}
+.gtab .gopen svg{color:var(--t2);transition:transform .18s}
+.gtab .gopen[aria-expanded=true] svg{transform:rotate(180deg)}
+.gtab .chev{display:inline-block;width:20px}
+.gtab tr.on td{background:color-mix(in srgb,var(--tx) 2.5%,transparent)}
+/* The panel's cell is the row's first cell, so it undoes what the first column has: no wrapping, and bold. */
+.gtab tr.gdrow > td{padding:4px 20px 20px;border-top:0;background:color-mix(in srgb,var(--tx) 2.5%,transparent);white-space:normal;font-weight:400}
+/* The panel takes the table's width and never sets it: without this, its rows of names made the table wider than its card on a phone. */
+.gtab tr.gdrow > td > .gd{width:0;min-width:100%}
+.gd-sides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.gd-side{padding:12px 14px 14px;border-radius:14px;background:var(--sf2);border:1px solid var(--ln);min-width:0}
+.gd-side h3{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:0 0 6px;font-size:15px;font-weight:650}
+.gd-side h3 .lg{--s:22px}
+.gd-n{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gd-k{margin-left:auto;font-size:13px;font-weight:500;color:var(--t2);white-space:nowrap}
+.gd-k b{margin-right:4px;font-stretch:120%;font-weight:800;font-size:19px;color:var(--tx)}
+.gd-pl li{display:flex;align-items:center;gap:11px;padding:6px 0;border-top:1px solid var(--ln)}
+.gd-pl li:first-child{border-top:0}
+.hp{display:block;flex:none;border-radius:6px;background:var(--sf3);object-fit:cover}
+.gd-who{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.gd-who b{font-weight:620;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gd-who span{font-size:13px;color:var(--t2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gd-kda{margin-left:auto;font-size:14px;color:var(--t2);white-space:nowrap}
+/* The label sits above the seven bans, so they fit on one line in a side's width, on a phone too. */
+.gd-bans{margin-top:8px;padding-top:9px;border-top:1px solid var(--ln)}
+.gd-bans > span{display:block;margin-bottom:6px;font-size:13px;color:var(--t2)}
+.gd-bans ul{display:flex;flex-wrap:wrap;gap:4px}
+.gd-bans .hp{border-radius:4px;filter:grayscale(1);opacity:.7}
+.gd-src{margin-top:10px;font-size:13px;color:var(--t3)}
 .lus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:0 8px 6px}
 .lu h3{padding:8px 12px 10px;font-weight:650;font-size:14px}
 .lu h3 a{display:inline-flex;align-items:center;gap:9px}
@@ -495,9 +541,10 @@ a.inline{font-weight:600;color:var(--tx);text-decoration:underline;text-underlin
   .tab{padding:0 12px}
   .page{padding-top:20px;gap:28px}
   .sec-h h2{font-size:21px}
-  /* A live card on a phone, with its games and two buttons, is about 420px. The placeholder and the "Up next" card take the same. */
-  .hero{padding:16px 16px 18px;border-radius:22px;gap:16px;min-height:420px}
-  .s-live > .skel,.s-live > .empty{min-height:420px;height:auto}
+  /* A live card on a phone, with its games and two buttons, is 421px when a team name takes one line and its star a second,
+     and 439px when the name takes two (Phase 7c: "Aurora Gaming" at a Major). 440px holds both. The placeholder and the "Up next" card take the same. */
+  .hero{padding:16px 16px 18px;border-radius:22px;gap:16px;min-height:440px}
+  .s-live > .skel,.s-live > .empty{min-height:440px;height:auto}
   .ghost{width:240px;height:240px}.ghost.g0{left:-100px}.ghost.g1{right:-100px}
   /* The glow under the two logos is its own layer here, not a shadow cast by the logo. As a shadow it made a 64px logo count
      as a 181px picture when a browser times "the biggest thing drawn", and that picture arrives late, after the match data. */
@@ -550,6 +597,8 @@ a.inline{font-weight:600;color:var(--tx);text-decoration:underline;text-underlin
   .pl-bar .sp{margin-left:0;width:100%}
   .gtab th,.gtab td{padding-left:16px;padding-right:16px}
   .gtab .opt{display:none}
+  .gtab tr.gdrow > td{padding:2px 12px 14px}
+  .gd-sides{grid-template-columns:minmax(0,1fr);gap:10px}
   .lus{grid-template-columns:minmax(0,1fr)}
   /* With several stream sites the line under a live card can run out of room. It wraps instead of squeezing. */
   .lc-f,.lc-w{flex-wrap:wrap;row-gap:6px}
@@ -569,7 +618,7 @@ a.inline{font-weight:600;color:var(--tx);text-decoration:underline;text-underlin
   .sc i{display:none}
   .s0{grid-area:s0;text-align:right}.s1{grid-area:s1;text-align:right}
   .meta{display:none}
-  .grp-h,.card-h,.trow,.erow,.mini,.more,.chips,.res-h,.quiet,.sgrp{padding-left:16px;padding-right:16px}
+  .grp-h,.card-h,.trow,.erow,.mini,.more,.chips,.res-h,.quiet,.sgrp,.livemore{padding-left:16px;padding-right:16px}
   .phead{flex-direction:column;align-items:flex-start;gap:14px;padding:22px 18px;border-radius:22px}
   .phead > .lg{--s:72px}
   .ph-main h1{font-size:30px}

@@ -1,0 +1,314 @@
+{
+  "match_id": 9126560679,
+  "start_time": 1796662380,
+  "duration": 2882,
+  "game_mode": 2,
+  "version": 22,
+  "radiant_win": true,
+  "radiant_score": 31,
+  "dire_score": 21,
+  "leagueid": 20635,
+  "league": {
+    "leagueid": 20635,
+    "ticket": null,
+    "banner": null,
+    "tier": "professional",
+    "name": "DreamLeague Season 30"
+  },
+  "series_id": 1177002,
+  "series_type": 1,
+  "radiant_team_id": 9691969,
+  "dire_team_id": 9964962,
+  "radiant_team": {
+    "team_id": 9691969,
+    "name": "Team Nemesis",
+    "tag": "NMSS",
+    "logo_url": "https://cdn.steamusercontent.com/ugc/16578975333650734744/040492179D9E0E83DA0559848D88CFC17A1EFCAC/"
+  },
+  "dire_team": {
+    "team_id": 9964962,
+    "name": "GamerLegion",
+    "tag": "GL",
+    "logo_url": "https://cdn.steamusercontent.com/ugc/13245379764580870318/1048428BEFAC87EC1C64E15706A4758A173B5BFB/"
+  },
+  "radiant_name": "Team Nemesis",
+  "dire_name": "GamerLegion",
+  "picks_bans": [
+    {
+      "is_pick": false,
+      "hero_id": 38,
+      "team": 1,
+      "order": 0
+    },
+    {
+      "is_pick": false,
+      "hero_id": 105,
+      "team": 1,
+      "order": 1
+    },
+    {
+      "is_pick": false,
+      "hero_id": 66,
+      "team": 0,
+      "order": 2
+    },
+    {
+      "is_pick": false,
+      "hero_id": 114,
+      "team": 0,
+      "order": 3
+    },
+    {
+      "is_pick": false,
+      "hero_id": 155,
+      "team": 1,
+      "order": 4
+    },
+    {
+      "is_pick": false,
+      "hero_id": 145,
+      "team": 0,
+      "order": 5
+    },
+    {
+      "is_pick": false,
+      "hero_id": 77,
+      "team": 0,
+      "order": 6
+    },
+    {
+      "is_pick": true,
+      "hero_id": 97,
+      "team": 1,
+      "order": 7
+    },
+    {
+      "is_pick": true,
+      "hero_id": 131,
+      "team": 0,
+      "order": 8
+    },
+    {
+      "is_pick": false,
+      "hero_id": 49,
+      "team": 1,
+      "order": 9
+    },
+    {
+      "is_pick": false,
+      "hero_id": 120,
+      "team": 1,
+      "order": 10
+    },
+    {
+      "is_pick": false,
+      "hero_id": 79,
+      "team": 0,
+      "order": 11
+    },
+    {
+      "is_pick": true,
+      "hero_id": 30,
+      "team": 0,
+      "order": 12
+    },
+    {
+      "is_pick": true,
+      "hero_id": 119,
+      "team": 1,
+      "order": 13
+    },
+    {
+      "is_pick": true,
+      "hero_id": 37,
+      "team": 1,
+      "order": 14
+    },
+    {
+      "is_pick": true,
+      "hero_id": 48,
+      "team": 0,
+      "order": 15
+    },
+    {
+      "is_pick": true,
+      "hero_id": 16,
+      "team": 0,
+      "order": 16
+    },
+    {
+      "is_pick": true,
+      "hero_id": 80,
+      "team": 1,
+      "order": 17
+    },
+    {
+      "is_pick": false,
+      "hero_id": 135,
+      "team": 1,
+      "order": 18
+    },
+    {
+      "is_pick": false,
+      "hero_id": 7,
+      "team": 0,
+      "order": 19
+    },
+    {
+      "is_pick": false,
+      "hero_id": 78,
+      "team": 1,
+      "order": 20
+    },
+    {
+      "is_pick": false,
+      "hero_id": 17,
+      "team": 0,
+      "order": 21
+    },
+    {
+      "is_pick": true,
+      "hero_id": 33,
+      "team": 1,
+      "order": 22
+    },
+    {
+      "is_pick": true,
+      "hero_id": 102,
+      "team": 0,
+      "order": 23
+    }
+  ],
+  "players": [
+    {
+      "account_id": 100471531,
+      "player_slot": 0,
+      "isRadiant": true,
+      "team_number": 0,
+      "team_slot": 0,
+      "hero_id": 102,
+      "kills": 3,
+      "deaths": 3,
+      "assists": 19,
+      "name": "J",
+      "personaname": "Jabz"
+    },
+    {
+      "account_id": 218367241,
+      "player_slot": 1,
+      "isRadiant": true,
+      "team_number": 0,
+      "team_slot": 1,
+      "hero_id": 16,
+      "kills": 10,
+      "deaths": 7,
+      "assists": 16,
+      "name": "Ken",
+      "personaname": "xd"
+    },
+    {
+      "account_id": 392565237,
+      "player_slot": 2,
+      "isRadiant": true,
+      "team_number": 0,
+      "team_slot": 2,
+      "hero_id": 48,
+      "kills": 11,
+      "deaths": 2,
+      "assists": 12,
+      "name": "JACKBOYS",
+      "personaname": "熱情"
+    },
+    {
+      "account_id": 152859296,
+      "player_slot": 3,
+      "isRadiant": true,
+      "team_number": 0,
+      "team_slot": 3,
+      "hero_id": 131,
+      "kills": 2,
+      "deaths": 5,
+      "assists": 15,
+      "name": "Jhocam",
+      "personaname": "SUPERIOR Ace"
+    },
+    {
+      "account_id": 343084576,
+      "player_slot": 4,
+      "isRadiant": true,
+      "team_number": 0,
+      "team_slot": 4,
+      "hero_id": 30,
+      "kills": 4,
+      "deaths": 4,
+      "assists": 18,
+      "name": "NARMAN",
+      "personaname": "oooohoooyyyy"
+    },
+    {
+      "account_id": 177203952,
+      "player_slot": 128,
+      "isRadiant": false,
+      "team_number": 1,
+      "team_slot": 0,
+      "hero_id": 80,
+      "kills": 6,
+      "deaths": 5,
+      "assists": 6,
+      "name": "Yuma",
+      "personaname": "Yuma"
+    },
+    {
+      "account_id": 154974246,
+      "player_slot": 129,
+      "isRadiant": false,
+      "team_number": 1,
+      "team_slot": 1,
+      "hero_id": 97,
+      "kills": 7,
+      "deaths": 4,
+      "assists": 9,
+      "name": "RCY",
+      "personaname": "))"
+    },
+    {
+      "account_id": 191362875,
+      "player_slot": 130,
+      "isRadiant": false,
+      "team_number": 1,
+      "team_slot": 2,
+      "hero_id": 37,
+      "kills": 2,
+      "deaths": 8,
+      "assists": 10,
+      "name": "Speeed",
+      "personaname": "Speeed"
+    },
+    {
+      "account_id": 160119017,
+      "player_slot": 131,
+      "isRadiant": false,
+      "team_number": 1,
+      "team_slot": 3,
+      "hero_id": 33,
+      "kills": 4,
+      "deaths": 7,
+      "assists": 10,
+      "name": "Fayde",
+      "personaname": "myaso"
+    },
+    {
+      "account_id": 90423751,
+      "player_slot": 132,
+      "isRadiant": false,
+      "team_number": 1,
+      "team_slot": 4,
+      "hero_id": 119,
+      "kills": 1,
+      "deaths": 7,
+      "assists": 8,
+      "name": "Bignum",
+      "personaname": "oops"
+    }
+  ]
+}
