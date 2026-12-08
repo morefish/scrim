@@ -6,6 +6,15 @@
 
 import { useSyncExternalStore } from 'react';
 
+/**
+ * Switched off for now (Collin, Phase 9b: "I might add it back in at a later point"). Every page still asks useHideScores(),
+ * which answers false; the switch is gone from the header, and a choice saved earlier is not read. To bring it back:
+ * set this to true, put the switch back in components/Header.tsx, put back in app/layout.tsx's first-paint script
+ * `if(localStorage.getItem('noscores')==='1')document.documentElement.setAttribute('data-noscores','');`,
+ * and set HIDE_SCORES in scripts/browser-check.mjs to true.
+ */
+export const HIDE_SCORES = false;
+
 const KEY = 'noscores';
 const listeners = new Set<() => void>();
 
@@ -13,6 +22,7 @@ const listeners = new Set<() => void>();
 let on: boolean | null = null;
 
 function load(): boolean {
+  if (!HIDE_SCORES) return false;
   try { return localStorage.getItem(KEY) === '1'; } catch { return document.documentElement.hasAttribute('data-noscores'); }
 }
 

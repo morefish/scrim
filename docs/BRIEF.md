@@ -9,8 +9,8 @@ Working title: `esports-tracker`. Name is an open question (see 8).
 ## 1. Restatement
 
 A website, built for a desktop browser first and responsive down to phones, that answers one question fast: **"what's happening in esports right now, and how are my teams doing?"**
-It shows live, recent, and upcoming matches across about 15 esports in one timeline.
-The user's favorite teams, games, players, and tournaments sit at the top.
+It shows live, recent, and upcoming matches across nine esports in one timeline (about 15 until Phase 9b).
+The user's favorite teams, players, and tournaments sit at the top, and their games come first.
 Every match has a Watch button to the official stream, and the match page embeds it where allowed.
 Team, player, and tournament pages are short and factual: roster, results, form, bracket.
 It is for Collin and friends first. It may go public later, so nothing in the build should block that.
@@ -65,7 +65,7 @@ One family, Archivo (variable), in three widths. No monospace. No all-caps excep
 
 **Layout**
 
-- Max width 1296px. Header: wordmark, search, Hide scores switch, theme switch.
+- Max width 1296px. Header: wordmark, search, theme switch. (The Hide scores switch is off since Phase 9b.)
 - Game tabs sit under the header and stay pinned while scrolling. Games with live matches show a red dot and a count. This is how you move between esports.
 - Home has two columns. Main column: Live now, then Schedule. Side column (380px, stays in view): Your teams, then Big events.
 - Under 1120px wide it becomes one column, in this order: Live now, Your teams, Schedule, Big events.
@@ -663,6 +663,18 @@ Collin OK'd the plan on 2026-12-07 ("Ok with plan 7c").
 - **Known limits:** a team name of three lines, or a third stream-site button that wraps, still makes a phone's featured card taller than 440px, so the page moves a little when it arrives (as before 7c). The line's game counts are cut short on narrow phones ("Dota 2 5…").
 
 Code review (one independent review, read-only, before the gate): no leak with Hide scores on, no match shown twice or lost. Eight smaller findings: seven fixed (the line could come back already open; "16 matches live" said where "16 more live" was meant; the spoken name left out "Show"; very large text could spill out of the line; step 27 checked only upper bounds, missed game numbers, and counted elements rather than matches), one kept as a known limit (three-line names). The table is in `PROGRESS.md`.
+
+### Changes during Phase 9 and 9b (2026-12-07)
+
+- **A new look, same layout (Phase 9).** Option A of the Open Design review (a cool ink page, live cards lit by their teams' colours through a fine weave), with option B's typeface (Big Shoulders for the name, titles, and scores) and its "S" mark, in red. Each game has a tile in its own colour beside its name. The faint giant logos behind cards are gone. The review is in `docs/design-review/phase-9/`.
+- **Collin's notes after seeing it (Phase 9b, plan OK'd 2026-12-07):**
+  - **Nine games:** CS2, LoL, Dota 2, Valorant, Call of Duty, Overwatch, Rocket League, R6 Siege, PUBG. King of Glory, MLBB, StarCraft II, Wild Rift, EA FC, and Brood War are left out ("I don't follow those"): the data routes drop them. Their pages still open by address.
+  - **Fighting games** are wanted later. PandaScore covers none (its list is exactly the 15 games), so they need another source (start.gg, under "Later").
+  - **Hide scores is switched off**, its code kept ("I might add it back in at a later point"). `HIDE_SCORES` in `lib/hide-scores.ts` says how to bring it back.
+  - **Games are no longer followed directly.** A followed team, player, or event brings its game first; "Put these games first" is gone, and games saved before are not read.
+  - **"In person" reads "LAN".**
+  - **The featured card is live whenever anything is live.** When no S, A, or B-tier match is live, the best live lower-tier match takes the card, where it used to show the next big match ("Up next"). Collin: "I'd rather it not be left blank if there's a live event ongoing." Rule: `splitLive` in `lib/home.ts`.
+  - **Overwatch's tile shows its emblem** (from Blizzard's Overwatch 2 logo on Wikimedia Commons). Call of Duty keeps "CoD": its official logo is lettering, unreadable at tile size.
 
 ### Still open (checked in the phase named)
 

@@ -17,7 +17,7 @@ import { changeFollowing, useFollowing } from '../lib/use-following';
 import { useNow } from '../lib/use-now';
 import { useTitle } from '../lib/use-title';
 import { FollowChip } from './Follow';
-import { Face, Ghost, Logo, useWash } from './Logo';
+import { Face, Logo, useWash } from './Logo';
 import { MatchLink } from './MatchLink';
 import { Back, Liquipedia, PAGE_QUERY, PageFrame, SideRow, Waiting } from './PageParts';
 
@@ -161,7 +161,6 @@ export function TeamView({ id }: { id: number }) {
       <div className="wrap mp" data-team={team.id}>
         <nav className="crumbs" aria-label="Breadcrumb"><Back /><span className="ev"><span className="dim kind">Team</span></span></nav>
         <article className="phead wash" style={wash}>
-          <Ghost of={team} side="g0" />
           <Logo of={team} full />
           <div className="ph-main">
             <h1>{team.name}</h1>

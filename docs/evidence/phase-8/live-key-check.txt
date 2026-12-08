@@ -1,0 +1,6 @@
+site: https://scrim-gules.vercel.app
+pages: /, /match/1848603, /team/138988 | scripts they load: 12 | files searched: 15 (770 KB)
+  files containing the key value: 0
+  files containing the key name: 0
+  files containing the API address (//api.pandascore.co, not the logo host cdn-api.pandascore.co): 0
+PASS: the key is in nothing the live site sends to browsers.

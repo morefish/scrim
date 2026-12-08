@@ -57,7 +57,7 @@ export function Waiting({ error, what }: { error: unknown; what: 'team' | 'playe
       <nav className="crumbs" aria-label="Breadcrumb"><Back /></nav>
       {!error ? (
         <div aria-busy="true">
-          <div className="skel" style={{ height: 188, borderRadius: 28 }} />
+          <div className="skel" style={{ height: 197, borderRadius: 28 }} />
           <div className="mgrid"><div className="skel" style={{ height: 420 }} /><div className="skel" style={{ height: 420 }} /></div>
         </div>
       ) : missing(error) ? (

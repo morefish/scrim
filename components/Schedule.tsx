@@ -11,6 +11,7 @@ import { formatLabel, gameLabel, liveGame, lost, scheduleGroups, stageLabel, vis
 import type { Match } from '../lib/types';
 import { changeFollowing } from '../lib/use-following';
 import { Star, StarButton } from './Follow';
+import { GameMark } from './GameMark';
 import { Logo } from './Logo';
 import { MatchLink } from './MatchLink';
 
@@ -70,7 +71,7 @@ function Group({ g, now, following }: { g: ScheduleGroup; now: Date; following: 
     <div className="grp card" data-event={g.id}>
       <header className="grp-h">
         <Logo of={{ name: g.league, logo: g.logo }} />
-        <div className="grp-n"><b><Link className="nlink" href={`/event/${g.id}`} prefetch={false}>{g.name}</Link></b><span>{sub}</span></div>
+        <div className="grp-n"><b><Link className="nlink" href={`/event/${g.id}`} prefetch={false}>{g.name}</Link></b><span><GameMark game={g.game} inline />{sub}</span></div>
         <StarButton on={followsEvent(following, g.id)} name={g.name} onToggle={() => changeFollowing((f) => toggleEvent(f, event))} />
       </header>
       {shown.map((m) => <Row m={m} multi={multi} said={!!shared} now={now} following={following} key={m.id} />)}

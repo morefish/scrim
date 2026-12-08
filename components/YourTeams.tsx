@@ -1,19 +1,20 @@
 'use client';
 
 // "Your teams", at the top of the side column: one line per followed team or player, with the match that matters now.
-// With nothing followed yet, and while editing, it offers games and teams to follow.
+// With nothing followed yet, and while editing, it offers teams to follow. (Games were offered too until Phase 9b:
+// a followed team, player, or event now brings its game first.)
 
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import { followsGame, toggleEvent, toggleGame, toggleTeam, type Following } from '../lib/following';
+import { toggleEvent, toggleTeam, type Following } from '../lib/following';
 import { dayKey, dayOrDate, fmtTime, until } from '../lib/format';
 import { useHideScores } from '../lib/hide-scores';
-import { GAMES, followRows, gameLabel, type FollowRow } from '../lib/home';
+import { followRows, gameLabel, type FollowRow } from '../lib/home';
 import { pageOf } from '../lib/page-rules';
 import type { Match, TeamCard } from '../lib/types';
 import { changeFollowing } from '../lib/use-following';
 import { FollowChip, StarButton } from './Follow';
-import { DownIcon, StarIcon } from './icons';
+import { GameMark } from './GameMark';
 import { Face, Logo } from './Logo';
 import { MatchLink } from './MatchLink';
 
@@ -69,7 +70,6 @@ interface Props {
 export function YourTeams({ following, matches, state, suggestions, game, now }: Props) {
   const [editing, setEditing] = useState(false);
   const [all, setAll] = useState(false);
-  const [allGames, setAllGames] = useState(false);
 
   // A row that is followed or unfollowed leaves its list, and the keyboard focus would be left on nothing.
   // After such a tap, focus goes to the row that took its place, or to the one before it, or to the Done button.
@@ -103,8 +103,6 @@ export function YourTeams({ following, matches, state, suggestions, game, now }:
   const picking = editing || none;
   const rows = followRows(following, matches, picking ? null : game);
   const shown = all || picking || rows.length <= 7 ? rows : rows.slice(0, 6);
-  // The six biggest games, and any game already followed. The rest are one tap away.
-  const games = allGames ? GAMES : GAMES.filter((g, i) => i < 6 || followsGame(following, g.name));
 
   return (
     <section className={`s-teams card${editing ? ' editing' : ''}`} ref={card}>
@@ -115,7 +113,7 @@ export function YourTeams({ following, matches, state, suggestions, game, now }:
 
       {none ? <p className="quiet">{INTRO}</p> : null}
       {/* On a narrow screen the list of things to follow stays closed until asked for, so the schedule is not pushed down. */}
-      {none && !editing ? <button className="more pickbtn" type="button" onClick={() => setEditing(true)}>Choose teams and games</button> : null}
+      {none && !editing ? <button className="more pickbtn" type="button" onClick={() => setEditing(true)}>Choose teams</button> : null}
 
       {shown.map((r, i) => (
         <div className="trow" key={`${r.kind}${r.id}`} data-follow={`${r.kind}-${r.id}`} data-at={`row${i}`}>
@@ -123,7 +121,7 @@ export function YourTeams({ following, matches, state, suggestions, game, now }:
           {r.match && !editing ? <MatchLink m={r.match} /> : null}
           {r.kind === 'player' ? <Face name={r.name} photo={r.logo} /> : <Logo of={r} />}
           {/* The name opens the team's or the player's own page. The rest of the row opens the match. */}
-          <span className="tinfo"><b><Link className="nlink" href={pageOf(r)} prefetch={false}>{r.name}</Link></b><span>{about(r, state)}</span></span>
+          <span className="tinfo"><b><Link className="nlink" href={pageOf(r)} prefetch={false}>{r.name}</Link></b><span>{r.kind === 'player' && r.team ? null : <GameMark game={r.game} inline />}{about(r, state)}</span></span>
           {editing ? <StarButton on name={r.name} onToggle={() => { moved.current = { list: 'row', at: i }; unfollow(r); }} /> : <Stat r={r} now={now} />}
         </div>
       ))}
@@ -138,23 +136,10 @@ export function YourTeams({ following, matches, state, suggestions, game, now }:
           {following.events.map((e, i) => (
             <div className="trow" key={e.id} data-at={`event${i}`}>
               <Logo of={{ name: e.league, logo: e.logo }} />
-              <span className="tinfo"><b><Link className="nlink" href={`/event/${e.id}`} prefetch={false}>{e.name}</Link></b><span>{e.game ? gameLabel(e.game) : 'Event'}</span></span>
+              <span className="tinfo"><b><Link className="nlink" href={`/event/${e.id}`} prefetch={false}>{e.name}</Link></b><span><GameMark game={e.game} inline />{e.game ? gameLabel(e.game) : 'Event'}</span></span>
               <StarButton on name={e.name} onToggle={() => { moved.current = { list: 'event', at: i }; changeFollowing((f) => toggleEvent(f, e)); }} />
             </div>
           ))}
-
-          <h3 className="res-h">Put these games first</h3>
-          <div className="chips">
-            {games.map((g) => {
-              const on = followsGame(following, g.name);
-              return (
-                <button className={`chip${on ? ' on' : ''}`} type="button" key={g.name} aria-pressed={on} aria-label={`Follow ${g.label}`} onClick={() => changeFollowing((f) => toggleGame(f, g.name))}>
-                  <StarIcon on={on} />{g.label}
-                </button>
-              );
-            })}
-            {games.length < GAMES.length ? <button className="chip" type="button" onClick={() => setAllGames(true)}>More games<DownIcon /></button> : null}
-          </div>
 
           {/* Most of the day four teams are suggested. Their room is held while they are looked for, so Big events is not pushed down. */}
           {suggestions ? null : <div className="tps" aria-busy="true" />}
@@ -162,7 +147,7 @@ export function YourTeams({ following, matches, state, suggestions, game, now }:
           {suggestions?.map((t, i) => (
             <div className="trow" key={t.id} data-suggest={t.id} data-at={`pick${i}`}>
               <Logo of={t} />
-              <span className="tinfo"><b><Link className="nlink" href={`/team/${t.id}`} prefetch={false}>{t.name}</Link></b><span>{t.game ? gameLabel(t.game) : 'Team'}</span></span>
+              <span className="tinfo"><b><Link className="nlink" href={`/team/${t.id}`} prefetch={false}>{t.name}</Link></b><span><GameMark game={t.game} inline />{t.game ? gameLabel(t.game) : 'Team'}</span></span>
               {/* Following from here keeps the list open, so several teams can be picked in a row. */}
               <FollowChip on={false} name={t.name} onToggle={() => { moved.current = { list: 'pick', at: i }; setEditing(true); changeFollowing((f) => toggleTeam(f, t)); }} />
             </div>

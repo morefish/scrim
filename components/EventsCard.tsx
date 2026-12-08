@@ -10,9 +10,10 @@ import { eventRows, eventStage, gameLabel, regionName, type EventRow } from '../
 import type { EventSummary, Match } from '../lib/types';
 import { changeFollowing } from '../lib/use-following';
 import { StarButton } from './Follow';
+import { GameMark } from './GameMark';
 import { Logo } from './Logo';
 
-const SETTING = { online: 'Online', in_person: 'In person', mixed: 'Online and in person' } as const;
+const SETTING = { online: 'Online', in_person: 'LAN', mixed: 'Online and LAN' } as const;
 
 function facts(e: EventRow, now: Date): [string, string] {
   const first = [gameLabel(e.game.name), e.tier ? `${e.tier.toUpperCase()}-tier` : '', eventStage(e, now)];
@@ -53,7 +54,7 @@ export function EventsCard({ events, failed, live, known, game, now, following =
               {/* While a match of the event is live, that takes the place of the dates. The row keeps its height, and the name keeps its room. */}
               <span className="einfo">
                 <b>{e.name}</b>
-                <span>{first}</span>
+                <span><GameMark game={e.game.name} inline />{first}</span>
                 {e.live ? <span className="elive"><i className="pulse s" />{e.live} live now</span> : <span>{second}</span>}
               </span>
               <StarButton

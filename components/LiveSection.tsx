@@ -13,7 +13,8 @@ import { playsHere } from '../lib/match-page';
 import type { Competitor, Match } from '../lib/types';
 import { Star, StarButton, toggleSide } from './Follow';
 import { DownIcon, OutIcon, PlayIcon } from './icons';
-import { Ghost, Logo, useWash } from './Logo';
+import { GameMark } from './GameMark';
+import { Logo, useWash } from './Logo';
 import { MatchLink } from './MatchLink';
 
 /** The star beside a name on the featured card. One tap follows that team, or that player in a one-on-one game. */
@@ -66,11 +67,9 @@ function Hero({ m, following, up = null }: { m: Match; following: Following; up?
   return (
     <article className={`hero wash${up ? ' up' : ''}`} style={style} data-match={m.id}>
       <MatchLink m={m} />
-      <Ghost of={a.competitor} side="g0" />
-      <Ghost of={b.competitor} side="g1" />
       <header className="hero-top">
         <span className="ev">
-          <span className="tag">{gameLabel(m.game.name)}</span>
+          <span className="tag"><GameMark game={m.game.name} />{gameLabel(m.game.name)}</span>
           <span className="ev-n">{m.event.name}</span>
           <span className="dim">{m.stage.name}</span>
         </span>
@@ -129,7 +128,7 @@ function LiveCard({ m, following }: { m: Match; following: Following }) {
     <article className="lc wash v" style={style} data-match={m.id}>
       <MatchLink m={m} />
       <span className="lc-h">
-        <span className="ev"><span className="tag">{gameLabel(m.game.name)}</span><span className="dim">{m.event.name}</span></span>
+        <span className="ev"><span className="tag"><GameMark game={m.game.name} />{gameLabel(m.game.name)}</span><span className="dim">{m.event.name}</span></span>
         <LiveTag text={hide ? 'Live' : `Game ${liveGame(m)}`} />
       </span>
       {m.sides.map((s) => (
@@ -169,7 +168,7 @@ function AlsoLive({ matches, alone, cont = false }: { matches: Match[]; alone: b
         return (
           <div className="mini" key={m.id} data-match={m.id}>
             <MatchLink m={m} />
-            <span className="mlead">{gameCode(m.game.name)}</span>
+            <span className="mlead"><GameMark game={m.game.name} />{gameCode(m.game.name)}</span>
             <span className="mt m0"><span>{shortName(a?.competitor)}</span><Logo of={a?.competitor} /></span>
             <span className="msc">{hide ? <i>vs</i> : `${a?.score ?? 0} – ${b?.score ?? 0}`}</span>
             <span className="mt m1"><Logo of={b?.competitor} /><span>{shortName(b?.competitor)}</span></span>

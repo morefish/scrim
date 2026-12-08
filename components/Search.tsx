@@ -12,6 +12,7 @@ import { gameLabel } from '../lib/home';
 import type { SearchResults } from '../lib/types';
 import { changeFollowing, useFollowing } from '../lib/use-following';
 import { FollowChip } from './Follow';
+import { GameMark } from './GameMark';
 import { SearchIcon } from './icons';
 import { Face, Logo } from './Logo';
 
@@ -117,7 +118,7 @@ export function Search() {
                 <div className="trow" key={`t${t.id}`} data-team={t.id}>
                   {rowLink(`/team/${t.id}`, [t.name, game(t.game)].filter(Boolean).join(', '))}
                   <Logo of={t} />
-                  <span className="tinfo"><b>{t.name}</b><span>{game(t.game) || 'Team'}</span></span>
+                  <span className="tinfo"><b>{t.name}</b><span><GameMark game={t.game} inline />{game(t.game) || 'Team'}</span></span>
                   <FollowChip on={followsTeam(following, t.id)} name={[t.name, game(t.game)].filter(Boolean).join(', ')} onToggle={() => changeFollowing((f) => toggleTeam(f, t))} />
                 </div>
               ))}
@@ -135,7 +136,7 @@ export function Search() {
                 <div className="trow" key={`e${e.id}`} data-event={e.id}>
                   {rowLink(`/event/${e.id}`, e.name)}
                   <Logo of={{ name: e.league, logo: e.logo }} />
-                  <span className="tinfo"><b>{e.name}</b><span>{game(e.game) || 'Event'}</span></span>
+                  <span className="tinfo"><b>{e.name}</b><span><GameMark game={e.game} inline />{game(e.game) || 'Event'}</span></span>
                   <FollowChip on={followsEvent(following, e.id)} name={e.name} onToggle={() => changeFollowing((f) => toggleEvent(f, e))} />
                 </div>
               ))}

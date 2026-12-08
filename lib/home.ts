@@ -4,26 +4,28 @@ import { NOTHING, followsEvent, followsMatch, followsSide, interest, likesGame, 
 import type { Competitor, EventSummary, Match, Stream, TeamCard, Tier } from './types';
 
 /** The game tabs, in order. `name` is the data source's name for the game. */
-export const GAMES: { name: string; label: string; code: string }[] = [
-  { name: 'Counter-Strike', label: 'CS2', code: 'CS2' },
-  { name: 'LoL', label: 'LoL', code: 'LoL' },
-  { name: 'Dota 2', label: 'Dota 2', code: 'Dota 2' },
-  { name: 'Valorant', label: 'Valorant', code: 'VAL' },
-  { name: 'Call of Duty', label: 'Call of Duty', code: 'CoD' },
-  { name: 'Overwatch', label: 'Overwatch', code: 'OW' },
-  { name: 'Rocket League', label: 'Rocket League', code: 'RL' },
-  { name: 'Rainbow 6 Siege', label: 'R6 Siege', code: 'R6' },
-  { name: 'Mobile Legends: Bang Bang', label: 'MLBB', code: 'MLBB' },
-  { name: 'King of Glory', label: 'King of Glory', code: 'KoG' },
-  { name: 'PUBG', label: 'PUBG', code: 'PUBG' },
-  { name: 'StarCraft 2', label: 'StarCraft II', code: 'SC2' },
-  { name: 'LoL Wild Rift', label: 'Wild Rift', code: 'WR' },
-  { name: 'EA Sports FC', label: 'EA FC', code: 'FC' },
-  { name: 'StarCraft Brood War', label: 'Brood War', code: 'BW' },
+// The games the site shows, in tab order. PandaScore covers 15; Collin chose these nine in Phase 9b
+// (King of Glory, MLBB, StarCraft II, Wild Rift, EA FC, and Brood War left out).
+// `tile` is the game's colour class for its tile (.gi in globals.css; "lite" marks a light tile with a dark mark).
+// `logo` names the game's drawing in components/GameMark.tsx; the others show their code.
+export const GAMES: { name: string; label: string; code: string; tile: string; logo?: string }[] = [
+  { name: 'Counter-Strike', label: 'CS2', code: 'CS2', tile: 'cs2', logo: 'cs2' },
+  { name: 'LoL', label: 'LoL', code: 'LoL', tile: 'lol', logo: 'lol' },
+  { name: 'Dota 2', label: 'Dota 2', code: 'Dota 2', tile: 'dota2', logo: 'dota2' },
+  { name: 'Valorant', label: 'Valorant', code: 'VAL', tile: 'val lite', logo: 'valorant' },
+  { name: 'Call of Duty', label: 'Call of Duty', code: 'CoD', tile: 'cod lite' },
+  { name: 'Overwatch', label: 'Overwatch', code: 'OW', tile: 'ow lite', logo: 'ow' },
+  { name: 'Rocket League', label: 'Rocket League', code: 'RL', tile: 'rl lite' },
+  { name: 'Rainbow 6 Siege', label: 'R6 Siege', code: 'R6', tile: 'r6 lite' },
+  { name: 'PUBG', label: 'PUBG', code: 'PUBG', tile: 'pubg', logo: 'pubg' },
 ];
 const GAME = new Map(GAMES.map((g) => [g.name, g]));
+/** True for a game the site shows, and for something with no game. The data routes leave out the rest. */
+export const shownGame = (name: string | null | undefined): boolean => !name || GAME.has(name);
 export const gameLabel = (name: string): string => GAME.get(name)?.label ?? name;
 export const gameCode = (name: string): string => GAME.get(name)?.code ?? name;
+/** What a game's tile shows, or null for a game the site does not know. */
+export const gameMark = (name: string): { tile: string; logo?: string; code: string } | null => GAME.get(name) ?? null;
 
 const HOST: Record<string, string> = { 'youtube.com': 'YouTube', 'twitch.tv': 'Twitch', 'kick.com': 'Kick', 'live.bilibili.com': 'Bilibili' };
 const REGION: Record<string, string> = { ASIA: 'Asia', WEU: 'Western Europe', EEU: 'Eastern Europe', NA: 'North America', SA: 'South America', OCE: 'Oceania', ME: 'Middle East', AF: 'Africa' };
@@ -108,7 +110,9 @@ export function splitLive(live: Match[], game: string | null, f: Following = NOT
   const mine = live.filter((m) => m.status === 'live' && inGame(m.game.name, game));
   const order = (a: Match, b: Match) => interest(f, a) - interest(f, b) || tierRank(a.tier) - tierRank(b.tier) || byStart(a, b);
   const pairs = mine.filter((m) => m.sides.length === 2).sort(order);
-  const best = pairs[0] && interest(f, pairs[0]) < 2 ? pairs[0] : null;
+  // One smaller match is moved up to the featured card: the best in the visitor's games, or, when nothing bigger is live
+  // at all, the best of the lower tiers (Collin, Phase 9b: the card should not wait on the next big match while something is live).
+  const best = pairs[0] && (interest(f, pairs[0]) < 2 || !pairs.some(isTop)) ? pairs[0] : null;
   const top = pairs.filter((m) => isTop(m) || followsMatch(f, m) || m === best);
   const low = mine.filter((m) => !top.includes(m)).sort(order);
   return { count: mine.length, top, low };

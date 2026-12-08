@@ -2,6 +2,7 @@
 // Matches that start inside the range, in our own shape. With no range it returns the current UTC day.
 // The browser sends its own local day as the range, so "today" is right in every time zone.
 
+import { shownGame } from '../../../lib/home';
 import { getMatches, rangeAllowed } from '../../../lib/matches';
 
 const DAY = 86_400_000;
@@ -17,7 +18,8 @@ export async function GET(request: Request) {
   }
 
   try {
-    const matches = await getMatches(from, to, now);
+    // Only the games the site shows (lib/home.ts, GAMES).
+    const matches = (await getMatches(from, to, now)).filter((m) => shownGame(m.game.name));
     return Response.json({ source: 'PandaScore', generatedAt: now.toISOString(), from: from.toISOString(), to: to.toISOString(), count: matches.length, matches });
   } catch (err) {
     console.error('[api/matches]', err instanceof Error ? err.message : err);

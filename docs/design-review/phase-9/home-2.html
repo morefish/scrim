@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scrim · live esports scores</title>
+<meta name="description" content="Live scores and the day’s schedule across every major esport, on one page.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23BAF06D'/%3E%3Cpath d='M25 4.75H13A7 7 0 0 0 13 18.75H19A1.5 1.5 0 0 1 19 21.75H7V27.25H19A7 7 0 0 0 19 13.25H13A1.5 1.5 0 0 1 13 10.25H25z' fill='%23102006'/%3E%3C/svg%3E">
+<!-- A stored light theme is applied before the first paint, as the site does (app/layout.tsx). -->
+<script>try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500..900&amp;family=Instrument+Sans:wdth,wght@75..100,400..700&amp;display=swap">
+<link rel="preconnect" href="https://cdn-api.pandascore.co">
+<style>
+/* Scrim, round 2, option B: the bolder pass. Same selectors as site/globals.css.
+   Big Shoulders Display (the name, titles, every score) and Instrument Sans (everything you read).
+   One signature colour, Scrim lime, used only as a fill with ink on it: the mark, the chosen tab, the main buttons, focus.
+   Every game has its own colour tile. Live stays red text with a pulsing dot, never a filled square. */
+@property --c1{syntax:'<color>';inherits:true;initial-value:#7f8799}
+@property --c2{syntax:'<color>';inherits:true;initial-value:#7f8799}
+:root{
+  --font:'Instrument Sans';--font-d:'Big Shoulders Display';
+  --bg:oklch(.155 .02 258);--sf:oklch(.205 .024 258);--sf2:oklch(.24 .026 258);--sf3:oklch(.305 .028 258);
+  --ln:oklch(1 0 0 / .09);--ln2:oklch(1 0 0 / .2);
+  --tx:oklch(.975 .005 258);--t2:oklch(.83 .02 258);--t3:oklch(.73 .022 258);
+  --live:oklch(.7 .2 21);--fav:oklch(.85 .15 84);
+  --ac:oklch(.89 .17 128);--on-ac:oklch(.22 .05 135);--ac-tx:oklch(.89 .17 128);--ac-edge:transparent;--focus:var(--ac-tx);
+  --plate:oklch(.93 .008 258);
+  /* Team colour: the base wash over each half, the spotlight behind each logo, the band behind each row of a smaller card. */
+  --team:24%;--spot:52%;--row:34%;--mid:oklch(.165 .022 258);
+  --hi:oklch(1 0 0 / .07);--sky:oklch(.4 .06 258 / .3);
+  --sh:0 1px 2px oklch(.05 .02 258 / .55),0 16px 34px -20px oklch(.04 .03 258 / .9);
+  --sh2:0 2px 4px oklch(.05 .02 258 / .6),0 34px 70px -30px oklch(.03 .03 258 / .95);
+  --shb:0 8px 18px -8px oklch(.05 .02 258 / .85);
+  --gk:oklch(.2 .03 258);--gw:#fff;--gring:transparent;
+  color-scheme:dark;
+}
+[data-theme=light]{
+  --bg:oklch(.955 .01 258);--sf:oklch(.997 .002 258);--sf2:oklch(.972 .006 258);--sf3:oklch(.915 .012 258);
+  --ln:oklch(.25 .03 258 / .1);--ln2:oklch(.25 .03 258 / .22);
+  --tx:oklch(.2 .03 258);--t2:oklch(.42 .028 258);--t3:oklch(.5 .025 258);
+  --live:oklch(.53 .2 22);--fav:oklch(.63 .13 74);
+  --ac-tx:oklch(.5 .13 135);--ac-edge:oklch(.58 .14 130);
+  --plate:oklch(.24 .02 258);
+  --team:20%;--spot:40%;--row:28%;--mid:var(--sf);
+  --hi:oklch(1 0 0 / .95);--sky:oklch(1 0 0 / .8);
+  --sh:0 1px 2px oklch(.35 .04 258 / .08),0 16px 34px -22px oklch(.35 .06 258 / .32);
+  --sh2:0 2px 5px oklch(.35 .04 258 / .1),0 34px 70px -32px oklch(.3 .07 258 / .45);
+  --shb:0 8px 16px -8px oklch(.3 .06 258 / .45);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;font:400 15px/1.4 var(--font),system-ui,sans-serif;color:var(--tx);-webkit-font-smoothing:antialiased;background:radial-gradient(1300px 600px at 50% -280px,var(--sky),transparent 72%) no-repeat}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}
+ol,ul{list-style:none}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+svg{display:block;flex:none}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:10px}
+.wrap{max-width:1296px;margin:0 auto;padding:0 32px}
+.dim{color:var(--t2)}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---------- header ---------- */
+.top{display:flex;align-items:center;gap:28px;height:76px;position:relative;z-index:30}
+.brand{display:flex;align-items:center;gap:10px;flex:none;border-radius:12px}
+.mark{width:34px;height:34px}
+.mark rect{fill:var(--ac);stroke:var(--ac-edge);stroke-width:1}
+.mark path{fill:var(--on-ac)}
+.wm{font-family:var(--font-d),var(--font),sans-serif;font-weight:900;font-size:38px;letter-spacing:-.005em;line-height:1;padding-bottom:5px}
+.searchbox{flex:1;max-width:440px;position:relative}
+.search{display:flex;align-items:center;gap:10px;height:44px;padding:0 9px 0 14px;border-radius:14px;background:var(--sf);border:1px solid var(--ln);box-shadow:inset 0 1px 2px oklch(0 0 0 / .16);color:var(--t3);cursor:text;transition:border-color .2s,box-shadow .2s}
+.search:hover{border-color:var(--ln2)}
+.search:focus-within{border-color:var(--ac-tx);box-shadow:0 0 0 4px color-mix(in oklab,var(--ac-tx) 22%,transparent)}
+.search input{flex:1;min-width:0;background:none;border:0;outline:0;font:inherit;color:var(--tx)}
+.search input::placeholder{color:var(--t3)}
+.search input::-webkit-search-cancel-button{display:none}
+kbd{display:grid;place-items:center;min-width:24px;height:24px;font:600 13px/1 var(--font),sans-serif;border-radius:7px;background:var(--sf2);box-shadow:inset 0 0 0 1px var(--ln2),0 1px 0 var(--ln2);color:var(--t3)}
+.search:focus-within kbd{display:none}
+.results{position:absolute;top:calc(100% + 8px);left:0;right:0;max-height:min(72vh,640px);overflow-y:auto;padding:6px 0 8px;border-radius:18px;background:var(--sf);border:1px solid var(--ln2);box-shadow:var(--sh2)}
+.res-h{padding:14px 20px 4px;font-weight:650;font-size:13px;letter-spacing:.01em;color:var(--t3)}
+.tools{margin-left:auto;display:flex;align-items:center;gap:8px}
+.sw{display:flex;align-items:center;gap:10px;height:44px;padding:0 6px;border-radius:12px;font-weight:600;font-size:14px;color:var(--t2);transition:color .2s}
+.sw:hover{color:var(--tx)}
+.sw i{width:40px;height:24px;border-radius:99px;background:var(--sf3);box-shadow:inset 0 1px 2px oklch(0 0 0 / .25),inset 0 0 0 1px var(--ln);position:relative;transition:background .2s}
+.sw i::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--t2);box-shadow:0 1px 2px oklch(0 0 0 / .3);transition:transform .25s cubic-bezier(.3,1.4,.5,1),background .2s}
+/* On: the switch takes the brand fill. The header switch also reads the attribute on <html>, set before the page runs. */
+.sw[aria-checked=true],[data-noscores] .top .sw{color:var(--tx)}
+.sw[aria-checked=true] i,[data-noscores] .top .sw i{background:var(--ac);box-shadow:inset 0 0 0 1px var(--ac-edge)}
+.sw[aria-checked=true] i::after,[data-noscores] .top .sw i::after{transform:translateX(16px);background:var(--on-ac)}
+.sw b{font-weight:inherit;white-space:nowrap}
+.ib{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;color:var(--t2);transition:background .2s,color .2s,transform .15s}
+.ib:hover{background:var(--sf);color:var(--tx);box-shadow:inset 0 0 0 1px var(--ln)}
+.ib:active{transform:scale(.94)}
+.ib .moon,[data-theme=light] .ib .sun{display:none}
+[data-theme=light] .ib .moon{display:block}
+
+/* ---------- game tabs ---------- */
+.games{position:sticky;top:0;z-index:20;background:color-mix(in oklab,var(--bg) 84%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);border-bottom:1px solid var(--ln)}
+.tabs{display:flex;align-items:center;gap:2px;height:58px;margin-left:-10px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs.all .tab.x{display:inline-flex}
+.tabs.all .tab-more{display:none}
+/* Each game tab carries its tile, so the tab row is also the key to the colours. Labels run slightly narrow to make room. */
+.tab{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 8px;border-radius:12px;font-weight:650;font-size:14px;font-stretch:88%;color:var(--t2);white-space:nowrap;transition:background .2s,color .2s,transform .15s}
+.tab .gi{--g:20px}
+.tab:hover{color:var(--tx);background:color-mix(in oklab,var(--tx) 7%,transparent)}
+.tab:active{transform:translateY(1px)}
+.tab[aria-pressed=true]{padding:0 12px;background:var(--ac);color:var(--on-ac);box-shadow:inset 0 0 0 1px var(--ac-edge),inset 0 1px 0 oklch(1 0 0 / .5),var(--shb)}
+.tab .n{display:inline-flex;align-items:center;gap:4px;font-weight:700;font-size:13px;font-stretch:100%;color:var(--live)}
+.tab.x{display:none}
+.tab-more{gap:4px}
+
+/* ---------- shared bits ---------- */
+.pulse{display:inline-block;flex:none;width:8px;height:8px;border-radius:50%;background:var(--live);box-shadow:0 0 0 0 color-mix(in oklab,var(--live) 60%,transparent);animation:pulse 2s infinite}
+.pulse.s{width:6px;height:6px}
+@keyframes pulse{70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
+/* Live is always red words with a pulsing dot on a tinted chip. No game tile is ever shaped like this. */
+.livetag{display:inline-flex;align-items:center;gap:7px;height:26px;padding:0 10px 0 9px;border-radius:99px;background:color-mix(in oklab,var(--live) 14%,var(--sf));box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--live) 30%,transparent);font-weight:750;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--live);white-space:nowrap}
+/* The game on a card: its tile, then its name, in full weight. No grey pill around it any more. */
+.tag{display:inline-flex;align-items:center;gap:8px;flex:none;font-weight:750;font-size:14px;color:var(--tx);white-space:nowrap}
+.tag .gi{--g:26px}
+
+/* The game tile. One shape for all 15 games: a rounded square in the game's own colour, lit from above.
+   Five games draw their logo in it; the other ten their code, in the display face, as big as the tile allows.
+   --gc is the tile, --gg the glyph or code. Tiles from .55 lightness down take white; lighter tiles take ink
+   and, on the light theme, a ring a step darker so their edge holds 3:1 on white. */
+.gi{--g:22px;--gc:var(--sf3);--gg:var(--tx);--gr:transparent;flex:none;display:inline-grid;place-items:center;width:var(--g);height:var(--g);border-radius:30%;background:linear-gradient(oklch(1 0 0 / .14),oklch(1 0 0 / 0) 55%),var(--gc);color:var(--gg);fill:currentColor;box-shadow:inset 0 0 0 1px var(--gr),inset 0 -1px 0 oklch(0 0 0 / .2)}
+.gi svg{width:62%;height:62%}
+.gi b{font:900 calc(var(--g) * .52)/1 var(--font-d),var(--font),sans-serif;letter-spacing:.01em;padding-top:.06em}
+.gi b.c4{font-size:calc(var(--g) * .4)}
+.gi.lite{--gg:var(--gk)}
+[data-theme=light] .gi.lite{--gr:color-mix(in oklab,var(--gc),oklch(.2 .03 258) 45%)}
+.gi.cs2{--gc:oklch(.57 .125 78);--gg:var(--gw)}
+.gi.lol{--gc:oklch(.55 .085 222);--gg:var(--gw)}
+.gi.dota2{--gc:oklch(.535 .17 30);--gg:var(--gw)}
+.gi.val{--gc:oklch(.77 .13 0)}
+.gi.cod{--gc:oklch(.73 .07 112)}
+.gi.ow{--gc:oklch(.77 .15 52)}
+.gi.rl{--gc:oklch(.75 .12 248)}
+.gi.r6{--gc:oklch(.8 .012 250)}
+.gi.mlbb{--gc:oklch(.53 .15 258);--gg:var(--gw)}
+.gi.kog{--gc:oklch(.54 .15 348);--gg:var(--gw)}
+/* PUBG keeps its own look: yellow on charcoal. On the dark theme the yellow also rings the tile, so its edge shows. */
+.gi.pubg{--gc:oklch(.3 .02 85);--gg:oklch(.87 .16 92);--gr:oklch(.87 .16 92 / .55)}
+[data-theme=light] .gi.pubg{--gr:transparent}
+.gi.sc2{--gc:oklch(.53 .14 308);--gg:var(--gw)}
+.gi.wr{--gc:oklch(.82 .1 185)}
+.gi.fc{--gc:oklch(.53 .12 158);--gg:var(--gw)}
+.gi.bw{--gc:oklch(.78 .115 312)}
+/* Inside a line of text: it may stand past the line, so the line keeps its height. */
+.gi.in{--g:22px;vertical-align:-6px;margin:-4px 7px -4px 0}
+
+.lg{--s:28px;flex:none;width:var(--s);height:var(--s);display:grid;place-items:center}
+.lg img{width:var(--s);height:var(--s);object-fit:contain;display:block}
+/* A logo too dark for the dark theme, or too light for the light one, sits on a plate. Never a filter.
+   The site's Logo component picks .plate per theme; .pd (dark theme) and .pl (light theme) stand in here. */
+.lg.plate,:root:not([data-theme=light]) .lg.pd,[data-theme=light] .lg.pl{background:var(--plate);border-radius:26%;box-shadow:inset 0 0 0 1px var(--ln)}
+.lg.plate img,:root:not([data-theme=light]) .lg.pd img,[data-theme=light] .lg.pl img{width:calc(var(--s)*.72);height:calc(var(--s)*.72)}
+.lg.ini{background:var(--sf3);border-radius:30%;box-shadow:inset 0 0 0 1px var(--ln);font-family:var(--font-d),var(--font),sans-serif;font-weight:800;font-size:calc(var(--s)*.44);color:var(--t2);letter-spacing:.03em}
+.lg.tbd{border:1.5px dashed var(--ln2);border-radius:50%}
+.lg.face img{border-radius:50%;object-fit:cover;background:var(--sf3)}
+.star{display:inline-grid;place-items:center;color:var(--fav);flex:none}
+.starbtn{display:inline-grid;place-items:center;flex:none;width:36px;height:36px;border-radius:11px;color:var(--t3);transition:background .2s,color .2s,transform .15s}
+.starbtn:hover{background:color-mix(in oklab,var(--tx) 9%,transparent);color:var(--tx)}
+.starbtn:active{transform:scale(.9)}
+.starbtn[aria-pressed=true]{color:var(--fav)}
+.chip{display:inline-flex;align-items:center;gap:7px;flex:none;height:34px;padding:0 14px;border-radius:11px;box-shadow:inset 0 0 0 1px var(--ln2);font-weight:600;font-size:14px;color:var(--t2);white-space:nowrap;transition:background .2s,color .2s,transform .15s}
+.chip:hover{color:var(--tx);background:color-mix(in oklab,var(--tx) 7%,transparent)}
+.chip:active{transform:translateY(1px)}
+.chip.on{box-shadow:none;background:color-mix(in oklab,var(--fav) 16%,transparent);color:var(--fav)}
+[data-theme=light] .chip.on{color:oklch(.5 .11 74)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 19px;border-radius:13px;font-weight:700;font-size:15px;background:color-mix(in oklab,var(--sf) 55%,transparent);box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--tx) 16%,transparent),inset 0 1px 0 var(--hi);white-space:nowrap;transition:background .2s,transform .15s}
+.btn:hover{background:color-mix(in oklab,var(--sf) 80%,transparent)}
+.btn:active{transform:scale(.98)}
+/* The main button carries the brand: lime with ink on it, in both themes. */
+.btn.pri{background:var(--ac);color:var(--on-ac);box-shadow:inset 0 0 0 1px var(--ac-edge),inset 0 1px 0 oklch(1 0 0 / .55),inset 0 -2px 0 oklch(.45 .12 130 / .35),var(--shb)}
+.btn.pri:hover{background:oklch(.92 .16 128);transform:translateY(-1px)}
+.btn.pri:active{transform:translateY(0) scale(.98)}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:22px;overflow:hidden;box-shadow:inset 0 1px 0 var(--hi),var(--sh)}
+.card-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:20px 20px 10px}
+.card-h h2{font-family:var(--font-d),var(--font),sans-serif;font-weight:850;font-size:24px;letter-spacing:.005em;line-height:1.1}
+.card-h span,.lnk{font-size:14px;color:var(--t3)}
+.lnk{font-weight:600;padding:6px 10px;margin:-6px -10px;border-radius:10px}
+.lnk:hover,.editing .lnk{color:var(--tx)}
+.quiet{padding:4px 20px 14px;font-size:14px;color:var(--t2)}
+.skel{border-radius:22px;background:var(--sf);border:1px solid var(--ln);animation:breathe 1.8s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.55}}
+
+/* ---------- team colour ---------- */
+/* The featured card: two team-coloured halves that meet at a dark well where the score is. Each half carries its colour
+   at --team, and a spotlight at --spot sits behind each logo. The rim takes each side's colour. The shadow under the
+   card carries both. All of it is layers of the card, never a filter on a logo. */
+.wash{position:relative;isolation:isolate;overflow:hidden;border:2px solid transparent;
+  background:
+    radial-gradient(34% 62% at 17% 46%,color-mix(in oklab,var(--c1) var(--spot),transparent),transparent 72%) padding-box,
+    radial-gradient(34% 62% at 83% 46%,color-mix(in oklab,var(--c2) var(--spot),transparent),transparent 72%) padding-box,
+    linear-gradient(90deg,color-mix(in oklab,var(--c1) var(--team),var(--sf)),color-mix(in oklab,var(--c1) calc(var(--team) * .55),var(--sf)) 30%,var(--mid) 44% 56%,color-mix(in oklab,var(--c2) calc(var(--team) * .55),var(--sf)) 70%,color-mix(in oklab,var(--c2) var(--team),var(--sf))) padding-box,
+    linear-gradient(90deg,color-mix(in oklab,var(--c1) 70%,var(--ln2)),var(--ln) 40% 60%,color-mix(in oklab,var(--c2) 70%,var(--ln2))) border-box;
+  box-shadow:inset 0 1px 0 var(--hi),var(--sh2),-28px 40px 60px -44px color-mix(in oklab,var(--c1) 50%,transparent),28px 40px 60px -44px color-mix(in oklab,var(--c2) 50%,transparent);
+  transition:--c1 .9s ease,--c2 .9s ease,transform .25s ease,box-shadow .25s ease}
+/* The well: a soft dark column behind the score, so the number sits on the calmest part of the card. */
+.wash::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(22% 70% at 50% 44%,color-mix(in oklab,var(--mid) 70%,transparent),transparent 75%)}
+/* A smaller card: each team's row is a band of its own colour from the left edge, under its logo and name. */
+.wash.v{border-width:1px;border-color:var(--ln);background:var(--sf);box-shadow:inset 0 1px 0 var(--hi),var(--sh)}
+.wash.v::before{display:none}
+.lc .lc-t{--c:var(--c1);margin:0 -20px;padding:6px 20px;background:linear-gradient(90deg,color-mix(in oklab,var(--c) var(--row),transparent),color-mix(in oklab,var(--c) calc(var(--row) * .4),transparent) 38%,transparent 78%)}
+.lc .lc-t + .lc-t{--c:var(--c2)}
+
+/* ---------- home layout ---------- */
+.page{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:28px;align-items:start;padding-top:30px;padding-bottom:40px}
+.col,.rail{display:grid;grid-template-columns:minmax(0,1fr);gap:34px;min-width:0}
+.rail{gap:20px;position:sticky;top:76px;max-height:calc(100vh - 92px);overflow-y:auto;scrollbar-width:none;padding-bottom:20px}
+.rail::-webkit-scrollbar{display:none}
+.sec-h{display:flex;align-items:center;justify-content:space-between;gap:14px 18px;flex-wrap:wrap;margin:0 2px 16px}
+/* Section titles: the display face, in capitals, like a scoreboard's own lettering. */
+.sec-h h2{display:flex;align-items:center;gap:12px;font-family:var(--font-d),var(--font),sans-serif;font-weight:900;font-size:36px;letter-spacing:.06em;line-height:1;text-transform:uppercase}
+.sec-h .note{font-size:14px;color:var(--t3)}
+.sec-h .note.stale{color:var(--tx)}
+
+/* featured live match: one height in every state, so nothing below moves */
+.hero{border-radius:28px;padding:20px 26px 18px;display:grid;grid-template-columns:minmax(0,1fr);gap:20px;min-height:388px;align-content:space-between}
+.s-live > .skel{height:388px}
+.s-live > .empty{min-height:388px;display:grid;align-content:center}
+.hero.up{--team:16%;--spot:34%}
+.hero .big.time{font-size:clamp(56px,5.6vw,84px);letter-spacing:.01em;white-space:nowrap}
+.uptag{font-weight:600;font-size:14px;color:var(--t2);white-space:nowrap}
+.uptag b{font-weight:700;color:var(--tx)}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.ev{display:flex;align-items:center;gap:10px;min-width:0;font-size:14px}
+.ev-n{font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ev .dim{white-space:nowrap}
+.duel{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:start;gap:16px;padding:10px 0 2px;--lh:108px}
+.side,.mid{display:grid;grid-template-rows:var(--lh) auto;justify-items:center;align-items:center;gap:16px;text-align:center;min-width:0}
+.side .lg{--s:var(--lh)}
+/* Under each big logo, a pool of its own colour. A layer of its own, not a shadow of the image. */
+.duel .side .lg{position:relative}
+.duel .side .lg::after{content:"";position:absolute;z-index:-1;left:-12%;right:-12%;bottom:-16%;height:22%;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,color-mix(in oklab,var(--c,var(--c1)) 75%,transparent),transparent)}
+.duel .side:last-child .lg::after{--c:var(--c2)}
+/* A flex row, so the star never stretches the line: one line of a name is exactly 25px, as in round 1. */
+.side h3{display:flex;align-items:center;justify-content:center;gap:4px;font-family:var(--font-d),var(--font),sans-serif;font-weight:800;font-size:27px;letter-spacing:.01em;line-height:25px}
+.side .starbtn{width:30px;height:30px;margin:-6px -8px -6px 0}
+.big{display:flex;align-items:center;justify-content:center;gap:16px;font-family:var(--font-d),var(--font),sans-serif;font-weight:900;font-size:148px;line-height:.73;letter-spacing:0;font-variant-numeric:tabular-nums}
+.big b{font-weight:inherit;min-width:.58em;text-align:center}
+.big span{font-weight:500;font-size:60px;color:color-mix(in oklab,var(--tx) 38%,transparent)}
+/* "Hide scores" is on: the place of a big score says "vs". */
+.big.vs{font-size:76px;letter-spacing:.04em;color:var(--t3)}
+.mid p{display:flex;align-items:center;justify-content:center;align-self:start;font-weight:650;font-size:14px;line-height:25px;color:var(--t2);white-space:nowrap}
+.mid p span + span::before{content:"·";margin:0 .32em}
+.gms{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+.gm{display:flex;align-items:center;gap:8px;height:36px;padding:0 13px;border-radius:11px;background:color-mix(in oklab,var(--mid) 82%,transparent);box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--tx) 10%,transparent);font-weight:600;font-size:13px;color:var(--t2);white-space:nowrap}
+.gm .gn{color:inherit}
+.gm b{font-weight:750;color:var(--tx)}
+.gm.on{color:var(--tx);background:color-mix(in oklab,var(--live) 16%,var(--sf));box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--live) 36%,transparent)}
+.gm.no{background:none;box-shadow:inset 0 0 0 1px var(--ln2);color:var(--t3)}
+.hero-bot{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:18px;border-top:1px solid var(--ln);font-size:14px}
+.acts{display:flex;gap:10px}
+
+/* other live matches */
+.live-more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.lc{border-radius:22px;padding:16px 20px 16px;display:grid;grid-template-columns:minmax(0,1fr);gap:6px;align-content:start}
+.lc:has(> .mlink:hover){transform:translateY(-2px);box-shadow:inset 0 1px 0 var(--hi),var(--sh2)}
+.lc-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px;font-size:14px}
+.lc-h .ev .dim{overflow:hidden;text-overflow:ellipsis}
+.lc-t{display:flex;align-items:center;gap:12px;min-width:0}
+.lc-t .lg{--s:40px}
+.lc-t .nm{flex:1;min-width:0;display:flex;align-items:center;gap:7px;font-weight:700;font-size:17px}
+.lc-t .nm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lc-t .s{font-family:var(--font-d),var(--font),sans-serif;font-weight:900;font-size:42px;line-height:.9;font-variant-numeric:tabular-nums}
+.lc-f{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px;padding-top:12px;border-top:1px solid var(--ln);font-size:14px;color:var(--t2)}
+.lc-f span,.lc-f a{display:flex;align-items:center;gap:7px}
+.lc-f a{position:relative;z-index:2;border-radius:6px}
+.lc-f a:hover{color:var(--tx);text-decoration:underline;text-underline-offset:3px}
+.lc-w a + a::before,.lc-w a + span::before{content:"·";color:var(--t3)}
+.low .card-h{padding:18px 20px 6px}
+.low .card-h h3{display:flex;align-items:center;gap:8px;font-family:var(--font-d),var(--font),sans-serif;font-weight:850;font-size:21px;letter-spacing:.01em}
+.live-more > .low:last-child:nth-child(odd){grid-column:1 / -1}
+/* The line that holds the rest of Live now: 48px, whatever it says. "18 more live" never shrinks; the counts give way. */
+.livemore{position:relative;display:flex;align-items:center;gap:10px;width:100%;height:48px;margin-top:16px;padding:0 8px 0 20px;border-radius:16px;background:var(--sf);border:1px solid var(--ln);box-shadow:inset 0 1px 0 var(--hi),var(--sh);font-size:14px;color:var(--t2);white-space:nowrap;text-align:left;transition:color .2s,border-color .2s}
+.livemore:hover{color:var(--tx);border-color:var(--ln2)}
+.livemore b{flex:none;max-width:55%;overflow:hidden;text-overflow:ellipsis;font-family:var(--font-d),var(--font),sans-serif;font-weight:850;font-size:19px;letter-spacing:.01em;color:var(--tx)}
+.lm-g{flex:0 1000 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.lm-g > span::before{content:"·";margin-right:.45em;color:var(--t3)}
+.lm-g > span + span{margin-left:.45em}
+.lm-a{flex:none;display:inline-flex;align-items:center;gap:6px;height:32px;margin-left:auto;padding:0 12px;border-radius:10px;background:color-mix(in oklab,var(--tx) 8%,transparent);font-weight:650;color:var(--tx)}
+.livemore svg{transition:transform .2s}
+.livemore[aria-expanded=true] svg{transform:rotate(180deg)}
+.lm-n{display:none}
+.live-more.rest{display:none}
+.s-live.open .live-more.rest{display:grid}
+.s-live.open .live-more.rest > *{animation:rise .3s ease-out both}
+.s-live.open .live-more.rest > :nth-child(2){animation-delay:.04s}
+.s-live.open .live-more.rest > :nth-child(n+3){animation-delay:.08s}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.low.cont{padding-top:8px}
+.mini{display:grid;grid-template-columns:66px minmax(0,1fr) 56px minmax(0,1fr);align-items:center;gap:8px;min-height:46px;padding:0 20px;font-weight:650;font-size:15px}
+.mini + .mini{background:linear-gradient(var(--ln),var(--ln)) 20px 0 / calc(100% - 40px) 1px no-repeat}
+.mlead{display:flex;align-items:center;gap:7px;font-weight:700;font-size:13px;color:var(--t2);white-space:nowrap}
+.mlead .gi{--g:24px}
+.mt{display:flex;align-items:center;gap:8px;min-width:0}
+.mt .lg{--s:24px}
+.mt span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.m0{justify-content:flex-end}
+.msc{text-align:center;font-family:var(--font-d),var(--font),sans-serif;font-weight:900;font-size:22px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.msc i{font-style:normal;font-family:var(--font),sans-serif;font-weight:400;font-size:13px;color:var(--t3)}
+.empty{padding:34px 28px;border-radius:26px;border:1px dashed var(--ln2);color:var(--t2)}
+.empty b{display:block;margin-bottom:6px;font-family:var(--font-d),var(--font),sans-serif;font-weight:850;font-size:24px;color:var(--tx)}
+
+/* schedule */
+.days{display:flex;gap:2px;padding:3px;border-radius:14px;background:var(--sf);border:1px solid var(--ln);box-shadow:inset 0 1px 2px oklch(0 0 0 / .14)}
+.day{height:34px;padding:0 14px;border-radius:10px;font-weight:650;font-size:14px;color:var(--t2);white-space:nowrap;transition:background .2s,color .2s}
+.day:hover{color:var(--tx)}
+.day[aria-pressed=true]{background:var(--tx);color:var(--bg);box-shadow:var(--shb)}
+.sched .sw{height:34px;margin-left:auto;font-size:14px}
+.grp{margin-bottom:14px}
+.grp-h{display:flex;align-items:center;gap:13px;padding:15px 20px;border-bottom:1px solid var(--ln)}
+.grp-h .lg{--s:32px}
+.grp-n{min-width:0;flex:1}
+.grp-n b{display:block;font-weight:700;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.grp-n span{font-size:13px;color:var(--t2)}
+.grp-h .starbtn,.erow .starbtn,.trow .starbtn{margin:-4px -9px -4px 0}
+.t .star{margin-left:-3px}
+.row{display:grid;grid-template-columns:70px minmax(0,1fr) 92px minmax(0,1fr) 138px;align-items:center;gap:10px;min-height:56px;padding:0 20px;border-top:1px solid var(--ln)}
+.grp-h + .row,.grp-h + .more{border-top:0}
+.when{font-size:14px;color:var(--t2);white-space:nowrap}
+.fin .when{color:var(--t3)}
+.lv{display:inline-flex;align-items:center;gap:7px;font-weight:700;color:var(--live)}
+.t{display:flex;align-items:center;gap:10px;min-width:0;font-weight:650;font-size:15px}
+.t .lg{--s:28px}
+.t0{justify-content:flex-end;text-align:right}
+.nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.t.lose,.t.none{color:var(--t3);font-weight:500}
+.sc{display:flex;align-items:center;justify-content:center;gap:10px;font-family:var(--font-d),var(--font),sans-serif;font-weight:900;font-size:26px;line-height:1;font-variant-numeric:tabular-nums}
+.sc i{font-style:normal;font-family:var(--font),sans-serif;font-weight:400;font-size:14px;color:var(--t3)}
+.sc .lose{color:var(--t3)}
+.sc b{font-weight:inherit}
+.meta{justify-self:end;font-size:13px;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.more{display:block;width:100%;padding:14px 20px;border-top:1px solid var(--ln);margin:0;text-align:left;font-weight:650;font-size:14px;color:var(--t2);transition:color .2s,background .2s}
+button.more:hover{color:var(--tx);background:color-mix(in oklab,var(--tx) 4%,transparent)}
+.more.still{font-weight:500;color:var(--t3)}
+
+/* side column */
+.card > .trow:last-child,.card > .erow:last-child,.card > .mini:last-child{margin-bottom:8px}
+.trow{display:flex;align-items:center;gap:14px;padding:11px 20px}
+.trow .lg{--s:40px}
+.tinfo{flex:1;min-width:0}
+.tinfo b{display:block;font-weight:700;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tinfo span,.tstat span{display:block;font-size:13px;color:var(--t2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tstat{text-align:right;white-space:nowrap}
+.tstat b{display:block;font-weight:700;font-size:15px}
+.tstat b.s{font-family:var(--font-d),var(--font),sans-serif;font-weight:900;font-size:20px}
+.tstat .lv{display:flex;justify-content:flex-end;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--live)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:8px 20px 6px}
+.pickbtn{display:none}
+.quiet.hint{padding-top:12px;font-size:14px;color:var(--t3)}
+/* Room held while "Your teams" loads: unchanged (520px, 287px). The rows keep round 1's heights. */
+.tph{height:calc(520px + var(--tpe,0px))}
+.tps{height:287px}
+[data-mine] .tph{height:var(--tph)}
+[data-mine] .s-teams.early > .quiet{display:none}
+.erow{display:flex;align-items:center;gap:14px;padding:12px 20px}
+.erow .lg{--s:40px}
+.einfo{flex:1;min-width:0}
+.einfo b{display:block;font-weight:700;font-size:15px;line-height:1.25;margin-bottom:2px}
+.einfo span{display:block;font-size:13px;color:var(--t3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.einfo span:first-of-type{color:var(--t2)}
+.einfo span.elive{display:flex;align-items:center;gap:6px;font-weight:700;color:var(--live);overflow:visible}
+.foot{padding:26px 0 54px;border-top:1px solid var(--ln);font-size:14px;color:var(--t3)}
+.foot .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* ---------- opening a match ---------- */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.mini,.row,.trow,.erow,.srow{position:relative}
+.mlink{position:absolute;inset:0;z-index:1;border-radius:inherit;transition:background .15s}
+.mlink:hover{background:color-mix(in oklab,var(--tx) 5%,transparent)}
+.mlink:focus-visible{outline-offset:-2px}
+.wash > .mlink:hover{background:none}
+.hero:has(> .mlink:hover){box-shadow:inset 0 1px 0 var(--hi),var(--sh2),-28px 40px 60px -40px color-mix(in oklab,var(--c1) 65%,transparent),28px 40px 60px -40px color-mix(in oklab,var(--c2) 65%,transparent)}
+.hero .starbtn,.hero .acts,.lc-w,.trow .starbtn,.trow .chip,.erow .starbtn{position:relative;z-index:2}
+.nlink{position:relative;z-index:2}
+.nlink:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+
+/* ---------- smaller screens ---------- */
+/* Between 1121px and 1279px the tab row would not hold ten tiles; the tiles step out there. Below, the row scrolls and they return. */
+@media (min-width:1121px) and (max-width:1279px){.tab .gi{display:none}}
+@media (max-width:1120px){
+  .page{grid-template-columns:minmax(0,1fr);gap:30px}
+  .col,.rail{display:contents}
+  .rail{position:static;max-height:none}
+  .s-live{order:1}.s-teams{order:2}.s-sched{order:3}.s-events{order:4}
+  .s-teams:not(.editing) .pick{display:none}
+  .s-teams .pickbtn{display:block}
+  .tph{height:50px}
+  .tab.x{display:inline-flex}.tab-more{display:none}
+  .tabs{margin-right:-32px;padding-right:32px}
+}
+@media (max-width:720px){
+  .wrap{padding-left:16px;padding-right:16px}
+  .top{height:62px;gap:6px}
+  .brand{gap:7px}
+  .mark{width:28px;height:28px}
+  .wm{font-size:30px;padding-bottom:4px}
+  .searchbox{flex:none;max-width:none;position:static}
+  .search{width:44px;padding:0;justify-content:center;background:none;border-color:transparent;box-shadow:none;cursor:pointer}
+  .search input{flex:none;width:0;opacity:0;font-size:16px}
+  .search kbd{display:none}
+  .searchbox.open{position:absolute;left:16px;right:16px;top:9px}
+  .searchbox.open .search{width:auto;padding:0 14px;justify-content:flex-start;background:var(--sf);border-color:var(--ln2);cursor:text}
+  .searchbox.open .search input{flex:1;width:auto;opacity:1}
+  .results{max-height:calc(100dvh - 84px)}
+  .tools{display:contents}
+  .top .sw{order:1;margin-left:auto;gap:8px;padding:0 4px;font-size:13px}
+  .searchbox{order:2}
+  .top .ib{order:3}
+  .tabs{height:54px;margin-left:-10px;margin-right:-16px;padding-right:16px}
+  .page{padding-top:20px;gap:28px}
+  .sec-h h2{font-size:30px}
+  /* 440px holds a live card whose team name takes two lines. The tile row is 26px and the rim 2px, so the padding gives back 4px. */
+  .hero{padding:14px 16px 14px;border-radius:22px;gap:16px;min-height:440px}
+  .s-live > .skel,.s-live > .empty{min-height:440px;height:auto}
+  /* On a phone the halves run top to bottom of each side, and the spotlights sit higher, behind the smaller logos. */
+  .wash{background:
+    radial-gradient(42% 34% at 18% 36%,color-mix(in oklab,var(--c1) var(--spot),transparent),transparent 72%) padding-box,
+    radial-gradient(42% 34% at 82% 36%,color-mix(in oklab,var(--c2) var(--spot),transparent),transparent 72%) padding-box,
+    linear-gradient(90deg,color-mix(in oklab,var(--c1) var(--team),var(--sf)),var(--mid) 42% 58%,color-mix(in oklab,var(--c2) var(--team),var(--sf))) padding-box,
+    linear-gradient(90deg,color-mix(in oklab,var(--c1) 70%,var(--ln2)),var(--ln) 40% 60%,color-mix(in oklab,var(--c2) 70%,var(--ln2))) border-box}
+  .wash.v{background:var(--sf)}
+  .s-live{display:flex;flex-direction:column;gap:16px}
+  .s-live > .sec-h{margin-bottom:0}
+  .s-live > .livemore{order:2;margin-top:0}
+  .s-live .live-more,.s-live.open .live-more.rest{display:contents}
+  .s-live .live-more > *{order:3}
+  .s-live .live-more > .low{order:4}
+  .s-live .live-more > .low.cont{order:5}
+  .s-live:not(.open) .live-more > *{display:none}
+  .s-live.open .live-more > *{animation:rise .3s ease-out both}
+  .lm-w{display:none}
+  .lm-n{display:inline}
+  .mini{font-size:14px;grid-template-columns:60px minmax(0,1fr) 50px minmax(0,1fr)}.mt .lg{--s:20px}
+  .mlead .gi{--g:22px}
+  .hero-top .ev .dim{display:none}
+  .duel{gap:6px;padding-top:4px;--lh:64px}
+  .side,.mid{gap:10px}
+  .side h3{font-size:19px;line-height:.95;margin:0 -12px;overflow-wrap:anywhere;display:flex;flex-direction:column;align-items:center;gap:2px}
+  .side .starbtn{width:30px;height:28px;margin:0}
+  .big{font-size:84px;gap:8px}
+  .big span{font-size:34px}
+  .hero .big.time{font-size:42px}
+  .big.vs{font-size:42px}
+  .uptag{font-size:13px}
+  .mid p{font-size:13px;line-height:18px;flex-direction:column}
+  .mid p span + span::before{display:none}
+  .gms{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px;position:relative;z-index:2}
+  .gms::-webkit-scrollbar{display:none}
+  .hero-bot{flex-direction:column;align-items:stretch;text-align:center}
+  .acts{flex-wrap:wrap}
+  .acts .btn{flex:1 1 auto}
+  .acts .btn.pri{flex-basis:100%}
+  .live-more{grid-template-columns:minmax(0,1fr)}
+  .lc{padding:14px 16px}
+  .lc .lc-t{margin:0 -16px;padding:6px 16px}
+  .lc-f,.lc-w{flex-wrap:wrap;row-gap:6px}
+  .lc-f > span:last-child{white-space:nowrap}
+  .days{overflow-x:auto;scrollbar-width:none;max-width:100%}
+  .sched .days{width:100%;order:2}
+  .sched .day{flex:1;padding:0}
+  .grp-n b{white-space:normal}
+  .row{grid-template-columns:58px minmax(0,1fr) auto;grid-template-areas:"when t0 s0" "when t1 s1";gap:7px 10px;padding:12px 16px}
+  .when{grid-area:when}
+  .t0{grid-area:t0;justify-content:flex-start;text-align:left}
+  .t0 .lg{order:-1}
+  .t1{grid-area:t1}
+  .t .lg{--s:24px}
+  .sc{display:contents}
+  .sc i{display:none}
+  .s0{grid-area:s0;text-align:right}.s1{grid-area:s1;text-align:right}
+  .meta{display:none}
+  .grp-h,.card-h,.trow,.erow,.mini,.more,.chips,.res-h,.quiet,.livemore{padding-left:16px;padding-right:16px}
+  .livemore{padding-right:8px}
+  .mini + .mini{background-position:16px 0;background-size:calc(100% - 32px) 1px}
+}
+@media (max-width:359px){.top .sw b{display:none}}
+@media (prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="g-cs2" viewBox="0 0 24 24"><path d="M21.7101 3.2348a.0218.0218 0 0 1-.0216-.0215c.001-.0815.003-.3698.004-.424 0-.1292-.1428-.1831-.2117-.0829-.0113.016-.1457.212-.2287.3323a.0244.0244 0 0 1-.0198.0103h-6.5508a.0473.0473 0 0 1-.0473-.0463l-.0131-.177a.0477.0477 0 0 1 .056-.0477l.335.0319a.059.059 0 0 0 .0624-.0445l.2441-.989a.0475.0475 0 0 0-.0295-.0542l-.2268-.0848a.0427.0427 0 0 1-.0263-.0295c-.0412-.1722-.3766-1.3235-1.9935-1.581-.7867-.125-1.302.2107-1.577.4784a1.594 1.594 0 0 0-.3018.4095l-.0965.2125c-.008.0164-.046.2157-.046.234l.0513.9815a.109.109 0 0 0 .0422.0856l.3546.153-.1958.3244a.055.055 0 0 1-.053.0402s-.417.0108-.6227.0192c-.3856.0155-1.2444.4858-1.8773 1.8385-.6219 1.3282-.724 1.5496-.724 1.5496a.0736.0736 0 0 1-.0684.0398l-.5776.0019c-.0356 0-.0736.0285-.0886.0608l-.8982 2.5428c-.0149.0323-.006.081.0173.1081l.627.3918a.059.059 0 0 1 .0195.059l-.3274.9664a.1916.1916 0 0 1-.0235.0618l-.4343.3824a.1056.1056 0 0 0-.0356.059l-.5978 1.5308a.0632.0632 0 0 1-.0608.0455l-.3355.0018a.1633.1633 0 0 0-.162.1488l-.2007 2.2883a1.7194 1.7194 0 0 1-.0159.1207l-.1583.908a.128.128 0 0 1-.0333.0553l-.5584.4263c-.2559.2443-.5988.6903-.7665 1.0015l-1.86 3.9235c-.045.0833-.0811.227-.0788.3221l.1321.2354c.002.0842-.0319.4559-.0707.5307L.817 23.6545a.0985.0985 0 0 0-.003.0856l.0309.0706.0932.1859 1.8913.0029c.1173.0106.247-.1396.2507-.3005l.1027-1.2965-.0268-.1952 3.6063-4.232c.0942-.1146.222-.3168.2861-.4506l1.7186-3.7892a.1712.1712 0 0 1 .1004-.088l.1086-.035a.1694.1694 0 0 1 .1827.0528c.1505.1807.5042.781.6765 1.0315.1425.2079.8495 1.2304 1.1582 1.5675.0853.0926.3481.198.4658.2696a.083.083 0 0 1 .029.1119l-1.0298 1.8083-.4549 2.1357a.9542.9542 0 0 0-.0356.1526l-.4118 1.4831c.003.1873-.141.2856-.1527.5064l-.15 1.084a.0581.0581 0 0 0 .0582.0614l2.5445.014c.0951-.0003.1902-.0045.2854-.0067a1.1049 1.1049 0 0 0 .0755-.0069c.1242-.0158.5629-.0754.75-.1503.1097-.0388.1809-.0819.2268-.1295.1855-.1935.2002-.278.2034-.3975.001-.0212-.011-.0726-.0283-.1049-.0053-.0117-.0316-.0382-.059-.0477l-1.1815-.3562a.3693.3693 0 0 1-.1889-.1338l-.3172-.469a.0865.0865 0 0 1 .0173-.0973l.618-.609a.2017.2017 0 0 0 .0483-.072l1.9036-4.488c.089-.285.0595-.6056 0-.9445-.044-.2504-.6854-1.3264-.8532-1.6236-.1476-.262-1.0677-1.8707-1.286-2.2517-.0793-.1376-.1894-.1328-.2287-.276l-.0726-1.1173a.0398.0398 0 0 1 .0356-.0505l.3312-.0276a.093.093 0 0 0 .0741-.0487l1.147-2.1544a.0958.0958 0 0 0-.002-.094l-.2349-.2907a.0874.0874 0 0 1-.001-.0875l.3515-.3796a.054.054 0 0 1 .0736-.0206l.9343.5266a.3819.3819 0 0 0 .186.0505c.259-.0019.6858-.1549.908-.2906a.3833.3833 0 0 0 .1386-.148l.4583-1.0703c.006-.0136.0262-.0117.029.0028l.1278.5953a.0635.0635 0 0 0 .0788.0501l1.3494-.3a.0662.0662 0 0 0 .05-.0786l-.318-1.3437a.0716.0716 0 0 1 .009-.0534l.1313-.2036a.281.281 0 0 0 .036-.0814l.1589-.725a.0408.0408 0 0 1 .0397-.0323l3.7327.0047a.0916.0916 0 0 0 .0932-.0931v-.6336a.022.022 0 0 1 .0216-.0216h1.4393a.0465.0465 0 0 0 .0464-.0463v-.2855a.0465.0465 0 0 0-.0464-.0463h-1.4398z"/></symbol>
+<symbol id="g-dota2" viewBox="0 0 24 24"><path d="M 9.817 23.607 L 9.471 23.313 L 9.003 23.273 C 8.419 23.225 8.147 23.172 7.817 23.041 L 7.559 22.938 L 7.281 23.048 C 7.045 23.143 6.467 23.229 6.028 23.236 C 6.004 23.236 5.964 23.18 5.939 23.111 C 5.911 23.041 5.862 22.974 5.824 22.961 C 5.789 22.949 5.527 23.007 5.237 23.094 L 4.712 23.252 L 4.523 23.161 C 4.285 23.045 4.185 23.047 3.787 23.168 C 3.484 23.262 3.446 23.264 3.203 23.212 C 2.84 23.136 2.537 23.141 1.854 23.238 C 1.11 23.344 1.094 23.344 0.875 23.194 C 0.728 23.094 0.648 23.069 0.469 23.069 C 0.266 23.069 0.244 23.06 0.221 22.965 C 0.206 22.906 0.225 22.787 0.264 22.688 C 0.376 22.41 0.42 21.736 0.432 20.125 L 0.444 18.62 L 0.655 18.635 L 0.863 18.65 L 0.895 17.78 C 0.911 17.302 0.927 16.611 0.93 16.246 L 0.935 15.586 L 0.823 15.506 C 0.518 15.283 0.532 15.315 0.405 14.588 C 0.339 14.211 0.274 13.658 0.259 13.358 C 0.234 12.826 0.236 12.811 0.334 12.7 L 0.434 12.586 L 0.682 12.799 C 0.82 12.916 0.937 12.993 0.948 12.969 C 0.984 12.856 0.871 11.508 0.813 11.338 C 0.775 11.238 0.747 11.101 0.747 11.03 C 0.747 10.962 0.679 10.778 0.594 10.618 L 0.443 10.329 L 0.494 9.816 C 0.561 9.136 0.475 8.636 0.19 8.034 L 0.065 7.763 L 0.144 7.09 L 0.228 6.416 L 0.14 6.067 L 0.049 5.717 L 0.154 5.326 L 0.255 4.933 L 0.14 4.553 L 0.021 4.174 L 0.164 3.774 C 0.305 3.385 0.308 3.364 0.305 2.73 C 0.303 2.016 0.228 1.551 0.08 1.365 C -0.047 1.203 -0.026 1.092 0.163 0.919 C 0.253 0.834 0.328 0.726 0.328 0.681 C 0.328 0.612 0.359 0.599 0.549 0.595 C 0.669 0.595 1.039 0.563 1.372 0.525 L 1.979 0.452 L 2.773 0.569 C 3.565 0.684 3.566 0.684 4.652 0.638 L 5.74 0.591 L 5.997 0.746 L 6.257 0.899 L 7.312 0.884 L 8.368 0.869 L 8.724 0.74 C 8.918 0.669 9.229 0.545 9.414 0.461 C 9.596 0.377 9.927 0.264 10.144 0.204 L 10.542 0.099 L 11.056 0.261 L 11.57 0.425 L 12.014 0.276 L 12.456 0.127 L 12.933 0.285 C 13.196 0.371 13.684 0.583 14.022 0.757 L 14.633 1.069 L 15.273 1.051 C 15.758 1.036 15.924 1.018 15.95 0.973 C 15.97 0.942 16.031 0.758 16.083 0.566 L 16.178 0.215 L 16.783 0.235 C 17.236 0.251 17.642 0.299 18.384 0.429 L 19.379 0.605 L 19.638 0.501 C 19.778 0.444 20.046 0.375 20.233 0.351 C 20.546 0.309 20.6 0.314 21.027 0.422 C 21.425 0.522 21.562 0.537 22.109 0.537 C 22.454 0.537 22.812 0.522 22.907 0.506 C 23.07 0.478 23.097 0.489 23.428 0.728 C 23.621 0.866 23.792 1.001 23.807 1.03 C 23.824 1.057 23.86 1.203 23.884 1.354 L 23.93 1.632 L 23.721 2.028 C 23.604 2.246 23.507 2.443 23.507 2.466 C 23.507 2.489 23.555 2.527 23.611 2.554 C 23.668 2.579 23.764 2.677 23.826 2.771 L 23.937 2.941 L 23.912 5.226 C 23.897 6.483 23.872 7.604 23.858 7.715 L 23.831 7.919 L 23.486 7.897 L 23.142 7.87 L 23.113 8.061 C 23.097 8.164 23.084 8.353 23.084 8.485 C 23.084 8.677 23.054 8.778 22.924 9.031 L 22.761 9.342 L 22.851 9.471 C 22.901 9.543 23.072 9.736 23.231 9.901 L 23.523 10.206 L 23.434 10.529 L 23.344 10.854 L 23.451 11.542 C 23.575 12.369 23.566 12.577 23.363 13.293 C 23.282 13.58 23.217 13.846 23.217 13.886 C 23.217 13.961 23.272 13.98 23.644 14.031 C 23.809 14.052 23.844 14.072 23.844 14.147 C 23.844 14.196 23.87 15.251 23.904 16.492 C 24.011 20.567 24.021 21.456 23.971 22.38 C 23.944 22.862 23.913 23.262 23.904 23.271 C 23.894 23.28 23.563 23.147 23.166 22.976 L 22.443 22.668 L 22.131 22.803 C 21.809 22.942 21.777 22.978 21.735 23.245 C 21.706 23.422 21.728 23.414 20.935 23.576 L 20.468 23.672 L 20.014 23.52 C 19.594 23.379 19.537 23.369 19.206 23.391 C 18.959 23.406 18.789 23.394 18.644 23.351 C 18.436 23.292 18.436 23.292 18.087 23.453 L 17.735 23.612 L 16.435 23.612 C 15.066 23.61 14.784 23.632 13.841 23.807 C 13.189 23.927 12.96 23.922 11.819 23.785 L 11.217 23.711 L 10.796 23.807 C 10.562 23.861 10.326 23.903 10.27 23.901 C 10.202 23.901 10.046 23.8 9.819 23.607 L 9.817 23.607 Z M 7.284 19.918 C 8.289 19.539 9.118 19.223 9.123 19.216 C 9.136 19.202 5.206 15.39 4.684 14.909 C 4.539 14.775 4.409 14.672 4.399 14.682 C 4.39 14.693 4.07 15.547 3.69 16.577 C 3.27 17.715 3.011 18.476 3.032 18.508 C 3.057 18.55 5.424 20.599 5.451 20.605 C 5.454 20.605 6.279 20.296 7.284 19.918 Z M 20.796 17.829 C 21.319 16.564 21.732 15.519 21.718 15.504 C 21.699 15.483 11.888 8.858 5.02 4.226 L 4.469 3.855 L 3.569 4.262 C 3.072 4.484 2.673 4.687 2.68 4.709 C 2.69 4.737 6.011 8.219 10.064 12.449 L 17.432 20.141 L 18.638 20.133 L 19.847 20.125 L 20.796 17.829 Z M 19.434 6.972 C 19.607 6.01 19.75 5.191 19.75 5.151 C 19.75 5.108 19.497 4.902 19.074 4.605 C 18.702 4.343 18.373 4.115 18.344 4.096 C 18.291 4.063 14.442 5.104 14.447 5.149 C 14.451 5.179 19.091 8.748 19.107 8.731 C 19.115 8.725 19.261 7.932 19.434 6.972 Z"/></symbol>
+<symbol id="g-lol" viewBox="0 0 24 24"><path d="m1.912 0 1.212 2.474v19.053L1.912 24h14.73l1.337-4.682H8.33V0ZM12 1.516c-.913 0-1.798.112-2.648.312v1.74a9.738 9.738 0 0 1 2.648-.368c5.267 0 9.536 4.184 9.536 9.348a9.203 9.203 0 0 1-2.3 6.086l-.273.954-.602 2.112c2.952-1.993 4.89-5.335 4.89-9.122C23.25 6.468 18.213 1.516 12 1.516Zm0 2.673c-.924 0-1.814.148-2.648.414v13.713h8.817a8.246 8.246 0 0 0 2.36-5.768c0-4.617-3.818-8.359-8.529-8.359zM2.104 7.312A10.858 10.858 0 0 0 .75 12.576c0 1.906.492 3.7 1.355 5.266z"/></symbol>
+<symbol id="g-valorant" viewBox="0 0 24 24"><path d="M23.792 2.152a.252.252 0 0 0-.098.083c-3.384 4.23-6.769 8.46-10.15 12.69-.107.093-.025.288.119.265 2.439.003 4.877 0 7.316.001a.66.66 0 0 0 .552-.25c.774-.967 1.55-1.934 2.324-2.903a.72.72 0 0 0 .144-.49c-.002-3.077 0-6.153-.003-9.23.016-.11-.1-.206-.204-.167zM.077 2.166c-.077.038-.074.132-.076.205.002 3.074.001 6.15.001 9.225a.679.679 0 0 0 .158.463l7.64 9.55c.12.152.308.25.505.247 2.455 0 4.91.003 7.365 0 .142.02.222-.174.116-.265C10.661 15.176 5.526 8.766.4 2.35c-.08-.094-.174-.272-.322-.184z"/></symbol>
+<symbol id="g-pubg" viewBox="0 0 24 24"><path d="M1.425 20.693c-.107-.247-.132-.4-.131-.8 0-.376.015-.478.208-1.416a38 38 0 0 0 .2-1.015c-.1-.056-.481-.376-.7-.587-.49-.472-.799-.938-.942-1.415-.059-.195-.067-.282-.056-.592.013-.341.02-.378.127-.599a2 2 0 0 1 .257-.39c.14-.15.145-.161.188-.465.024-.171.072-.493.105-.715.054-.36.056-.424.018-.592a2.84 2.84 0 0 1 .082-1.529c.358-.99 1.39-1.681 3-2.007 1.226-.249 2.815-.265 4.374-.045 1.537.218 3.344.715 5.011 1.38.214.086.392.152.396.148.014-.014-1.28-.668-1.61-.814A17 17 0 0 0 8.28 8.073C7.472 7.92 7.22 7.9 6.147 7.9c-.931 0-1.068.007-1.46.073a7 7 0 0 0-.836.18c-.1.03-.056-.046.082-.141.516-.356 1.36-.69 2.23-.886.853-.191.851-.177.023-.165-.407.006-.74.002-.74-.009s.025-.041.055-.068a10 10 0 0 0 .342-.376c.493-.56 1.253-1.22 1.923-1.667 1.278-.854 2.553-1.345 4.124-1.588.51-.08 2.061-.08 2.6 0 1.682.245 2.964.707 4.14 1.49.554.37.864.624 1.339 1.101.953.958 1.613 2.02 2.191 3.527.31.808.601 1.76.756 2.474l.072.331.164.115c.09.063.183.152.206.198s.166.448.316.894c.151.445.286.814.3.82s.026.111.026.234c0 .213-.004.225-.086.264-.106.05-1.037.255-1.16.255-.127 0-.23-.11-.322-.343l-.177-.436c-.054-.128-.172-.416-.263-.638-.302-.739-.295-.725-.394-.766-.08-.033-.128-.026-.393.064-.166.057-.35.13-.407.165a.55.55 0 0 0-.221.4c-.001.091.23.762.289.84.067.089 1.591 1.11 1.688 1.131.06.013.253-.014.528-.074l.438-.094c.003 0 .016.215.028.478.021.45.018.486-.043.607-.104.204-.003.16-1.67.723-1.314.444-1.564.497-2.353.497a4.5 4.5 0 0 1-2.388-.644c-.48-.283-1.052-.767-1.224-1.037-.133-.209-.16-.04.34-2.195.1-.427.194-.781.211-.787.017-.005.09.1.163.236s.164.266.202.29.287.14.552.259c.409.182.515.217.695.228a.82.82 0 0 0 .79-.41c.083-.131.097-.2.213-1.07l.158-1.178c.098-.725.09-.957-.046-1.248-.153-.327-.328-.474-.881-.741-.918-.444-.862-.435-1.279-.204-.158.088-.29.161-.293.164a8 8 0 0 0 .313-.006l.318-.01.52.24c.408.19.555.275.678.392.301.29.393.655.31 1.241-.052.37-.085.458-.23.615-.185.202-.334.269-.596.27-.208 0-.243-.01-.732-.24-.509-.24-.516-.242-.79-.249l-.276-.007-.039.156-.166.685c-.162.673-.477 1.976-.735 3.038-.11.454-.258 1.063-.327 1.355-.159.668-.214.86-.307 1.075-.219.503-.689.99-1.2 1.245-.578.287-1.076.342-1.828.205a45 45 0 0 0-4.48-.615c-.606-.053-2.655-.053-3.051 0-.826.111-1.187.19-1.535.337a1.93 1.93 0 0 0-.847.672c-.174.257-.253.71-.191 1.092.029.177-.008.192-.079.03zm.317-3.394c0-.028.06-.365.165-.929.1-.538.212-.748.576-1.086.604-.56 1.758-.924 3.331-1.05.557-.045 2.451-.014 3.072.05 1.287.131 1.77.195 2.88.38.906.151.886.15.7.073a58 58 0 0 0-2.054-.744c-1.222-.412-1.941-.578-3.207-.74-.625-.08-2.496-.081-3.082-.001-1.13.154-1.95.382-2.568.717-.523.282-.895.643-1.049 1.02-.09.22-.075.702.03.956.124.299.332.586.65.9.436.428.556.526.556.454m-.558-4.09c.15-.107.649-.33.963-.43.525-.169.957-.256 1.805-.367.497-.065 2.617-.093 3.284-.043l.716.053c.286.022.316-.01.392-.418l.184-.974c.19-1 .248-1.318.249-1.375 0-.105-.107-.19-.281-.217-.792-.129-2.275-.198-3.255-.153-2.203.1-3.583.628-4.102 1.566a1.6 1.6 0 0 0-.219.662q-.018.188.01.105c.143-.436.52-.88.926-1.094.237-.125.26-.132.26-.088 0 .015-.063.058-.14.096q-.273.131-.513.593c-.153.295-.193.468-.297 1.291a61 61 0 0 1-.096.74c-.021.135-.008.14.114.053m9.586-.184c.066-.052.078-.085.078-.236 0-.159-.01-.184-.102-.266-.12-.108-.188-.114-.298-.028-.161.128-.122.44.069.544.11.06.16.057.253-.014m7.349-1.91c.223-.15.319-.421.251-.712-.118-.515-.662-.73-.966-.384-.283.322-.166.91.22 1.1.178.088.361.087.495-.004m-.321-.32c-.187-.102-.245-.433-.103-.586.108-.117.285-.115.4.006.166.172.172.42.016.551-.105.088-.19.096-.313.029m-6.548-.146c.098-.139.036-.446-.105-.521-.09-.049-.204-.039-.257.022-.14.16-.142.312-.003.476.1.12.29.132.366.023z"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2.8l2.8 5.8 6.4.9-4.7 4.5 1.2 6.3L12 17.3l-5.7 3 1.2-6.3L2.8 9.5l6.4-.9z"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7.5 4.6v14.8L20 12z"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M8 16L17 7M9.5 7H17v7.5"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M6 9.5l6 6 6-6"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></g></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2z"/></symbol>
+</defs></svg>
+
+<header class="wrap top" data-od-id="header">
+  <a class="brand" href="#" aria-label="Scrim, home" data-od-id="brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x=".5" y=".5" width="31" height="31" rx="8.5"/><path d="M25 4.75H13A7 7 0 0 0 13 18.75H19A1.5 1.5 0 0 1 19 21.75H7V27.25H19A7 7 0 0 0 19 13.25H13A1.5 1.5 0 0 1 13 10.25H25z"/></svg><span class="wm">scrim</span></a>
+  <div class="searchbox">
+    <label class="search"><svg width="19" height="19" aria-hidden="true"><use href="#i-search"/></svg><input type="search" maxlength="40" placeholder="Search teams, players, events" aria-label="Search teams, players, events" autocomplete="off" spellcheck="false"><kbd>/</kbd></label>
+  </div>
+  <div class="tools">
+    <button class="sw" type="button" role="switch" aria-checked="false" aria-label="Hide scores" title="Hide scores, for watching later" data-od-id="hide-scores"><i></i><b>Hide scores</b></button>
+    <button class="ib" type="button" aria-label="Switch to light theme" data-od-id="theme-button"><svg class="sun" width="20" height="20" aria-hidden="true"><use href="#i-sun"/></svg><svg class="moon" width="20" height="20" aria-hidden="true"><use href="#i-moon"/></svg></button>
+  </div>
+</header>
+
+<nav class="games" aria-label="Games" data-od-id="game-tabs">
+  <div class="wrap">
+    <div class="tabs">
+        <button class="tab" type="button" aria-pressed="true">All games</button>
+        <button class="tab" type="button" aria-pressed="false"><i class="gi cs2" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#g-cs2"/></svg></i>CS2<span class="n" aria-label="12 live"><i class="pulse s"></i>12</span></button>
+        <button class="tab" type="button" aria-pressed="false"><i class="gi lol" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#g-lol"/></svg></i>LoL</button>
+        <button class="tab" type="button" aria-pressed="false"><i class="gi dota2" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#g-dota2"/></svg></i>Dota 2<span class="n" aria-label="5 live"><i class="pulse s"></i>5</span></button>
+        <button class="tab" type="button" aria-pressed="false"><i class="gi val lite" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#g-valorant"/></svg></i>Valorant<span class="n" aria-label="2 live"><i class="pulse s"></i>2</span></button>
+        <button class="tab" type="button" aria-pressed="false"><i class="gi cod lite" aria-hidden="true"><b>CoD</b></i>Call of Duty</button>
+        <button class="tab" type="button" aria-pressed="false"><i class="gi ow lite" aria-hidden="true"><b>OW</b></i>Overwatch</button>
+        <button class="tab" type="button" aria-pressed="false"><i class="gi rl lite" aria-hidden="true"><b>RL</b></i>Rocket League</button>
+        <button class="tab" type="button" aria-pressed="false"><i class="gi r6 lite" aria-hidden="true"><b>R6</b></i>R6 Siege</button>
+        <button class="tab" type="button" aria-pressed="false"><i class="gi mlbb" aria-hidden="true"><b class="c4">MLBB</b></i>MLBB</button>
+        <button class="tab" type="button" aria-pressed="false"><i class="gi kog" aria-hidden="true"><b>KoG</b></i>King of Glory</button>
+        <button class="tab x" type="button" aria-pressed="false"><i class="gi pubg" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#g-pubg"/></svg></i>PUBG</button>
+        <button class="tab x" type="button" aria-pressed="false"><i class="gi sc2" aria-hidden="true"><b>SC2</b></i>StarCraft II</button>
+        <button class="tab x" type="button" aria-pressed="false"><i class="gi wr lite" aria-hidden="true"><b>WR</b></i>Wild Rift</button>
+        <button class="tab x" type="button" aria-pressed="false"><i class="gi fc" aria-hidden="true"><b>FC</b></i>EA FC</button>
+        <button class="tab x" type="button" aria-pressed="false"><i class="gi bw lite" aria-hidden="true"><b>BW</b></i>Brood War</button>
+        <button class="tab tab-more" type="button">More<svg width="14" height="14" aria-hidden="true"><use href="#i-down"/></svg></button>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <div class="wrap page">
+    <div class="col">
+      <section class="s-live" data-od-id="live-now">
+        <div class="sec-h"><h2><i class="pulse"></i>Live now</h2><span class="note">19 matches · updated 4:47 PM</span></div>
+        <article class="hero wash" style="--c1:#fcec00;--c2:#0ec5ba" data-match="1817172" data-od-id="featured-match">
+      <a class="mlink" href="#match-1817172" aria-label="Open the match: Natus Vincere vs Aurora Gaming"></a>
+      <header class="hero-top">
+        <span class="ev"><span class="tag"><i class="gi cs2" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#g-cs2"/></svg></i>CS2</span><span class="ev-n">PGL Major Singapore 2026</span><span class="dim">Stage 3</span></span>
+        <span class="livetag"><i class="pulse"></i>Live</span>
+      </header>
+      <div class="duel" role="group" aria-label="Natus Vincere 1, Aurora Gaming 0">
+        <div class="side"><span class="lg"><img src="https://cdn-api.pandascore.co/images/team/image/3216/1022px_natus_vincere_2021_lightmode.png" alt="" loading="eager" decoding="async"></span><h3>Natus Vincere<button class="starbtn" type="button" aria-pressed="false" aria-label="Follow Natus Vincere" title="Follow"><svg width="15" height="15" aria-hidden="true"><use href="#i-star"/></svg></button></h3></div>
+        <div class="mid"><div class="big num"><b>1</b><span>–</span><b>0</b></div><p><span>Game 2</span><span>Best of 3</span></p></div>
+        <div class="side"><span class="lg"><img src="https://cdn-api.pandascore.co/images/team/image/131505/600px_aurora_gaming_2025_allmode.png" alt="" loading="eager" decoding="async"></span><h3>Aurora Gaming<button class="starbtn" type="button" aria-pressed="false" aria-label="Follow Aurora Gaming" title="Follow"><svg width="15" height="15" aria-hidden="true"><use href="#i-star"/></svg></button></h3></div>
+      </div>
+      <ol class="gms" aria-label="Games in this series"><li class="gm"><span class="gn">Game 1</span><b>NAVI</b><span>45 min</span></li><li class="gm on"><span>Game 2</span><i class="pulse s"></i><span>Live</span></li></ol>
+      <footer class="hero-bot">
+        <span class="dim">Official stream · Twitch · English</span>
+        <span class="acts"><a class="btn pri" href="#match-1817172" data-watch data-od-id="watch-live"><svg width="16" height="16" aria-hidden="true"><use href="#i-play"/></svg>Watch live</a><a class="btn" href="https://www.twitch.tv/PGL" target="_blank" rel="noopener noreferrer" aria-label="Watch on Twitch">Twitch<svg width="15" height="15" aria-hidden="true"><use href="#i-out"/></svg></a><a class="btn" href="https://www.youtube.com/watch?v=Rca6vZG6coc" target="_blank" rel="noopener noreferrer" aria-label="Watch on YouTube">YouTube<svg width="15" height="15" aria-hidden="true"><use href="#i-out"/></svg></a></span>
+      </footer>
+    </article>
+        <div class="live-more">
+        <article class="lc wash v" style="--c1:#faee00;--c2:#7f8799" data-match="1847912">
+          <a class="mlink" href="#match-1847912" aria-label="Open the match: Natus Vincere vs Xtreme Gaming"></a>
+          <span class="lc-h"><span class="ev"><span class="tag"><i class="gi dota2" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#g-dota2"/></svg></i>Dota 2</span><span class="dim">DreamLeague Season 30 2026</span></span><span class="livetag"><i class="pulse"></i>Game 2</span></span>
+          <span class="lc-t"><span class="lg"><img src="https://cdn-api.pandascore.co/images/team/image/1699/Na_vi_logo.png" alt="" loading="lazy" decoding="async"></span><span class="nm"><span>Natus Vincere</span></span><b class="s num">1</b></span><span class="lc-t"><span class="lg pl"><img src="https://cdn-api.pandascore.co/images/team/image/128329/t72899.png" alt="" loading="lazy" decoding="async"></span><span class="nm"><span>Xtreme Gaming</span></span><b class="s num">0</b></span>
+          <span class="lc-f"><span class="lc-w"><svg width="14" height="14" aria-hidden="true"><use href="#i-play"/></svg><a href="https://www.twitch.tv/esl_dota2" target="_blank" rel="noopener noreferrer" aria-label="Watch on Twitch">Twitch</a><span>English</span></span><span>Best of 3</span></span>
+        </article>
+        <article class="lc wash v" style="--c1:#e8a317;--c2:#7f8799" data-match="1847914">
+          <a class="mlink" href="#match-1847914" aria-label="Open the match: PlayTime vs Team Nemesis"></a>
+          <span class="lc-h"><span class="ev"><span class="tag"><i class="gi dota2" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#g-dota2"/></svg></i>Dota 2</span><span class="dim">DreamLeague Season 30 2026</span></span><span class="livetag"><i class="pulse"></i>Game 2</span></span>
+          <span class="lc-t"><span class="lg"><img src="https://cdn-api.pandascore.co/images/team/image/137885/585px_play_time_allmode.png" alt="" loading="lazy" decoding="async"></span><span class="nm"><span>PlayTime</span></span><b class="s num">1</b></span><span class="lc-t"><span class="lg"><img src="https://cdn-api.pandascore.co/dark_images/team/dark_image/136650/285px_team_nem_darkmode.png" data-dark="https://cdn-api.pandascore.co/dark_images/team/dark_image/136650/285px_team_nem_darkmode.png" data-light="https://cdn-api.pandascore.co/images/team/image/136650/159px_team_nem_lightmode.png" alt="" loading="lazy" decoding="async"></span><span class="nm"><span>Team Nemesis</span></span><b class="s num">0</b></span>
+          <span class="lc-f"><span class="lc-w"><svg width="14" height="14" aria-hidden="true"><use href="#i-play"/></svg><a href="https://www.twitch.tv/esl_dota2storm" target="_blank" rel="noopener noreferrer" aria-label="Watch on Twitch">Twitch</a><span>English</span></span><span>Best of 3</span></span>
+        </article>
+        <div class="card low">
+          <header class="card-h"><h3>Also live</h3><span>Lower tiers</span></header>
+          <div class="mini" data-match="1844199"><a class="mlink" href="#match-1844199" aria-label="Open the match: Nongshim RedForce vs VARREL"></a><span class="mlead"><i class="gi val lite" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#g-valorant"/></svg></i>VAL</span><span class="mt m0"><span>NS</span><span class="lg"><img src="https://cdn-api.pandascore.co/images/team/image/132692/nongshim_red_forcelogo_square.png" alt="" loading="lazy" decoding="async"></span></span><span class="msc num">1 – 0</span><span class="mt m1"><span class="lg"><img src="https://cdn-api.pandascore.co/dark_images/team/dark_image/134426/728px_varrel_darkmode.png" data-dark="https://cdn-api.pandascore.co/dark_images/team/dark_image/134426/728px_varrel_darkmode.png" data-light="https://cdn-api.pandascore.co/images/team/image/134426/728px_varrel_lightmode.png" alt="" loading="lazy" decoding="async"></span><span>VARREL</span></span></div>
+          <div class="mini" data-match="1832139"><a class="mlink" href="#match-1832139" aria-label="Open the match: Nice Try vs Lunacy Team"></a><span class="mlead"><i class="gi cs2" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#g-cs2"/></svg></i>CS2</span><span class="mt m0"><span>Nice Try</span><span class="lg"><img src="https://cdn-api.pandascore.co/dark_images/team/dark_image/139200/65px_nice_try_cs_allmode.png" data-dark="https://cdn-api.pandascore.co/dark_images/team/dark_image/139200/65px_nice_try_cs_allmode.png" data-light="https://cdn-api.pandascore.co/images/team/image/139200/65px_nice_try_cs_allmode.png" alt="" loading="lazy" decoding="async"></span></span><span class="msc num">1 – 0</span><span class="mt m1"><span class="lg"><img src="https://cdn-api.pandascore.co/images/team/image/139491/521px_lunacy_team_allmode.png" alt="" loading="lazy" decoding="async"></span><span>LT</span></span></div>
+          <div class="mini" data-match="1818321"><a class="mlink" href="#match-1818321" aria-label="Open the match: XMETA vs GenOne"></a><span class="mlead"><i class="gi cs2" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#g-cs2"/></svg></i>CS2</span><span class="mt m0"><span>XMETA</span><span class="lg"><img src="https://cdn-api.pandascore.co/dark_images/team/dark_image/139443/600px_xmeta_darkmode.png" data-dark="https://cdn-api.pandascore.co/dark_images/team/dark_image/139443/600px_xmeta_darkmode.png" data-light="https://cdn-api.pandascore.co/images/team/image/139443/600px_xmeta_lightmode.png" alt="" loading="lazy" decoding="async"></span></span><span class="msc num">0 – 1</span><span class="mt m1"><span class="lg"><img src="https://cdn-api.pandascore.co/dark_images/team/dark_image/128519/123px_gen_one_darkmode.png" data-dark="https://cdn-api.pandascore.co/dark_images/team/dark_image/128519/123px_gen_one_darkmode.png" data-light="https://cdn-api.pandascore.co/images/team/image/128519/genone_csgo.png" alt="" loading="lazy" decoding="async"></span><span>G1</span></span></div>
+        </div>
+        </div>
+        <button class="livemore" type="button" aria-expanded="false" aria-controls="live-rest" data-od-id="more-live">
+          <b><span class="lm-w">13 more live</span><span class="lm-n">18 more live</span></b>
+          <span class="lm-g lm-w"><span>CS2 9</span><span>Dota 2 3</span><span>Valorant 1</span></span>
+          <span class="lm-g lm-n"><span>CS2 11</span><span>Dota 2 5</span><span>Valorant 2</span></span>
+          <span class="lm-a"><span>Show</span><svg width="14" height="14" aria-hidden="true"><use href="#i-down"/></svg></span>
+        </button>
+        <div class="live-more rest" id="live-rest">
+        <article class="lc wash v" style="--c1:#7f8799;--c2:#d4203a" data-match="1847913">
+          <a class="mlink" href="#match-1847913" aria-label="Open the match: Team Liquid vs Team Yandex"></a>
+          <span class="lc-h"><span class="ev"><span class="tag"><i class="gi dota2" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#g-dota2"/></svg></i>Dota 2</span><span class="dim">DreamLeague Season 30 2026</span></span><span class="livetag"><i class="pulse"></i>Game 2</span></span>
+          <span class="lc-t"><span class="lg"><img src="https://cdn-api.pandascore.co/images/team/image/1647/527px_team_liquid_2023_lightmode.png" alt="" loading="lazy" decoding="async"></span><span class="nm"><span>Team Liquid</span></span><b class="s num">0</b></span><span class="lc-t"><span class="lg"><img src="https://cdn-api.pandascore.co/dark_images/team/dark_image/137073/176px_team_yandex_darkmode.png" data-dark="https://cdn-api.pandascore.co/dark_images/team/dark_image/137073/176px_team_yandex_darkmode.png" data-light="https://cdn-api.pandascore.co/images/team/image/137073/249px_team_yandex_allmode.png" alt="" loading="lazy" decoding="async"></span><span class="nm"><span>Team Yandex</span></span><b class="s num">1</b></span>
+          <span class="lc-f"><span class="lc-w"><svg width="14" height="14" aria-hidden="true"><use href="#i-play"/></svg><a href="https://www.twitch.tv/esl_dota2ember" target="_blank" rel="noopener noreferrer" aria-label="Watch on Twitch">Twitch</a><span>English</span></span><span>Best of 3</span></span>
+        </article>
+        <article class="lc wash v" style="--c1:#7f8799;--c2:#56defe" data-match="1847915">
+          <a class="mlink" href="#match-1847915" aria-label="Open the match: RISE vs Team Tidebound"></a>
+          <span class="lc-h"><span class="ev"><span class="tag"><i class="gi dota2" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#g-dota2"/></svg></i>Dota 2</span><span class="dim">DreamLeague Season 30 2026</span></span><span class="livetag"><i class="pulse"></i>Game 2</span></span>
+          <span class="lc-t"><span class="lg"><img src="https://cdn-api.pandascore.co/dark_images/team/dark_image/139671/rise_dota_darkmode.png" data-dark="https://cdn-api.pandascore.co/dark_images/team/dark_image/139671/rise_dota_darkmode.png" data-light="https://cdn-api.pandascore.co/images/team/image/139671/rise_dota_lightmode.png" alt="" loading="lazy" decoding="async"></span><span class="nm"><span>RISE</span></span><b class="s num">1</b></span><span class="lc-t"><span class="lg"><img src="https://cdn-api.pandascore.co/images/team/image/136140/1121px_team_tidebound_allmode.png" alt="" loading="lazy" decoding="async"></span><span class="nm"><span>Team Tidebound</span></span><b class="s num">0</b></span>
+          <span class="lc-f"><span class="lc-w"><svg width="14" height="14" aria-hidden="true"><use href="#i-play"/></svg><a href="https://www.twitch.tv/esl_dota2earth" target="_blank" rel="noopener noreferrer" aria-label="Watch on Twitch">Twitch</a><span>English</span></span><span>Best of 3</span></span>
+        </article>
+        <article class="lc wash v" style="--c1:#ff0000;--c2:#7f8799" data-match="1817173">
+          <a class="mlink" href="#match-1817173" aria-label="Open the match: MOUZ vs Spirit"></a>
+          <span class="lc-h"><span class="ev"><span class="tag"><i class="gi cs2" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#g-cs2"/></svg></i>CS2</span><span class="dim">PGL Major Singapore 2026</span></span><span class="livetag"><i class="pulse"></i>Game 2</span></span>
+          <span class="lc-t"><span class="lg"><img src="https://cdn-api.pandascore.co/images/team/image/3240/208px_mouz_2021_allmode.png" alt="" loading="lazy" decoding="async"></span><span class="nm"><span>MOUZ</span></span><b class="s num">1</b></span><span class="lc-t"><span class="lg"><img src="https://cdn-api.pandascore.co/dark_images/team/dark_image/124523/153px_team_spirit_2022_darkmode.png" data-dark="https://cdn-api.pandascore.co/dark_images/team/dark_image/124523/153px_team_spirit_2022_darkmode.png" data-light="https://cdn-api.pandascore.co/images/team/image/124523/153px_team_spirit_2022_lightmode.png" alt="" loading="lazy" decoding="async"></span><span class="nm"><span>Spirit</span></span><b class="s num">0</b></span>
+          <span class="lc-f"><span class="lc-w"><svg width="14" height="14" aria-hidden="true"><use href="#i-play"/></svg><a href="https://www.twitch.tv/PGL" target="_blank" rel="noopener noreferrer" aria-label="Watch on Twitch">Twitch</a><a href="https://www.youtube.com/watch?v=Rca6vZG6coc" target="_blank" rel="noopener noreferrer" aria-label="Watch on YouTube">YouTube</a><span>English</span></span><span>Best of 3</span></span>
+        </article>
+        <article class="lc wash v" style="--c1:#00c6b0;--c2:#0ec5ba" data-match="1847916">
+          <a class="mlink" href="#match-1847916" aria-label="Open the match: PARIVISION vs Aurora"></a>
+          <span class="lc-h"><span class="ev"><span class="tag"><i class="gi dota2" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#g-dota2"/></svg></i>Dota 2</span><span class="dim">DreamLeague Season 30 2026</span></span><span class="livetag"><i class="pulse"></i>Game 2</span></span>
+          <span class="lc-t"><span class="lg"><img src="https://cdn-api.pandascore.co/images/team/image/135712/250px_parivision_allmode.png" alt="" loading="lazy" decoding="async"></span><span class="nm"><span>PARIVISION</span></span><b class="s num">1</b></span><span class="lc-t"><span class="lg"><img src="https://cdn-api.pandascore.co/images/team/image/133882/600px_aurora_gaming_2025_allmode.png" alt="" loading="lazy" decoding="async"></span><span class="nm"><span>Aurora</span></span><b class="s num">0</b></span>
+          <span class="lc-f"><span class="lc-w"><svg width="14" height="14" aria-hidden="true"><use href="#i-play"/></svg><a href="https://www.twitch.tv/esl_dota2" target="_blank" rel="noopener noreferrer" aria-label="Watch on Twitch">Twitch</a><span>English</span></span><span>Best of 3</span></span>
+        </article>
+        <div class="card low cont">
+          <div class="mini" data-match="1832140"><a class="mlink" href="#match-1832140" aria-label="Open the match: Johnny Speeds vs Leo Team"></a><span class="mlead"><i class="gi cs2" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#g-cs2"/></svg></i>CS2</span><span class="mt m0"><span>JS</span><span class="lg"><img src="https://cdn-api.pandascore.co/images/team/image/134188/190px_johnny_speeds_allmode.png" alt="" loading="lazy" decoding="async"></span></span><span class="msc num">0 – 1</span><span class="mt m1"><span class="lg"><img src="https://cdn-api.pandascore.co/images/team/image/133269/152px_l_g_2023_allmode.png" alt="" loading="lazy" decoding="async"></span><span>Leo</span></span></div>
+          <div class="mini" data-match="1854536"><a class="mlink" href="#match-1854536" aria-label="Open the match: Leo Team vs Drama eSports"></a><span class="mlead"><i class="gi cs2" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#g-cs2"/></svg></i>CS2</span><span class="mt m0"><span>Leo</span><span class="lg"><img src="https://cdn-api.pandascore.co/images/team/image/133269/152px_l_g_2023_allmode.png" alt="" loading="lazy" decoding="async"></span></span><span class="msc num">0 – 1</span><span class="mt m1"><span class="lg pd"><img src="https://cdn-api.pandascore.co/images/team/image/138146/800px_drama_esports_allmode.png" alt="" loading="lazy" decoding="async"></span><span>DRAMA</span></span></div>
+          <div class="mini" data-match="1852547"><a class="mlink" href="#match-1852547" aria-label="Open the match: STATE vs Esport Academy Copenhagen"></a><span class="mlead"><i class="gi cs2" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#g-cs2"/></svg></i>CS2</span><span class="mt m0"><span>STA</span><span class="lg"><img src="https://cdn-api.pandascore.co/dark_images/team/dark_image/137861/600px_wopa_esport_2026_darkmode.png" data-dark="https://cdn-api.pandascore.co/dark_images/team/dark_image/137861/600px_wopa_esport_2026_darkmode.png" data-light="https://cdn-api.pandascore.co/images/team/image/137861/600px_wopa_esport_2026_lightmode.png" alt="" loading="lazy" decoding="async"></span></span><span class="msc num">1 – 0</span><span class="mt m1"><span class="lg"><img src="https://cdn-api.pandascore.co/images/team/image/138685/esport_academy_copenhagen_allmode.png" alt="" loading="lazy" decoding="async"></span><span>EAC</span></span></div>
+          <div class="mini" data-match="1846386"><a class="mlink" href="#match-1846386" aria-label="Open the match: SCARZ vs REJECT"></a><span class="mlead"><i class="gi val lite" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#g-valorant"/></svg></i>VAL</span><span class="mt m0"><span>SZ</span><span class="lg"><img src="https://cdn-api.pandascore.co/dark_images/team/dark_image/132695/600px_scarz_2022_full_darkmode.png" data-dark="https://cdn-api.pandascore.co/dark_images/team/dark_image/132695/600px_scarz_2022_full_darkmode.png" data-light="https://cdn-api.pandascore.co/images/team/image/132695/600px_scarz_2021_lightmode.png" alt="" loading="lazy" decoding="async"></span></span><span class="msc num">1 – 0</span><span class="mt m1"><span class="lg"><img src="https://cdn-api.pandascore.co/dark_images/team/dark_image/129281/reject_2020_darkmode.png" data-dark="https://cdn-api.pandascore.co/dark_images/team/dark_image/129281/reject_2020_darkmode.png" data-light="https://cdn-api.pandascore.co/images/team/image/129281/190px_reject_2020_lightmode.png" alt="" loading="lazy" decoding="async"></span><span>RC</span></span></div>
+          <div class="mini" data-match="1848555"><a class="mlink" href="#match-1848555" aria-label="Open the match: Abyssal vs MARKandLARRY"></a><span class="mlead"><i class="gi cs2" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#g-cs2"/></svg></i>CS2</span><span class="mt m0"><span>Abyssal</span><span class="lg"><img src="https://cdn-api.pandascore.co/dark_images/team/dark_image/138092/team_abyssal_darkmode.png" data-dark="https://cdn-api.pandascore.co/dark_images/team/dark_image/138092/team_abyssal_darkmode.png" data-light="https://cdn-api.pandascore.co/images/team/image/138092/team_abyssal_lightmode.png" alt="" loading="lazy" decoding="async"></span></span><span class="msc num">1 – 0</span><span class="mt m1"><span class="lg ini" aria-hidden="true">MA</span><span>MandL</span></span></div>
+          <div class="mini" data-match="1848556"><a class="mlink" href="#match-1848556" aria-label="Open the match: Rooster vs Ground Zero"></a><span class="mlead"><i class="gi cs2" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#g-cs2"/></svg></i>CS2</span><span class="mt m0"><span>RSTR</span><span class="lg"><img src="https://cdn-api.pandascore.co/images/team/image/127114/9881.png" alt="" loading="lazy" decoding="async"></span></span><span class="msc num">0 – 1</span><span class="mt m1"><span class="lg"><img src="https://cdn-api.pandascore.co/images/team/image/125873/600px_ground_zero_gaming_2019_allmode.png" alt="" loading="lazy" decoding="async"></span><span>GZ</span></span></div>
+          <div class="mini" data-match="1848559"><a class="mlink" href="#match-1848559" aria-label="Open the match: KZG vs Staqued"></a><span class="mlead"><i class="gi cs2" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#g-cs2"/></svg></i>CS2</span><span class="mt m0"><span>KZG</span><span class="lg"><img src="https://cdn-api.pandascore.co/images/team/image/133497/207px_kzg_2023_lightmode.png" alt="" loading="lazy" decoding="async"></span></span><span class="msc num">1 – 0</span><span class="mt m1"><span class="lg"><img src="https://cdn-api.pandascore.co/images/team/image/139189/360px_sta_qued_allmode.png" alt="" loading="lazy" decoding="async"></span><span>Staqued</span></span></div>
+          <div class="mini" data-match="1848560"><a class="mlink" href="#match-1848560" aria-label="Open the match: 5dads vs Zylic Gaming"></a><span class="mlead"><i class="gi cs2" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#g-cs2"/></svg></i>CS2</span><span class="mt m0"><span>5DAD</span><span class="lg ini" aria-hidden="true">5D</span></span><span class="msc num">0 – 1</span><span class="mt m1"><span class="lg"><img src="https://cdn-api.pandascore.co/dark_images/team/dark_image/139697/zylic_gaming_darkmode.png" data-dark="https://cdn-api.pandascore.co/dark_images/team/dark_image/139697/zylic_gaming_darkmode.png" data-light="https://cdn-api.pandascore.co/images/team/image/139697/zylic_gaming_lightmode.png" alt="" loading="lazy" decoding="async"></span><span>ZYL</span></span></div>
+          <div class="mini" data-match="1854537"><a class="mlink" href="#match-1854537" aria-label="Open the match: Vexar vs Donstu Esports"></a><span class="mlead"><i class="gi cs2" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#g-cs2"/></svg></i>CS2</span><span class="mt m0"><span>VEX</span><span class="lg"><img src="https://cdn-api.pandascore.co/images/team/image/134405/team_vexar_logo_allmode.png" alt="" loading="lazy" decoding="async"></span></span><span class="msc num">0 – 1</span><span class="mt m1"><span class="lg"><img src="https://cdn-api.pandascore.co/dark_images/team/dark_image/135981/800px_donstu_esports_darkmode.png" data-dark="https://cdn-api.pandascore.co/dark_images/team/dark_image/135981/800px_donstu_esports_darkmode.png" data-light="https://cdn-api.pandascore.co/images/team/image/135981/800px_donstu_esports_lightmode.png" alt="" loading="lazy" decoding="async"></span><span>DNT</span></span></div>
+        </div>
+        </div>
+      </section>
+
+      <section class="s-sched sched" data-od-id="schedule">
+        <div class="sec-h">
+          <h2>Schedule</h2>
+          <div class="days" role="group" aria-label="Day"><button class="day" type="button" aria-pressed="false">Sun 6</button><button class="day" type="button" aria-pressed="true">Today</button><button class="day" type="button" aria-pressed="false">Tue 8</button><button class="day" type="button" aria-pressed="false">Wed 9</button><button class="day" type="button" aria-pressed="false">Thu 10</button></div>
+          <button class="sw" type="button" role="switch" aria-checked="false"><i></i>Lower tiers</button>
+        </div>
+        <div class="grp card" data-event="11243">
+          <header class="grp-h"><span class="lg ini" aria-hidden="true">DR</span><div class="grp-n"><b><a class="nlink" href="#event-11243">DreamLeague Season 30 2026</a></b><span><i class="gi dota2 in" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#g-dota2"/></svg></i>Dota 2 · Group Stage · S-tier · Best of 3</span></div><button class="starbtn" type="button" aria-pressed="false" aria-label="Follow DreamLeague Season 30 2026" title="Follow"><svg width="15" height="15" aria-hidden="true"><use href="#i-star"/></svg></button></header>
+          <div class="row fin" data-match="1847931"><a class="mlink" href="#match-1847931" aria-label="Open the match: OG vs Team Spirit, Final"></a><span class="when num">Final</span><span class="t t0 lose"><span class="nm">OG</span><span class="lg"><img src="https://cdn-api.pandascore.co/images/team/image/1654/438px_og_2026_allmode.png" alt="" loading="lazy" decoding="async"></span></span><span class="sc num"><b class="s0 lose">0</b><i>–</i><b class="s1">2</b></span><span class="t t1"><span class="lg"><img src="https://cdn-api.pandascore.co/dark_images/team/dark_image/1669/153px_team_spirit_2022_darkmode.png" data-dark="https://cdn-api.pandascore.co/dark_images/team/dark_image/1669/153px_team_spirit_2022_darkmode.png" data-light="https://cdn-api.pandascore.co/images/team/image/1669/153px_team_spirit_2022_lightmode.png" alt="" loading="lazy" decoding="async"></span><span class="nm">Team Spirit</span></span><span class="meta"></span></div>
+          <div class="row fin" data-match="1847930"><a class="mlink" href="#match-1847930" aria-label="Open the match: Team Tidebound vs Team Resilience, Final"></a><span class="when num">Final</span><span class="t t0"><span class="nm">Team Tidebound</span><span class="lg"><img src="https://cdn-api.pandascore.co/images/team/image/136140/1121px_team_tidebound_allmode.png" alt="" loading="lazy" decoding="async"></span></span><span class="sc num"><b class="s0">2</b><i>–</i><b class="s1 lose">1</b></span><span class="t t1 lose"><span class="lg"><img src="https://cdn-api.pandascore.co/dark_images/team/dark_image/138494/800px_team_resilience__dota2__darkmode.png" data-dark="https://cdn-api.pandascore.co/dark_images/team/dark_image/138494/800px_team_resilience__dota2__darkmode.png" data-light="https://cdn-api.pandascore.co/images/team/image/138494/800px_team_resilience__dota2__lightmode.png" alt="" loading="lazy" decoding="async"></span><span class="nm">Team Resilience</span></span><span class="meta"></span></div>
+          <div class="row fin" data-match="1847935"><a class="mlink" href="#match-1847935" aria-label="Open the match: PARIVISION vs LGD Gaming, Final"></a><span class="when num">Final</span><span class="t t0 lose"><span class="nm">PARIVISION</span><span class="lg"><img src="https://cdn-api.pandascore.co/images/team/image/135712/250px_parivision_allmode.png" alt="" loading="lazy" decoding="async"></span></span><span class="sc num"><b class="s0 lose">1</b><i>–</i><b class="s1">2</b></span><span class="t t1"><span class="lg"><img src="https://cdn-api.pandascore.co/images/team/image/1657/600px_lgd_gaming_dec_2019_allmode.png" alt="" loading="lazy" decoding="async"></span><span class="nm">LGD Gaming</span></span><span class="meta"></span></div>
+          <div class="row fin" data-match="1847933"><a class="mlink" href="#match-1847933" aria-label="Open the match: HULIGANI vs LEGION, Final"></a><span class="when num">Final</span><span class="t t0 lose"><span class="nm">HULIGANI</span><span class="lg"><img src="https://cdn-api.pandascore.co/dark_images/team/dark_image/138842/800px_huligani_darkmode.png" data-dark="https://cdn-api.pandascore.co/dark_images/team/dark_image/138842/800px_huligani_darkmode.png" data-light="https://cdn-api.pandascore.co/images/team/image/138842/800px_huligani_lightmode.png" alt="" loading="lazy" decoding="async"></span></span><span class="sc num"><b class="s0 lose">0</b><i>–</i><b class="s1">2</b></span><span class="t t1"><span class="lg"><img src="https://cdn-api.pandascore.co/dark_images/team/dark_image/139340/652px_legion_dota2_allmode.png" data-dark="https://cdn-api.pandascore.co/dark_images/team/dark_image/139340/652px_legion_dota2_allmode.png" data-light="https://cdn-api.pandascore.co/images/team/image/139340/652px_legion_dota2_allmode.png" alt="" loading="lazy" decoding="async"></span><span class="nm">LEGION</span></span><span class="meta"></span></div>
+          <div class="row fin" data-match="1847934"><a class="mlink" href="#match-1847934" aria-label="Open the match: Inner Circle x Insanity vs Froglings, Final"></a><span class="when num">Final</span><span class="t t0 lose"><span class="nm">Inner Circle x Insanity</span><span class="lg"><img src="https://cdn-api.pandascore.co/dark_images/team/dark_image/137417/600px_inner_circle_2025_allmode.png" data-dark="https://cdn-api.pandascore.co/dark_images/team/dark_image/137417/600px_inner_circle_2025_allmode.png" data-light="https://cdn-api.pandascore.co/images/team/image/137417/600px_inner_circle_2025_allmode.png" alt="" loading="lazy" decoding="async"></span></span><span class="sc num"><b class="s0 lose">0</b><i>–</i><b class="s1">2</b></span><span class="t t1"><span class="lg ini" aria-hidden="true">FR</span><span class="nm">Froglings</span></span><span class="meta"></span></div>
+          <div class="row fin" data-match="1847932"><a class="mlink" href="#match-1847932" aria-label="Open the match: Xtreme Gaming vs CyberHero, Final"></a><span class="when num">Final</span><span class="t t0"><span class="nm">Xtreme Gaming</span><span class="lg pl"><img src="https://cdn-api.pandascore.co/images/team/image/128329/t72899.png" alt="" loading="lazy" decoding="async"></span></span><span class="sc num"><b class="s0">2</b><i>–</i><b class="s1 lose">0</b></span><span class="t t1 lose"><span class="lg pd"><img src="https://cdn-api.pandascore.co/images/team/image/139339/cyber_hero_2025_lightmode.png" alt="" loading="lazy" decoding="async"></span><span class="nm">CyberHero</span></span><span class="meta"></span></div>
+          <button class="more" type="button">Show all 12 matches</button>
+        </div>
+      </section>
+    </div>
+
+    <aside class="rail">
+      <section class="s-teams card" data-od-id="your-teams">
+        <header class="card-h"><h2>Your teams</h2></header>
+        <p class="quiet">Follow a team and its next match is pinned here. Its matches, and then its game, move to the top of the page.</p>
+        <button class="more pickbtn" type="button">Choose teams and games</button>
+        <div class="pick">
+          <h3 class="res-h">Put these games first</h3>
+          <div class="chips"><button class="chip" type="button" aria-pressed="false" aria-label="Follow CS2"><svg width="15" height="15" aria-hidden="true"><use href="#i-star"/></svg>CS2</button><button class="chip" type="button" aria-pressed="false" aria-label="Follow LoL"><svg width="15" height="15" aria-hidden="true"><use href="#i-star"/></svg>LoL</button><button class="chip" type="button" aria-pressed="false" aria-label="Follow Dota 2"><svg width="15" height="15" aria-hidden="true"><use href="#i-star"/></svg>Dota 2</button><button class="chip" type="button" aria-pressed="false" aria-label="Follow Valorant"><svg width="15" height="15" aria-hidden="true"><use href="#i-star"/></svg>Valorant</button><button class="chip" type="button" aria-pressed="false" aria-label="Follow Call of Duty"><svg width="15" height="15" aria-hidden="true"><use href="#i-star"/></svg>Call of Duty</button><button class="chip" type="button" aria-pressed="false" aria-label="Follow Overwatch"><svg width="15" height="15" aria-hidden="true"><use href="#i-star"/></svg>Overwatch</button><button class="chip" type="button">More games<svg width="14" height="14" aria-hidden="true"><use href="#i-down"/></svg></button></div>
+          <h3 class="res-h">Playing today</h3>
+          <div class="trow" data-suggest="3216"><span class="lg"><img src="https://cdn-api.pandascore.co/images/team/image/3216/1022px_natus_vincere_2021_lightmode.png" alt="" loading="lazy" decoding="async"></span><span class="tinfo"><b><a class="nlink" href="#team-3216">Natus Vincere</a></b><span><i class="gi cs2 in" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#g-cs2"/></svg></i>CS2</span></span><button class="chip" type="button" aria-pressed="false" aria-label="Follow Natus Vincere"><svg width="15" height="15" aria-hidden="true"><use href="#i-star"/></svg>Follow</button></div>
+          <div class="trow" data-suggest="131505"><span class="lg"><img src="https://cdn-api.pandascore.co/images/team/image/131505/600px_aurora_gaming_2025_allmode.png" alt="" loading="lazy" decoding="async"></span><span class="tinfo"><b><a class="nlink" href="#team-131505">Aurora Gaming</a></b><span><i class="gi cs2 in" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#g-cs2"/></svg></i>CS2</span></span><button class="chip" type="button" aria-pressed="false" aria-label="Follow Aurora Gaming"><svg width="15" height="15" aria-hidden="true"><use href="#i-star"/></svg>Follow</button></div>
+          <div class="trow" data-suggest="1699"><span class="lg"><img src="https://cdn-api.pandascore.co/images/team/image/1699/Na_vi_logo.png" alt="" loading="lazy" decoding="async"></span><span class="tinfo"><b><a class="nlink" href="#team-1699">Natus Vincere</a></b><span><i class="gi dota2 in" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#g-dota2"/></svg></i>Dota 2</span></span><button class="chip" type="button" aria-pressed="false" aria-label="Follow Natus Vincere"><svg width="15" height="15" aria-hidden="true"><use href="#i-star"/></svg>Follow</button></div>
+          <div class="trow" data-suggest="128329"><span class="lg pl"><img src="https://cdn-api.pandascore.co/images/team/image/128329/t72899.png" alt="" loading="lazy" decoding="async"></span><span class="tinfo"><b><a class="nlink" href="#team-128329">Xtreme Gaming</a></b><span><i class="gi dota2 in" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#g-dota2"/></svg></i>Dota 2</span></span><button class="chip" type="button" aria-pressed="false" aria-label="Follow Xtreme Gaming"><svg width="15" height="15" aria-hidden="true"><use href="#i-star"/></svg>Follow</button></div>
+          <p class="quiet hint">Looking for another team, a player, or an event? Search for it at the top of the page.</p>
+        </div>
+      </section>
+
+      <section class="s-events card" data-od-id="big-events">
+        <header class="card-h"><h2>Big events</h2><span>On now</span></header>
+        <div class="erow" data-event="11243"><a class="mlink" href="#event-11243" aria-label="Open DreamLeague Season 30 2026"></a><span class="lg ini" aria-hidden="true">DR</span><span class="einfo"><b>DreamLeague Season 30 2026</b><span><i class="gi dota2 in" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#g-dota2"/></svg></i>Dota 2 · S-tier · Group Stage</span><span class="elive"><i class="pulse s"></i>5 live now</span></span><button class="starbtn" type="button" aria-pressed="false" aria-label="Follow DreamLeague Season 30 2026" title="Follow"><svg width="15" height="15" aria-hidden="true"><use href="#i-star"/></svg></button></div>
+        <div class="erow" data-event="11176"><a class="mlink" href="#event-11176" aria-label="Open PGL Major Singapore 2026"></a><span class="lg"><img src="https://cdn-api.pandascore.co/images/league/image/4163/800px-pgl_allmode-png" alt="" loading="lazy" decoding="async"></span><span class="einfo"><b>PGL Major Singapore 2026</b><span><i class="gi cs2 in" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#g-cs2"/></svg></i>CS2 · S-tier · Playoffs from Thu, Dec 10</span><span class="elive"><i class="pulse s"></i>2 live now</span></span><button class="starbtn" type="button" aria-pressed="false" aria-label="Follow PGL Major Singapore 2026" title="Follow"><svg width="15" height="15" aria-hidden="true"><use href="#i-star"/></svg></button></div>
+        <div class="erow" data-event="11239"><a class="mlink" href="#event-11239" aria-label="Open Call of Duty League Kickoff Classic 2027"></a><span class="lg pd"><img src="https://cdn-api.pandascore.co/images/league/image/4304/cdl_2024_lightmode-png" alt="" loading="lazy" decoding="async"></span><span class="einfo"><b>Call of Duty League Kickoff Classic 2027</b><span><i class="gi cod lite in" aria-hidden="true"><b>CoD</b></i>Call of Duty · A-tier · Playoffs from Fri, Dec 11</span><span>Dec 3 – 15 · Online, North America</span></span><button class="starbtn" type="button" aria-pressed="false" aria-label="Follow Call of Duty League Kickoff Classic 2027" title="Follow"><svg width="15" height="15" aria-hidden="true"><use href="#i-star"/></svg></button></div>
+        <div class="erow" data-event="11242"><a class="mlink" href="#event-11242" aria-label="Open Arena of Valor International Championship 2026"></a><span class="lg pd"><img src="https://cdn-api.pandascore.co/images/league/image/5168/aic_logo-png" alt="" loading="lazy" decoding="async"></span><span class="einfo"><b>Arena of Valor International Championship 2026</b><span><i class="gi kog in" aria-hidden="true"><b>KoG</b></i>King of Glory · B-tier · Group Stage</span><span>Dec 2 – 27 · In person, Asia</span></span><button class="starbtn" type="button" aria-pressed="false" aria-label="Follow Arena of Valor International Championship 2026" title="Follow"><svg width="15" height="15" aria-hidden="true"><use href="#i-star"/></svg></button></div>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<footer class="foot" data-od-id="footer">
+  <div class="wrap">
+    <span>Scores can run a few minutes behind the broadcast.</span>
+    <span>Source: PandaScore</span>
+  </div>
+</footer>
+
+<script>
+// The theme button: the attribute on <html>, the stored choice, its spoken name, and each logo's copy for that theme.
+(function () {
+  var root = document.documentElement, btn = document.querySelector('.ib');
+  function apply() {
+    var light = root.dataset.theme === 'light';
+    btn.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
+    document.querySelectorAll('img[data-light]').forEach(function (img) {
+      var want = light ? img.dataset.light : img.dataset.dark;
+      if (img.getAttribute('src') !== want) img.src = want;
+    });
+  }
+  btn.addEventListener('click', function () {
+    root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+    try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+    apply();
+  });
+  apply();
+
+  // The "more live" line: opens the rest of Live now under itself, and closes it again.
+  var live = document.querySelector('.s-live'), line = live.querySelector('.livemore');
+  line.addEventListener('click', function () {
+    var open = line.getAttribute('aria-expanded') !== 'true';
+    line.setAttribute('aria-expanded', String(open));
+    live.classList.toggle('open', open);
+    line.querySelector('.lm-a span').textContent = open ? 'Hide' : 'Show';
+  });
+})();
+</script>
+</body>
+</html>

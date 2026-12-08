@@ -2,6 +2,7 @@
 // Run from the project root, after "npm run build":
 //   node scripts/browser-check.mjs [output-folder] [--pages | --load | --details | --busy]
 // It starts the site on port 3210, drives Microsoft Edge through its debugging port, and then stops both.
+// "--site=https://..." checks a deployed copy instead, with no server started here (Phase 8).
 // "--pages" runs only the steps for the team, player, and event pages (17 on).
 // "--load" runs only the step that measures the home page as it loads (24).
 // "--details" runs only the step for the draft, heroes, and kills of a finished Dota 2 game (26). It also asks OpenDota itself.
@@ -24,12 +25,21 @@ import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promis
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
-const OUT = path.resolve(process.argv[2] ?? 'docs/evidence');
+const OUT = path.resolve(process.argv.slice(2).find((a) => !a.startsWith('--')) ?? 'docs/evidence');
 const LOAD_ONLY = process.argv.includes('--load');
 const DETAILS_ONLY = process.argv.includes('--details');
 const BUSY = process.argv.includes('--busy');
 const PAGES_ONLY = process.argv.includes('--pages') || LOAD_ONLY || DETAILS_ONLY || BUSY;
-const SITE = 'http://127.0.0.1:3210';
+// Hide scores is switched off in the site for now (Phase 9b, HIDE_SCORES in lib/hide-scores.ts). Its parts of this check
+// (step 22, and parts of steps 26 and 27) wait for it. Set this to true when it comes back.
+const HIDE_SCORES = false;
+// "--site=<address>" checks a deployed copy instead of starting one here (Phase 8). The server's own log cannot be read
+// from here then: its PandaScore calls are in the host's log.
+const SITE_ARG = process.argv.find((a) => a.startsWith('--site='));
+const REMOTE = !!SITE_ARG;
+const SITE = REMOTE ? new URL(SITE_ARG.slice('--site='.length)).origin : 'http://127.0.0.1:3210';
+const pandaCalls = () => serverLog.filter((l) => l.includes('[pandascore] GET')).length;
+const counted = (n) => (REMOTE ? 'not visible from here (they are in the host\'s log)' : n);
 const DEBUG_PORT = 9333;
 const EDGE = process.env.EDGE_PATH ?? 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -38,8 +48,8 @@ const killTree = (pid) => { try { execFileSync('taskkill', ['/PID', String(pid),
 await mkdir(OUT, { recursive: true });
 const profile = await mkdtemp(path.join(tmpdir(), 'scrim-check-'));
 const serverLog = [];
-const server = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'start', '-p', '3210'], { stdio: ['ignore', 'pipe', 'pipe'] });
-for (const s of [server.stdout, server.stderr]) s.on('data', (b) => serverLog.push(...String(b).split(/\r?\n/).filter(Boolean)));
+const server = REMOTE ? null : spawn(process.execPath, ['node_modules/next/dist/bin/next', 'start', '-p', '3210'], { stdio: ['ignore', 'pipe', 'pipe'] });
+if (server) for (const s of [server.stdout, server.stderr]) s.on('data', (b) => serverLog.push(...String(b).split(/\r?\n/).filter(Boolean)));
 // The browser runs in a throwaway profile, as a private window, with sign-in, sync and extensions switched off.
 // Without those switches Edge signs the throwaway profile into the Windows user's Microsoft account, syncs their
 // extensions into it, and opens the extensions' welcome tabs on top of the page under test.
@@ -70,16 +80,17 @@ const expected = [];
 const report = (text) => (expecting?.test(text) ? expected : playerOn ? playerNoise : problems).push(text);
 
 // Last resort: if the whole check runs longer than 12 minutes, stop everything it started and fail.
-setTimeout(() => { console.log('CHECK FAILED: ran longer than 16 minutes'); killTree(edge.pid); server.kill(); process.exit(1); }, 960_000).unref();
+setTimeout(() => { console.log('CHECK FAILED: ran longer than 16 minutes'); killTree(edge.pid); server?.kill(); process.exit(1); }, 960_000).unref();
 
 try {
   // Wait for the site and the browser.
-  for (let i = 0; i < 60 && !serverLog.some((l) => l.includes('Ready')); i++) await wait(250);
+  if (REMOTE) console.log(`CHECKING A DEPLOYED COPY: ${SITE}`);
+  for (let i = 0; !REMOTE && i < 60 && !serverLog.some((l) => l.includes('Ready')); i++) await wait(250);
   if (serverLog.some((l) => l.includes('EADDRINUSE'))) throw new Error('port 3210 is in use: another copy of the site is running');
 
   // The data route must refuse a range the page never asks for. Refusing costs no PandaScore call.
   console.log('=== 0. The data route refuses ranges the page never asks for ===');
-  const callsBefore = serverLog.filter((l) => l.includes('[pandascore] GET')).length;
+  const callsBefore = pandaCalls();
   for (const [what, query] of [['a day last January', 'from=2026-01-10T00:00:00Z&to=2026-01-11T00:00:00Z'], ['a ten-day range', `from=${new Date().toISOString()}&to=${new Date(Date.now() + 10 * 86_400_000).toISOString()}`], ['nonsense', 'from=abc&to=def']]) {
     const status = (await fetch(`${SITE}/api/matches?${query}`)).status;
     console.log(`  ${what}: HTTP ${status}`);
@@ -90,7 +101,7 @@ try {
     console.log(`  ${what}: HTTP ${status}`);
     if (status !== 400) throw new Error(`${url.split('?')[0]} accepted ${what}`);
   }
-  console.log(`  PandaScore calls caused: ${serverLog.filter((l) => l.includes('[pandascore] GET')).length - callsBefore}`);
+  console.log(`  PandaScore calls caused: ${counted(pandaCalls() - callsBefore)}`);
 
   let tab;
   for (let i = 0; i < 60 && !tab; i++) {
@@ -212,7 +223,7 @@ try {
       colorOnFeatured: document.querySelector('.hero:not(.up)')?.getAttribute('style') ?? null,
       fontsLoaded: [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family + ' ' + f.stretch).slice(0, 3), brandStretch: brand.fontStretch,
       railVisibleWithoutScrolling: document.querySelector('.rail').getBoundingClientRect().top < innerHeight,
-      yourTeamsOnFirstVisit: text('.s-teams .quiet'), gamesToFollow: q('.s-teams .chips .chip[aria-pressed]'), teamsSuggested: q('.s-teams [data-suggest]'),
+      yourTeamsOnFirstVisit: text('.s-teams .quiet'), teamsSuggested: q('.s-teams [data-suggest]'),
       sourceCredit: document.querySelector('.foot').innerText.includes('Source: PandaScore'),
     };
   })()`);
@@ -361,8 +372,9 @@ try {
   await key('Escape', 'Escape', 27);
 
   await guard('step 7');
-  console.log('=== 8. Your games come first: Dota 2 and CS2 ===');
-  const MINE = [{ name: 'Dota 2', label: 'Dota 2' }, { name: 'Counter-Strike', label: 'CS2' }];
+  console.log('=== 8. Your games come first: follow a Dota 2 team and a CS2 team ===');
+  // Games are not followed directly since Phase 9b: a followed team brings its game first. Team Spirit plays Dota 2, NAVI (3216) CS2.
+  const MINE = [{ name: 'Dota 2', label: 'Dota 2', team: 1669, search: 'team spirit' }, { name: 'Counter-Strike', label: 'CS2', team: 3216, search: 'natus vincere' }];
   // The page from top to bottom, each item with its game: tabs, featured card and live cards, "Also live", the schedule, Big events.
   // Game labels are read as written in the page, not as styled.
   const layout = () => js(`(async () => {
@@ -388,21 +400,32 @@ try {
   const comesFirst = (list, is) => { const other = list.findIndex((x) => !is(x)); return other === -1 || !list.slice(other).some(is); };
   const brief = (list, n = 4) => list.slice(0, n).map((x) => `${x.name} (${x.game}${x.live ? ', live' : ''})`).join(' ; ') || 'none';
   const yesNo = (checks) => Object.entries(checks).map(([what, ok]) => `${what} ${ok ? 'yes' : 'NO'}`).join(' | ');
-  const chip = (label) => `[...document.querySelectorAll('.s-teams .chips .chip')].find((c) => c.innerText.trim() === '${label}')`;
-  const tapChip = async (label, on) => {
-    await js(`${chip(label)}.click()`);
-    await until(`${chip(label)}?.getAttribute('aria-pressed') === '${on}'`, `the ${label} button to switch ${on ? 'on' : 'off'}`);
+  const follow = async (g) => {
+    const found = await lookUp(g.search);
+    if (!found.rows.some((r) => r.kind === 'team' && r.id === g.team)) throw new Error(`search for "${g.search}" did not list team ${g.team} (${g.label})`);
+    await js(`document.querySelector('.results [data-team="${g.team}"] .chip').click()`);
+    await until(`!!document.querySelector('.s-teams [data-follow="team-${g.team}"]')`, `team ${g.team} to appear in Your teams`);
+    await key('Escape', 'Escape', 27);
+  };
+  // Unfollows them all from Your teams: Edit, the star on each row, Done.
+  const unfollowAll = async () => {
+    await js(`document.querySelector('.s-teams .lnk').click()`);
+    for (const g of MINE) {
+      await js(`document.querySelector('.s-teams [data-follow="team-${g.team}"] .starbtn').click()`);
+      await until(`!document.querySelector('.s-teams [data-follow="team-${g.team}"]')`, `team ${g.team} to leave Your teams`);
+    }
+    await js(`document.querySelector('.s-teams .lnk')?.click()`);
   };
 
   const plain = await layout();
   console.log(`  nothing followed: featured ${brief(plain.cards, 1)} | tabs ${plain.tabs.slice(0, 4).map((t) => t.name).join(', ')}`);
   console.log(`    schedule: ${brief(plain.schedule, 5)}`);
-  for (const g of MINE) await tapChip(g.label, true);
+  for (const g of MINE) await follow(g);
   await wait(300);
   let yours = await layout();
   // The page reads live scores on its own clock. Give it one more look before calling the featured card wrong.
   if (yours.liveInMine && yours.cards[0] && !mine(yours.cards[0])) { await wait(2500); yours = await layout(); }
-  console.log(`  followed Dota 2 and CS2: featured ${brief(yours.cards, 1)} | tabs ${yours.tabs.slice(0, 4).map((t) => t.name).join(', ')}`);
+  console.log(`  followed Team Spirit (Dota 2) and NAVI (CS2): featured ${brief(yours.cards, 1)} | tabs ${yours.tabs.slice(0, 4).map((t) => t.name).join(', ')}`);
   console.log(`    schedule: ${brief(yours.schedule, 5)}`);
   const count = (list) => `${list.filter(mine).length} of ${list.length}`;
   console.log(`    in your games: live cards ${count(yours.cards)} | Also live ${count(yours.also)} | schedule events ${count(yours.schedule)} | Big events ${count(yours.events)}`);
@@ -418,40 +441,18 @@ try {
   const lead = yours.cards[0];
   if (yours.liveInMine) console.log(`  ${yours.liveInMine} live in your games, so the featured card is one of them: ${lead && mine(lead) ? 'yes' : 'NO'}${lead && mine(lead) && !['s', 'a', 'b'].includes(lead.tier) ? ` (a smaller match, ${lead.tier ?? 'no'}-tier, moved up from "Also live")` : ''}`);
   else console.log(`  nothing is live in your games right now, so another game fills the featured card: ${lead ? `${lead.name} (${lead.game})` : 'no bigger match is live at all'}`);
-  if (Object.values(checks).includes(false) || (yours.liveInMine && !(lead && mine(lead)))) throw new Error('with Dota 2 and CS2 followed, something from another game still sits above them');
+  if (Object.values(checks).includes(false) || (yours.liveInMine && !(lead && mine(lead)))) throw new Error('with a Dota 2 and a CS2 team followed, something from another game still sits above their games');
   await settle();
   await shot('your-games-desktop');
 
-  for (const g of MINE) await tapChip(g.label, false);
+  await unfollowAll();
   await wait(300);
   const back = await layout();
   const order = (l) => [l.tabs, l.cards, l.also, l.schedule, l.events].map((list) => list.map((x) => x.id).join()).join(' / ');
   const members = (l) => [l.cards, l.also, l.schedule, l.events].map((list) => list.map((x) => x.id).sort().join()).join(' / ');
   if (order(back) === order(plain)) console.log('  unfollowed both: the page is back in its first order: yes');
   else if (members(back) !== members(plain)) console.log('  unfollowed both: (a match started or ended meanwhile, so the order could not be compared)');
-  else throw new Error('unfollowing Dota 2 and CS2 did not put the page back in its first order');
-
-  // Following a team counts its game, with no game picked. Team Spirit (team 1669) plays Dota 2.
-  const spirit = await lookUp('team spirit');
-  if (!spirit.rows.some((r) => r.kind === 'team' && r.id === 1669)) throw new Error('search did not list Team Spirit in Dota 2');
-  await js(`document.querySelector('.results [data-team="1669"] .chip').click()`);
-  await until(`!!document.querySelector('.s-teams [data-follow="team-1669"]')`, 'Team Spirit to appear in Your teams');
-  await key('Escape', 'Escape', 27);
-  await wait(300);
-  const dota = await layout();
-  const isDota = (x) => x.game === 'Dota 2';
-  const dotaChecks = { 'first tab is Dota 2': dota.tabs[0]?.name === 'Dota 2', 'live cards': comesFirst(dota.cards, isDota), schedule: comesFirst(dota.schedule, isDota), 'Big events': comesFirst(dota.events, isDota) };
-  console.log(`  followed only Team Spirit, no game picked. Dota 2 ahead of other games: ${yesNo(dotaChecks)}`);
-  console.log(`    schedule: ${brief(dota.schedule, 4)} | Dota 2 events in it: ${dota.schedule.filter(isDota).length}`);
-  if (Object.values(dotaChecks).includes(false)) throw new Error('following a Dota 2 team did not put Dota 2 first');
-  await js(`document.querySelector('.s-teams .lnk').click()`);
-  await js(`document.querySelector('.s-teams [data-follow="team-1669"] .starbtn').click()`);
-  await until(`!document.querySelector('.s-teams [data-follow="team-1669"]')`, 'Team Spirit to leave Your teams');
-  await js(`document.querySelector('.s-teams .lnk')?.click()`);
-  await wait(300);
-  const cleared = await layout();
-  console.log(`  unfollowed Team Spirit: the page is back in its first order: ${order(cleared) === order(plain) ? 'yes' : members(cleared) !== members(plain) ? '(a match started or ended meanwhile)' : 'NO'}`);
-  if (order(cleared) !== order(plain) && members(cleared) === members(plain)) throw new Error('unfollowing Team Spirit did not put the page back in its first order');
+  else throw new Error('unfollowing the two teams did not put the page back in its first order');
 
   await guard('step 8');
   console.log('=== 9. Following: one tap, the home page reorders, and it survives a reload ===');
@@ -470,17 +471,22 @@ try {
 
   // Pick a team to follow: one in a live match that is NOT the featured one, smaller events first.
   // If nothing else is live, pick a team from the last event in today's schedule.
+  // If the schedule holds one event only, a team of the featured match itself: since Phase 9b a lone live match, even a
+  // lower-tier one, is the featured card, so a quiet hour can have nothing else to pick. Its card then cannot be seen to change.
   const pick = await js(`(async () => {
     const featured = Number(document.querySelector('.hero:not(.up)')?.dataset.match ?? 0);
     const teams = (m, extra) => m.sides.filter((s) => s.competitor.kind === 'team').map((s) => ({ match: m.id, team: s.competitor.id, name: s.competitor.name, event: m.event.id, eventName: m.event.name, tier: m.tier, ...extra }));
     const small = new Set([...document.querySelectorAll('.low .mini')].map((e) => Number(e.dataset.match)));
-    const live = (await (await fetch('/api/live')).json()).matches.filter((m) => m.status === 'live' && m.sides.length === 2 && m.id !== featured);
+    const liveAll = (await (await fetch('/api/live')).json()).matches.filter((m) => m.status === 'live' && m.sides.length === 2);
+    const live = liveAll.filter((m) => m.id !== featured);
     live.sort((a, b) => Number(small.has(b.id)) - Number(small.has(a.id)));
     if (live.length) return live.flatMap((m) => teams(m, { live: true, small: small.has(m.id) }));
     const d = new Date(), from = new Date(d.getFullYear(), d.getMonth(), d.getDate()), to = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1);
     const day = (await (await fetch('/api/matches?from=' + from.toISOString() + '&to=' + to.toISOString())).json()).matches;
     const rows = [...document.querySelectorAll('.sched .grp')].slice(1).flatMap((g) => [...g.querySelectorAll('.row:not(.live)')].map((r) => Number(r.dataset.match))).reverse();
-    return rows.flatMap((id) => { const m = day.find((x) => x.id === id); return m ? teams(m, { live: false, small: false }) : []; });
+    const fromSchedule = rows.flatMap((id) => { const m = day.find((x) => x.id === id); return m ? teams(m, { live: false, small: false }) : []; });
+    if (fromSchedule.length) return fromSchedule;
+    return liveAll.filter((m) => m.id === featured).flatMap((m) => teams(m, { live: true, small: false, featured: true }));
   })()`);
   let target = null;
   for (const t of pick.slice(0, 5)) {
@@ -512,18 +518,15 @@ try {
     return s;
   };
   await followedLooksRight('after following');
-  if (target.live) console.log(`  the featured card changed: ${before8.featured !== target.match ? 'yes' : 'NO'}`);
+  if (target.featured) console.log('  NOT TESTED: the featured card changing, because the followed team\'s match was the only one live, and featured already');
+  else if (target.live) console.log(`  the featured card changed: ${before8.featured !== target.match ? 'yes' : 'NO'}`);
 
-  // Follow a game and an event from the page itself.
-  await js(`document.querySelector('.s-teams .lnk').click()`);
-  await tapChip('Dota 2', true);
+  // Follow an event from the page itself. (Games were followed here too until Phase 9b, when following a game went.)
   const lastEvent = await js(`(() => { const rows = [...document.querySelectorAll('.erow')]; const r = rows.at(-1); if (!r || rows.length < 2) return null; r.querySelector('.starbtn').click(); return { id: r.dataset.event, name: r.querySelector('b').innerText }; })()`);
   if (lastEvent) await until(`document.querySelector('.erow')?.dataset.event === '${lastEvent.id}'`, 'the followed event to move to the top of Big events');
   alsoFollowed = lastEvent?.id ?? null;
-  await tapChip('CS2', true);
-  await js(`document.querySelector('.s-teams .lnk').click()`);
   const mid = await state();
-  console.log(`  followed Dota 2, then CS2: tabs now ${mid.tabs.join(', ')}`);
+  console.log(`  tabs now ${mid.tabs.join(', ')}`);
   console.log(`  followed the last big event (${lastEvent?.name ?? 'none to follow'}): first big event now ${mid.firstBigEvent}`);
 
   await send('Page.reload');
@@ -1317,6 +1320,8 @@ try {
   await guard('step 19');
   console.log('=== 20. A player with no team (a one-on-one game) ===');
   // SHIN, StarCraft II. A fixed number, because the home page rarely has a one-on-one match to find one through.
+  // StarCraft has been left out of the lists since Phase 9b, but its pages still open by address, and this is the only
+  // test of a one-on-one player's page, which fighting games will need.
   await send('Page.navigate', { url: `${SITE}/player/43052` });
   await playerReady(43052);
   await settle();
@@ -1333,7 +1338,7 @@ try {
   await guard('step 20');
   console.log('=== 21. Addresses of the new pages that lead nowhere ===');
   const someEvent = chosen[0]?.id ?? 1;
-  const before21 = serverLog.filter((l) => l.includes('[pandascore] GET')).length;
+  const before21 = pandaCalls();
   for (const [what, url, want] of [
     ['a team number that is not a number', '/api/team/abc', 400], ['player number 0', '/api/player/0', 400], ['a ten-digit event number', '/api/event/1234567890', 400],
     ['a stage that is not a number', `/api/event/${someEvent}/stage/x`, 400], ['a team page for a bad number', '/team/abc', 404], ['an event page for a bad number', '/event/1.5', 404],
@@ -1342,7 +1347,7 @@ try {
     console.log(`  ${what}: HTTP ${res.status}`);
     if (res.status !== want) throw new Error(`${url} answered ${res.status}, not ${want}`);
   }
-  console.log(`  PandaScore calls caused by those: ${serverLog.filter((l) => l.includes('[pandascore] GET')).length - before21}`);
+  console.log(`  PandaScore calls caused by those: ${counted(pandaCalls() - before21)}`);
   for (const [what, url, want] of [['a team that does not exist', '/api/team/999999999', 404], ['a player that does not exist', '/api/player/999999999', 404], ['an event that does not exist', '/api/event/999999999', 404], ['a stage of another event', `/api/event/${someEvent}/stage/1`, 404]]) {
     const res = await fetch(SITE + url);
     console.log(`  ${what}: HTTP ${res.status} | ${(await res.json()).error}`);
@@ -1362,7 +1367,8 @@ try {
 
   await guard('step 21');
   console.log('=== 22. Hide scores: no score, winner, standings, or game result on any page ===');
-  {
+  if (!HIDE_SCORES) console.log('  off: Hide scores is switched off in the site for now (Phase 9b), so there is nothing to try');
+  else {
     // What a score looks like in text: "2 – 1". A date range ("Dec 2 – 13") is not one.
     const SCORE = String.raw`/(?<!(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) )\b\d{1,3} ?– ?\d{1,3}\b/`;
     // Everything on the page that gives a result away. It is run with the switch off first, to prove it can see scores.
@@ -2001,7 +2007,8 @@ try {
       await js(`document.querySelector('.ib').click()`);
       await size(1440, 900);
 
-      // 5. Hide scores on: no details on the page, and none asked for.
+      // 5. Hide scores on: no details on the page, and none asked for. (Off while Hide scores is switched off.)
+      if (HIDE_SCORES) {
       if (!(await js(`document.documentElement.hasAttribute('data-noscores')`))) await tap('.top .sw');
       await until(`document.documentElement.hasAttribute('data-noscores')`, 'Hide scores to turn on');
       const from = apiCalls.length;
@@ -2014,6 +2021,7 @@ try {
       if (hidden.shown || asked) throw new Error('with Hide scores on, game details are shown or asked for');
       await tap('.top .sw');
       await until(`!document.documentElement.hasAttribute('data-noscores')`, 'Hide scores to turn off');
+      }
     }
   }
   await guard('step 26');
@@ -2096,6 +2104,8 @@ try {
       if (!focused) throw new Error(`on ${what}, the focus left the line when it was used by keyboard`);
 
       // Hide scores on, with everything open: the line gives counts only, and no score shows anywhere in Live now.
+      // (Off while Hide scores is switched off.)
+      if (HIDE_SCORES) {
       const before = await look();
       if (!before.scores) throw new Error(`on ${what}, no score was found with Hide scores off, so the search below proves nothing`);
       await tap('.top .sw');
@@ -2107,6 +2117,7 @@ try {
       if (hidden.scores || hidden.scoreText || hidden.gameNumbers || hidden.line.text !== before.line.text) throw new Error(`on ${what}, Live now shows a score or a game number with Hide scores on`);
       await tap('.top .sw');
       await until(`!document.documentElement.hasAttribute('data-noscores')`, 'Hide scores to turn off');
+      }
 
       // Left open, the line goes when nothing is behind it (a game with nothing live), and comes back closed.
       // Open, it would push the page down with no tap.
@@ -2145,7 +2156,7 @@ try {
   console.log(`CHECK FAILED: ${e.message}`);
 } finally {
   killTree(edge.pid);
-  server.kill();
+  server?.kill();
   await wait(600);
   // Proof the throwaway browser stayed private: nothing from the Windows user's Edge was synced into it.
   const synced = await readdir(path.join(profile, 'Default', 'Extensions')).catch(() => []);
@@ -2160,7 +2171,7 @@ if (playerNoise.length) console.log(`  while a stream player was on the page (re
 if (expected.length) console.log(`  caused on purpose by asking for things that do not exist:\n${[...new Set(expected)].map((p) => `    ${p}`).join('\n')}`);
 console.log('=== PandaScore calls made by the server ===');
 const calls = serverLog.filter((l) => l.includes('[pandascore] GET'));
-console.log(`  ${calls.length} calls | ${calls.at(-1)?.split('|')[1]?.trim() ?? ''}`);
+console.log(REMOTE ? `  ${counted(0)}` : `  ${calls.length} calls | ${calls.at(-1)?.split('|')[1]?.trim() ?? ''}`);
 for (const l of serverLog.filter((x) => /error|warn/i.test(x) && !x.includes('[pandascore] GET'))) console.log(`  server: ${l}`);
 const bad = failed || problems.length > 0;
 console.log(`=== Result ===\n  ${bad ? 'FAILED' : gaps ? `passed what it could try, but ${gaps} part(s) could not be tried: see the lines marked "NOT TESTED"` : 'passed, and every part was tried'}`);

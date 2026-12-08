@@ -2,7 +2,7 @@
 
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { NOTHING, followsGame, followsMatch, interest, likesGame, parse, refreshPlayerTeam, starred, teamCard, teamIds, toggleEvent, toggleGame, togglePlayer, toggleTeam, type Following } from './following';
+import { NOTHING, followsMatch, interest, likesGame, parse, refreshPlayerTeam, starred, teamCard, teamIds, toggleEvent, togglePlayer, toggleTeam, type Following } from './following';
 import { parseTeamIds } from './matches';
 import { toMatch } from './pandascore/normalize';
 import type { RawMatch } from './pandascore/raw';
@@ -20,7 +20,7 @@ const simp: PlayerCard = { id: 900, name: 'Simp', realName: null, photo: null, g
 
 describe('saving and reading', () => {
   it('reads back what was saved', () => {
-    const f = toggleGame(togglePlayer(toggleTeam(NOTHING, faze), simp), 'Dota 2');
+    const f = togglePlayer(toggleTeam(NOTHING, faze), simp);
     expect(parse(JSON.stringify(f))).toEqual(f);
   });
 
@@ -28,8 +28,13 @@ describe('saving and reading', () => {
     expect(parse(null)).toBe(NOTHING);
     expect(parse('not json')).toBe(NOTHING);
     expect(parse('null')).toEqual(NOTHING);
-    expect(parse('{"teams":"x","games":[1,"Dota 2",null]}')).toEqual({ ...NOTHING, games: ['Dota 2'] });
+    expect(parse('{"teams":"x"}')).toEqual(NOTHING);
     expect(parse(JSON.stringify({ teams: [faze, { id: 'x', name: 'Bad' }, null, { name: 'No id' }] })).teams).toEqual([faze]);
+  });
+
+  it('no longer reads games saved before Phase 9b, when games were followed directly', () => {
+    expect(parse('{"games":["Dota 2"]}')).toEqual(NOTHING);
+    expect(parse(JSON.stringify({ teams: [faze], games: ['Dota 2'] }))).toEqual(toggleTeam(NOTHING, faze));
   });
 
   it('drops an entry whose number our own route would refuse, so one bad entry cannot break the rest', () => {
@@ -50,7 +55,6 @@ describe('saving and reading', () => {
         { id: 3, name: 'Q', realName: null, photo: null, game: null, team: { id: 9, name: 'Nine' } },
       ],
       events: [{ id: 4, name: 'E', league: 'E', logo: null, game: null }],
-      games: [],
     });
   });
 });
@@ -61,7 +65,6 @@ describe('following and unfollowing', () => {
     expect(one.teams).toEqual([faze]);
     expect(NOTHING.teams).toEqual([]);
     expect(toggleTeam(one, faze).teams).toEqual([]);
-    expect(toggleGame(toggleGame(NOTHING, 'Dota 2'), 'Dota 2').games).toEqual([]);
     const event = { id: cod.event.id, name: cod.event.name, league: cod.event.league, logo: cod.event.logo, game: cod.game.name };
     expect(toggleEvent(toggleEvent(NOTHING, event), event).events).toEqual([]);
   });
@@ -114,16 +117,16 @@ describe('matching against matches', () => {
     expect(followsMatch(f, cod)).toBe(false);
   });
 
-  it('ranks a followed match ahead of a followed game, ahead of the rest', () => {
-    const f = toggleGame(toggleTeam(NOTHING, faze), 'Valorant');
+  it('ranks a followed match ahead of one in a game of theirs, ahead of the rest', () => {
+    // A followed Valorant team that does not play in `val` makes Valorant one of the visitor's games.
+    const f = toggleTeam(toggleTeam(NOTHING, faze), { ...faze, id: 77, name: 'A Valorant team', game: 'Valorant' });
     expect(interest(f, cod)).toBe(0);
     expect(interest(f, val)).toBe(1);
     expect(interest(NOTHING, cod)).toBe(2);
   });
 
-  it('counts a game as the visitor\'s when they picked it, or follow a team, a player, or an event in it', () => {
+  it('counts a game as the visitor\'s when they follow a team, a player, or an event in it', () => {
     const cup = { id: 5, name: 'Some Cup', league: 'Some Cup', logo: null, game: 'Dota 2' };
-    expect(likesGame(toggleGame(NOTHING, 'Valorant'), 'Valorant')).toBe(true);
     expect(likesGame(toggleTeam(NOTHING, faze), 'Call of Duty')).toBe(true);
     expect(likesGame(togglePlayer(NOTHING, simp), 'Call of Duty')).toBe(true);
     expect(likesGame(toggleEvent(NOTHING, cup), 'Dota 2')).toBe(true);
@@ -131,8 +134,6 @@ describe('matching against matches', () => {
     expect(likesGame(NOTHING, 'Call of Duty')).toBe(false);
     // A team saved with no game says nothing about games.
     expect(likesGame(toggleTeam(NOTHING, { ...faze, game: null }), 'Call of Duty')).toBe(false);
-    // Picking a game by hand stays a separate thing. Only that switches its button on.
-    expect(followsGame(toggleTeam(NOTHING, faze), 'Call of Duty')).toBe(false);
   });
 
   it('ranks other matches in the game of a followed team ahead of other games', () => {

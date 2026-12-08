@@ -1,5 +1,7 @@
-// What a visitor follows: teams, players, events, and games.
+// What a visitor follows: teams, players, and events.
 // Plain functions only. Saving it in the browser is in lib/use-following.ts.
+// Games were followed directly until Phase 9b. Now a followed team, player, or event brings its game first,
+// and a list of games saved before then is not read.
 
 import type { Competitor, EventCard, Match, PlayerCard, TeamCard } from './types';
 
@@ -7,11 +9,9 @@ export interface Following {
   teams: TeamCard[];
   players: PlayerCard[];
   events: EventCard[];
-  /** Game names, as the data source spells them ("Counter-Strike"). */
-  games: string[];
 }
 
-export const NOTHING: Following = { teams: [], players: [], events: [], games: [] };
+export const NOTHING: Following = { teams: [], players: [], events: [] };
 
 type Saved = Record<string, unknown>;
 const text = (x: unknown): string | null => (typeof x === 'string' ? x : null);
@@ -37,7 +37,6 @@ export function parse(saved: string | null): Following {
         return { id: p.id, name: p.name, realName: text(p.realName), photo: text(p.photo), game: text(p.game), team: team ? { id: team.id, name: team.name } : null };
       }),
       events: named(raw?.events).map((e) => ({ id: e.id, name: e.name, league: text(e.league) ?? e.name, logo: text(e.logo), game: text(e.game) })),
-      games: Array.isArray(raw?.games) ? raw.games.filter((g): g is string => typeof g === 'string') : [],
     };
   } catch {
     return NOTHING;
@@ -50,7 +49,6 @@ const flip = <T extends { id: number }>(list: T[], item: T): T[] => (list.some((
 export const toggleTeam = (f: Following, team: TeamCard): Following => ({ ...f, teams: flip(f.teams, team) });
 export const togglePlayer = (f: Following, player: PlayerCard): Following => ({ ...f, players: flip(f.players, player) });
 export const toggleEvent = (f: Following, event: EventCard): Following => ({ ...f, events: flip(f.events, event) });
-export const toggleGame = (f: Following, game: string): Following => ({ ...f, games: f.games.includes(game) ? f.games.filter((g) => g !== game) : [...f.games, game] });
 
 /**
  * The follow list with a followed player's team brought up to date, as their own page last showed it.
@@ -66,11 +64,9 @@ export function refreshPlayerTeam(f: Following, id: number, team: { id: number; 
 export const followsTeam = (f: Following, id: number): boolean => f.teams.some((t) => t.id === id);
 export const followsPlayer = (f: Following, id: number): boolean => f.players.some((p) => p.id === id);
 export const followsEvent = (f: Following, id: number): boolean => f.events.some((e) => e.id === id);
-/** True when the visitor picked this game themselves. */
-export const followsGame = (f: Following, game: string): boolean => f.games.includes(game);
-/** True when the game is one of the visitor's: they picked it, or they follow a team, a player, or an event in it. */
+/** True when the game is one of the visitor's: they follow a team, a player, or an event in it. */
 export const likesGame = (f: Following, game: string): boolean =>
-  followsGame(f, game) || [...f.teams, ...f.players, ...f.events].some((x) => x.game === game);
+  [...f.teams, ...f.players, ...f.events].some((x) => x.game === game);
 
 /** A team as the follow list keeps it, made from one side of a match. */
 export const teamCard = (c: Competitor, game: string): TeamCard => ({ id: c.id, name: c.name, short: c.short, logo: c.logo, logoDark: c.logoDark, game });

@@ -1,0 +1,97 @@
+=== 0. The data route refuses ranges the page never asks for ===
+  a day last January: HTTP 400
+  a ten-day range: HTTP 400
+  nonsense: HTTP 400
+  a one-letter search: HTTP 400
+  a 41-letter search: HTTP 400
+  team numbers that are not numbers: HTTP 400
+  31 teams at once: HTTP 400
+  PandaScore calls caused: 0
+=== 1. Desktop, 1440 wide ===
+  liveNote: "Nothing live right now · updated 9:15 PM"
+  featured: null
+  featuredEvent: null
+  watch: null
+  liveCards: 0
+  alsoLive: 0
+  scheduleEvents: 1
+  scheduleRows: 6
+  liveRows: 0
+  bigEvents: 4
+  tabs: 17
+  tabsWithLiveCount: 0
+  logos: 16
+  initialsTiles: 3
+  flippedLogos: 2
+  colorOnFeatured: null
+  fontsLoaded: ["Big Shoulders normal","Instrument Sans 100%"]
+  brandStretch: "100%"
+  railVisibleWithoutScrolling: true
+  yourTeamsOnFirstVisit: "Follow a team and its next match is pinned here. Its matches, and then its game, move to the top of the page."
+  gamesToFollow: 6
+  teamsSuggested: 0
+  sourceCredit: true
+  saved home-desktop.png
+  saved home-desktop-full.png
+=== 2. Light theme ===
+  theme on the page: light | stored: light
+  saved home-desktop-light.png
+=== 3. One game ===
+  clicked the tab: CS2 | pressed tab now: CS2
+  schedule events: 0 | every schedule event is that game: true
+  saved home-desktop-one-game.png
+=== 4. Tomorrow, with lower tiers ===
+  day: Tue 8 | events: 16 | rows: 37 | rows with a start time: 37
+  saved home-desktop-tomorrow-full.png
+=== 5. Phone, 360 wide ===
+  page width 360px on a 360px screen | sideways scrolling: none
+  saved home-phone-360.png
+  saved home-phone-360-full.png
+  no featured match, so swiping along its games was not tested
+=== 6. A live score changes with no reload ===
+  No match is live right now, so this could not be tested.
+=== 7. Search finds a known team and a known player ===
+  pressing "/" puts the cursor in the search box: true
+  "team spirit" finds Team Spirit in Dota 2: yes, as "Team Spirit" (Dota 2)
+    all teams shown: Spirit (CS2) | Team Spirit (Dota 2) | Team Spirit (MLBB
+MLBB) | Team Spirit (LoL) | Spirit Academy Green (CS2) | Spirit Academy (CS2) | Spirit Academy Black (CS2) | Spirit HU (CS2)
+  saved search-desktop.png
+    the open search box sits right of the logo, on the same line: yes (box starts 262px from the left, logo ends at 234px)
+  "team spirit" finds Spirit in CS2: yes, as "Spirit" (CS2)
+  "navi" finds Natus Vincere in CS2: yes, as "Natus Vincere" (CS2)
+  "navi" finds Natus Vincere in Dota 2: yes, as "Natus Vincere" (Dota 2)
+  "s1mple" finds s1mple: yes, as "s1mple" (Aleksandr Kostyliev · CS2 · BC.Game Esports)
+    all players shown: s1mple (Aleksandr Kostyliev · CS2 · BC.Game Esports) | s1mple (Paavan Gupta · Valorant) | xrts1mple (Ruitao Xiao · CS2 · Souls-Land)
+  "yatoro" finds Yatoro: yes, as "Yatoro" (Ilya Mulyarchuk · Dota 2 · Team Spirit)
+  a search with no match says: "No team, player, or current event matches “zzqqxx”."
+  Esc closes the results: true | what was typed is kept: true
+  a tap elsewhere closes the results: true | a tap on the box brings them back: true
+=== 8. Your games come first: Dota 2 and CS2 ===
+  nothing followed: featured none | tabs CS2, LoL, Dota 2, Valorant
+    schedule: DreamLeague Season 30 2026 (Dota 2)
+  followed Dota 2 and CS2: featured none | tabs CS2, Dota 2, LoL, Valorant
+    schedule: DreamLeague Season 30 2026 (Dota 2)
+    in your games: live cards 0 of 0 | Also live 0 of 0 | schedule events 1 of 1 | Big events 2 of 4
+    teams suggested before: none | now: none
+  nothing from another game sits above your games: tabs yes | live cards yes | Also live yes | schedule yes | Big events yes | suggested teams yes
+    schedule: nothing from another game was above your games to begin with
+    live cards: nothing from another game was above your games to begin with
+    Big events: nothing from another game was above your games to begin with
+  nothing is live in your games right now, so another game fills the featured card: no bigger match is live at all
+  saved your-games-desktop.png
+  unfollowed both: the page is back in its first order: yes
+  followed only Team Spirit, no game picked. Dota 2 ahead of other games: first tab is Dota 2 yes | live cards yes | schedule yes | Big events yes
+    schedule: DreamLeague Season 30 2026 (Dota 2) | Dota 2 events in it: 1
+  unfollowed Team Spirit: the page is back in its first order: yes
+=== 9. Following: one tap, the home page reorders, and it survives a reload ===
+  before: featured null (match 0) | tabs CS2, LoL, Dota 2, Valorant | first big event: PGL Major Singapore 2026 | saved list: {"teams":[],"players":[],"events":[],"games":[]}
+CHECK FAILED: no match on the page to follow a team from
+=== Test browser ===
+  extensions synced into the throwaway profile: 0
+=== Browser console ===
+  clean: no errors, no warnings, no failed requests
+=== PandaScore calls made by the server ===
+  25 calls | 24 of 1000 used this hour
+=== Result ===
+  FAILED
+exit 1

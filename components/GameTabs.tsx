@@ -36,7 +36,8 @@ export function GameTabs({ game, onGame, live, others = [] }: Props) {
               {game !== name && counts[name] ? <span className="n" aria-label={`${counts[name]} live`}><i className="pulse s" />{counts[name]}</span> : null}
             </button>
           ))}
-          <button className="tab tab-more" type="button" onClick={() => setMore(true)}>More<DownIcon /></button>
+          {/* Ten tabs fit. Past that, the rest wait behind "More". The site shows nine games since Phase 9b. */}
+          {tabs.length > 10 ? <button className="tab tab-more" type="button" onClick={() => setMore(true)}>More<DownIcon /></button> : null}
         </div>
       </div>
     </nav>

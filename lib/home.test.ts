@@ -2,13 +2,19 @@
 
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { NOTHING, teamCard, toggleEvent, toggleGame, togglePlayer, toggleTeam } from './following';
+import { NOTHING, teamCard, toggleEvent, togglePlayer, toggleTeam, type Following } from './following';
 import { addDays, dayKey, dayName, dayOrDate, dayRange, shortDate, until } from './format';
-import { eventRows, eventStage, followRows, formatLabel, gameCode, gameLabel, isTop, justEnded, languageName, liveCounts, liveGame, liveRoom, lost, nextUp, overlay, scheduleGroups, seriesLength, splitLive, stageLabel, streamText, suggestTeams, tabOrder, visibleRows, watchLinks } from './home';
+import { GAMES, eventRows, eventStage, followRows, formatLabel, gameCode, gameLabel, gameMark, isTop, justEnded, languageName, liveCounts, liveGame, liveRoom, lost, nextUp, overlay, scheduleGroups, seriesLength, shownGame, splitLive, stageLabel, streamText, suggestTeams, tabOrder, visibleRows, watchLinks } from './home';
 import { seriesToEvents, toMatch } from './pandascore/normalize';
 import type { RawMatch, RawSerieFull } from './pandascore/raw';
 import type { EventSummary, Match } from './types';
 
+/**
+ * Makes `game` one of the visitor's, as following a team in it does (games are not followed directly since Phase 9b).
+ * The team plays in none of the sample matches, so only its game counts.
+ */
+const fanOf = (game: string, f: Following = NOTHING): Following =>
+  toggleTeam(f, { id: 999_000_000 + f.teams.length, name: `A ${game} team`, short: null, logo: null, logoDark: null, game });
 const load = <T>(name: string): T => JSON.parse(readFileSync(new URL(`../fixtures/pandascore/${name}`, import.meta.url), 'utf8')) as T;
 
 const CAPTURED = new Date('2026-12-06T00:33:00Z');
@@ -319,7 +325,7 @@ describe('with a follow list', () => {
 
   it('puts followed games first in the tabs', () => {
     const tabs = ['Counter-Strike', 'LoL', 'Dota 2', 'Valorant'];
-    expect(tabOrder(tabs, toggleGame(toggleGame(NOTHING, 'Dota 2'), 'Counter-Strike'))).toEqual(['Counter-Strike', 'Dota 2', 'LoL', 'Valorant']);
+    expect(tabOrder(tabs, fanOf('Counter-Strike', fanOf('Dota 2')))).toEqual(['Counter-Strike', 'Dota 2', 'LoL', 'Valorant']);
     expect(tabOrder(tabs, NOTHING)).toEqual(tabs);
     // Following a team puts its game first too.
     expect(tabOrder(tabs, toggleTeam(NOTHING, { ...elevate, game: 'Dota 2' }))).toEqual(['Dota 2', 'Counter-Strike', 'LoL', 'Valorant']);
@@ -337,7 +343,7 @@ describe('with a follow list', () => {
     const cs = { ...small, id: 1, game: { ...small.game, name: 'Counter-Strike' }, tier: 'b' as const };
     const dota = { ...small, id: 2, game: { ...small.game, name: 'Dota 2' }, tier: 's' as const };
     expect(splitLive([cs, dota], null).top.map((m) => m.id)).toEqual([2, 1]);
-    expect(splitLive([cs, dota], null, toggleGame(NOTHING, 'Counter-Strike')).top.map((m) => m.id)).toEqual([1, 2]);
+    expect(splitLive([cs, dota], null, fanOf('Counter-Strike')).top.map((m) => m.id)).toEqual([1, 2]);
   });
 
   describe('the featured card', () => {
@@ -346,7 +352,7 @@ describe('with a follow list', () => {
     const csSmall = live(2, 'Counter-Strike', 'c');
     const csSmaller = live(3, 'Counter-Strike', 'd');
     const all = [csSmaller, codBig, csSmall];
-    const cs = toggleGame(NOTHING, 'Counter-Strike');
+    const cs = fanOf('Counter-Strike');
     const ids = (list: Match[]) => list.map((m) => m.id);
 
     it('goes to a small match in the visitor\'s game when their games have nothing bigger on', () => {
@@ -374,6 +380,19 @@ describe('with a follow list', () => {
     it('counts the game of a followed team, with no game picked', () => {
       const team = { id: 999, name: 'Some Team', short: null, logo: null, logoDark: null, game: 'Counter-Strike' };
       expect(ids(splitLive(all, null, toggleTeam(NOTHING, team)).top)).toEqual([2, 1]);
+    });
+
+    it('goes to the best lower-tier match when nothing bigger is live, so it is never left to the next big match (Phase 9b)', () => {
+      // Only lower tiers live: the C-tier match takes the card, the D-tier one stays under "Also live".
+      const lower = splitLive([csSmaller, csSmall], null);
+      expect([ids(lower.top), ids(lower.low)]).toEqual([[2], [3]]);
+      // In a game tab too.
+      expect(ids(splitLive([csSmaller, csSmall], 'Counter-Strike').top)).toEqual([2]);
+      // Once a bigger match is live, it has the card, and no lower-tier match is moved up.
+      expect([ids(splitLive(all, null).top), ids(splitLive(all, null).low)]).toEqual([[1], [2, 3]]);
+      // A match with only one team known still cannot be featured.
+      const half = { ...csSmall, id: 5, sides: [csSmall.sides[0]] };
+      expect([ids(splitLive([half], null).top), ids(splitLive([half], null).low)]).toEqual([[], [5]]);
     });
   });
 
@@ -456,7 +475,7 @@ describe('with a follow list', () => {
     // Someone who follows nothing: live events first, then by size.
     expect(order()).toEqual([1, 3, 4, 2]);
     // Dota 2 first, its live event leading. Then the rest, live first.
-    expect(order(toggleGame(NOTHING, 'Dota 2'))).toEqual([3, 2, 1, 4]);
+    expect(order(fanOf('Dota 2'))).toEqual([3, 2, 1, 4]);
     // Following a Dota 2 team does the same.
     expect(order(toggleTeam(NOTHING, { id: 999, name: 'Some Team', short: null, logo: null, logoDark: null, game: 'Dota 2' }))).toEqual([3, 2, 1, 4]);
   });
@@ -532,7 +551,7 @@ describe('with a follow list', () => {
   });
 
   it('puts events in a followed game ahead of bigger events in other games', () => {
-    const rows = eventRows(events, running, null, toggleGame(NOTHING, 'Call of Duty'));
+    const rows = eventRows(events, running, null, fanOf('Call of Duty'));
     expect(rows[0].game.name).toBe('Call of Duty');
     expect(rows.map((e) => e.id).sort()).toEqual(eventRows(events, running, null).map((e) => e.id).sort());
   });
@@ -614,7 +633,7 @@ describe('your teams', () => {
     const itsTeams = suggestTeams(all, NOTHING, game);
     expect(itsTeams.length).toBeGreaterThan(0);
     // Someone who picked that game is offered its teams first. Other games fill the places left.
-    const picks = suggestTeams(all, toggleGame(NOTHING, game), null);
+    const picks = suggestTeams(all, fanOf(game), null);
     expect(picks.slice(0, itsTeams.length)).toEqual(itsTeams);
     expect(picks).toHaveLength(6);
   });
@@ -671,5 +690,21 @@ describe('dates', () => {
     expect(dayOrDate(at(0, 15, 2027), noon)).toBe(at(0, 15, 2027).toLocaleDateString([], { month: 'short', day: 'numeric' }));
     expect(dayOrDate(at(10, 20), noon)).toBe(at(10, 20).toLocaleDateString([], { month: 'short', day: 'numeric' }));
     expect(dayOrDate(at(11, 13), noon)).not.toBe(at(11, 13).toLocaleDateString([], { weekday: 'long' }));
+  });
+});
+
+describe('the games the site shows (Phase 9b)', () => {
+  it('shows nine games in tab order, and leaves out the six Collin does not follow', () => {
+    expect(GAMES.map((g) => g.label)).toEqual(['CS2', 'LoL', 'Dota 2', 'Valorant', 'Call of Duty', 'Overwatch', 'Rocket League', 'R6 Siege', 'PUBG']);
+    for (const g of GAMES) expect(shownGame(g.name)).toBe(true);
+    for (const g of ['King of Glory', 'Mobile Legends: Bang Bang', 'StarCraft 2', 'LoL Wild Rift', 'EA Sports FC', 'StarCraft Brood War']) expect(shownGame(g)).toBe(false);
+    // A team, player, or event with no game in the data is kept: nothing says it belongs to another game.
+    expect(shownGame(null)).toBe(true);
+  });
+
+  it('gives every game a tile: its logo for six, its code for the rest, and nothing for a game it does not know', () => {
+    expect(GAMES.filter((g) => gameMark(g.name)?.logo).map((g) => g.label)).toEqual(['CS2', 'LoL', 'Dota 2', 'Valorant', 'Overwatch', 'PUBG']);
+    expect(gameMark('Call of Duty')).toMatchObject({ tile: 'cod lite', code: 'CoD' });
+    expect(gameMark('StarCraft 2')).toBeNull();
   });
 });

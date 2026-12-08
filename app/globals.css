@@ -1,27 +1,35 @@
-/* Styles for the whole site. Carried over from the approved mockup (mockups/index.html).
-   One typeface (Archivo) in three widths: expanded for scores and titles, normal for text.
-   Styles for the match page and "Hide scores" are still in the mockup and move here with those features. */
+/* Styles for the whole site. The look approved in Phase 9 (docs/design-review/phase-9/home-3.html):
+   a cool ink page, live cards lit by their teams' colours through a fine weave, and a tile in each game's colour.
+   Two typefaces, set by next/font in app/layout.tsx: Big Shoulders Display (--font-d) for the name, titles and every score,
+   Instrument Sans (--font) for everything you read. The contrast ratios are in docs/design-review/phase-9/notes.md. */
 @property --c1{syntax:'<color>';inherits:true;initial-value:#7f8799}
 @property --c2{syntax:'<color>';inherits:true;initial-value:#7f8799}
 :root{
-  --bg:#0B0C10;--sf:#14161C;--sf2:#1C1F27;--sf3:#272B35;
-  --ln:rgba(255,255,255,.075);--ln2:rgba(255,255,255,.18);
-  --tx:#F3F4F7;--t2:#A6ABB8;--t3:#828898; /* --t3 was #6C7281: 3.76 to 1 on a card, under the 4.5 that small text needs. This is 5.1 on a card, and 4.65 on the boxes of a bracket. */
-  --live:#FF4259;--fav:#FFC83D;--focus:#9DC1FF;
-  --plate:#EEF0F3;--wash:36%;--ghost:.08;
+  --bg:oklch(.17 .014 240);--sf:oklch(.212 .016 240);--sf2:oklch(.243 .017 240);--sf3:oklch(.305 .018 240);
+  --ln:oklch(1 0 0 / .08);--ln2:oklch(1 0 0 / .17);
+  --tx:oklch(.968 .006 240);--t2:oklch(.815 .016 240);--t3:oklch(.715 .018 240); /* on a card: 16.1, 9.9 and 7.0 to 1 */
+  --live:oklch(.695 .195 19);--fav:oklch(.85 .15 84);--focus:oklch(.8 .1 240);
+  --plate:oklch(.93 .008 240);
+  /* Team light on live cards, the lit rim, the weave, the top highlight, the light from the top of the page, shadows. */
+  --wash:38%;--rim:34%;--weave:oklch(1 0 0 / .05);--hi:oklch(1 0 0 / .055);--sky:oklch(.42 .05 235 / .24);
+  --sh:0 1px 2px oklch(.08 .02 240 / .5),0 18px 40px -22px oklch(.06 .03 240 / .85);--shb:0 6px 16px -8px oklch(.05 .02 240 / .8);
+  /* The red of the mark (a white S on it: 4.6 to 1), and the two marks a game tile can carry. */
+  --brand:#E0283C;--gk:oklch(.2 .03 258);--gw:#fff;
   color-scheme:dark;
 }
 [data-theme=light]{
-  --bg:#EDEFF3;--sf:#FFFFFF;--sf2:#F3F4F8;--sf3:#E3E6ED;
-  --ln:rgba(14,16,24,.085);--ln2:rgba(14,16,24,.22);
-  --tx:#0D0F15;--t2:#4E5463;--t3:#666C7B; /* --t3 was #858B9A: 2.96 to 1 on the page. This is 4.57, and 5.26 on a card. */
-  --live:#E01E3C;--fav:#B88300;--focus:#2563EB; /* --fav was #DE9F00, too faint on white for a small star (2.3:1). This is 3.3:1. */
-  --plate:#15171D;--wash:26%;--ghost:.07;
+  --bg:oklch(.958 .007 240);--sf:oklch(.995 .002 240);--sf2:oklch(.972 .005 240);--sf3:oklch(.918 .009 240);
+  --ln:oklch(.25 .03 245 / .09);--ln2:oklch(.25 .03 245 / .2);
+  --tx:oklch(.215 .022 245);--t2:oklch(.435 .022 245);--t3:oklch(.51 .02 245); /* on a card: 17.3, 7.8 and 5.7 to 1; --t3 on the page 5.1 */
+  --live:oklch(.53 .2 22);--fav:oklch(.63 .13 74);--focus:oklch(.53 .16 255); /* --fav is a star, not text: 3.5 to 1 */
+  --plate:oklch(.24 .02 245);
+  --wash:26%;--rim:42%;--weave:oklch(.3 .03 245 / .04);--hi:oklch(1 0 0 / .9);--sky:oklch(1 0 0 / .75);
+  --sh:0 1px 2px oklch(.35 .03 245 / .07),0 18px 40px -24px oklch(.35 .05 245 / .3);--shb:0 6px 14px -8px oklch(.3 .05 245 / .5);
   color-scheme:light;
 }
 *{box-sizing:border-box}
 html{background:var(--bg)}
-body{margin:0;font:400 15px/1.4 var(--font),system-ui,sans-serif;color:var(--tx);-webkit-font-smoothing:antialiased}
+body{margin:0;font:400 15px/1.4 var(--font),system-ui,sans-serif;color:var(--tx);-webkit-font-smoothing:antialiased;background:radial-gradient(1200px 560px at 50% -260px,var(--sky),transparent 72%) no-repeat}
 h1,h2,h3,p,ol,ul{margin:0;padding:0}
 ol,ul{list-style:none}
 a{color:inherit;text-decoration:none}
@@ -35,75 +43,106 @@ svg{display:block;flex:none}
 /* ---------- header ---------- */
 /* The header sits above the sticky game tabs, so search results can drop down over them. */
 .top{display:flex;align-items:center;gap:28px;height:76px;position:relative;z-index:30}
-.brand{font-stretch:125%;font-weight:800;font-size:28px;letter-spacing:-.04em;line-height:1;padding-bottom:3px}
-.brand .i{position:relative}
-.brand .i::after{content:"";position:absolute;left:50%;top:.1em;width:.2em;height:.2em;margin-left:-.1em;border-radius:50%;background:var(--live)}
+.brand{display:flex;align-items:center;gap:9px;flex:none;border-radius:12px}
+.mark{width:34px;height:34px}
+.mark rect{fill:var(--brand)}
+.mark path{fill:#fff}
+.wm{font-family:var(--font-d),var(--font),sans-serif;font-weight:900;font-size:38px;letter-spacing:-.005em;line-height:1;padding-bottom:5px}
 .searchbox{flex:1;max-width:440px;position:relative}
-.search{display:flex;align-items:center;gap:10px;height:44px;padding:0 14px;border-radius:14px;background:var(--sf);border:1px solid var(--ln);color:var(--t3);cursor:text}
-.search:focus-within{border-color:color-mix(in srgb,var(--focus) 75%,transparent)}
+.search{display:flex;align-items:center;gap:10px;height:44px;padding:0 9px 0 14px;border-radius:14px;background:var(--sf);border:1px solid var(--ln);box-shadow:inset 0 1px 2px oklch(0 0 0 / .14);color:var(--t3);cursor:text;transition:border-color .2s,box-shadow .2s}
+.search:focus-within{border-color:color-mix(in oklab,var(--focus) 70%,transparent);box-shadow:0 0 0 4px color-mix(in oklab,var(--focus) 16%,transparent)}
+.search:hover{border-color:var(--ln2)}
+.search input::-webkit-search-cancel-button{display:none}
 .search input{flex:1;min-width:0;background:none;border:0;outline:0;font:inherit;color:var(--tx)}
 .search input::placeholder{color:var(--t3)}
-kbd{font:600 13px/1 var(--font),sans-serif;padding:4px 7px;border-radius:6px;border:1px solid var(--ln2);color:var(--t3)}
+kbd{display:grid;place-items:center;min-width:24px;height:24px;font:600 13px/1 var(--font),sans-serif;border-radius:7px;background:var(--sf2);box-shadow:inset 0 0 0 1px var(--ln2),0 1px 0 var(--ln2);color:var(--t3)}
 .search:focus-within kbd{display:none}
-.results{position:absolute;top:calc(100% + 8px);left:0;right:0;max-height:min(72vh,640px);overflow-y:auto;padding:6px 0 8px;border-radius:18px;background:var(--sf);border:1px solid var(--ln2);box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.results{position:absolute;top:calc(100% + 8px);left:0;right:0;max-height:min(72vh,640px);overflow-y:auto;padding:6px 0 8px;border-radius:18px;background:var(--sf);border:1px solid var(--ln2);box-shadow:var(--sh),0 24px 60px oklch(0 0 0 / .35)}
 .results .quiet{padding:14px 20px 10px}
 .results .trow .lg{--s:36px}
-.res-h{padding:14px 20px 4px;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--t3)}
+.res-h{padding:14px 20px 4px;font-weight:650;font-size:13px;letter-spacing:.01em;color:var(--t3)}
 .tools{margin-left:auto;display:flex;align-items:center;gap:8px}
-.sw{display:flex;align-items:center;gap:10px;height:44px;padding:0 6px;font-weight:550;font-size:14px;color:var(--t2)}
-.sw i{width:36px;height:22px;border-radius:99px;background:var(--sf3);position:relative;transition:background .2s}
-.sw i::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--t2);transition:transform .2s,background .2s}
+.sw{display:flex;align-items:center;gap:10px;height:44px;padding:0 6px;border-radius:12px;font-weight:600;font-size:14px;color:var(--t2);transition:color .2s}
+.sw:hover{color:var(--tx)}
+.sw i{width:38px;height:22px;border-radius:99px;background:var(--sf3);box-shadow:inset 0 1px 2px oklch(0 0 0 / .22),inset 0 0 0 1px var(--ln);position:relative;transition:background .2s}
+.sw i::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--t2);box-shadow:0 1px 2px oklch(0 0 0 / .3);transition:transform .25s cubic-bezier(.3,1.4,.5,1),background .2s}
 /* The header switch also takes its "on" look from the attribute on <html>, which is there before the page runs. */
 .sw[aria-checked=true],[data-noscores] .top .sw{color:var(--tx)}
 .sw[aria-checked=true] i,[data-noscores] .top .sw i{background:var(--tx)}
-.sw[aria-checked=true] i::after,[data-noscores] .top .sw i::after{transform:translateX(14px);background:var(--bg)}
+.sw[aria-checked=true] i::after,[data-noscores] .top .sw i::after{transform:translateX(16px);background:var(--bg)}
 .sw b{font-weight:inherit;white-space:nowrap}
-.ib{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;color:var(--t2)}
-.ib:hover{background:var(--sf);color:var(--tx)}
+.ib{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;color:var(--t2);transition:background .2s,color .2s,transform .15s}
+.ib:hover{background:var(--sf);color:var(--tx);box-shadow:inset 0 0 0 1px var(--ln)}
+.ib:active{transform:scale(.94)}
 
 /* ---------- game tabs ---------- */
-.games{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 84%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--ln)}
-.tabs{display:flex;align-items:center;gap:2px;height:56px;margin-left:-14px;overflow-x:auto;scrollbar-width:none}
+.games{position:sticky;top:0;z-index:20;background:color-mix(in oklab,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);border-bottom:1px solid var(--ln)}
+.tabs{display:flex;align-items:center;gap:2px;height:56px;margin-left:-13px;overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tabs.all .tab.x{display:inline-flex}
 .tabs.all .tab-more{display:none}
-.tab{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px;border-radius:99px;font-weight:600;font-size:15px;color:var(--t2);white-space:nowrap}
-.tab:hover{color:var(--tx)}
-.tab[aria-pressed=true]{background:var(--tx);color:var(--bg)}
+.tab{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 13px;border-radius:11px;font-weight:600;font-size:15px;color:var(--t2);white-space:nowrap;transition:background .2s,color .2s,transform .15s}
+.tab:hover{color:var(--tx);background:color-mix(in oklab,var(--tx) 6%,transparent)}
+.tab[aria-pressed=true]{background:var(--tx);color:var(--bg);box-shadow:inset 0 1px 0 oklch(1 0 0 / .45),var(--shb)}
+.tab:active{transform:translateY(1px)}
 .tab .n{display:inline-flex;align-items:center;gap:5px;font-weight:700;font-size:13px;color:var(--live)}
 .tab.x{display:none}
 .tab-more{gap:4px}
 
 /* ---------- shared bits ---------- */
-.pulse{display:inline-block;flex:none;width:8px;height:8px;border-radius:50%;background:var(--live);box-shadow:0 0 0 0 color-mix(in srgb,var(--live) 60%,transparent);animation:pulse 2s infinite}
+.pulse{display:inline-block;flex:none;width:8px;height:8px;border-radius:50%;background:var(--live);box-shadow:0 0 0 0 color-mix(in oklab,var(--live) 60%,transparent);animation:pulse 2s infinite}
 .pulse.s{width:6px;height:6px}
 @keyframes pulse{70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
-.livetag{display:inline-flex;align-items:center;gap:8px;font-weight:750;font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--live);white-space:nowrap}
-.tag{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:7px;background:color-mix(in srgb,var(--tx) 9%,transparent);font-weight:650;font-size:13px;color:var(--t2);white-space:nowrap}
+.livetag{display:inline-flex;align-items:center;gap:7px;height:24px;padding:0 9px 0 8px;border-radius:8px;background:color-mix(in oklab,var(--live) 13%,var(--sf));font-weight:700;font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--live);white-space:nowrap}
+.tag{display:inline-flex;align-items:center;gap:6px;flex:none;height:24px;padding:0 9px 0 3px;border-radius:8px;background:color-mix(in oklab,var(--tx) 9%,var(--sf));box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--tx) 6%,transparent);font-weight:650;font-size:13px;color:var(--t2);white-space:nowrap}
+.tag:not(:has(.gi)){padding-left:9px} /* a label with no game tile: "Radiant", "First pick", a game the site does not know */
+/* The game's tile: a rounded square in the game's own colour, beside the game's name. Five games draw their logo,
+   the rest their code. --gc is the tile, --gg the mark. Light tiles (.lite) take a dark mark, and on the light theme a ring. */
+.gi{--g:18px;--gc:var(--sf3);--gg:var(--tx);--gr:transparent;flex:none;display:inline-grid;place-items:center;width:var(--g);height:var(--g);border-radius:30%;background:linear-gradient(oklch(1 0 0 / .14),oklch(1 0 0 / 0) 55%),var(--gc);color:var(--gg);fill:currentColor;box-shadow:inset 0 0 0 1px var(--gr),inset 0 -1px 0 oklch(0 0 0 / .2)}
+.gi svg{width:62%;height:62%}
+.gi b{font:900 calc(var(--g) * .52)/1 var(--font-d),var(--font),sans-serif;letter-spacing:.01em;padding-top:.06em}
+.gi b.c4{font-size:calc(var(--g) * .4)}
+.gi.lite{--gg:var(--gk)}
+[data-theme=light] .gi.lite{--gr:color-mix(in oklab,var(--gc),oklch(.2 .03 258) 45%)}
+.gi.cs2{--gc:oklch(.57 .125 78);--gg:var(--gw)}
+.gi.lol{--gc:oklch(.55 .085 222);--gg:var(--gw)}
+.gi.dota2{--gc:oklch(.535 .17 30);--gg:var(--gw)}
+.gi.val{--gc:oklch(.77 .13 0)}
+.gi.cod{--gc:oklch(.73 .07 112)}
+.gi.ow{--gc:oklch(.77 .15 52)}
+.gi.rl{--gc:oklch(.75 .12 248)}
+.gi.r6{--gc:oklch(.8 .012 250)}
+.gi.pubg{--gc:oklch(.3 .02 85);--gg:oklch(.87 .16 92);--gr:oklch(.87 .16 92 / .55)}
+[data-theme=light] .gi.pubg{--gr:transparent}
+.gi.in{vertical-align:top;margin:0 6px 0 0}
 .lg{--s:28px;flex:none;width:var(--s);height:var(--s);display:grid;place-items:center}
 .lg img{width:var(--s);height:var(--s);object-fit:contain;display:block}
 .lg.inv img{filter:invert(1) hue-rotate(180deg)}
-.lg.plate{background:var(--plate);border-radius:24%}
-.lg.plate img{width:calc(var(--s)*.74);height:calc(var(--s)*.74)}
-.lg.ini{background:var(--sf3);border-radius:28%;font-weight:700;font-size:calc(var(--s)*.36);color:var(--t2);letter-spacing:.02em}
+.lg.plate{background:var(--plate);border-radius:26%;box-shadow:inset 0 0 0 1px var(--ln)}
+.lg.plate img{width:calc(var(--s)*.72);height:calc(var(--s)*.72)}
+.lg.ini{background:var(--sf3);border-radius:30%;box-shadow:inset 0 0 0 1px var(--ln);font-family:var(--font-d),var(--font),sans-serif;font-weight:800;font-size:calc(var(--s)*.44);color:var(--t2);letter-spacing:.03em}
 .lg.tbd{border:1.5px dashed var(--ln2);border-radius:50%}
 .lg.face img{border-radius:50%;object-fit:cover;background:var(--sf3)}
 /* The star marks what the visitor follows. Nothing else on the site uses this color. */
 .star{display:inline-grid;place-items:center;color:var(--fav);flex:none}
-.starbtn{display:inline-grid;place-items:center;flex:none;width:36px;height:36px;border-radius:12px;color:var(--t3)}
-.starbtn:hover{background:color-mix(in srgb,var(--tx) 7%,transparent);color:var(--tx)}
+.starbtn{display:inline-grid;place-items:center;flex:none;width:36px;height:36px;border-radius:11px;color:var(--t3);transition:background .2s,color .2s,transform .15s}
+.starbtn:hover{background:color-mix(in oklab,var(--tx) 8%,transparent);color:var(--tx)}
+.starbtn:active{transform:scale(.9)}
 .starbtn[aria-pressed=true]{color:var(--fav)}
-.chip{display:inline-flex;align-items:center;gap:7px;flex:none;height:34px;padding:0 14px;border-radius:99px;box-shadow:inset 0 0 0 1px var(--ln2);font-weight:600;font-size:14px;color:var(--t2);white-space:nowrap}
-.chip:hover{color:var(--tx)}
-.chip.on{box-shadow:none;background:color-mix(in srgb,var(--fav) 16%,transparent);color:var(--fav)}
-[data-theme=light] .chip.on{color:#8A6200}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:14px;font-weight:650;font-size:15px;background:color-mix(in srgb,var(--tx) 10%,transparent);white-space:nowrap}
-.btn:hover{background:color-mix(in srgb,var(--tx) 16%,transparent)}
-.btn.pri{background:var(--tx);color:var(--bg)}
-.btn.pri:hover{background:color-mix(in srgb,var(--tx) 88%,var(--bg))}
-.card{background:var(--sf);border:1px solid var(--ln);border-radius:22px;overflow:hidden}
+.chip{display:inline-flex;align-items:center;gap:7px;flex:none;height:34px;padding:0 14px;border-radius:11px;box-shadow:inset 0 0 0 1px var(--ln2);font-weight:600;font-size:14px;color:var(--t2);white-space:nowrap;transition:background .2s,color .2s,transform .15s}
+.chip:hover{color:var(--tx);background:color-mix(in oklab,var(--tx) 6%,transparent)}
+.chip:active{transform:translateY(1px)}
+.chip.on{box-shadow:none;background:color-mix(in oklab,var(--fav) 16%,transparent);color:var(--fav)}
+[data-theme=light] .chip.on{color:oklch(.5 .11 74)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 19px;border-radius:13px;font-weight:650;font-size:15px;background:color-mix(in oklab,var(--tx) 10%,transparent);box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--tx) 9%,transparent),inset 0 1px 0 var(--hi);white-space:nowrap;transition:background .2s,transform .15s}
+.btn:hover{background:color-mix(in oklab,var(--tx) 16%,transparent)}
+.btn:active{transform:scale(.98)}
+.btn.pri{background:var(--tx);color:var(--bg);box-shadow:inset 0 1px 0 oklch(1 0 0 / .5),var(--shb)}
+.btn.pri:hover{background:color-mix(in oklab,var(--tx) 90%,var(--bg));transform:translateY(-1px)}
+.btn.pri:active{transform:translateY(0) scale(.98)}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:22px;overflow:hidden;box-shadow:inset 0 1px 0 var(--hi),var(--sh)}
 .card-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:20px 20px 10px}
-.card-h h2{font-stretch:112%;font-weight:750;font-size:18px;letter-spacing:-.01em}
+.card-h h2{font-family:var(--font-d),var(--font),sans-serif;font-weight:850;font-size:24px;letter-spacing:.005em;line-height:1.1}
 .card-h span,.lnk{font-size:14px;color:var(--t3)}
 .lnk{font-weight:600;padding:6px 10px;margin:-6px -10px;border-radius:10px}
 .lnk:hover,.editing .lnk{color:var(--tx)}
@@ -113,38 +152,40 @@ kbd{font:600 13px/1 var(--font),sans-serif;padding:4px 7px;border-radius:6px;bor
 @keyframes breathe{50%{opacity:.55}}
 
 /* Team-colored light. --c1 and --c2 are sampled from the two logos. */
-.wash{position:relative;isolation:isolate;overflow:hidden;background:var(--sf);border:1px solid var(--ln);transition:--c1 .9s ease,--c2 .9s ease,border-color .2s}
+.wash{position:relative;isolation:isolate;overflow:hidden;border:1px solid transparent;background:linear-gradient(var(--sf),var(--sf)) padding-box,linear-gradient(100deg,color-mix(in oklab,var(--c1) var(--rim),var(--ln2)),var(--ln) 34% 66%,color-mix(in oklab,var(--c2) var(--rim),var(--ln2))) border-box;box-shadow:inset 0 1px 0 var(--hi),var(--sh);transition:--c1 .9s ease,--c2 .9s ease,transform .25s ease,box-shadow .25s ease}
 .wash::before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background:
-  radial-gradient(70% 125% at 0% 42%,color-mix(in oklab,var(--c1) var(--wash),transparent),transparent 72%),
-  radial-gradient(70% 125% at 100% 58%,color-mix(in oklab,var(--c2) var(--wash),transparent),transparent 72%)}
+  radial-gradient(58% 95% at 12% 42%,color-mix(in oklab,var(--c1) var(--wash),transparent),transparent 72%),
+  radial-gradient(58% 95% at 88% 58%,color-mix(in oklab,var(--c2) var(--wash),transparent),transparent 72%),
+  linear-gradient(100deg,color-mix(in oklab,var(--c1) calc(var(--wash) * .3),transparent),transparent 42% 58%,color-mix(in oklab,var(--c2) calc(var(--wash) * .3),transparent))}
 .wash.v::before{background:
-  radial-gradient(85% 95% at 0% 0%,color-mix(in oklab,var(--c1) var(--wash),transparent),transparent 72%),
-  radial-gradient(85% 95% at 0% 100%,color-mix(in oklab,var(--c2) var(--wash),transparent),transparent 72%)}
+  radial-gradient(62% 58% at 0% 37%,color-mix(in oklab,var(--c1) var(--wash),transparent),transparent 72%),
+  radial-gradient(62% 58% at 0% 65%,color-mix(in oklab,var(--c2) var(--wash),transparent),transparent 72%)}
+.wash::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(90deg,var(--weave) 0 1px,transparent 1px 4px),repeating-linear-gradient(0deg,var(--weave) 0 1px,transparent 1px 4px);-webkit-mask-image:radial-gradient(62% 85% at 50% 50%,transparent 25%,#000 100%);mask-image:radial-gradient(62% 85% at 50% 50%,transparent 25%,#000 100%)}
+.wash.v{background:linear-gradient(var(--sf),var(--sf)) padding-box,linear-gradient(180deg,color-mix(in oklab,var(--c1) var(--rim),var(--ln2)),var(--ln) 45% 55%,color-mix(in oklab,var(--c2) var(--rim),var(--ln2))) border-box}
+.wash.v::after{-webkit-mask-image:linear-gradient(90deg,#000,transparent 60%);mask-image:linear-gradient(90deg,#000,transparent 60%)}
 
 /* ---------- home layout ---------- */
 .page{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:28px;align-items:start;padding-top:30px;padding-bottom:40px}
 .col,.rail{display:grid;grid-template-columns:minmax(0,1fr);gap:34px;min-width:0}
-.rail{gap:20px;position:sticky;top:74px;max-height:calc(100vh - 90px);overflow-y:auto;scrollbar-width:none}
+.rail{gap:20px;position:sticky;top:74px;max-height:calc(100vh - 90px);overflow-y:auto;scrollbar-width:none;padding-bottom:20px}
 .rail::-webkit-scrollbar{display:none}
 .sec-h{display:flex;align-items:center;justify-content:space-between;gap:14px 18px;flex-wrap:wrap;margin:0 2px 16px}
-.sec-h h2{display:flex;align-items:center;gap:12px;font-stretch:115%;font-weight:780;font-size:24px;letter-spacing:-.02em}
+.sec-h h2{display:flex;align-items:center;gap:12px;font-family:var(--font-d),var(--font),sans-serif;font-weight:900;font-size:36px;letter-spacing:.06em;line-height:1;text-transform:uppercase}
 .sec-h .note{font-size:14px;color:var(--t3)}
 /* The scores on screen are no longer being refreshed. */
 .sec-h .note.stale{color:var(--tx)}
 
 /* featured live match */
 /* The card holds one height in every state: live, live with scores hidden, and "Up next". Its placeholder has the same height, so the schedule under it does not move when the data arrives. 388px is a live card with its row of games. */
-.hero{border-radius:26px;padding:22px 26px;display:grid;grid-template-columns:minmax(0,1fr);gap:20px;min-height:388px;align-content:space-between}
+.hero{border-radius:28px;padding:21px 26px;display:grid;grid-template-columns:minmax(0,1fr);gap:20px;min-height:388px;align-content:space-between}
 .s-live > .skel{height:388px}
 /* The few words shown when nothing is on, or when the scores cannot be had, fill the same slot, so nothing below moves. */
 .s-live > .empty{min-height:388px;display:grid;align-content:center}
 /* "Up next": the next match to come, in the place of the live one. Quieter light, and a clock time where the score will be. */
 .hero.up{--wash:22%}
-.hero .big.time{font-size:clamp(44px,4.6vw,64px);letter-spacing:-.03em;white-space:nowrap}
+.hero .big.time{font-size:clamp(56px,5.6vw,84px);letter-spacing:.01em;white-space:nowrap}
 .uptag{font-weight:600;font-size:14px;color:var(--t2);white-space:nowrap}
 .uptag b{font-weight:700;color:var(--tx)}
-.ghost{position:absolute;top:50%;width:440px;height:440px;object-fit:contain;transform:translateY(-50%);opacity:var(--ghost);z-index:-1;pointer-events:none}
-.ghost.g0{left:-150px}.ghost.g1{right:-150px}
 .hero-top{display:flex;align-items:center;justify-content:space-between;gap:14px}
 .ev{display:flex;align-items:center;gap:10px;min-width:0;font-size:14px}
 .ev-n{font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -154,22 +195,28 @@ kbd{font:600 13px/1 var(--font),sans-serif;padding:4px 7px;border-radius:6px;bor
 .duel{--lh:108px}
 .side,.mid{display:grid;grid-template-rows:var(--lh) auto;justify-items:center;align-items:center;gap:16px;text-align:center;min-width:0}
 .side .lg{--s:var(--lh)}
-.duel .side:first-child .lg{filter:drop-shadow(0 12px 26px color-mix(in oklab,var(--c1) 45%,transparent))}
-.duel .side:last-child .lg{filter:drop-shadow(0 12px 26px color-mix(in oklab,var(--c2) 45%,transparent))}
-.side h3{font-weight:680;font-size:21px;letter-spacing:-.01em;line-height:1.2}
-.side .starbtn{width:30px;height:30px;margin:-6px -8px -6px 2px;vertical-align:-2px}
-.big{display:flex;align-items:center;justify-content:center;gap:22px;font-stretch:125%;font-weight:800;font-size:116px;line-height:.84;letter-spacing:-.04em}
-.big span{font-stretch:100%;font-weight:300;font-size:46px;color:color-mix(in srgb,var(--tx) 42%,transparent);letter-spacing:0}
+/* Each big logo stands in its own team's light: a soft disc behind it and a pool under it. Layers of their own,
+   never a shadow cast by the image (a shadowed logo counts as a much bigger picture). */
+.duel .side .lg{position:relative}
+.duel .side .lg::before,.duel .side .lg::after{content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none;--c:var(--c1)}
+.duel .side:last-child .lg::before,.duel .side:last-child .lg::after{--c:var(--c2)}
+.duel .side .lg::before{inset:-34%;background:radial-gradient(closest-side,color-mix(in oklab,var(--c) 38%,transparent),transparent)}
+.duel .side .lg::after{left:-8%;right:-8%;bottom:-15%;height:20%;background:radial-gradient(closest-side,color-mix(in oklab,var(--c) 60%,transparent),transparent)}
+.side h3{display:flex;align-items:center;justify-content:center;gap:4px;font-family:var(--font-d),var(--font),sans-serif;font-weight:800;font-size:27px;letter-spacing:.01em;line-height:25px}
+.side .starbtn{width:30px;height:30px;margin:-6px -8px -6px 0}
+.big{display:flex;align-items:center;justify-content:center;gap:16px;font-family:var(--font-d),var(--font),sans-serif;font-weight:900;font-size:148px;line-height:.73;letter-spacing:0;font-variant-numeric:tabular-nums}
+.big b{font-weight:inherit;min-width:.58em;text-align:center}
+.big span{font-weight:500;font-size:60px;color:color-mix(in oklab,var(--tx) 38%,transparent)}
 /* "Hide scores" is on: the place of a big score says "vs", in the wide face. Dashes there looked like a page still loading. */
-.big.vs{font-size:56px;letter-spacing:-.02em;color:var(--t3)}
+.big.vs{font-size:76px;letter-spacing:.04em;color:var(--t3)}
 .mid p{display:flex;align-items:center;justify-content:center;align-self:start;font-weight:600;font-size:14px;line-height:25px;color:var(--t2);white-space:nowrap}
 .mid p span + span::before{content:"·";margin:0 .32em}
 .gms{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
-.gm{display:flex;align-items:center;gap:8px;height:36px;padding:0 13px;border-radius:11px;background:color-mix(in srgb,var(--tx) 7%,transparent);font-weight:600;font-size:13px;color:var(--t2);white-space:nowrap}
+.gm{display:flex;align-items:center;gap:8px;height:36px;padding:0 13px;border-radius:11px;background:color-mix(in oklab,var(--tx) 8%,var(--sf));box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--tx) 7%,transparent);font-weight:600;font-size:13px;color:var(--t2);white-space:nowrap}
 /* "Game 1" takes the pill's own grey. The fainter one is 4.1 to 1 on a pill, under the 4.5 that small text needs. */
 .gm .gn{color:inherit}
 .gm b{font-weight:700;color:var(--tx)}
-.gm.on{color:var(--tx);background:color-mix(in srgb,var(--live) 16%,transparent)}
+.gm.on{color:var(--tx);background:color-mix(in oklab,var(--live) 15%,var(--sf));box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--live) 28%,transparent)}
 .gm.no{background:none;box-shadow:inset 0 0 0 1px var(--ln2);color:var(--t3)}
 .hero-bot{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:18px;border-top:1px solid var(--ln);font-size:14px}
 .acts{display:flex;gap:10px}
@@ -183,44 +230,56 @@ kbd{font:600 13px/1 var(--font),sans-serif;padding:4px 7px;border-radius:6px;bor
 .lc-t .lg{--s:38px}
 .lc-t .nm{flex:1;min-width:0;display:flex;align-items:center;gap:7px;font-weight:650;font-size:16.5px}
 .lc-t .nm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.lc-t .s{font-stretch:125%;font-weight:800;font-size:30px;line-height:1}
+.lc-t .s{font-family:var(--font-d),var(--font),sans-serif;font-weight:900;font-size:42px;line-height:.9;font-variant-numeric:tabular-nums}
 .lc-f{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px solid var(--ln);font-size:14px;color:var(--t2)}
 .lc-f span,.lc-f a{display:flex;align-items:center;gap:7px}
-.lc-f a:hover{color:var(--tx)}
+.lc-f a:hover{color:var(--tx);text-decoration:underline;text-underline-offset:3px}
+.lc-f a{position:relative;z-index:2;border-radius:6px}
 .lc-w a + a::before,.lc-w a + span::before{content:"·";color:var(--t3)}
 .low .card-h{padding:18px 20px 6px}
-.low .card-h h3{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px}
+.low .card-h h3{display:flex;align-items:center;gap:8px;font-family:var(--font-d),var(--font),sans-serif;font-weight:850;font-size:21px;letter-spacing:.01em}
 /* A lower-tier card left alone on its row takes the whole row. */
 .live-more > .low:last-child:nth-child(odd){grid-column:1 / -1}
+#live-rest > *{animation:rise .3s ease-out both}
+#live-rest > :nth-child(2){animation-delay:.04s}
+#live-rest > :nth-child(n+3){animation-delay:.08s}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
 /* The line that holds the rest of Live now (Phase 7c): "18 more live · CS2 11 · Dota 2 5". One height whatever it says,
    so a busy hour pushes the page down by one line, not by every card. The game counts are cut short on a narrow screen. */
-.livemore{display:flex;align-items:center;gap:10px;width:100%;height:48px;margin-top:16px;padding:0 20px;border-radius:16px;background:var(--sf);border:1px solid var(--ln);font-size:14px;color:var(--t2);white-space:nowrap;text-align:left}
-.livemore:hover{color:var(--tx)}
+.livemore{position:relative;display:flex;align-items:center;gap:10px;width:100%;height:48px;margin-top:16px;padding:0 20px;border-radius:16px;background:var(--sf);border:1px solid var(--ln);box-shadow:inset 0 1px 0 var(--hi),var(--sh);font-size:14px;color:var(--t2);white-space:nowrap;text-align:left;transition:color .2s,border-color .2s}
+.livemore:hover{color:var(--tx);border-color:var(--ln2)}
+.livemore::before,.livemore::after{content:"";position:absolute;top:100%;height:6px;border:1px solid var(--ln);border-top:0;border-radius:0 0 13px 13px;background:color-mix(in oklab,var(--sf) 75%,var(--bg));pointer-events:none;transition:transform .25s ease,opacity .2s}
+.livemore::before{left:26px;right:26px;height:11px;border-radius:0 0 11px 11px;background:color-mix(in oklab,var(--sf) 45%,var(--bg))}
+.livemore::after{left:12px;right:12px}
+.livemore:hover::before{transform:translateY(2px)}
+.livemore[aria-expanded=true]::before,.livemore[aria-expanded=true]::after{opacity:0}
 /* The game counts give way first. Only with very large text is "18 more live" cut short too, so the line keeps its height and width. */
-.livemore b{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;font-weight:680;color:var(--tx)}
+.livemore b{flex:none;max-width:55%;overflow:hidden;text-overflow:ellipsis;font-family:var(--font-d),var(--font),sans-serif;font-weight:850;font-size:19px;letter-spacing:.01em;color:var(--tx)}
 .lm-g{flex:0 1000 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .lm-g > span::before{content:"·";margin-right:.45em;color:var(--t3)}
 .lm-g > span + span{margin-left:.45em}
 .lm-a{flex:none;display:inline-flex;align-items:center;gap:6px;margin-left:auto;font-weight:600}
-.livemore svg{transition:transform .18s}
+.livemore svg{transition:transform .2s}
 .livemore[aria-expanded=true] svg{transform:rotate(180deg)}
 /* The rest of an "Also live" list, opened under the line. Its heading is on the first part, above the line. */
 .low.cont{padding-top:8px}
 .mini{display:grid;grid-template-columns:62px minmax(0,1fr) 52px minmax(0,1fr);align-items:center;gap:8px;min-height:46px;padding:0 20px;font-weight:600;font-size:15px}
-.mlead{font-weight:500;font-size:13px;color:var(--t3);white-space:nowrap}
+.mini + .mini{background:linear-gradient(var(--ln),var(--ln)) 20px 0 / calc(100% - 40px) 1px no-repeat}
+.mlead{display:flex;align-items:center;gap:6px;font-weight:600;font-size:13px;color:var(--t3);white-space:nowrap}
 .mt{display:flex;align-items:center;gap:8px;min-width:0}
 .mt .lg{--s:24px}
 .mt span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .m0{justify-content:flex-end}
-.msc{text-align:center;font-stretch:118%;font-weight:800;white-space:nowrap}
+.msc{text-align:center;font-family:var(--font-d),var(--font),sans-serif;font-weight:900;font-size:22px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .empty{padding:34px 28px;border-radius:26px;border:1px dashed var(--ln2);color:var(--t2)}
-.empty b{display:block;margin-bottom:6px;font-stretch:112%;font-weight:750;font-size:19px;color:var(--tx)}
+.empty b{display:block;margin-bottom:6px;font-family:var(--font-d),var(--font),sans-serif;font-weight:850;font-size:24px;color:var(--tx)}
 
 /* schedule */
-.days{display:flex;gap:2px;padding:3px;border-radius:14px;background:var(--sf);border:1px solid var(--ln)}
-.day{height:34px;padding:0 14px;border-radius:11px;font-weight:600;font-size:14px;color:var(--t2);white-space:nowrap}
+.days{display:flex;gap:2px;padding:3px;border-radius:14px;background:var(--sf);border:1px solid var(--ln);box-shadow:inset 0 1px 2px oklch(0 0 0 / .12)}
+.day{height:34px;padding:0 14px;border-radius:10px;font-weight:600;font-size:14px;color:var(--t2);white-space:nowrap;transition:background .2s,color .2s}
 .day:hover{color:var(--tx)}
-.day[aria-pressed=true]{background:var(--sf3);color:var(--tx)}
+.day[aria-pressed=true]{background:var(--sf3);color:var(--tx);box-shadow:inset 0 1px 0 var(--hi),0 1px 3px oklch(0 0 0 / .18)}
+[data-theme=light] .day[aria-pressed=true]{background:var(--sf);box-shadow:inset 0 0 0 1px var(--ln),0 2px 6px -2px oklch(.3 .05 245 / .25)}
 .sched .sw{height:34px;margin-left:auto;font-size:14px}
 .grp{margin-bottom:14px}
 .grp-h{display:flex;align-items:center;gap:13px;padding:15px 20px;border-bottom:1px solid var(--ln)}
@@ -241,12 +300,13 @@ kbd{font:600 13px/1 var(--font),sans-serif;padding:4px 7px;border-radius:6px;bor
 .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .t.lose{color:var(--t3);font-weight:500}
 .t.none{color:var(--t3);font-weight:500}
-.sc{display:flex;align-items:center;justify-content:center;gap:9px;font-stretch:120%;font-weight:800;font-size:19px}
-.sc i{font-style:normal;font-stretch:100%;font-weight:400;font-size:14px;color:var(--t3)}
+.sc{display:flex;align-items:center;justify-content:center;gap:10px;font-family:var(--font-d),var(--font),sans-serif;font-weight:900;font-size:26px;line-height:1;font-variant-numeric:tabular-nums}
+.sc i{font-style:normal;font-family:var(--font),sans-serif;font-weight:400;font-size:14px;color:var(--t3)}
+.sc b{font-weight:inherit}
 .sc .lose{color:var(--t3)}
 .meta{justify-self:end;font-size:13px;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.more{display:block;width:100%;padding:14px 20px;border-top:1px solid var(--ln);margin:0;text-align:left;font-weight:600;font-size:14px;color:var(--t2)}
-button.more:hover{color:var(--tx)}
+.more{display:block;width:100%;padding:14px 20px;border-top:1px solid var(--ln);margin:0;text-align:left;font-weight:600;font-size:14px;color:var(--t2);transition:color .2s,background .2s}
+button.more:hover{color:var(--tx);background:color-mix(in oklab,var(--tx) 3.5%,transparent)}
 .more.still{font-weight:500;color:var(--t3)}
 
 /* side column */
@@ -258,15 +318,15 @@ button.more:hover{color:var(--tx)}
 .tinfo span,.tstat span{display:block;font-size:13px;color:var(--t3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tstat{text-align:right;white-space:nowrap}
 .tstat b{display:block;font-weight:680;font-size:15px}
-.tstat b.s{font-stretch:120%;font-weight:800;font-size:17px}
+.tstat b.s{font-family:var(--font-d),var(--font),sans-serif;font-weight:900;font-size:20px}
 .tstat .lv{display:flex;justify-content:flex-end;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--live)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;padding:8px 20px 6px}
 .pickbtn{display:none}
 .quiet.hint{padding-top:12px;font-size:14px;color:var(--t3)}
-/* The "Your teams" card before the saved list is read. A new visitor gets the first-visit text (77px) and, under it, room for the rest of that card:
-   the games to pick (233px) and four suggested teams (287px, .tps), 597px in all. With fewer teams to suggest the card closes up once that is known.
+/* The "Your teams" card before the saved list is read. A new visitor gets the first-visit text (77px) and, under it, room for the rest of that card
+   with four suggested teams: 351.5px (measured in Phase 9b: the card is 200px with no team suggested, and four take 286.5px; the games to pick
+   are gone since then). With fewer teams to suggest the card closes up once that is known.
    Someone who follows a team gets room for their rows instead: --tph, set before the first paint, with "data-mine" (app/layout.tsx), and kept true after (lib/use-following.ts). */
-.tph{height:calc(520px + var(--tpe,0px))}
+.tph{height:calc(351.5px + var(--tpe,0px))}
 .tps{height:287px}
 [data-mine] .tph{height:var(--tph)}
 [data-mine] .s-teams.early > .quiet{display:none}
@@ -285,11 +345,12 @@ button.more:hover{color:var(--tx)}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .mini,.row,.trow,.erow,.srow{position:relative}
 /* Its name must stay its own. The search box already uses "open" for itself. */
-.mlink{position:absolute;inset:0;z-index:1;border-radius:inherit}
-.mlink:hover{background:color-mix(in srgb,var(--tx) 4.5%,transparent)}
+.mlink{position:absolute;inset:0;z-index:1;border-radius:inherit;transition:background .15s}
+.mlink:hover{background:color-mix(in oklab,var(--tx) 4.5%,transparent)}
 .mlink:focus-visible{outline-offset:-2px}
 .wash > .mlink:hover{background:none}
-.wash:has(> .mlink:hover){border-color:var(--ln2)}
+.wash:has(> .mlink:hover){--rim:62%}
+.lc:has(> .mlink:hover){transform:translateY(-2px);box-shadow:inset 0 1px 0 var(--hi),var(--sh),0 14px 30px -18px color-mix(in oklab,var(--c1) 45%,transparent)}
 .hero .starbtn,.hero .acts,.lc-w,.trow .starbtn,.trow .chip,.erow .starbtn{position:relative;z-index:2}
 a.inline{font-weight:600;color:var(--tx);text-decoration:underline;text-underline-offset:3px}
 /* A name that opens a page of its own: a team, a player, an event. Inside a row it sits above the link that covers the row. */
@@ -305,13 +366,13 @@ a.inline{font-weight:600;color:var(--tx);text-decoration:underline;text-underlin
 .mhead{border-radius:28px;padding:34px 30px 30px}
 .mhead .duel{padding:0;--lh:128px}
 .mhead .side{grid-template-rows:var(--lh) auto auto}
-.mhead .side h2{font-stretch:108%;font-weight:720;font-size:26px;letter-spacing:-.015em;line-height:1.15}
+.mhead .side h2{font-family:var(--font-d),var(--font),sans-serif;font-weight:800;font-size:33px;letter-spacing:.01em;line-height:.95}
 .mhead .mid p{line-height:30px}
 .mhead .mid .livetag{font-size:14px}
-.mhead .big{font-size:136px}
-.mhead .big.time,.mhead .big.vs{font-size:66px}
+.mhead .big{font-size:172px}
+.mhead .big.time,.mhead .big.vs{font-size:84px}
 /* A word in place of the time: "Postponed", "Time to be set". */
-.mhead .big.word{font-stretch:112%;font-weight:750;font-size:34px;letter-spacing:-.02em;line-height:1.1}
+.mhead .big.word{font-family:var(--font-d),var(--font),sans-serif;font-weight:850;font-size:44px;letter-spacing:.01em;line-height:37px}
 .big .lose{color:var(--t3)}
 .mgrid{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:24px;align-items:start;margin-top:24px}
 .mcol,.mrail{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;min-width:0}
@@ -324,7 +385,7 @@ a.inline{font-weight:600;color:var(--tx);text-decoration:underline;text-underlin
 .playbtn{width:84px;height:84px;margin:0 auto 18px;display:grid;place-items:center;border-radius:50%;background:#F3F4F7;color:#0B0C10;transition:transform .18s}
 .playbtn:hover{transform:scale(1.05)}
 .playbtn:focus-visible{border-radius:50%;outline-color:#9DC1FF}
-.player b{display:block;font-stretch:112%;font-weight:750;font-size:20px;letter-spacing:-.01em}
+.player b{display:block;font-family:var(--font-d),var(--font),sans-serif;font-weight:850;font-size:26px;letter-spacing:.01em;line-height:28px}
 .player p{margin-top:6px;font-size:14px;color:#A6ABB8}
 .pl-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;font-size:14px;color:var(--t3)}
 /* A long channel name is cut short with "…" instead of pushing the page wider than a phone. */
@@ -359,7 +420,7 @@ a.inline{font-weight:600;color:var(--tx);text-decoration:underline;text-underlin
 .gd-side h3 .lg{--s:22px}
 .gd-n{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gd-k{margin-left:auto;font-size:13px;font-weight:500;color:var(--t2);white-space:nowrap}
-.gd-k b{margin-right:4px;font-stretch:120%;font-weight:800;font-size:19px;color:var(--tx)}
+.gd-k b{margin-right:4px;font-family:var(--font-d),var(--font),sans-serif;font-weight:900;font-size:24px;line-height:1;color:var(--tx)}
 .gd-pl li{display:flex;align-items:center;gap:11px;padding:6px 0;border-top:1px solid var(--ln)}
 .gd-pl li:first-child{border-top:0}
 .hp{display:block;flex:none;border-radius:6px;background:var(--sf3);object-fit:cover}
@@ -387,16 +448,18 @@ a.inline{font-weight:600;color:var(--tx);text-decoration:underline;text-underlin
 .pn span{display:block;font-size:13px;color:var(--t3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mrail .mini{grid-template-columns:64px minmax(0,1fr) 56px minmax(0,1fr)}
 .mt.lose{color:var(--t3);font-weight:500}
-.msc i{font-style:normal;font-stretch:100%;font-weight:400;font-size:13px;color:var(--t3)}
+.msc i{font-style:normal;font-family:var(--font),sans-serif;font-weight:400;font-size:13px;color:var(--t3)}
 
 /* ---------- team, player, and event pages ---------- */
 /* The header: logo or photo, the name, the facts, and what can be done. Lit with the team's own color. */
 .phead{display:flex;align-items:center;gap:28px;border-radius:28px;padding:30px 34px;--wash:24%}
-.phead > .lg{--s:112px;filter:drop-shadow(0 12px 26px color-mix(in oklab,var(--c1) 40%,transparent))}
+/* The big logo stands in its team's light, a layer of its own (never a shadow of the image), as on live cards. */
+.phead > .lg{--s:112px;position:relative}
+.phead > .lg::before{content:"";position:absolute;z-index:-1;inset:-34%;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,color-mix(in oklab,var(--c1) 38%,transparent),transparent)}
 /* An event with no logo: two initials on a plate this big read as a missing picture. The name carries the header. */
 [data-event] .phead > .lg.ini{display:none}
 .ph-main{flex:1;min-width:0;display:grid;gap:10px}
-.ph-main h1{font-stretch:118%;font-weight:800;font-size:44px;letter-spacing:-.03em;line-height:1.05;overflow-wrap:anywhere}
+.ph-main h1{font-family:var(--font-d),var(--font),sans-serif;font-weight:900;font-size:56px;letter-spacing:.005em;line-height:.96;overflow-wrap:anywhere}
 .ph-facts{display:flex;flex-wrap:wrap;font-weight:550;font-size:15px;color:var(--t2)}
 /* The dot follows a fact, so a wrapped line never starts with one. */
 .ph-facts span:not(:last-child)::after{content:"·";margin:0 .5em;color:var(--t3)}
@@ -409,17 +472,17 @@ a.inline{font-weight:600;color:var(--tx);text-decoration:underline;text-underlin
 .form i.l,.srow.lost .smark.wl{background:none;box-shadow:inset 0 0 0 1px var(--ln2);color:var(--t3)}
 /* The match that matters now. */
 .next{display:flex;align-items:center;justify-content:space-between;gap:24px;border-radius:22px;padding:22px 24px;--wash:22%}
-.next h2{margin-bottom:14px;font-stretch:112%;font-weight:750;font-size:18px;letter-spacing:-.01em}
+.next h2{margin-bottom:14px;font-family:var(--font-d),var(--font),sans-serif;font-weight:850;font-size:24px;letter-spacing:.005em;line-height:25px}
 .nx-l{min-width:0}
 .nx-opp{display:flex;align-items:center;gap:14px;min-width:0}
 .nx-opp i,.sopp i{font-style:normal;font-weight:400;font-size:14px;color:var(--t3)}
 .nx-opp .lg{--s:52px}
-.nx-opp b{font-stretch:108%;font-weight:720;font-size:26px;letter-spacing:-.015em;line-height:1.15;overflow-wrap:anywhere}
+.nx-opp b{font-family:var(--font-d),var(--font),sans-serif;font-weight:800;font-size:33px;letter-spacing:.01em;line-height:.95;overflow-wrap:anywhere}
 .nx-l p{margin-top:14px;font-size:14px;color:var(--t2)}
 .nx-r{flex:none;text-align:right}
-.nx-big{font-stretch:125%;font-weight:800;font-size:54px;line-height:.9;letter-spacing:-.03em;white-space:nowrap}
+.nx-big{font-family:var(--font-d),var(--font),sans-serif;font-weight:900;font-size:70px;line-height:49px;letter-spacing:0;white-space:nowrap;font-variant-numeric:tabular-nums}
 .nx-r p{margin-top:10px;font-weight:600;font-size:14px;color:var(--t2)}
-.nx-word{font-stretch:112%;font-weight:750;font-size:22px}
+.nx-word{font-family:var(--font-d),var(--font),sans-serif;font-weight:850;font-size:28px;line-height:31px}
 /* A match seen from one side: when or the result, the opponent, the score, the event. */
 .srow{display:grid;grid-template-columns:136px minmax(0,1.15fr) 78px minmax(0,1fr) 64px;align-items:center;gap:12px;min-height:52px;padding:0 20px;border-top:1px solid var(--ln);font-size:15px}
 .srow.fin{grid-template-columns:28px minmax(0,1.15fr) 78px minmax(0,1fr) 64px}
@@ -433,10 +496,10 @@ a.inline{font-weight:600;color:var(--tx);text-decoration:underline;text-underlin
 .sopp{display:flex;align-items:center;gap:10px;min-width:0;font-weight:620}
 .sopp .lg{--s:26px}
 .ssc{font-size:13px;color:var(--t3);white-space:nowrap}
-.srow.fin .ssc,.srow.live .ssc{font-stretch:118%;font-weight:800;font-size:16px;color:var(--tx)}
+.srow.fin .ssc,.srow.live .ssc{font-family:var(--font-d),var(--font),sans-serif;font-weight:900;font-size:21px;line-height:22px;color:var(--tx)}
 .srow.lost .ssc{color:var(--t2)}
 /* "Hide scores" is on: the place of the score holds "Best of 3", in small type as on a match still to come. */
-.srow .ssc.plain{font-stretch:100%;font-weight:400;font-size:13px;color:var(--t3)}
+.srow .ssc.plain{font-family:var(--font),sans-serif;font-weight:400;font-size:13px;line-height:1.4;color:var(--t3)}
 .sev{font-size:13px;color:var(--t3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sdate{justify-self:end;font-size:13px;color:var(--t3);white-space:nowrap}
 .card > .srow:last-child{margin-bottom:6px}
@@ -458,7 +521,7 @@ a.inline{font-weight:600;color:var(--tx);text-decoration:underline;text-underlin
 .stab td{height:50px;padding:0 20px;border-top:1px solid var(--ln)}
 .stab .c{width:56px;padding-right:0;font-weight:600;color:var(--t3)}
 .stab .r{width:104px;text-align:right;white-space:nowrap;color:var(--t2)}
-.stab .r b{font-stretch:112%;font-weight:750;color:var(--tx)}
+.stab .r b{font-family:var(--font-d),var(--font),sans-serif;font-weight:900;font-size:19px;line-height:1;color:var(--tx)}
 .st-t{display:flex;align-items:center;gap:8px;min-width:0}
 .st-t a{display:flex;align-items:center;gap:11px;min-width:0;font-weight:620}
 .st-t .lg{--s:26px}
@@ -468,7 +531,7 @@ a.inline{font-weight:600;color:var(--tx);text-decoration:underline;text-underlin
 .bk-sec[data-half="Grand final"]{order:2}
 .bk-sec[data-half="Lower bracket"]{order:3;flex-basis:100%}
 .bk-sec[data-under]{order:4;flex-basis:100%}
-.bk-sec h3{margin-bottom:10px;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--t3)}
+.bk-sec h3{margin-bottom:10px;font-weight:650;font-size:13px;letter-spacing:.01em;color:var(--t3)}
 .bk-rounds{flex:1;display:grid;grid-auto-flow:column;grid-auto-columns:236px;gap:18px;overflow-x:auto;scrollbar-width:thin}
 .bk-round{display:flex;flex-direction:column;min-width:0;position:relative}
 /* The match for third place, at the foot of the final's column. The final stays in the middle, where its lines meet it. */
@@ -495,7 +558,7 @@ a.inline{font-weight:600;color:var(--tx);text-decoration:underline;text-underlin
 .bk-s + .bk-s{border-top:1px solid var(--ln)}
 .bk-s .lg{--s:20px}
 .bk-s .nm{flex:1;min-width:0}
-.bk-s b{font-stretch:118%;font-weight:800}
+.bk-s b{font-family:var(--font-d),var(--font),sans-serif;font-weight:900;font-size:18px;line-height:1}
 .bk-s.lose{color:var(--t3);font-weight:500}
 .bk-s.wait{color:var(--t3);font-weight:500;font-size:13px}
 .tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));padding-bottom:8px}
@@ -520,10 +583,14 @@ a.inline{font-weight:600;color:var(--tx);text-decoration:underline;text-underlin
 @media (max-width:720px){
   .wrap{padding-left:16px;padding-right:16px}
   .top{height:62px;gap:6px}
-  .brand{font-size:24px}
+  .brand{gap:7px}
+  .mini + .mini{background-position:16px 0;background-size:calc(100% - 32px) 1px}
+  .wash::after{-webkit-mask-image:radial-gradient(75% 60% at 50% 45%,transparent 30%,#000 100%);mask-image:radial-gradient(75% 60% at 50% 45%,transparent 30%,#000 100%)}
+  .mark{width:28px;height:28px}
+  .wm{font-size:30px;padding-bottom:4px}
   /* Search is an icon until it is tapped. Then it covers the header. */
   .searchbox{flex:none;max-width:none;position:static}
-  .search{width:44px;padding:0;justify-content:center;background:none;border-color:transparent;cursor:pointer}
+  .search{width:44px;padding:0;justify-content:center;background:none;border-color:transparent;box-shadow:none;cursor:pointer}
   .search input{flex:none;width:0;opacity:0;font-size:16px}
   .search kbd{display:none}
   .searchbox.open{position:absolute;left:16px;right:16px;top:9px}
@@ -540,17 +607,13 @@ a.inline{font-weight:600;color:var(--tx);text-decoration:underline;text-underlin
   .tabs{height:52px;margin-left:-12px;margin-right:-16px;padding-right:16px}
   .tab{padding:0 12px}
   .page{padding-top:20px;gap:28px}
-  .sec-h h2{font-size:21px}
+  .sec-h h2{font-size:30px}
   /* A live card on a phone, with its games and two buttons, is 421px when a team name takes one line and its star a second,
      and 439px when the name takes two (Phase 7c: "Aurora Gaming" at a Major). 440px holds both. The placeholder and the "Up next" card take the same. */
-  .hero{padding:16px 16px 18px;border-radius:22px;gap:16px;min-height:440px}
+  .hero{padding:15px 16px 17px;border-radius:22px;gap:16px;min-height:440px}
   .s-live > .skel,.s-live > .empty{min-height:440px;height:auto}
-  .ghost{width:240px;height:240px}.ghost.g0{left:-100px}.ghost.g1{right:-100px}
   /* The glow under the two logos is its own layer here, not a shadow cast by the logo. As a shadow it made a 64px logo count
      as a 181px picture when a browser times "the biggest thing drawn", and that picture arrives late, after the match data. */
-  .duel .side:first-child .lg,.duel .side:last-child .lg{filter:none;position:relative}
-  .duel .side .lg::before{content:"";position:absolute;z-index:-1;inset:-45%;translate:0 12px;background:radial-gradient(closest-side,color-mix(in oklab,var(--c1) 12%,transparent),transparent)}
-  .duel .side:last-child .lg::before{background:radial-gradient(closest-side,color-mix(in oklab,var(--c2) 12%,transparent),transparent)}
   /* A row of a small match: on a narrow screen the bigger text of wider screens would cut five-letter team names short. */
   .mini{font-size:14px}.mt .lg{--s:20px}
   .hero-top .ev .dim{display:none}
@@ -558,13 +621,13 @@ a.inline{font-weight:600;color:var(--tx);text-decoration:underline;text-underlin
   .duel{--lh:64px}
   .side,.mid{gap:10px}
   /* A long one-word name may run 12px past its column. Anything longer breaks instead of hitting the score. */
-  .side h3{font-size:15px;margin:0 -12px;overflow-wrap:anywhere;display:flex;flex-direction:column;align-items:center;gap:2px}
+  .side h3{font-size:19px;line-height:.95;margin:0 -12px;overflow-wrap:anywhere;display:flex;flex-direction:column;align-items:center;gap:2px}
   /* The star sits under the name on both sides, so the two names stay level. */
   .side .starbtn{width:30px;height:28px;margin:0}
-  .big{font-size:60px;gap:10px}
-  .big span{font-size:26px}
-  .hero .big.time{font-size:32px}
-  .big.vs,.mhead .big.vs{font-size:30px}
+  .big{font-size:84px;gap:8px}
+  .big span{font-size:34px}
+  .hero .big.time{font-size:42px}
+  .big.vs,.mhead .big.vs{font-size:42px}
   .uptag{font-size:13px}
   .mid p{font-size:13px;line-height:18px;flex-direction:column}
   .mid p span + span::before{display:none}
@@ -582,17 +645,17 @@ a.inline{font-weight:600;color:var(--tx);text-decoration:underline;text-underlin
   .crumbs .ev .dim:not(.kind){display:none}
   .mhead{padding:22px 10px;border-radius:22px}
   .mhead .duel{--lh:64px}
-  .mhead .side h2{font-size:15px;overflow-wrap:anywhere}
+  .mhead .side h2{font-size:19px;overflow-wrap:anywhere}
   .mhead .chip{height:28px;padding:0 10px;gap:5px;font-size:13px}
-  .mhead .big{font-size:60px;gap:10px}
-  .mhead .big.time{font-size:34px}
-  .mhead .big.word{font-size:17px}
+  .mhead .big{font-size:84px;gap:8px}
+  .mhead .big.time{font-size:42px}
+  .mhead .big.word{font-size:22px;line-height:19px}
   .mhead .mid p{font-size:13px;line-height:18px;gap:2px}
   .mhead .mid .livetag{font-size:13px}
   .mgrid{margin-top:16px;gap:16px}
   .mcol,.mrail{gap:16px}
   .player.idle{min-height:190px;padding:30px 18px}
-  .player b{font-size:17px}
+  .player b{font-size:22px;line-height:24px}
   .playbtn{width:70px;height:70px;margin-bottom:14px}
   .pl-bar .sp{margin-left:0;width:100%}
   .gtab th,.gtab td{padding-left:16px;padding-right:16px}
@@ -618,16 +681,16 @@ a.inline{font-weight:600;color:var(--tx);text-decoration:underline;text-underlin
   .sc i{display:none}
   .s0{grid-area:s0;text-align:right}.s1{grid-area:s1;text-align:right}
   .meta{display:none}
-  .grp-h,.card-h,.trow,.erow,.mini,.more,.chips,.res-h,.quiet,.sgrp,.livemore{padding-left:16px;padding-right:16px}
+  .grp-h,.card-h,.trow,.erow,.mini,.more,.res-h,.quiet,.sgrp,.livemore{padding-left:16px;padding-right:16px}
   .phead{flex-direction:column;align-items:flex-start;gap:14px;padding:22px 18px;border-radius:22px}
   .phead > .lg{--s:72px}
-  .ph-main h1{font-size:30px}
+  .ph-main h1{font-size:38px}
   .ph-facts{font-size:14px}
   .next{flex-direction:column;align-items:flex-start;gap:16px;padding:18px 16px}
   .nx-r{text-align:left}
-  .nx-big{font-size:40px}
+  .nx-big{font-size:52px;line-height:36px}
   .nx-opp .lg{--s:40px}
-  .nx-opp b{font-size:21px}
+  .nx-opp b{font-size:27px}
   /* Two lines: the mark, the opponent, and the score, then the event and the date. */
   .srow,.srow.fin{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"mark opp sc" "mark ev date";gap:2px 10px;padding:10px 16px}
   .smark{grid-area:mark}.sopp{grid-area:opp}.ssc{grid-area:sc;justify-self:end}.sev{grid-area:ev}.sdate{grid-area:date}
@@ -653,4 +716,4 @@ a.inline{font-weight:600;color:var(--tx);text-decoration:underline;text-underlin
   .bk-col[data-join] .bk-cell::before,.bk-col[data-join] .bk-cell::after{display:none}
 }
 @media (max-width:359px){.top .sw b{display:none}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}

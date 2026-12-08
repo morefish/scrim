@@ -19,12 +19,13 @@ import { changeFollowing, useFollowing } from '../lib/use-following';
 import { useNow } from '../lib/use-now';
 import { useTitle } from '../lib/use-title';
 import { FollowChip, Star } from './Follow';
+import { GameMark } from './GameMark';
 import { Logo, useWash } from './Logo';
 import { MatchLink } from './MatchLink';
 import { Mini, leadOf } from './Mini';
 import { Back, Liquipedia, PAGE_QUERY, PageFrame, Waiting, missing, whenText } from './PageParts';
 
-const SETTING = { online: 'Online', in_person: 'In person', mixed: 'Online and in person' } as const;
+const SETTING = { online: 'Online', in_person: 'LAN', mixed: 'Online and LAN' } as const;
 
 /** The facts under an event's name: tier, dates, where, prize, teams. Only what the data has. */
 function factsOf(e: Event): string[] {
@@ -271,7 +272,7 @@ export function EventView({ id }: { id: number }) {
   return (
     <PageFrame>
       <div className="wrap mp" data-event={event.id}>
-        <nav className="crumbs" aria-label="Breadcrumb"><Back /><span className="ev"><span className="tag">{gameLabel(event.game.name)}</span><span className="dim kind">Event</span></span></nav>
+        <nav className="crumbs" aria-label="Breadcrumb"><Back /><span className="ev"><span className="tag"><GameMark game={event.game.name} />{gameLabel(event.game.name)}</span><span className="dim kind">Event</span></span></nav>
         <article className="phead wash" style={wash}>
           <Logo of={league} full />
           <div className="ph-main">

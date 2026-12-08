@@ -3,7 +3,7 @@
 // A team or event logo. Handles the three cases the data throws at us:
 // a logo that is too dark for a dark page, a team with no logo, and a side that is not decided yet.
 
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { fit, record, thumb, useTone } from '../lib/logo-tone';
 import { useTheme } from '../lib/theme';
 
@@ -67,32 +67,4 @@ export function useWash(a: LogoSource | null | undefined, b: LogoSource | null |
   if (one?.color) style['--c1'] = one.color;
   if (two?.color) style['--c2'] = two.color;
   return style as CSSProperties;
-}
-
-/**
- * The faint oversized logo behind the featured card. It is decoration, so it is painted on a canvas and not shown as a picture.
- * A browser that times "the biggest thing drawn" counts pictures. It counted this one, which nobody waits for and which
- * arrives late, after the match data. It does not count a canvas.
- */
-export function Ghost({ of: t, side }: { of: LogoSource; side: 'g0' | 'g1' }) {
-  const src = colorSource(t);
-  const canvas = useRef<HTMLCanvasElement>(null);
-  const [gone, setGone] = useState(false);
-  useEffect(() => {
-    if (!src) return;
-    const img = new Image();
-    img.crossOrigin = 'anonymous';
-    img.onload = () => {
-      const c = canvas.current;
-      if (!c || !img.naturalWidth) return;
-      c.width = img.naturalWidth;
-      c.height = img.naturalHeight;
-      c.getContext('2d')?.drawImage(img, 0, 0);
-    };
-    img.onerror = () => setGone(true);
-    img.src = src;
-    return () => { img.onload = null; img.onerror = null; };
-  }, [src]);
-  if (!src || gone) return null;
-  return <canvas className={`ghost ${side}`} ref={canvas} aria-hidden="true" />;
 }

@@ -1,0 +1,6 @@
+match 1848603: DENDELE CS vs ALKA GAMING | Twitch streams: 1
+pressed "Twitch · Russian" | player address: https://player.twitch.tv/?channel=trisscary&parent=scrim-gules.vercel.app&autoplay=true
+inside the player: "tRisscary [RU] ALKA [0] DENDELE [1] | ESL Challenger League Season 52 | 🔥 !tg !донат !фри Playing Counter-Strike for 245 viewers Follow Gift a Sub Subscribe LI"
+video: 1280px wide, running, clock 0.8 s to 5.8 s in 5 s
+saved docs/evidence/phase-8/twitch-live-desktop.png
+the Twitch stream is playing inside our page on scrim-gules.vercel.app: yes

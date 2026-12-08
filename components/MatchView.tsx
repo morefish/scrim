@@ -23,8 +23,9 @@ import { useTitle } from '../lib/use-title';
 import { FollowChip, toggleSide } from './Follow';
 import { GameTabs } from './GameTabs';
 import { GameDetail } from './GameDetail';
+import { GameMark } from './GameMark';
 import { BackIcon, BigPlayIcon, DownIcon, OutIcon } from './icons';
-import { Face, Ghost, Logo, useWash } from './Logo';
+import { Face, Logo, useWash } from './Logo';
 import { Mini, leadOf } from './Mini';
 
 const OUT = { target: '_blank', rel: 'noopener noreferrer' } as const;
@@ -102,8 +103,6 @@ function Head({ m, now, following }: { m: Match; now: Date; following: Following
   const style = useWash(a?.competitor, b?.competitor);
   return (
     <article className="mhead wash" style={style}>
-      {a ? <Ghost of={a.competitor} side="g0" /> : null}
-      {b ? <Ghost of={b.competitor} side="g1" /> : null}
       <h1 className="vh">{sideName(a)} vs {sideName(b)}</h1>
       <div className="duel">
         <HeadSide s={a} game={m.game.name} following={following} />
@@ -441,7 +440,7 @@ export function MatchView({ id }: { id: number }) {
                 : <div className="empty"><b>This match is unavailable right now</b>{paused ? 'Match pages are paused for up to an hour. Live scores are not affected.' : 'The page tries again every minute.'}</div>
             ) : (
               <div aria-busy="true">
-                <div className="skel" style={{ height: 296, borderRadius: 28 }} />
+                <div className="skel" style={{ height: 291, borderRadius: 28 }} />
                 <div className="mgrid"><div className="skel" style={{ height: 420 }} /><div className="skel" style={{ height: 420 }} /></div>
               </div>
             )}
@@ -462,7 +461,7 @@ export function MatchView({ id }: { id: number }) {
           <nav className="crumbs" aria-label="Breadcrumb">
             <Back />
             <span className="ev">
-              <span className="tag">{gameLabel(m.game.name)}</span>
+              <span className="tag"><GameMark game={m.game.name} />{gameLabel(m.game.name)}</span>
               <Link className="ev-n" href={`/event/${m.event.id}`} prefetch={false}>{m.event.name}</Link>
               <span className="dim">{m.stage.name}</span>
             </span>

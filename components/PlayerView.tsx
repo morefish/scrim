@@ -15,7 +15,7 @@ import { changeFollowing, useFollowing } from '../lib/use-following';
 import { useNow } from '../lib/use-now';
 import { useTitle } from '../lib/use-title';
 import { FollowChip } from './Follow';
-import { Face, Ghost, Logo, useWash } from './Logo';
+import { Face, Logo, useWash } from './Logo';
 import { Back, Liquipedia, PAGE_QUERY, PageFrame, Waiting } from './PageParts';
 import { Form, MatchList, NextCard, Roster } from './TeamView';
 
@@ -63,7 +63,6 @@ export function PlayerView({ id }: { id: number }) {
       <div className="wrap mp" data-player={player.id}>
         <nav className="crumbs" aria-label="Breadcrumb"><Back /><span className="ev"><span className="dim kind">Player</span></span></nav>
         <article className="phead wash" style={wash}>
-          {team ? <Ghost of={team} side="g0" /> : null}
           <Face name={player.handle} photo={player.photo} />
           <div className="ph-main">
             <h1>{player.handle}</h1>

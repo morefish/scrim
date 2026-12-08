@@ -1,0 +1,4 @@
+140 requests in 2.2 s | answers: {"400":120,"429":20} | first refused: request 121
+waiting 65 s for the window to pass...
+one request after the window: 400 (400 is the route's own answer, so the limit has lifted)
+the live list after the window: 200
