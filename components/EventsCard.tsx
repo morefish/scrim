@@ -54,11 +54,12 @@ export function EventsCard({ events, failed, live, known, game, now, following =
             <div className={`erow${motion.className ? ` ${motion.className}` : ''}`} style={motion.style} key={`${game}-${e.id}`} data-event={e.id}>
               {/* The whole row opens the event's page. The star sits above the link. */}
               <Link className="mlink" href={`/event/${e.id}`} prefetch={false} aria-label={`Open ${e.name}`} />
-              <Logo of={{ name: e.league, logo: e.logo }} />
+              {/* The game's tile big, the organiser's logo small before the name (Collin, 2026-12-09). */}
+              <GameMark game={e.game.name} />
               {/* While a match of the event is live, that takes the place of the dates. The row keeps its height, and the name keeps its room. */}
               <span className="einfo">
-                <b>{e.name}</b>
-                <span><GameMark game={e.game.name} inline />{first}</span>
+                <b><Logo of={{ name: e.league, logo: e.logo }} mini />{e.name}</b>
+                <span>{first}</span>
                 {e.live ? <span className="elive"><i className="pulse s" />{e.live} live now</span> : <span>{second}</span>}
               </span>
               <StarButton

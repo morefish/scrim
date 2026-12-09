@@ -136,8 +136,8 @@ export function Search() {
               {data.events.map((e, i) => (
                 <div className="trow enter" style={{ '--i': data.teams.length + data.players.length + i } as CSSProperties} key={`${q}e${e.id}`} data-event={e.id}>
                   {rowLink(`/event/${e.id}`, e.name)}
-                  <Logo of={{ name: e.league, logo: e.logo }} />
-                  <span className="tinfo"><b>{e.name}</b><span><GameMark game={e.game} inline />{game(e.game) || 'Event'}</span></span>
+                  <GameMark game={e.game} />
+                  <span className="tinfo"><b><Logo of={{ name: e.league, logo: e.logo }} mini />{e.name}</b><span>{game(e.game) || 'Event'}</span></span>
                   <FollowChip on={followsEvent(following, e.id)} name={e.name} onToggle={() => changeFollowing((f) => toggleEvent(f, e))} />
                 </div>
               ))}

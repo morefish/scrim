@@ -73,8 +73,9 @@ function Group({ g, now, following, enter }: { g: ScheduleGroup; now: Date; foll
   return (
     <div className={`grp card${motion.className ? ` ${motion.className}` : ''}`} style={motion.style} data-event={g.id}>
       <header className="grp-h">
-        <Logo of={{ name: g.league, logo: g.logo }} />
-        <div className="grp-n"><b><Link className="nlink" href={`/event/${g.id}`} prefetch={false}>{g.name}</Link></b><span><GameMark game={g.game} inline />{sub}</span></div>
+        {/* The game's tile big, the organiser's logo small before the name (Collin, 2026-12-09). */}
+        <GameMark game={g.game} />
+        <div className="grp-n"><b><Logo of={{ name: g.league, logo: g.logo }} mini /><Link className="nlink" href={`/event/${g.id}`} prefetch={false}>{g.name}</Link></b><span>{sub}</span></div>
         <StarButton on={followsEvent(following, g.id)} name={g.name} onToggle={() => changeFollowing((f) => toggleEvent(f, event))} />
       </header>
       {shown.map((m) => <Row m={m} multi={multi} said={!!shared} now={now} following={following} key={m.id} />)}

@@ -1,7 +1,7 @@
 // Turns PandaScore responses into our own shapes (lib/types.ts). Pure functions, no network.
 
 import type { BracketMatch, Competitor, Event, EventSummary, Game, Lineup, Match, MatchStatus, Player, PlayerProfile, SeriesGame, Stage, StandingRow, Stream, Team, Tier } from '../types';
-import type { RawBracketMatch, RawGame, RawMatch, RawOpponent, RawPlayer, RawSerieFull, RawStanding, RawStream, RawTeam, RawTournament } from './raw';
+import type { RawBracketMatch, RawGame, RawLeague, RawMatch, RawOpponent, RawPlayer, RawSerieFull, RawStanding, RawStream, RawTeam, RawTournament } from './raw';
 
 const HOUR = 3_600_000;
 const TIERS: readonly string[] = ['s', 'a', 'b', 'c', 'd'];
@@ -10,6 +10,10 @@ const SETTING: Record<string, Event['setting']> = { online: 'online', offline: '
 
 const toTier = (t: string | null | undefined): Tier | null => (t && TIERS.includes(t) ? (t as Tier) : null);
 const toGame = (g: RawGame): Game => ({ id: g.id, slug: g.slug, name: g.name });
+
+/** Leagues run by ESL: PandaScore has no logo for any of them (checked 2026-12-08), so they get ESL's mark. */
+const ESL_RUN = /\bESL\b|^(IEM|Intel Extreme Masters|DreamLeague)\b/;
+export const leagueLogo = (l: RawLeague): string | null => l.image_url ?? (ESL_RUN.test(l.name) ? '/logos/esl.svg' : null);
 
 function teamAsCompetitor(t: RawTeam): Competitor {
   return { kind: 'team', id: t.id, name: t.name, short: t.acronym ?? null, logo: t.image_url ?? null, logoDark: t.dark_mode_image_url ?? null, country: t.location ?? null };
@@ -57,7 +61,7 @@ export function toMatch(m: RawMatch): Match {
   return {
     id: m.id,
     game: toGame(m.videogame),
-    event: { id: m.serie.id, name: `${m.league.name} ${m.serie.full_name}`, league: m.league.name, logo: m.league.image_url ?? null },
+    event: { id: m.serie.id, name: `${m.league.name} ${m.serie.full_name}`, league: m.league.name, logo: leagueLogo(m.league) },
     stage: { id: m.tournament.id, name: m.tournament.name },
     tier: toTier(m.tournament.tier),
     status: STATUS[m.status] ?? 'upcoming',
@@ -130,7 +134,7 @@ export function seriesToEvents(series: RawSerieFull[], now: Date): EventSummary[
       id: s.id,
       name: `${s.league.name} ${s.full_name}`,
       league: s.league.name,
-      logo: s.league.image_url ?? null,
+      logo: leagueLogo(s.league),
       game: toGame(s.videogame),
       tier: tiers.sort((a, b) => TIERS.indexOf(a) - TIERS.indexOf(b))[0] ?? null,
       startsAt: s.begin_at ?? stages[0].begin_at ?? null,
@@ -209,7 +213,7 @@ export function toEvents(tournaments: RawTournament[], now: Date, all = false): 
         id: t.serie_id,
         name: `${t.league.name} ${t.serie.full_name}`,
         league: t.league.name,
-        logo: t.league.image_url ?? null,
+        logo: leagueLogo(t.league),
         game: toGame(t.videogame),
         tier,
         startsAt: stage.startsAt,

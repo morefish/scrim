@@ -27,8 +27,12 @@ function put(url: string, tone: Tone): Tone {
   return tone;
 }
 
-/** PandaScore serves a 200px copy of every image under a "thumb_" file name. */
+/**
+ * PandaScore serves a 200px copy of every image under a "thumb_" file name. Any other address is left alone:
+ * the site's own logos (`/logos/`) have no small copy, and signed addresses (start.gg's) are refused once changed.
+ */
 export function thumb(url: string): string {
+  if (!/^https:\/\/cdn(-api)?\.pandascore\.co\//.test(url)) return url;
   const i = url.lastIndexOf('/');
   return url.slice(i + 1).startsWith('thumb_') ? url : `${url.slice(0, i + 1)}thumb_${url.slice(i + 1)}`;
 }

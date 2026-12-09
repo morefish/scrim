@@ -9,7 +9,7 @@ import { useEffect, useRef, useState } from 'react';
 import { toggleEvent, toggleTeam, type Following } from '../lib/following';
 import { dayKey, dayOrDate, fmtTime, until } from '../lib/format';
 import { useHideScores } from '../lib/hide-scores';
-import { followRows, gameLabel, type FollowRow } from '../lib/home';
+import { followRows, gameLabel, gameMark, type FollowRow } from '../lib/home';
 import { pageOf } from '../lib/page-rules';
 import type { Match, TeamCard } from '../lib/types';
 import { changeFollowing } from '../lib/use-following';
@@ -136,8 +136,9 @@ export function YourTeams({ following, matches, state, suggestions, game, now }:
           {following.events.length ? <h3 className="res-h">Events you follow</h3> : null}
           {following.events.map((e, i) => (
             <div className="trow" key={e.id} data-at={`event${i}`}>
-              <Logo of={{ name: e.league, logo: e.logo }} />
-              <span className="tinfo"><b><Link className="nlink" href={`/event/${e.id}`} prefetch={false}>{e.name}</Link></b><span><GameMark game={e.game} inline />{e.game ? gameLabel(e.game) : 'Event'}</span></span>
+              {/* The game's tile big, the organiser's logo small before the name (Collin, 2026-12-09). An event saved without its game keeps its logo big. */}
+              {e.game && gameMark(e.game) ? <GameMark game={e.game} /> : <Logo of={{ name: e.league, logo: e.logo }} />}
+              <span className="tinfo"><b>{e.game && gameMark(e.game) ? <Logo of={{ name: e.league, logo: e.logo }} mini /> : null}<Link className="nlink" href={`/event/${e.id}`} prefetch={false}>{e.name}</Link></b><span>{e.game ? gameLabel(e.game) : 'Event'}</span></span>
               <StarButton on name={e.name} onToggle={() => { moved.current = { list: 'event', at: i }; changeFollowing((f) => toggleEvent(f, e)); }} />
             </div>
           ))}

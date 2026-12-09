@@ -3,8 +3,23 @@
 
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { isStale, seriesToEvents, toBracket, toEvents, toMatch, toPlayerProfile, toStandings, toTeam } from './normalize';
+import { isStale, leagueLogo, seriesToEvents, toBracket, toEvents, toMatch, toPlayerProfile, toStandings, toTeam } from './normalize';
 import type { RawBracketMatch, RawMatch, RawPlayer, RawSerieFull, RawStanding, RawTeam, RawTournament } from './raw';
+
+describe('leagueLogo', () => {
+  const league = (name: string, image_url: string | null = null) => ({ id: 1, name, image_url });
+  it('gives leagues run by ESL its mark when PandaScore has no logo', () => {
+    for (const name of ['ESL Challenger League', 'ESL Pro League', 'ESL One', 'ESL', 'ACL X ESL Challenger China', 'IEM', 'Intel Extreme Masters', 'DreamLeague']) {
+      expect(leagueLogo(league(name)), name).toBe('/logos/esl.svg');
+    }
+  });
+  it('keeps PandaScore\'s logo, and leaves other leagues without one', () => {
+    expect(leagueLogo(league('ESL One', 'https://cdn-api.pandascore.co/x.png'))).toBe('https://cdn-api.pandascore.co/x.png');
+    for (const name of ['BESL', 'eXTREMESLAND', 'Dream League Portugal', 'ESEA', 'Esports Pro Circuit', 'PGL']) {
+      expect(leagueLogo(league(name)), name).toBeNull();
+    }
+  });
+});
 
 const load = <T>(name: string): T => JSON.parse(readFileSync(new URL(`../../fixtures/pandascore/${name}`, import.meta.url), 'utf8')) as T;
 

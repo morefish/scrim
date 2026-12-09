@@ -21,7 +21,7 @@ Next.js 16 (App Router), React 19, TypeScript, TanStack Query, Vitest, plain CSS
 ## Credits
 
 - Match, team, player, and tournament data: [PandaScore](https://pandascore.co). Dota 2 drafts and heroes: [OpenDota](https://www.opendota.com).
-- Country flags: [flag-icons](https://github.com/lipis/flag-icons) (MIT). Game logos: [Simple Icons](https://simpleicons.org) (CC0) and Wikimedia Commons; game names, logos, team logos, and player photos belong to their owners.
+- Country flags: [flag-icons](https://github.com/lipis/flag-icons) (MIT). Game logos, and ESL's mark on the events it runs: [Simple Icons](https://simpleicons.org) (CC0) and Wikimedia Commons; game names, logos, team logos, and player photos belong to their owners.
 - Fonts: Big Shoulders and Instrument Sans (SIL Open Font License), through Google Fonts.
 
 ## Licence

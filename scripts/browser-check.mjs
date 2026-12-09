@@ -250,7 +250,7 @@ try {
   const picked = await js(`(() => { const t = [...document.querySelectorAll('.tab')].find((b) => b.querySelector('.n')) ?? document.querySelectorAll('.tab')[1]; t.click(); return t.innerText.replace(/\\s+/g, ' ').trim(); })()`);
   await settle();
   console.log(`  clicked the tab: ${picked} | pressed tab now: ${await js(`document.querySelector('.tab[aria-pressed=true]').innerText.trim()`)}`);
-  console.log(`  schedule events: ${await js(`document.querySelectorAll('.sched .grp').length`)} | every schedule event is that game: ${await js(`(() => { const g = document.querySelector('.tab[aria-pressed=true]').innerText.trim(); return [...document.querySelectorAll('.sched .grp-n span')].every((s) => s.innerText.startsWith(g)); })()`)}`);
+  console.log(`  schedule events: ${await js(`document.querySelectorAll('.sched .grp').length`)} | every schedule event is that game: ${await js(`(() => { const g = document.querySelector('.tab[aria-pressed=true]').innerText.trim(); return [...document.querySelectorAll('.sched .grp-n > span')].every((s) => s.innerText.startsWith(g)); })()`)}`);
   await shot('home-desktop-one-game');
   await js(`document.querySelector('.tab').click()`);
 
@@ -343,7 +343,7 @@ try {
       said: document.querySelector('.results > .quiet')?.innerText ?? null,
       rows: [...document.querySelectorAll('.results .trow')].map((r) => ({
         kind: r.dataset.team ? 'team' : r.dataset.player ? 'player' : 'event', id: Number(r.dataset.team ?? r.dataset.player ?? r.dataset.event),
-        name: r.querySelector('.tinfo b').innerText, about: r.querySelector('.tinfo span').innerText,
+        name: r.querySelector('.tinfo b').innerText, about: r.querySelector('.tinfo > span').innerText,
       })),
     })`);
   };
@@ -402,9 +402,9 @@ try {
       tabs: [...document.querySelectorAll('.tab')].slice(1).map((t) => ({ id: t.firstChild.textContent.trim(), name: t.firstChild.textContent.trim(), game: t.firstChild.textContent.trim() })),
       cards: [...document.querySelectorAll('.s-live .hero:not(.up), .s-live .lc')].map((el) => { const m = match.get(Number(el.dataset.match)); return { id: Number(el.dataset.match), game: el.querySelector('.ev .tag').textContent.trim(), name: teams(m), tier: m?.tier ?? null }; }),
       also: [...document.querySelectorAll('.s-live .mini')].map((el) => { const m = match.get(Number(el.dataset.match)); return { id: Number(el.dataset.match), game: m?.game.name ?? '?', name: teams(m) }; }),
-      schedule: [...document.querySelectorAll('.sched .grp[data-event]')].map((el) => ({ id: Number(el.dataset.event), game: el.querySelector('.grp-n span').textContent.split(' · ')[0].trim(), name: el.querySelector('.grp-n b').textContent, live: !!el.querySelector('.row.live') })),
+      schedule: [...document.querySelectorAll('.sched .grp[data-event]')].map((el) => ({ id: Number(el.dataset.event), game: el.querySelector('.grp-n > span').textContent.split(' · ')[0].trim(), name: el.querySelector('.grp-n b').textContent, live: !!el.querySelector('.row.live') })),
       events: [...document.querySelectorAll('.s-events .erow')].map((el) => ({ id: Number(el.dataset.event), game: eventGame.get(Number(el.dataset.event)) ?? '?', name: el.querySelector('b').textContent })),
-      suggested: [...document.querySelectorAll('.s-teams [data-suggest]')].map((el) => ({ id: Number(el.dataset.suggest), game: el.querySelector('.tinfo span').textContent.trim(), name: el.querySelector('.tinfo b').textContent })),
+      suggested: [...document.querySelectorAll('.s-teams [data-suggest]')].map((el) => ({ id: Number(el.dataset.suggest), game: el.querySelector('.tinfo > span').textContent.trim(), name: el.querySelector('.tinfo b').textContent })),
       liveInMine: live.filter((m) => m.status === 'live' && m.sides.length === 2 && ${JSON.stringify(MINE.map((g) => g.name))}.includes(m.game.name)).length,
     };
   })()`);
@@ -852,7 +852,7 @@ try {
   await until(`!!document.querySelector('.sched .row.up')`, 'tomorrow to show a match that has not started');
   // Pick the game of the first match that has not started, so two choices are set: a game and a day.
   const chosen = await js(`(() => {
-    const game = document.querySelector('.sched .grp:has(.row.up) .grp-n span').innerText.split(' · ')[0];
+    const game = document.querySelector('.sched .grp:has(.row.up) .grp-n > span').innerText.split(' · ')[0];
     const tab = [...document.querySelectorAll('.tab')].find((t) => t.childNodes[0].textContent.trim() === game);
     tab?.click();
     return { game, tabFound: !!tab };

@@ -780,7 +780,7 @@ Deploy, set the key on the host, share the URL. Run the security review first.
 - **STOP.** Project done-when checklist (section 2) gets walked end to end.
 
 ### Later (not scheduled, not approved)
-Installable (home-screen) app. Push notifications. Accounts and favorite sync. Fighting games and battle royales via start.gg. Deadlock via Liquipedia's data API (Collin, 2026-12-08: "eventually it will be added"; needs the repo made public and a free-access request). Player photos from Liquipedia where PandaScore has none (Collin, 2026-12-08), through the same access, photo licences permitting. Dota 2 deep stats via OpenDota. Calendar export. Public launch and licensing review.
+Installable (home-screen) app. Push notifications. Accounts and favorite sync. Fighting games and battle royales via start.gg (Street Fighter 6 and Tekken 8 were built as Phase 10, then shelved before the deploy, maybe for a separate fighting-game site: Collin, 2026-12-08; the work is on the local branch `fighting-games`). Deadlock via Liquipedia's data API (Collin, 2026-12-08: "eventually it will be added"; needs the repo made public and a free-access request). Player photos from Liquipedia where PandaScore has none (Collin, 2026-12-08), through the same access, photo licences permitting. Dota 2 deep stats via OpenDota. Calendar export. Public launch and licensing review.
 
 **In-game match details** (asked for by Collin on 2026-12-06, "maybe that's something down the line"). For CS2: the map, the round score, the side each team is on. For Dota 2: the draft, each player's hero, Radiant or Dire. The same for live and finished matches. What was found is in `docs/DATA-NOTES.md`, "In-game details". In short:
 

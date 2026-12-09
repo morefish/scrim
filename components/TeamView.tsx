@@ -18,6 +18,7 @@ import { useNow } from '../lib/use-now';
 import { useTitle } from '../lib/use-title';
 import { FollowChip } from './Follow';
 import { Flag } from './Flag';
+import { GameMark } from './GameMark';
 import { Face, Logo, useWash } from './Logo';
 import { MatchLink } from './MatchLink';
 import { Back, Liquipedia, PAGE_QUERY, PageFrame, SideRow, Waiting } from './PageParts';
@@ -123,8 +124,9 @@ export function EventList({ matches }: { matches: Match[] }) {
       {events.map((e) => (
         <div className="erow" key={e.event.id} data-event={e.event.id}>
           <Link className="mlink" href={`/event/${e.event.id}`} prefetch={false} aria-label={`Open ${e.event.name}`} />
-          <Logo of={{ name: e.event.league, logo: e.event.logo }} />
-          <span className="einfo"><b>{e.event.name}</b><span>{e.stage}</span></span>
+          {/* The game's tile big, the organiser's logo small before the name (Collin, 2026-12-09). */}
+          <GameMark game={e.game} />
+          <span className="einfo"><b><Logo of={{ name: e.event.league, logo: e.event.logo }} mini />{e.event.name}</b><span>{e.stage}</span></span>
         </div>
       ))}
     </section>
