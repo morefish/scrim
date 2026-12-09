@@ -1,0 +1,433 @@
+CHECKING A DEPLOYED COPY: https://scrim-gules.vercel.app
+=== 0. The data route refuses ranges the page never asks for ===
+  a day last January: HTTP 400
+  a ten-day range: HTTP 400
+  nonsense: HTTP 400
+  a one-letter search: HTTP 400
+  a 41-letter search: HTTP 400
+  team numbers that are not numbers: HTTP 400
+  31 teams at once: HTTP 400
+  PandaScore calls caused: not visible from here (they are in the host's log)
+=== 1. Desktop, 1440 wide ===
+  liveNote: "2 matches · updated 3:48 PM"
+  featured: "ShindeN 1 – 0 Game 2 Best of 3 paiN"
+  featuredEvent: "CS2 ESL Challenger League South America Cup #4 season 52 2026 Playoffs"
+  watch: "https://scrim-gules.vercel.app/match/1848592"
+  liveCards: 0
+  alsoLive: 1
+  scheduleEvents: 15
+  scheduleRows: 37
+  liveRows: 2
+  bigEvents: 3
+  tabs: 10
+  tabsWithLiveCount: 1
+  logos: 71
+  initialsTiles: 25
+  flippedLogos: 4
+  colorOnFeatured: "--c2: rgb(255 0 0);"
+  fontsLoaded: ["Big Shoulders normal","Instrument Sans 100%","Instrument Sans Fallback normal"]
+  brandStretch: "100%"
+  railVisibleWithoutScrolling: true
+  yourTeamsOnFirstVisit: "Follow a team and its next match is pinned here. Its matches, and then its game, move to the top of the page."
+  teamsSuggested: 0
+  sourceCredit: true
+  saved home-desktop.png
+  saved home-desktop-full.png
+=== 2. Light theme ===
+  theme on the page: light | stored: light
+  saved home-desktop-light.png
+=== 3. One game ===
+  clicked the tab: CS2 2 | pressed tab now: CS2
+  schedule events: 10 | every schedule event is that game: true
+  saved home-desktop-one-game.png
+=== 4. Tomorrow, every tier ===
+  day: Wed 9 | events: 16 | rows: 41 | rows with a start time: 41
+  saved home-desktop-tomorrow-full.png
+=== 5. Phone, 360 wide ===
+  page width 360px on a 360px screen | sideways scrolling: none
+  saved home-phone-360.png
+  saved home-phone-360-full.png
+  featured card's games: wider than the screen, so they scroll | a swipe along them lands on: the games
+=== 6. A live score changes with no reload ===
+  watching match 1848592 (ShindeN) | on screen now: 1 0  | schedule row: 1 – 0
+  after 9 s: 2 0  | schedule row: 2 – 0
+  page reloaded: no | refreshes of live data seen: 1
+  the changed number popped: in Live now yes | in its schedule row yes | numbers popping on the page: 2
+=== 7. Search finds a known team and a known player ===
+  pressing "/" puts the cursor in the search box: true
+  "team spirit" finds Team Spirit in Dota 2: yes, as "Team Spirit" (Dota 2)
+    all teams shown: Spirit (CS2) | Team Spirit (Dota 2) | Team Spirit (LoL) | Spirit Academy Green (CS2) | Spirit Academy (CS2) | Spirit Academy Black (CS2) | Spirit HU (CS2)
+  saved search-desktop.png
+    the open search box sits right of the logo, on the same line: yes (box starts 262px from the left, logo ends at 234px)
+  "team spirit" finds Spirit in CS2: yes, as "Spirit" (CS2)
+  "navi" finds Natus Vincere in CS2: yes, as "Natus Vincere" (CS2)
+  "navi" finds Natus Vincere in Dota 2: yes, as "Natus Vincere" (Dota 2)
+  "s1mple" finds s1mple: yes, as "s1mple" (Aleksandr Kostyliev · CS2 · BC.Game Esports)
+    all players shown: s1mple (Aleksandr Kostyliev · CS2 · BC.Game Esports) | s1mple (Paavan Gupta · Valorant) | xrts1mple (Ruitao Xiao · CS2 · Souls-Land)
+  "yatoro" finds Yatoro: yes, as "Yatoro" (Ilya Mulyarchuk · Dota 2 · Team Spirit)
+  a search with no match says: "No team, player, or current event matches “zzqqxx”."
+  Esc closes the results: true | what was typed is kept: true
+  a tap elsewhere closes the results: true | a tap on the box brings them back: true
+=== 8. Your games come first: follow a Dota 2 team and a CS2 team ===
+  nothing followed: featured ShindeN vs paiN (CS2) | tabs CS2, LoL, Dota 2, Valorant
+    schedule: ESL Challenger League South America Cup #4 season 52 2026 (CS2, live) ; Gamers Club Liga Série A December 2026 (CS2, live) ; CCT Europe Series #16 2026 (CS2) ; ESL Challenger League Europe Cup #14 season 52 2026 (CS2) ; ESL Challenger League North America Cup #4 season 52 2026 (CS2)
+  followed Team Spirit (Dota 2) and NAVI (CS2): featured ShindeN vs paiN (CS2) | tabs CS2, Dota 2, LoL, Valorant
+    schedule: ESL Challenger League South America Cup #4 season 52 2026 (CS2, live) ; Gamers Club Liga Série A December 2026 (CS2, live) ; CCT Europe Series #16 2026 (CS2) ; ESL Challenger League Europe Cup #14 season 52 2026 (CS2) ; ESL Challenger League North America Cup #4 season 52 2026 (CS2)
+    in your games: live cards 1 of 1 | Also live 1 of 1 | schedule events 12 of 15 | Big events 2 of 3
+    teams suggested before: none | now: none
+  nothing from another game sits above your games: tabs yes | live cards yes | Also live yes | schedule yes | Big events yes | suggested teams yes
+    schedule: VCT Pacific Kickoff: Southeast Asia - Qualifier 2027 (Valorant) was number 7, and is now number 13, below 12 of yours
+    live cards: nothing from another game was above your games to begin with
+    Big events: nothing from another game was above your games to begin with
+  2 live in your games, so the featured card is one of them: yes (a smaller match, c-tier, moved up from "Also live")
+  saved your-games-desktop.png
+  unfollowed both: the page is back in its first order: yes
+=== 9. Following: one tap, the home page reorders, and it survives a reload ===
+  before: featured ShindeN vs paiN (match 1848592) | tabs CS2, LoL, Dota 2, Valorant | first big event: PGL Major Singapore 2026 | saved list: {"teams":[],"players":[],"events":[]}
+  followed ALKA GAMING through search with one tap (team 138276, live in Gamers Club Liga Série A December 2026, d-tier, listed under "Also live")
+  after following: featured ALKA GAMING vs TROPA DO MICHA (match 1859173) | Your teams: ALKA GAMING CS2 · vs TROPA DO MICHA 1 – 0 LIVE | stars on the page: 2 | schedule starts with: Gamers Club Liga Série A December 2026 ; ESL Challenger League South America Cup #4 season 52 2026 ; CCT Europe Series #16 2026
+  the featured card changed: yes
+  tabs now CS2, Call of Duty, LoL, Dota 2
+  followed the last big event (Call of Duty League Kickoff Classic 2027): first big event now Call of Duty League Kickoff Classic 2027
+  after a reload: featured ALKA GAMING vs TROPA DO MICHA (match 1859173) | Your teams: ALKA GAMING CS2 · vs TROPA DO MICHA 1 – 0 LIVE | stars on the page: 2 | schedule starts with: Gamers Club Liga Série A December 2026 ; ESL Challenger League South America Cup #4 season 52 2026 ; CCT Europe Series #16 2026
+  after a reload: tabs CS2, Call of Duty, LoL, Dota 2 | first big event: Call of Duty League Kickoff Classic 2027
+  saved list is the same as before the reload: yes (516 characters, kept in this browser only)
+  saved following-desktop.png
+  saved following-desktop-full.png
+=== 10. Phone, 360 wide, with a follow list and with search open ===
+  page width 360px on a 360px screen | sideways scrolling: none | Your teams sits between Live now and the schedule: true
+  featured card: 2 button(s) | anything cut off at the card edge: no | both team names start level: true
+  saved following-phone-360.png
+  saved following-phone-360-full.png
+  search on the phone: box 328px wide, results from 16px to 344px with 7 rows | sideways scrolling: none
+  saved search-phone-360.png
+  Esc folds search back into its icon: true
+=== 11. Unfollowing puts things back ===
+  keyboard focus after the row left: on "Done"
+  unfollowed ALKA GAMING: Your teams now empty | featured ShindeN vs paiN (match 1848592) | still in the saved list: no
+=== 12. A live match page, opened from the home page, plays its stream ===
+  featured card's main button leads to: /match/1848592
+  opened match 1848592 by clicking its card | page reloaded: no | address: /match/1848592
+  page title: "ShindeN vs paiN · Scrim" | CS2 ESL Challenger League South America Cup #4 season 52 2026 Playoffs
+  header: ShindeN vs paiN | 1 – 0 GAME 2 Best of 3
+  stream panel: "LIVE Watch the official stream Twitch · English" | players loaded before any click: 0
+  streams offered: Twitch · English (plays here) | Twitch · Russian (plays here) | Twitch · Portuguese (plays here)
+  lineups: SHIN: tom1jed, abizz, ivz, naz, FraGuTy | paiN: biguzera, saffee, Snowzin, gtw, Rkzinho
+  More from Playoffs 8 of 27 matches: Dec 6 paiN 2 – 1 TdP | Dec 6 Axorfy Gaming 0 – 2 ALKA | Dec 6 BAR 2 – 1 PCY | …
+  Recent meetings SHIN 1 – 0 paiN Sep 11 SHIN 2 – 0 paiN
+  score on the page: 1 – 0 | /api/match says: ShindeN 1, paiN 0 (live)
+  games: Game 1 / ShindeN / 47 min | Game 2 / Live now | Game 3 / If needed
+  saved match-live-desktop.png
+  pressed play | player address: https://player.twitch.tv/?channel=eslcs&parent=scrim-gules.vercel.app&autoplay=true
+  player is named "Stream: Twitch · English" | allowed: autoplay; fullscreen; encrypted-media; picture-in-picture | fills the 16:9 panel: true (806 x 453)
+  keyboard focus after pressing play is on: the player
+  inside the player: "ESLCS LIVE: ShindeN VS paiN Gaming - ESL Challenger League - Season 52 SA Playing Counter-Strike for 2,689 viewers Follow Gift a Sub Subscri"
+  video: 1280px wide, running, with sound, clock went from 0.3 s to 5.3 s in 5 s
+  the stream is playing inside our page: yes
+  saved match-live-playing-desktop.png
+  picked another stream (Twitch · Russian) | player address now: https://player.twitch.tv/?channel=cmarty&parent=scrim-gules.vercel.app&autoplay=true
+  on a 360px phone: page width 360px | sideways scrolling: none | anything past the screen edge: no | both names start level: true
+  phone layout, top to bottom: stream, games, lineups, stage, meetings | player 328 x 185
+  saved match-live-phone-360.png
+  saved match-live-phone-360-full.png
+  a stream button with a very long name: 328px wide on a 360px screen | page width 360px | cut short, page not widened: yes
+  featured card buttons: "Watch live" → /match/1848592 | links out: Twitch → www.twitch.tv
+  one click on "Watch live" opened the match page with the player already started: yes | address: /match/1848592 | page title: "ShindeN vs paiN · Scrim"
+  inside the player: "ESLCS LIVE: ShindeN VS paiN Gaming - ESL Challenger League - Season 52 SA Playing Counter-Strike for 2,689 viewers Follow Gift a Sub Subscri"
+  video: 1280px wide, running, with sound, clock went from 0.2 s to 5.2 s in 5 s
+  the stream is playing inside our page: yes
+  the same address opened again (a reload, or a copied link): players started with no press on play: 0
+  stream sites tested with a live match: player.twitch.tv
+=== 13. A finished match page shows the result of each game ===
+  page title: "G2 Ares vs Spirit Academy Green · Scrim" | CS2 European Pro League Season 11 2026 Group D
+  header: G2 Ares vs Spirit Academy Green | 2 – 1 Final Best of 3 Today
+  stream panel: "This match has ended Kick shows the channel, not a replay of this match." | players loaded before any click: 0
+  streams offered: Channel · Kick · English (link out)
+  lineups: G2.A: TMKj, Junyme, hitori, yksjupe, oontoma | Spirit Academy Green: hyp3else, FlyTex, maun, d3nks, sae
+  More from Group D 4 matches: Final NAVI.J 1 – 2 PRE | Dec 12 Spirit Academy Green vs NAVI.J | Dec 12 G2.A vs PRE | …
+  Recent meetings These two have not played each other recently.
+  final score on the page: G2 Ares 2 – 1 Spirit Academy Green | loser dimmed: no / yes
+    Game 1 | G2 Ares | 46 min | 1:02 AM
+    Game 2 | Spirit Academy Green | 59 min | 1:55 AM
+    Game 3 | G2 Ares | 53 min | 2:59 AM
+  per-game results match the data (3 games): yes
+  saved match-finished-desktop.png
+  saved match-finished-desktop-full.png
+  saved match-finished-desktop-light.png
+  this match has no recording that plays here, so the replay was not tested
+=== 14. A match that has not started, and the way back keeps the game and the day ===
+  "Scores" leads back to: / | page title: "Scrim · live esports scores"
+  chose on the home page: {"tab":"Dota 2","day":"Wed 9"}
+  opened match 1847936 by clicking its schedule row | status: upcoming
+  page title: "1w Team vs Xtreme Gaming · Scrim" | Dota 2 DreamLeague Season 30 2026 Playoffs
+  header: 1w Team vs Xtreme Gaming | 3:00 AM Tomorrow in 11h 10m Best of 3
+  stream panel: "Starts tomorrow at 3:00 AM The official Twitch stream plays here once the match is live." | players loaded before any click: 0
+  streams offered: Twitch · English (link out) | Twitch · Russian (link out) | Twitch · Spanish (link out) | Twitch · Ukrainian (link out)
+  lineups: 1W: 33, Whitemon, bzm, Pure, Ari | Xtreme: BoBoKa, XinQ, Ame, Xm, Zeal
+  More from Playoffs 8 of 13 matches: Dec 9 TY vs KONCA | Dec 9 Na`Vi vs TS | Dec 10 Liquid vs LGD | …
+  Recent meetings These two have not played each other recently.
+  Games card shown: false (a match that has not started has none)
+  pressed tab on the match page: Dota 2
+  saved match-upcoming-desktop.png
+  after the browser's Back button: {"tab":"Dota 2","day":"Wed 9"} | kept: yes
+  after the page's own "Scores" button: {"tab":"Dota 2","day":"Wed 9"} | kept: yes
+  "All games" on the match page leads to: / with "All games" pressed | page title: "Scrim · live esports scores"
+  the page was never reloaded along the way: true
+=== 15. A match that ends turns to Final at once ===
+  match 1848592 | schedule row before: Live ShindeN 1 – 0 paiN Game 2
+  after 30 s (the next refresh of the live list): Final ShindeN 1 – 0 paiN
+  still under Live now: no | times the page asked for that one match: 1
+  match page 1854546 (finished) | row of match 1854548 in its stage list, before: Dec 12 Spirit Academy Green vs NAVI.J
+  after it joined the live list (30 s): Live Spirit Academy Green 1 – 0 NAVI.J
+  after it left the live list (32 s): Final Spirit Academy Green 2 – 0 NAVI.J | times the page asked for that one match: 1
+=== 16. Addresses that lead nowhere ===
+  a match number that is not a number: HTTP 400 | A match is asked for by its number.
+  match number 0: HTTP 400 | A match is asked for by its number.
+  a ten-digit match number: HTTP 400 | A match is asked for by its number.
+  the extras of a bad number: HTTP 400 | A match is asked for by its number.
+  a match that does not exist: HTTP 404 | There is no match with that number.
+  its extras: HTTP 404 | There is no match with that number.
+  a match page for a bad number: HTTP 404 | our own "This page does not exist" page
+  a page that does not exist: HTTP 404 | our own "This page does not exist" page
+  the page of a match that does not exist says: "There is no match with that number It may have been taken off the schedule. The scores page has what is on now."
+=== 17. Event, team, and player pages, for two events that are on now in two different games ===
+  bigger events on now: 3 | looked at: DreamLeague Season 30 2026 (Dota 2); PGL Major Singapore 2026 (Counter-Strike); Call of Duty League Kickoff Classic 2027 (Call of Duty)
+  --- DreamLeague Season 30 2026 (Dota 2) ---
+    event page: "DreamLeague Season 30 2026" | S-tier Dec 2 – 13 Online, Western Europe $750,000 prize pool 24 teams | tab title: DreamLeague Season 30 2026 · Scrim
+    stages: Group Stage | Playoffs (open) | Liquipedia link: https://liquipedia.net/dota2/index.php?search=DreamLeague%20Season%2030%202026
+    Group Stage: standings table with 24 rows | the data has 24 | same as the data: yes
+      1 | Team Yandex | 6 – 0 | 12 – 0
+      2 | Team Liquid | 5 – 1 | 10 – 4
+      3 | DO KONCA | 4 – 2 | 9 – 4
+    matches listed: 8 (8 of 72, nearest to now) | the data has 72 | teams listed: 8 (24, with the lineup each entered)
+  saved event-dota-2-standings.png
+  saved event-dota-2-standings-full.png
+    at 360px, the standings of DreamLeague Season 30 2026: page width 360px on a 360px screen | sideways scrolling: none
+  saved event-dota-2-standings-phone-360.png
+    a click on the first name in the table (Team Yandex) opens the team page of: Team Yandex
+    Playoffs: bracket with 14 matches | the data has 14 | teams placed: 8, the data has 8
+      Upper bracket: Quarterfinals x4, Semifinals x2 (lines: pair), Final x1 (lines: pair)
+      Lower bracket: Round 1 x2, Quarterfinals x2 (lines: line), Semifinal x1 (lines: pair), Final x1 (lines: line)
+      Grand final: the final x1
+      empty slots read: Winner of Quarterfinal 1 | Winner of Quarterfinal 2 | Winner of Quarterfinal 4 | Winner of Quarterfinal 3 | Winner of Semifinal 1
+      first matches: Quarterfinal 1 Tomorrow 6:30 AM Team Yandex DO KONCA || Quarterfinal 2 Tomorrow 3:00 AM 1w Team Xtreme Gaming
+      every match fits inside the card at 1440px: yes
+  saved event-dota-2-bracket.png
+  saved event-dota-2-bracket-full.png
+  saved event-dota-2-bracket-light.png
+    at 360px, the bracket of DreamLeague Season 30 2026: page width 360px on a 360px screen | sideways scrolling: none
+  saved event-dota-2-bracket-phone-360.png
+    a click on a bracket match (Upper Bracket Quarterfinal 4) opens the match page of: Team Liquid vs LGD Gaming
+    team page, opened from the event's Teams list: "Team Liquid" | Dota 2 Netherlands | tab title: Team Liquid · Scrim
+      Last 5 results, latest first: won, lost, won, won, won
+      next: Next match vs LGD Gaming DreamLeague Season 30 2026 · Playoffs · Best of 3 3:00 AM Thursday · in 35h 8m
+      results shown: 10 ("Show all 39") | the data has 39 | latest: W | Natus Vincere | 2 – 1 | Group Stage | Dec 7
+      roster (5): miCKe Michael Vu Position 1 | Malr1ne Potorak Stanislav Position 2 | Wisper Adrián Céspedes Dobles Position 3 | Boxi Samuel Svahn Position 4 | tOfu Erik Engel Position 5
+      events: DreamLeague Season 30 2026 | BLAST Slam Season 9 2026 | 1win Essence Season 3 2026 | PARI Universe 2026 | Liquipedia link: https://liquipedia.net/dota2/index.php?search=Team%20Liquid
+      flags: 5 of 5 players whose country has one (Sweden, Russia, Bolivia, Sweden, Germany) | photos: 5 | blank pictures: 0
+      latest result reads as the data says ("W | Natus Vincere | 2 – 1"): yes
+  saved team-dota-2.png
+  saved team-dota-2-full.png
+  saved team-dota-2-light.png
+    at 360px, the team page of Team Liquid: page width 360px on a 360px screen | sideways scrolling: none
+  saved team-dota-2-phone-360.png
+      a click on the first event in its Events card (DreamLeague Season 30 2026) opens the event page of: DreamLeague Season 30 2026
+    player page, opened from the roster: "miCKe" | Michael Vu Position 1 Dota 2 | team: Team Liquid | tab title: miCKe · Scrim
+      Last 5 results, latest first: won, lost, won, won, won | next: Next match vs LGD Gaming DreamLeague Season 30 2026 · Playoffs · Best of 3 3:00 AM Thursday · in 35h 7m
+      matches shown: 10 (10 for the current team, with a win or loss) | the data has 40 | latest: W vs Natus Vincere 2 – 1 Group Stage Dec 7
+      teammates (4): Malr1ne, Wisper, Boxi, tOfu
+      country: the flag of Sweden | picture: a photo
+  saved player-dota-2.png
+  saved player-dota-2-full.png
+    at 360px, the player page of miCKe: page width 360px on a 360px screen | sideways scrolling: none
+  saved player-dota-2-phone-360.png
+      the team button on the player page leads back to: Team Liquid
+      the team card on the player page opens: Team Liquid
+  --- PGL Major Singapore 2026 (Counter-Strike) ---
+    event page: "PGL Major Singapore 2026" | S-tier Nov 23 – Dec 13 LAN, Singapore $1,250,000 prize pool 32 teams | tab title: PGL Major Singapore 2026 · Scrim
+    stages: Stage 1 | Stage 2 | Stage 3 | Playoffs (open) | Liquipedia link: https://liquipedia.net/counterstrike/index.php?search=PGL%20Major%20Singapore%202026
+    Stage 1: standings table with 16 rows | the data has 16 | same as the data: yes
+      1 | NIP | 3 – 0 | 4 – 0
+      1 | FlyQuest | 3 – 0 | 4 – 0
+      3 | PVISION | 3 – 1 | 4 – 1
+    matches listed: 8 (8 of 33, nearest to now) | the data has 33 | teams listed: 8 (16, with the lineup each entered)
+  saved event-cs-go-standings.png
+  saved event-cs-go-standings-full.png
+    at 360px, the standings of PGL Major Singapore 2026: page width 360px on a 360px screen | sideways scrolling: none
+  saved event-cs-go-standings-phone-360.png
+    a click on the first name in the table (NIP) opens the team page of: NIP
+    Playoffs: bracket with 8 matches | the data has 8 | teams placed: 8, the data has 8
+      One bracket: Quarterfinals x4, Semifinals x2 (lines: pair), Grand final x1 (lines: pair) [under it: 3rd place decider x1]
+      empty slots read: Winner of Quarterfinal 1 | Winner of Quarterfinal 2 | Winner of Quarterfinal 3 | Winner of Quarterfinal 4 | Winner of Semifinal 1
+      first matches: Quarterfinal 1 Friday 4:00 AM FURIA Spirit || Quarterfinal 2 Friday 1:00 AM THE ONE Vitality
+      every match fits inside the card at 1440px: yes
+  saved event-cs-go-bracket.png
+  saved event-cs-go-bracket-full.png
+  saved event-cs-go-bracket-light.png
+    at 360px, the bracket of PGL Major Singapore 2026: page width 360px on a 360px screen | sideways scrolling: none
+  saved event-cs-go-bracket-phone-360.png
+    a click on a bracket match (Quarterfinal 4) opens the match page of: FUT Esports vs Natus Vincere
+    team page, opened from the event's Teams list: "FaZe" | CS2 United States | tab title: FaZe · Scrim
+      Last 5 results, latest first: lost, lost, won, lost, lost
+      next: no match scheduled
+      results shown: 10 ("Show all 40") | the data has 40 | latest: L | Heroic | 1 – 2 | Stage 1 | Nov 26
+      roster (6): broky Helvijs Saukants | frozen David Čerňanský | JBOEN Jason Nielsen | Jcobbb Jakub Pietruszewski | Neityu Ryan Aubry | Twistzz Russel Van Dulken
+      events: PGL Major Singapore 2026 | PGL Cluj-Napoca: Closed Qualifier 2027 | IEM Beijing 2026 | Tesla Cup 2026 | Liquipedia link: https://liquipedia.net/counterstrike/index.php?search=FaZe
+      flags: 6 of 6 players whose country has one (Latvia, Slovakia, Denmark, Poland, France, Canada) | photos: 3 | blank pictures: 3
+      latest result reads as the data says ("L | Heroic | 1 – 2"): yes
+  saved team-cs-go.png
+  saved team-cs-go-full.png
+  saved team-cs-go-light.png
+    at 360px, the team page of FaZe: page width 360px on a 360px screen | sideways scrolling: none
+  saved team-cs-go-phone-360.png
+      a click on the first event in its Events card (PGL Major Singapore 2026) opens the event page of: PGL Major Singapore 2026
+    player page, opened from the roster: "broky" | Helvijs Saukants CS2 | team: FaZe | tab title: broky · Scrim
+      no form | next: no match scheduled
+      matches shown: 10 (10 for the current team, with a win or loss) | the data has 40 | latest: L vs NIP 0 – 2 Playoffs May 30
+      teammates (5): frozen, JBOEN, Jcobbb, Neityu, Twistzz
+      country: the flag of Latvia | picture: a photo
+  saved player-cs-go.png
+  saved player-cs-go-full.png
+    at 360px, the player page of broky: page width 360px on a 360px screen | sideways scrolling: none
+  saved player-cs-go-phone-360.png
+      the team button on the player page leads back to: FaZe
+      the team card on the player page opens: FaZe
+  in two games (Dota 2 and Counter-Strike): event pages 2, team pages 2, player pages 2 | standings tables shown: 2 | brackets shown: 2
+=== 18. Following from a team page, and the way to it from Your teams ===
+  pressed Follow on Team Liquid: the button reads "Following" | saved list: ["1647 Team Liquid Dota 2"]
+  back on the scores, Your teams shows: Team Liquid Dota 2
+  a click on its name in Your teams opens: Team Liquid | still following: true
+  pressed again: "Follow" | saved teams: 0
+=== 19. The ways into the new pages: a match page, Big events, the schedule, and search ===
+  a result row on the team page opens its match: Natus Vincere vs Team Liquid
+  the event name on the match page opens: DreamLeague Season 30 2026
+  team names in the match header are links: Natus Vincere -> /team/1699 | Team Liquid -> /team/1647
+  a player in the lineups (gotthejuice) opens the player page of: gotthejuice
+  the first team name in the match header opens the team page of: Natus Vincere
+  a row in Big events (Call of Duty League Kickoff Classic 2027) opens the event page of: Call of Duty League Kickoff Classic 2027
+  an event name in the schedule (ESL Challenger League South America Cup #4 season 52 2026) opens the event page of: ESL Challenger League South America Cup #4 season 52 2026
+  a click on the search result for "Team Liquid" opens the team page of: Team Liquid | results closed: true
+=== 20. A player with no team (a one-on-one game) ===
+  "SHIN" | Shin Hee-bum StarCraft 2 | team button: none | side column: none
+  Last 5 results, latest first: lost, lost, lost, won, won | 10 of their own results, each with a win or loss | L | Classic | 1 – 4 | Playoffs | Nov 26 || L | ByuN | 1 – 3 | Playoffs | Nov 24
+  saved player-solo.png
+=== 21. Addresses of the new pages that lead nowhere ===
+  a team number that is not a number: HTTP 400
+  player number 0: HTTP 400
+  a ten-digit event number: HTTP 400
+  a stage that is not a number: HTTP 400
+  a team page for a bad number: HTTP 404
+  an event page for a bad number: HTTP 404
+  PandaScore calls caused by those: not visible from here (they are in the host's log)
+  a team that does not exist: HTTP 404 | There is no team with that number.
+  a player that does not exist: HTTP 404 | There is no player with that number.
+  an event that does not exist: HTTP 404 | There is no event with that number.
+  a stage of another event: HTTP 404 | There is no stage with that number.
+  the team page for a number that does not exist says: "There is no team with that number The address may be mistyped. Search at the top of the page finds teams, players, and events."
+  the player page for a number that does not exist says: "There is no player with that number The address may be mistyped. Search at the top of the page finds teams, players, and events."
+  the event page for a number that does not exist says: "There is no event with that number The address may be mistyped. Search at the top of the page finds teams, players, and events."
+=== 22. Hide scores: no score, winner, standings, or game result on any page ===
+  off: Hide scores is switched off in the site for now (Phase 9b), so there is nothing to try
+=== 23. What each page shows while loading, when nothing is on, and when the data cannot be had ===
+  the home page, before its data arrives: 3 placeholder blocks, 4 parts marked as loading for screen readers, error messages: none
+  saved state-home-loading.png
+  a match page, before its data arrives: 3 placeholder blocks, 1 parts marked as loading for screen readers, error messages: none
+  saved state-match-loading.png
+  a team page, before its data arrives: 3 placeholder blocks, 1 parts marked as loading for screen readers, error messages: none
+  saved state-team-loading.png
+  the held requests were let go, and the team page filled in: Team Liquid
+  a game with nothing on today (Call of Duty): Live now says "Nothing big is live in Call of Duty right now Pick a day in the schedule below to see what is coming." | the schedule says "No Call of Duty matches on Tuesday, December 8 Pick another day." | Big events says "it has events"
+  saved state-home-nothing-on.png
+  home with the data routes failing: "Scores are unavailable right now The page keeps trying every 30 seconds." | "The schedule is unavailable right now The page keeps trying." | "Events are unavailable right now."
+  saved state-home-unavailable.png
+  the routes work again: Live now came back by itself after 30 s, with no reload
+  the live route fails while 2 live matches are on screen: 2 still shown | the note reads "2 matches · no update since 3:54 PM, still trying"
+  saved state-home-stale.png
+  the route works again: the note reads "2 matches · updated 3:55 PM"
+  the device goes offline: the note reads "2 matches · no update since 3:55 PM, still trying"
+  back online: the note reads "2 matches · updated 3:55 PM"
+  a match page with its route failing: "This match is unavailable right now The page tries again every minute."
+  saved state-match-unavailable.png
+  a team page with its route failing: "This team is unavailable right now The page tries again every minute."
+  saved state-team-unavailable.png
+  an event page, one stage failing with its route failing: "This stage is unavailable right now The page tries again every minute." | the event's own header still shows: DreamLeague Season 30 2026
+  saved state-event-unavailable.png
+  search with its route failing: "Search is unavailable right now."
+  a big event with a match live (STAND-IN: a match of today was handed to the page as live in this event): its lines read "Call of Duty League Kickoff Classic 2027 | Call of Duty · A-tier · Playoffs from Fri, Dec 11 | 1 live now" | before: "Call of Duty League Kickoff Classic 2027 | Call of Duty · A-tier · Playoffs from Fri, Dec 11 | Dec 3 – 15 · Online, North America"
+    row height 100px, before 100px | lines cut short: 1
+  saved events-live-line.png
+=== 24. The home page as it loads: how much moves, when the biggest thing is drawn, and what it weighs ===
+  on a desktop, 1440 wide: layout shift 0.041 (good is 0.1 or less) | biggest thing drawn at 72 ms (quiet: "Follow a team and its next match is pinn") | time the page was too busy to respond: 0 ms
+    weight as sent: 997 KB in all | scripts 174 KB | styles 13 KB | fonts 87 KB | images 687 KB | data 24 KB | page 10 KB
+    heights once loaded: Your teams 144px under its title (0 teams) | the schedule's header 42px | Live now 554px under its title
+    the Your teams card: 200px once loaded (0 teams suggested, taking 0px; a row is 0px; the first-visit text 76.78125px) | held before the page ran: 487px
+    in turn the biggest thing drawn: 72 ms: quiet, 18792 px2 (s-teams card early > P, 378x77)
+    the big slot of Live now: 413px, holding a live match | its placeholder holds 413px
+    moved 0.015 at 188 ms: s-sched sched 125px down, tab sideways or resized, tab sideways or resized, tab sideways or resized
+    moved 0.025 at 507 ms: s-events card 287px up, quiet hint came onto the screen
+    the first-visit text in Your teams: drawn | <html> marked as following a team: no
+  on a phone, 360 wide, on a slow connection: layout shift 0.025 (good is 0.1 or less) | biggest thing drawn at 780 ms (quiet: "Follow a team and its next match is pinn") | time the page was too busy to respond: 290 ms
+    weight as sent: 742 KB in all | scripts 174 KB | styles 13 KB | fonts 87 KB | images 427 KB | data 29 KB | page 10 KB
+    heights once loaded: Your teams 128px under its title (0 teams) | the schedule's header 86px | Live now 538px under its title
+    the Your teams card: 184px once loaded (0 teams suggested, taking 0px; a row is 0px; the first-visit text 76.78125px) | held before the page ran: 185px
+    in turn the biggest thing drawn: 780 ms: quiet, 14943 px2 (s-teams card early > P, 326x77)
+    the big slot of Live now: 458px, holding a live match | its placeholder holds 458px
+    moved 0.025 at 2171 ms: s-teams card 98px down, tab sideways or resized, tab sideways or resized, tab sideways or resized
+    the first-visit text in Your teams: drawn | <html> marked as following a team: no
+  on a desktop, with two teams followed: layout shift 0.045 (good is 0.1 or less) | biggest thing drawn at 232 ms (B: "0") | time the page was too busy to respond: 0 ms
+    weight as sent: 1103 KB in all | scripts 174 KB | styles 14 KB | fonts 87 KB | images 787 KB | data 30 KB | page 10 KB
+    heights once loaded: Your teams 135px under its title (2 teams) | the schedule's header 42px | Live now 554px under its title
+    the Your teams card: 193px once loaded (0 teams suggested, taking 0px; a row is 62.578125px; the first-visit text 0px) | held before the page ran: 196px
+    in turn the biggest thing drawn: 84 ms: H2, 6622 px2 (sec-h > H2, 154x36) | 232 ms: B, 13528 px2 (big > B, 86x108)
+    the big slot of Live now: 413px, holding a live match | its placeholder holds 413px
+    moved 0.015 at 221 ms: s-sched sched 125px down, tab sideways or resized, tab sideways or resized, tab sideways or resized
+    moved 0.027 at 813 ms: s-events card 11px up, trow 68px up, #text sideways or resized
+    the first-visit text in Your teams: never drawn | <html> marked as following a team: yes
+  the page as the server sends it holds the Your teams first-visit text: yes
+  with no reload, the list emptied: <html> marked no, room held "", first-visit text shown | put back: marked yes, room held "138px", first-visit text hidden
+  to a match and back with no reload: the first-visit text was never drawn | the waiting card was on screen for 0 frame(s)
+=== 26. The draft, heroes, and kills of a finished Dota 2 game (Phase 7b) ===
+  NOT TESTED: no finished Dota 2 match of the last three days has details on OpenDota.
+=== 27. Live now at a busy hour: a fixed room, and one line for the rest (Phase 7c) ===
+  A SAVED BUSY HOUR: 19 live matches are given to this test browser in place of what is live now (fixtures/live-busy.json).
+  on a desktop, 1440 wide: the featured card, 2 more card(s), 3 "Also live" row(s) | the line reads "13 more live CS2 9Dota 2 3Valorant 1 Show", 48px tall | a screen reader hears "13 more live matches: CS2 9, Dota 2 3, Valorant 1. Show", collapsed
+    the counts by game it gives: 9 3 1 | of the matches not shown: 9 3 1
+  saved busy-desktop.png
+    tapped: 19 of 19 live matches shown | the line moved 0px | it reads "13 more live CS2 9Dota 2 3Valorant 1 Hide" | sideways scrolling: none
+  saved busy-desktop-open.png
+    by keyboard: Enter closed it, Space opened it | focus stayed on the line: yes
+    left open, then a game with nothing live, then All games again: the line comes back closed
+  on a phone, 360 wide: the featured card, 0 more card(s), 0 "Also live" row(s) | the line reads "18 more live CS2 11Dota 2 5Valorant 2 Show", 48px tall, its game counts cut short to fit | a screen reader hears "18 more live matches: CS2 11, Dota 2 5, Valorant 2. Show", collapsed
+    the counts by game it gives: 11 5 2 | of the matches not shown: 11 5 2
+  saved busy-phone-360.png
+    tapped: 19 of 19 live matches shown | the line moved 0px | it reads "18 more live CS2 11Dota 2 5Valorant 2 Hide" | sideways scrolling: none
+  saved busy-phone-360-open.png
+    by keyboard: Enter closed it, Space opened it | focus stayed on the line: yes
+    left open, then a game with nothing live, then All games again: the line comes back closed
+  saved busy-desktop-light.png
+=== 28. A little motion (Phase 9d) ===
+  first load: 0 things animating, the page itself included | sliding highlights placed: tabs yes, days yes
+  tomorrow: the day highlight was moving at 110 ms (647 -> 703), and ended 1px off the new day | event cards fading in: 16 of 16
+  a game tab: the tab highlight ended 1px off it
+  following an event: the star bounced yes, with its ring yes | followed again after the second tap: false
+  page changes: the match page arrived as "in-fwd", the scores after "Scores" as "in-back"
+  with reduce motion on: event cards animating 0 | the highlight's glide 0s
+  saved motion-home.png
+=== 25. Requests the page made to our own server ===
+  {"/api/live":64,"/api/events":30,"/api/matches":54,"/api/search":10,"/api/following":7,"/api/match/:id":21,"/api/match/:id/more":15,"/api/event/:id":7,"/api/event/:id/stage/:id":9,"/api/team/:id":11,"/api/player/:id":5,"/api/match/:id/details":2} over 590 s
+=== Test browser ===
+  extensions synced into the throwaway profile: 0
+=== Browser console ===
+  network error: Failed to load resource: the server responded with a status of 503 () https://scrim-gules.vercel.app/api/match/1848592/more
+  network error: Failed to load resource: the server responded with a status of 503 () https://scrim-gules.vercel.app/api/match/1848592
+  caused on purpose by asking for things that do not exist:
+    network error: Failed to load resource: the server responded with a status of 404 () https://scrim-gules.vercel.app/api/match/999999999/more
+    network error: Failed to load resource: the server responded with a status of 404 () https://scrim-gules.vercel.app/api/match/999999999
+    network error: Failed to load resource: the server responded with a status of 404 () https://scrim-gules.vercel.app/api/team/999999999
+    network error: Failed to load resource: the server responded with a status of 404 () https://scrim-gules.vercel.app/api/player/999999999
+    network error: Failed to load resource: the server responded with a status of 404 () https://scrim-gules.vercel.app/api/event/999999999
+=== PandaScore calls made by the server ===
+  not visible from here (they are in the host's log)
+=== Result ===
+  FAILED
+exit 1
