@@ -55,9 +55,12 @@ export const fromTeamMatch = (r: RawTeamMatch, teamName: string | null): Candida
 /**
  * The OpenDota game that is this PandaScore game, and which of the two sides played Radiant. Null when none is sure.
  * Sure means: it began within 10 minutes, and both team names match, one way round and not the other.
+ * Failing that, one team's name is exactly the same and no other name matches at all: a team named differently by the two
+ * sources, as "1w Team" and "1win". A team plays one game at a time, so that game is the one, if no other game qualifies.
  * Several of a round's games begin within seconds of each other, so time alone is never enough.
  * When more than one game qualifies, the one whose names match more surely wins: a main team's game beats its academy's
- * at the same hour. Two different games left level (a remade game, say) give no pair at all: a wrong draft is worse than none.
+ * at the same hour, and any game with both names beats one with one name. Two different games left level (a remade game,
+ * say) give no pair at all: a wrong draft is worse than none.
  */
 export function pairGame(sides: [Competitor, Competitor], startedAt: string, candidates: Candidate[]): { id: number; radiant: 0 | 1 } | null {
   const began = Date.parse(startedAt) / 1000;
@@ -69,18 +72,31 @@ export function pairGame(sides: [Competitor, Competitor], startedAt: string, can
     const crossed = Math.min(nameMatch(sides[1], c.radiant), nameMatch(sides[0], c.dire));
     // Neither way round, or both ways equally (two names too alike to tell). "Alpha" against "Alpha Academy" is told apart:
     // the right way round matches both names exactly.
-    if (straight === crossed) continue;
-    found.set(c.id, { radiant: straight > crossed ? 0 : 1, sure: Math.max(straight, crossed) });
+    if (straight !== crossed) {
+      found.set(c.id, { radiant: straight > crossed ? 0 : 1, sure: Math.max(straight, crossed) });
+      continue;
+    }
+    const one = oneNameRadiant(sides, c);
+    if (one !== null) found.set(c.id, { radiant: one, sure: 0.5 });
   }
   const top = Math.max(0, ...[...found.values()].map((f) => f.sure));
   const best = [...found].filter(([, f]) => f.sure === top);
   return best.length === 1 ? { id: best[0][0], radiant: best[0][1].radiant } : null;
 }
 
+/** Which side played Radiant when exactly one of the four name checks matches, and matches exactly. Otherwise null. */
+function oneNameRadiant(sides: [Competitor, Competitor], c: Candidate): 0 | 1 | null {
+  // Side 0 as Radiant, side 1 as Dire (both mean side 0 played Radiant), then side 1 as Radiant, side 0 as Dire.
+  const checks = [nameMatch(sides[0], c.radiant), nameMatch(sides[1], c.dire), nameMatch(sides[1], c.radiant), nameMatch(sides[0], c.dire)];
+  const hits = checks.flatMap((s, i) => (s > 0 ? [i] : []));
+  if (hits.length !== 1 || checks[hits[0]] !== 2) return null;
+  return hits[0] < 2 ? 0 : 1;
+}
+
 /**
  * A team's OpenDota number, from OpenDota's list of teams. The same core name first; failing that, the same tag as the
  * team's short name. Of two hits of the same kind, the one that played last. Looser matching is left out on purpose.
- * A wrong team would not show a wrong game, since every game is paired by both names again, but it would find nothing.
+ * A wrong team would rarely show a wrong game: every game is paired by name again, within 10 minutes, and its winner checked.
  */
 export function findTeam(team: Competitor, teams: RawTeam[]): RawTeam | null {
   const name = core(team.name);

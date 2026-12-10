@@ -77,8 +77,40 @@ describe('pairGame', () => {
     const t = Date.parse(at) / 1000;
     expect(pairGame(sides, at, [{ id: 1, startedAt: t + 30, radiant: 'Bravo', dire: 'Alpha' }])).toEqual({ id: 1, radiant: 1 });
     expect(pairGame(sides, at, [{ id: 1, startedAt: t + 601, radiant: 'Alpha', dire: 'Bravo' }])).toBeNull();
-    expect(pairGame(sides, at, [{ id: 1, startedAt: t, radiant: 'Alpha', dire: 'Charlie' }])).toBeNull();
     expect(pairGame(sides, 'not a time', [{ id: 1, startedAt: t, radiant: 'Alpha', dire: 'Bravo' }])).toBeNull();
+  });
+
+  it('pairs on one exact name when the other team is named differently, as "1w Team" and "1win"', () => {
+    // DreamLeague Season 30 playoffs, 2026-12-09, game 1, as PandaScore and OpenDota listed it. "1w" is too short to match by part.
+    const real: [Competitor, Competitor] = [team('1w Team', '1W'), team('Xtreme Gaming', 'Xtreme')];
+    const xg = { id: 9129898322, startedAt: Date.parse('2026-12-09T10:55:00Z') / 1000, radiant: 'Xtreme Gaming', dire: '1win' };
+    expect(pairGame(real, '2026-12-09T11:01:01Z', [xg])).toEqual({ id: 9129898322, radiant: 1 });
+    const sides: [Competitor, Competitor] = [team('Alpha'), team('Bravo')];
+    const at = '2026-12-07T12:00:00Z';
+    const t = Date.parse(at) / 1000;
+    expect(pairGame(sides, at, [{ id: 1, startedAt: t, radiant: 'Alpha', dire: 'Charlie' }])).toEqual({ id: 1, radiant: 0 });
+    expect(pairGame(sides, at, [{ id: 1, startedAt: t, radiant: null, dire: 'Bravo' }])).toEqual({ id: 1, radiant: 0 });
+    expect(pairGame(sides, at, [{ id: 1, startedAt: t, radiant: 'Bravo', dire: null }])).toEqual({ id: 1, radiant: 1 });
+  });
+
+  it('pairs on one name only when it is exact, no other name matches, and no other game qualifies', () => {
+    const sides: [Competitor, Competitor] = [team('Alpha'), team('Bravo')];
+    const at = '2026-12-07T12:00:00Z';
+    const t = Date.parse(at) / 1000;
+    // Part of a name is not enough alone.
+    expect(pairGame(sides, at, [{ id: 1, startedAt: t, radiant: 'Alpha Academy', dire: 'Charlie' }])).toBeNull();
+    // Still within 10 minutes.
+    expect(pairGame(sides, at, [{ id: 1, startedAt: t + 601, radiant: 'Alpha', dire: 'Charlie' }])).toBeNull();
+    // A game with both names wins, even when they match only by part.
+    expect(pairGame(sides, at, [
+      { id: 1, startedAt: t, radiant: 'Alpha', dire: 'Charlie' },
+      { id: 2, startedAt: t + 60, radiant: 'Bravo Academy', dire: 'Alpha Academy' },
+    ])).toEqual({ id: 2, radiant: 1 });
+    // Two games on one name each: no way to tell.
+    expect(pairGame(sides, at, [
+      { id: 1, startedAt: t, radiant: 'Alpha', dire: 'Charlie' },
+      { id: 2, startedAt: t + 60, radiant: 'Delta', dire: 'Bravo' },
+    ])).toBeNull();
   });
 
   it('tells "Alpha" from "Alpha Academy" by the way round that matches both names exactly', () => {
