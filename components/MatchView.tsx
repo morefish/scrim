@@ -13,7 +13,7 @@ import { starred, type Following } from '../lib/following';
 import { dayOrDate, fmtTime, shortDate, until } from '../lib/format';
 import { useHideScores } from '../lib/hide-scores';
 import { formatLabel, gameLabel, hostName, languageName, liveGame, lost, overlay, shortName } from '../lib/home';
-import { afterLabel, detailsRefreshMs, gameRows, mayHaveDetails, playerAddress, playsHere, refreshMs, streamNames, tally } from '../lib/match-page';
+import { afterLabel, aroundMatch, detailsRefreshMs, gameRows, mayHaveDetails, playerAddress, playsHere, refreshMs, streamNames, tally } from '../lib/match-page';
 import { countryName, flagOf, pageOf } from '../lib/page-rules';
 import type { Lineup, Match, MatchDetails, MatchMore, Side, Stream } from '../lib/types';
 import { keepIfOver, useEnded } from '../lib/use-ended';
@@ -124,10 +124,12 @@ function Watch({ m, now }: { m: Match; now: Date }) {
   const view = useView();
   const frame = useRef<HTMLIFrameElement>(null);
 
-  const here = m.streams.filter((s) => playsHere(m, s));
+  const here = m.streams.filter((s) => playsHere(m, s, now));
   const first = m.streams[0] ?? null;
   const best = here[0] ?? null;
   const over = m.status === 'finished';
+  // The stream is on around the match (Collin, 2026-12-09): from 15 minutes before the start, and for 10 minutes after the end.
+  const on = aroundMatch(m, now);
   const names = streamNames(m.streams);
   const name = (s: Stream) => names[m.streams.findIndex((x) => x.url === s.url)] ?? `${hostName(s.host)} · ${languageName(s.language)}`;
 
@@ -161,16 +163,17 @@ function Watch({ m, now }: { m: Match; now: Date }) {
     screen = <div><b>This match was {m.status === 'canceled' ? 'called off' : 'postponed'}</b><p>{m.status === 'canceled' ? 'It will not be played.' : 'A new time has not been set yet.'}</p></div>;
   } else if (!first) {
     screen = <div><b>No stream listed</b><p>{over ? 'None was listed for this match.' : 'This event has not listed one yet.'}</p></div>;
-  } else if (m.status === 'live') {
+  } else if (m.status === 'live' || on) {
+    const tag = <LiveTag text={on === 'pre' ? 'Pre-show' : on === 'post' ? 'Post-show' : 'Live'} />;
     screen = best ? (
       <div>
-        <LiveTag />
+        {tag}
         <button className="playbtn" type="button" aria-label={`Play the stream: ${name(best)}`} onClick={() => setPlaying(best)}><BigPlayIcon /></button>
-        <b>Watch the {best.official ? 'official ' : ''}stream</b>
+        <b>{on === 'pre' ? 'Watch the pre-show' : on === 'post' ? 'Watch the post-show' : `Watch the ${best.official ? 'official ' : ''}stream`}</b>
         <p>{name(best)}</p>
       </div>
     ) : (
-      <div><LiveTag /><b>This stream plays on {hostName(first.host)}</b><p>It cannot be shown inside this page. The link below opens it.</p></div>
+      <div>{tag}<b>This stream plays on {hostName(first.host)}</b><p>It cannot be shown inside this page. The link below opens it.</p></div>
     );
   } else if (over) {
     screen = best ? (
@@ -197,12 +200,12 @@ function Watch({ m, now }: { m: Match; now: Date }) {
 
   return (
     <div>
-      <section className={`player wash${src ? ' on' : m.status === 'live' && best ? '' : ' idle'}`} style={style} aria-label="Stream">{screen}</section>
+      <section className={`player wash${src ? ' on' : (m.status === 'live' || on) && best ? '' : ' idle'}`} style={style} aria-label="Stream">{screen}</section>
       {m.streams.length ? (
         <div className="pl-bar">
           {m.streams.map((s, i) => {
-            const text = over ? `${afterLabel(s)} · ${name(s)}` : name(s);
-            return playsHere(m, s) ? (
+            const text = over && on !== 'post' ? `${afterLabel(s)} · ${name(s)}` : name(s);
+            return playsHere(m, s, now) ? (
               <button className={`chip${playing?.url === s.url ? ' on' : ''}`} type="button" aria-pressed={playing?.url === s.url} onClick={() => setPlaying(s)} key={`${s.url} ${i}`}><span className="ct">{text}</span></button>
             ) : (
               // The key goes before the spread. After it, the compiler falls back to createElement, and React then asks for keys on the link's own children.

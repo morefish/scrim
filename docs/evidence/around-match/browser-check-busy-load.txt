@@ -1,0 +1,48 @@
+=== 0. The data route refuses ranges the page never asks for ===
+  a day last January: HTTP 400
+  a ten-day range: HTTP 400
+  nonsense: HTTP 400
+  a one-letter search: HTTP 400
+  a 41-letter search: HTTP 400
+  team numbers that are not numbers: HTTP 400
+  31 teams at once: HTTP 400
+  PandaScore calls caused: 0
+=== 24. The home page as it loads: how much moves, when the biggest thing is drawn, and what it weighs ===
+  A SAVED BUSY HOUR: 19 live matches are given to this test browser in place of what is live now (fixtures/live-busy.json).
+  on a desktop, 1440 wide: layout shift 0.000 (good is 0.1 or less) | biggest thing drawn at 272 ms (quiet: "Follow a team and its next match is pinn") | time the page was too busy to respond: 0 ms
+    weight as sent: 908 KB in all | scripts 172 KB | styles 13 KB | fonts 87 KB | images 573 KB | data 52 KB | page 11 KB
+    heights once loaded: Your teams 431px under its title (0 teams) | the schedule's header 42px | Live now 933px under its title
+    the Your teams card: 487px once loaded (4 teams suggested, taking 0px; a row is 0px; the first-visit text 76.78125px) | held before the page ran: ?px
+    in turn the biggest thing drawn: 272 ms: quiet, 18792 px2 (s-teams card > P, 378x77)
+    the big slot of Live now: 413px, holding a live match | its placeholder holds 413px
+    the first-visit text in Your teams: drawn | <html> marked as following a team: no
+  on a phone, 360 wide, on a slow connection: layout shift 0.023 (good is 0.1 or less) | biggest thing drawn at 692 ms (quiet: "Follow a team and its next match is pinn") | time the page was too busy to respond: 63 ms
+    weight as sent: 744 KB in all | scripts 172 KB | styles 13 KB | fonts 87 KB | images 409 KB | data 52 KB | page 11 KB
+    heights once loaded: Your teams 128px under its title (0 teams) | the schedule's header 86px | Live now 538px under its title
+    the Your teams card: 184px once loaded (4 teams suggested, taking 0px; a row is 0px; the first-visit text 76.78125px) | held before the page ran: 185px
+    in turn the biggest thing drawn: 692 ms: quiet, 14943 px2 (s-teams card early > P, 326x77)
+    the big slot of Live now: 458px, holding a live match | its placeholder holds 458px
+    moved 0.021 at 2153 ms: s-teams card 98px down
+    the first-visit text in Your teams: drawn | <html> marked as following a team: no
+  on a desktop, with two teams followed: layout shift 0.065 (good is 0.1 or less) | biggest thing drawn at 104 ms (B: "0") | time the page was too busy to respond: 0 ms
+    weight as sent: 982 KB in all | scripts 172 KB | styles 13 KB | fonts 87 KB | images 641 KB | data 57 KB | page 11 KB
+    heights once loaded: Your teams 146px under its title (2 teams) | the schedule's header 42px | Live now 933px under its title
+    the Your teams card: 204px once loaded (0 teams suggested, taking 0px; a row is 68.1875px; the first-visit text 0px) | held before the page ran: 196px
+    in turn the biggest thing drawn: 40 ms: H2, 6622 px2 (sec-h > H2, 154x36) | 68 ms: B, 8512 px2 (einfo > B, 243x38) | 104 ms: B, 13528 px2 (big > B, 86x108)
+    the big slot of Live now: 413px, holding a live match | its placeholder holds 413px
+    moved 0.011 at 58 ms: s-events card 11px down, trow 6px down, tab sideways or resized, tab sideways or resized
+    moved 0.053 at 89 ms: s-sched sched pushed off the screen
+    the first-visit text in Your teams: never drawn | <html> marked as following a team: yes
+  the page as the server sends it holds the Your teams first-visit text: yes
+  with no reload, the list emptied: <html> marked no, room held "", first-visit text shown | put back: marked yes, room held "138px", first-visit text hidden
+  to a match and back with no reload: the first-visit text was never drawn | the waiting card was on screen for 0 frame(s)
+=== 25. Requests the page made to our own server ===
+  {"/api/live":6,"/api/events":6,"/api/matches":13,"/api/following":1,"/api/match/:id":1,"/api/match/:id/more":1} over 19 s
+=== Test browser ===
+  extensions synced into the throwaway profile: 0
+=== Browser console ===
+  clean: no errors, no warnings, no failed requests
+=== PandaScore calls made by the server ===
+  11 calls | 244 of 1000 used this hour
+=== Result ===
+  passed, and every part was tried

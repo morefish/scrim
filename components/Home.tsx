@@ -9,7 +9,7 @@ import { useView } from '../app/providers';
 import { LIVE, getJson } from '../lib/fetch-json';
 import { teamIds } from '../lib/following';
 import { DAY_OFFSETS, addDays, dayKey, dayRange } from '../lib/format';
-import { nextUp, overlay, suggestTeams } from '../lib/home';
+import { nextUp, onAir, overlay, suggestTeams } from '../lib/home';
 import type { EventSummary, Match } from '../lib/types';
 import { useEnded } from '../lib/use-ended';
 import { useFollowing } from '../lib/use-following';
@@ -84,6 +84,11 @@ export function Home() {
       : tomorrowQ.data && now ? nextUp(tomorrowQ.data.matches, game, now, following)
       : tomorrowQ.errorUpdateCount ? null : undefined);
 
+  // Live now also shows the stream around a match: from 15 minutes before it starts, and for 10 minutes after it ends (Collin, 2026-12-09).
+  // Those matches come from today's list, so Live now waits for it too. A card arriving after the rest would push the page down.
+  const around = todayMatches ?? (todayQ.errorUpdateCount ? [] : undefined);
+  const onNow = live && around && now ? onAir(live, [...around, ...ended], now, following) : undefined;
+
   // Every match the page knows about, one copy each.
   const known = new Map<number, Match>();
   for (const m of [...(mineQ.data?.matches ?? []), ...(dayMatches ?? []), ...fresh]) known.set(m.id, m);
@@ -97,7 +102,7 @@ export function Home() {
       <Main>
         <div className="wrap page">
           <div className="col">
-            <LiveSection live={live} failed={liveQ.isError || liveQ.isPaused} updatedAt={liveQ.dataUpdatedAt} game={game} next={next} now={now} following={following} />
+            <LiveSection live={onNow} failed={liveQ.isError || liveQ.isPaused} updatedAt={liveQ.dataUpdatedAt} game={game} next={next} now={now} following={following} />
             <Schedule now={now} day={day} onDay={setDay} game={game} matches={dayMatches} failed={dayQ.isError} following={following} />
           </div>
           <aside className="rail">

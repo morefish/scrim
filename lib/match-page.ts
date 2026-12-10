@@ -1,6 +1,6 @@
 // The match page's rules, worked out from plain match data. No React, no network.
 
-import { hostName, languageName, seriesLength } from './home';
+import { hostName, languageName, seriesLength, streamOn } from './home';
 import type { GameDetails, Lineup, Match, MatchDetails, Stream } from './types';
 
 /** A match number from a page address. Null unless it is a whole number of 1 to 9 digits. */
@@ -42,10 +42,18 @@ export function playerAddress(s: Stream, pageHost: string): string | null {
  * Finished: only YouTube, where the address is the recording. A Twitch or Kick address is the channel,
  * which is showing something else by then.
  * Not started: nothing yet. The page offers the links, and the player appears when the match goes live.
+ * Around the match, while `now` is given (Collin, 2026-12-09): any stream from 15 minutes before the start, for the lead-up,
+ * and for 10 minutes after the end, for the wrap-up (`streamOn`).
  */
-export function playsHere(m: Match, s: Stream): boolean {
+export function playsHere(m: Match, s: Stream, now: Date | null = null): boolean {
   if (playerAddress(s, 'localhost') === null) return false;
-  return m.status === 'live' || (m.status === 'finished' && s.host === 'youtube.com');
+  return m.status === 'live' || (!!now && streamOn(m, now)) || (m.status === 'finished' && s.host === 'youtube.com');
+}
+
+/** "pre" from 15 minutes before a match starts, "post" for 10 minutes after it ends, else null. Live is neither. */
+export function aroundMatch(m: Match, now: Date | null): 'pre' | 'post' | null {
+  if (!now || m.status === 'live' || !streamOn(m, now)) return null;
+  return m.status === 'upcoming' ? 'pre' : 'post';
 }
 
 /** The channel a Twitch or Kick stream is on, read from its address. Null for other sites. */

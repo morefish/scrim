@@ -1,0 +1,35 @@
+=== 0. The data route refuses ranges the page never asks for ===
+  a day last January: HTTP 400
+  a ten-day range: HTTP 400
+  nonsense: HTTP 400
+  a one-letter search: HTTP 400
+  a 41-letter search: HTTP 400
+  team numbers that are not numbers: HTTP 400
+  31 teams at once: HTTP 400
+  PandaScore calls caused: 0
+=== 29. The stream before and after a match: on 15 minutes before the start, and 10 minutes after the end (2026-12-09) ===
+  MADE-UP TIMES on real matches: live 1852555, pre-show 1835018, post-show 1856032, held back 1848564, ended too long ago 1859696
+  1440 wide: heading "LIVE NOW" | note "1 match · updated 10:39 PM"
+    pre: {"on":"pre","featured":true,"tag":"Pre-show","text":"Dota 2 Esports Pro Circuit Season 4 2026 Decider PRE-SHOW Team Synapse 10:47 PM Starts in 8m Best of 3 TD Troll Division Official stream · Twitch · English Watch live Twitch","watch":"/match/1835018"}
+    live: {"on":null,"featured":false,"tag":"Game 2","text":"CS2 United21 Season 59 2026 GAME 2 STATE 0 Esport Academy Copenhagen 1 Twitch English Best of 3","watch":null}
+    post: {"on":"post","featured":false,"tag":"Post-show","text":"Valorant VCT Pacific Kickoff: Southeast Asia - Qualifier 2027 POST-SHOW Team Secret x BOOM Esports 2 GODX 0 Twitch English Final","watch":null}
+    held back shown: no | ended 12 minutes ago shown: no | live counts on the game tabs: [1]
+  no "tier" on Live now with a pre-show and a post-show
+  saved around-desktop.png
+  360 wide: featured the pre-show | the note is 1 line(s) | the line reads "2 more live CS2 1Valorant 1 Show" | sideways scrolling: no
+  saved around-phone-360.png
+  pre-show match page: "PRE-SHOW Watch the pre-show Twitch · English" | play button: yes | stream buttons: ["BUTTON Twitch · English"]
+  saved around-match-pre.png
+  post-show match page: "POST-SHOW Watch the post-show Twitch · English" | play button: yes | stream buttons: ["BUTTON Twitch · English"]
+  saved around-match-post.png
+  Watch live on the pre-show: the match page opened and started https://player.twitch.tv/?channel=scrimcheck_pre
+=== 25. Requests the page made to our own server ===
+  {"/api/live":5,"/api/events":3,"/api/matches":3,"/api/match/:id":3,"/api/match/:id/more":3} over 14 s
+=== Test browser ===
+  extensions synced into the throwaway profile: 0
+=== Browser console ===
+  clean: no errors, no warnings, no failed requests
+=== PandaScore calls made by the server ===
+  12 calls | 88 of 1000 used this hour
+=== Result ===
+  passed, and every part was tried

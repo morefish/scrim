@@ -107,15 +107,68 @@ export function tabOrder(names: string[], f: Following): string[] {
  * Only that one small match is moved up. A card for every small match would bury the rest of the page.
  */
 export function splitLive(live: Match[], game: string | null, f: Following = NOTHING): { count: number; top: Match[]; low: Match[] } {
-  const mine = live.filter((m) => m.status === 'live' && inGame(m.game.name, game));
-  const order = (a: Match, b: Match) => interest(f, a) - interest(f, b) || tierRank(a.tier) - tierRank(b.tier) || byStart(a, b);
+  // `live` can hold pre-shows and post-shows too (`onAir`). They count as on, not as live. A post-show goes after every match still to be played.
+  const mine = live.filter((m) => (m.status === 'live' || m.status === 'upcoming' || m.status === 'finished') && inGame(m.game.name, game));
+  const order = (a: Match, b: Match) => Number(a.status === 'finished') - Number(b.status === 'finished') || interest(f, a) - interest(f, b) || tierRank(a.tier) - tierRank(b.tier) || byStart(a, b);
   const pairs = mine.filter((m) => m.sides.length === 2).sort(order);
   // One smaller match is moved up to the featured card: the best in the visitor's games, or, when nothing bigger is live
   // at all, the best of the lower tiers (Collin, Phase 9b: the card should not wait on the next big match while something is live).
-  const best = pairs[0] && (interest(f, pairs[0]) < 2 || !pairs.some(isTop)) ? pairs[0] : null;
+  // A post-show does not count as bigger here: a smaller match being played comes before it.
+  const best = pairs[0] && (interest(f, pairs[0]) < 2 || !pairs.some((m) => isTop(m) && m.status !== 'finished')) ? pairs[0] : null;
   const top = pairs.filter((m) => isTop(m) || followsMatch(f, m) || m === best);
   const low = mine.filter((m) => !top.includes(m)).sort(order);
-  return { count: mine.length, top, low };
+  return { count: mine.filter((m) => m.status === 'live').length, top, low };
+}
+
+/** A match joins Live now this long before its start, for the lead-up on its stream (Collin, 2026-12-09: "like 15 minutes or so"). */
+export const PRE_SHOW = 15 * 60_000;
+/** A match that has not started stays at most this long past its start time. Later than that it is held up, or put off. */
+const LATE = 60 * 60_000;
+/** A match stays this long after it ends, for the wrap-up, when nothing follows it on its stream (Collin: "like 10 minutes"). */
+export const POST_SHOW = 10 * 60_000;
+
+/**
+ * True while a match's stream is on: while it is live, from 15 minutes before its start (until an hour late),
+ * and for 10 minutes after its end. A forfeit is never played, so nothing is shown around it.
+ */
+export function streamOn(m: Match, now: Date): boolean {
+  if (m.status === 'live') return true;
+  const t = now.getTime();
+  if (m.status === 'upcoming' && m.startsAt) {
+    const start = Date.parse(m.startsAt);
+    return t >= start - PRE_SHOW && t <= start + LATE;
+  }
+  if (m.status === 'finished' && m.endedAt && !m.forfeit) return t < Date.parse(m.endedAt) + POST_SHOW;
+  return false;
+}
+
+/** The address of a match's main stream, to tell when two matches share one. Null when it has none. */
+const channel = (m: Match): string | null => m.streams[0]?.url.replace(/\/+$/, '').toLowerCase() ?? null;
+
+/**
+ * The live list, with the stream around each match (Collin, 2026-12-09). `others` are the other matches the page knows:
+ * today's schedule and the fresh copies of matches that just ended. A later copy of a match wins.
+ * Added, for bigger and followed matches with both sides known and a stream:
+ * - a pre-show: a match that starts within 15 minutes, until it goes live (at most an hour late). Not while another match
+ *   is live on its stream, which is showing that one. One per stream: the earliest.
+ * - a post-show: a match that ended under 10 minutes ago. Not when another match is live or in its pre-show on its stream:
+ *   the stream has moved on. So in practice it is the last match of a day, or the last before a long break.
+ * They keep their status ("upcoming", "finished"), so what counts as live is unchanged.
+ * Also kept: a match still live in `others` but gone from the live list. It has just ended, and its fresh copy is on its way
+ * (`useEnded`). Without it, its card would go for a second and come back as a post-show.
+ */
+export function onAir(live: Match[], others: Match[], now: Date, f: Following = NOTHING): Match[] {
+  const liveIds = new Set(live.map((m) => m.id));
+  const byId = new Map<number, Match>();
+  for (const m of others) if (!liveIds.has(m.id)) byId.set(m.id, m);
+  const shown = [...byId.values()].filter((m) => (isTop(m) || followsMatch(f, m)) && m.sides.length === 2 && channel(m) !== null && streamOn(m, now));
+  const held = shown.filter((m) => m.status === 'live');
+  const taken = new Set([...live, ...held].map(channel));
+  // One per stream: a match whose stream is already taken is left out.
+  const pick = (list: Match[]) => list.filter((m) => !taken.has(channel(m)) && !!taken.add(channel(m)));
+  const pre = pick(shown.filter((m) => m.status === 'upcoming').sort(byStart));
+  const post = pick(shown.filter((m) => m.status === 'finished').sort((a, b) => (b.endedAt ?? '').localeCompare(a.endedAt ?? '')));
+  return [...live, ...held, ...pre, ...post];
 }
 
 /** How many of the other live matches show before the "more live" line: as cards, and as "Also live" rows. */

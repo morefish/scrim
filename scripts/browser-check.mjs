@@ -1,6 +1,6 @@
 // Opens the built site in a headless browser and checks the home page the way a visitor would see it.
 // Run from the project root, after "npm run build":
-//   node scripts/browser-check.mjs [output-folder] [--pages | --load | --details | --busy]
+//   node scripts/browser-check.mjs [output-folder] [--pages | --load | --details | --busy | --around]
 // It starts the site on port 3210, drives Microsoft Edge through its debugging port, and then stops both.
 // "--site=https://..." checks a deployed copy instead, with no server started here (Phase 8).
 // "--pages" runs only the steps for the team, player, and event pages (17 on).
@@ -8,6 +8,7 @@
 // "--details" runs only the step for the draft, heroes, and kills of a finished Dota 2 game (26). It also asks OpenDota itself.
 // "--busy" runs the load step (24) and the Live now step (27) with a saved busy hour, 19 live (fixtures/live-busy.json),
 //   given to the test browser in place of what is live now. Step 27 always uses it; step 24 only with this switch.
+// "--around" runs only the step for the stream before and after a match (29), with made-up times on real matches.
 // It writes screenshots (desktop, light theme, one game, phone at 360px, search, following, match pages,
 // team, player, and event pages) and prints:
 //   - whether the event, team, and player pages show what the data says, for two events in two games,
@@ -29,7 +30,8 @@ const OUT = path.resolve(process.argv.slice(2).find((a) => !a.startsWith('--')) 
 const LOAD_ONLY = process.argv.includes('--load');
 const DETAILS_ONLY = process.argv.includes('--details');
 const BUSY = process.argv.includes('--busy');
-const PAGES_ONLY = process.argv.includes('--pages') || LOAD_ONLY || DETAILS_ONLY || BUSY;
+const AROUND_ONLY = process.argv.includes('--around');
+const PAGES_ONLY = process.argv.includes('--pages') || LOAD_ONLY || DETAILS_ONLY || BUSY || AROUND_ONLY;
 // Hide scores is switched off in the site for now (Phase 9b, HIDE_SCORES in lib/hide-scores.ts). Its parts of this check
 // (step 22, and parts of steps 26 and 27) wait for it. Set this to true when it comes back.
 const HIDE_SCORES = false;
@@ -185,6 +187,16 @@ try {
     console.log(`  saved ${name}.png`);
   };
   const settle = () => wait(2500); // images, logo colors, and the color fade
+  // The word "tier" is kept off the site (Collin, 2026-12-09: "I don't think it's necessary for users to see"). The data keeps it for ordering.
+  // Looks at the words on the page and at the names read out to screen readers.
+  const noTier = async (where) => {
+    const found = await js(`(() => {
+      const said = [document.body.innerText, ...[...document.querySelectorAll('[aria-label], [title]')].map((e) => (e.getAttribute('aria-label') ?? '') + ' ' + (e.getAttribute('title') ?? ''))];
+      return said.join(' \\n ').match(/.{0,30}\\btiers?\\b.{0,30}/i)?.[0] ?? null;
+    })()`);
+    if (found) throw new Error(`${where} shows the word "tier": "${found.trim()}"`);
+    console.log(`  no "tier" on ${where}`);
+  };
   // Guard: the page under test must be the only tab, and visible. A hidden page stops refreshing, which would fake a failure.
   const guard = async (label) => {
     const tabs = await fetch(`http://127.0.0.1:${DEBUG_PORT}/json/list`).then((r) => r.json()).then((l) => l.filter((t) => t.type === 'page').map((t) => t.url.slice(0, 70)));
@@ -235,6 +247,7 @@ try {
     };
   })()`);
   for (const [k, v] of Object.entries(facts)) console.log(`  ${k}: ${JSON.stringify(v)}`);
+  await noTier('the home page');
   await shot('home-desktop');
   await shot('home-desktop-full', true);
 
@@ -262,6 +275,7 @@ try {
   await until(`!!document.querySelector('.sched .grp:not(.skel), .sched .empty')`, 'tomorrow to load');
   await settle();
   console.log(`  day: ${await js(`document.querySelector('.day[aria-pressed=true]').innerText`)} | events: ${await js(`document.querySelectorAll('.sched .grp').length`)} | rows: ${await js(`document.querySelectorAll('.sched .row').length`)} | rows with a start time: ${await js(`document.querySelectorAll('.sched .row.up').length`)}`);
+  await noTier("tomorrow's schedule");
   await shot('home-desktop-tomorrow-full', true);
   await js(`document.querySelectorAll('.day')[1].click()`);
 
@@ -1001,7 +1015,7 @@ try {
   await guard('step 16');
   } // the end of steps 1 to 16
 
-  if (!LOAD_ONLY && !DETAILS_ONLY && !BUSY) {
+  if (!LOAD_ONLY && !DETAILS_ONLY && !BUSY && !AROUND_ONLY) {
   console.log('=== 17. Event, team, and player pages, for two events that are on now in two different games ===');
   // No number here is fixed. The events are found through the site's own routes, so the check keeps working
   // once today's events are over. Dota 2 and CS2 are tried first.
@@ -1087,6 +1101,7 @@ try {
       console.log(`    matches listed: ${t.matches} (${t.matchesNote}) | the data has ${data.matches?.length ?? 'none'} | teams listed: ${t.teams} (${t.teamsNote})`);
       if (JSON.stringify(t.rows) !== JSON.stringify(want)) throw new Error(`the standings of ${e.name} do not match the data`);
       if (t.rows.length) seen.tables++;
+      await noTier(`the event page of ${e.name}`);
       await shot(`event-${slug}-standings`);
       await shot(`event-${slug}-standings-full`, true);
       await onPhone(`the standings of ${e.name}`, `event-${slug}-standings`);
@@ -1777,7 +1792,7 @@ try {
 
   await guard('step 23');
   } // the end of steps 17 to 23
-  if (!DETAILS_ONLY) {
+  if (!DETAILS_ONLY && !AROUND_ONLY) {
   console.log('=== 24. The home page as it loads: how much moves, when the biggest thing is drawn, and what it weighs ===');
   {
     // Measured by the browser itself, on this machine, with nothing slowed down. Lighthouse slows things down and scores them; this does not.
@@ -1904,7 +1919,7 @@ try {
   await guard('step 24');
   } // the end of step 24
 
-  if (!LOAD_ONLY && !BUSY) {
+  if (!LOAD_ONLY && !BUSY && !AROUND_ONLY) {
   console.log('=== 26. The draft, heroes, and kills of a finished Dota 2 game (Phase 7b) ===');
   {
     const dayOf = async (offset) => { const from = new Date(); from.setHours(0, 0, 0, 0); from.setDate(from.getDate() + offset); const to = new Date(from); to.setDate(to.getDate() + 1); return (await api(`/api/matches?from=${from.toISOString()}&to=${to.toISOString()}`)).matches ?? []; };
@@ -2063,7 +2078,7 @@ try {
   await guard('step 26');
   }
 
-  if (!LOAD_ONLY && !DETAILS_ONLY) {
+  if (!LOAD_ONLY && !DETAILS_ONLY && !AROUND_ONLY) {
   console.log('=== 27. Live now at a busy hour: a fixed room, and one line for the rest (Phase 7c) ===');
   {
     // Run at any hour: the saved busy hour is given to this test browser in place of what is live now.
@@ -2127,6 +2142,7 @@ try {
       if (opened.shown !== total || opened.twice || !saved.every((m) => opened.ids.includes(m.id)) || !opened.rest) throw new Error(`on ${what}, opening the line did not show every live match once`);
       if (opened.line.top !== closed.line.top) throw new Error(`on ${what}, the line moved when it opened`);
       if (opened.pageWidth > opened.screen) throw new Error(`on ${what}, the opened matches are wider than the screen`);
+      await noTier(`Live now at a busy hour, opened, on ${what}`);
       await shot(`${name}-open`, true);
 
       // The keyboard: Enter closes it, Space opens it again, and the focus stays on the line.
@@ -2254,6 +2270,106 @@ try {
   await send('Emulation.setEmulatedMedia', { features: [] });
   await shot('motion-home');
   await guard('step 28');
+  }
+
+  if (!LOAD_ONLY && !DETAILS_ONLY && !BUSY) {
+  console.log('=== 29. The stream before and after a match: on 15 minutes before the start, and 10 minutes after the end (2026-12-09) ===');
+  {
+    // Run at any hour: five of today's real matches, with made-up times and streams, are given to this test browser
+    // in place of what is live and of today's list. One live, one pre-show (8 minutes to go), one post-show (ended 3 minutes ago),
+    // one held back (5 minutes to go, but its stream is showing the live one), and one ended 12 minutes ago (too long).
+    const from = new Date(); from.setHours(0, 0, 0, 0); const to = new Date(from); to.setDate(to.getDate() + 1);
+    const real = ((await api(`/api/matches?from=${from.toISOString()}&to=${to.toISOString()}`)).matches ?? []).filter((m) => m.sides.length === 2);
+    if (real.length < 5) throw new Error(`today has only ${real.length} matches with two teams; the step needs five`);
+    const at = (minutes) => new Date(Date.now() + minutes * 60_000).toISOString();
+    const stream = (name) => [{ host: 'twitch.tv', language: 'en', url: `https://www.twitch.tv/${name}`, embedUrl: `https://player.twitch.tv/?channel=${name}`, official: true }];
+    // Game start times are left out, so no Dota 2 details are asked of OpenDota for made-up games.
+    const played = (winners) => winners.map((w, i) => ({ number: i + 1, status: w === null ? 'live' : 'finished', winner: w, minutes: w === null ? null : 34, startedAt: null }));
+    const make = (m, status, tier, more) => ({ ...m, status, tier, endedAt: null, winner: null, forfeit: false, games: [], sides: m.sides.map((s) => ({ ...s, score: 0 })), ...more });
+    const score = (m, a, b) => m.sides.map((s, i) => ({ ...s, score: i ? b : a }));
+    const live = make(real[0], 'live', 'b', { startsAt: at(-50), games: played([1, null]), sides: score(real[0], 0, 1), streams: stream('scrimcheck_live') });
+    const pre = make(real[1], 'upcoming', 's', { startsAt: at(8), streams: stream('scrimcheck_pre') });
+    const post = make(real[2], 'finished', 'a', { startsAt: at(-150), endedAt: at(-3), winner: 0, games: played([0, 0]), sides: score(real[2], 2, 0), streams: stream('scrimcheck_post') });
+    const held = make(real[3], 'upcoming', 's', { startsAt: at(5), streams: stream('scrimcheck_live') });
+    const gone = make(real[4], 'finished', 's', { startsAt: at(-150), endedAt: at(-12), winner: 1, games: played([1, 1]), sides: score(real[4], 0, 2), streams: stream('scrimcheck_gone') });
+    const list = [live, pre, post, held, gone];
+    standIn = (address) => {
+      if (address.endsWith('/api/live')) return JSON.stringify({ source: 'PandaScore', generatedAt: new Date().toISOString(), count: 1, matches: [live] });
+      if (address.endsWith('/api/matches')) return JSON.stringify({ matches: list });
+      const one = list.find((m) => address.endsWith(`/api/match/${m.id}`));
+      return one ? JSON.stringify({ match: one }) : null;
+    };
+    await send('Fetch.enable', { patterns: [{ urlPattern: `${SITE}/api/*` }] });
+    console.log(`  MADE-UP TIMES on real matches: live ${live.id}, pre-show ${pre.id}, post-show ${post.id}, held back ${held.id}, ended too long ago ${gone.id}`);
+
+    const look = () => js(`(() => {
+      const s = document.querySelector('.s-live');
+      const about = (id) => {
+        const e = s.querySelector('[data-match="' + id + '"]');
+        return e ? { on: e.dataset.on ?? null, featured: e.classList.contains('hero'), tag: e.querySelector('.livetag')?.textContent.trim() ?? null, text: e.innerText.replace(/\\s+/g, ' ').trim(), watch: e.querySelector('a[data-watch]')?.getAttribute('href') ?? null } : null;
+      };
+      return {
+        heading: s.querySelector('h2').innerText.trim(), note: s.querySelector('.note').innerText.trim(), line: s.querySelector('.livemore')?.innerText.replace(/\\s+/g, ' ').trim() ?? null,
+        live: about(${live.id}), pre: about(${pre.id}), post: about(${post.id}), held: !!s.querySelector('[data-match="${held.id}"]'), gone: !!s.querySelector('[data-match="${gone.id}"]'),
+        tabCounts: [...document.querySelectorAll('.tab .n')].map((n) => Number(n.innerText.trim())),
+        sideways: document.documentElement.scrollWidth > innerWidth,
+        noteLines: Math.round(s.querySelector('.note').getBoundingClientRect().height / parseFloat(getComputedStyle(s.querySelector('.note')).lineHeight)),
+      };
+    })()`);
+    const home = async () => {
+      await send('Page.navigate', { url: SITE });
+      await until(`!!document.querySelector('.s-live [data-match="${pre.id}"]')`, 'the pre-show in Live now');
+      await settle();
+      return look();
+    };
+
+    await size(1440, 900);
+    const wide = await home();
+    console.log(`  1440 wide: heading "${wide.heading}" | note "${wide.note}"`);
+    for (const k of ['pre', 'live', 'post']) console.log(`    ${k}: ${JSON.stringify(wide[k])}`);
+    console.log(`    held back shown: ${wide.held ? 'YES' : 'no'} | ended 12 minutes ago shown: ${wide.gone ? 'YES' : 'no'} | live counts on the game tabs: ${JSON.stringify(wide.tabCounts)}`);
+    if (!wide.pre?.featured || wide.pre.on !== 'pre' || wide.pre.tag !== 'Pre-show' || !/Starts in [78]m/.test(wide.pre.text) || wide.pre.watch !== `/match/${pre.id}`) throw new Error('the pre-show is not the featured card, with its tag, its start, and a Watch live button to our match page');
+    if (!wide.live || wide.live.featured || wide.live.on !== null || wide.live.tag !== 'Game 2') throw new Error('the live match is not a card of its own, marked as game 2');
+    if (!wide.post || wide.post.on !== 'post' || wide.post.tag !== 'Post-show' || !/\bFinal\b/.test(wide.post.text) || !/\b2\b[\s\S]*\b0\b/.test(wide.post.text)) throw new Error('the post-show card does not show its tag and its final score');
+    if (wide.held || wide.gone) throw new Error('a match shows that should not: one whose stream is showing another match, or one that ended over 10 minutes ago');
+    if (!/^1 match · updated /.test(wide.note)) throw new Error(`the note does not count only the match being played: "${wide.note}"`);
+    if (wide.tabCounts.reduce((a, b) => a + b, 0) !== 1) throw new Error('the game tabs count more than the one match being played');
+    await noTier('Live now with a pre-show and a post-show');
+    await shot('around-desktop');
+
+    await size(360, 780, true);
+    const narrow = await home();
+    console.log(`  360 wide: featured ${narrow.pre?.featured ? 'the pre-show' : 'NOT the pre-show'} | the note is ${narrow.noteLines} line(s) | the line reads "${narrow.line}" | sideways scrolling: ${narrow.sideways ? 'YES' : 'no'}`);
+    if (!narrow.pre?.featured || narrow.live || narrow.post || !/^2 more live/.test(narrow.line ?? '') || narrow.sideways || narrow.noteLines !== 1) throw new Error('on a phone, the pre-show is not featured with the other two behind the line, the note is not one line, or the page scrolls sideways');
+    await shot('around-phone-360');
+    await size(1440, 900);
+
+    // The match pages: the player offers the stream around the match. Opened by Watch live, it starts at once.
+    const player = async (m) => {
+      await send('Page.navigate', { url: `${SITE}/match/${m.id}` });
+      await until(`!!document.querySelector('.player .playbtn, .player b')`, `match page ${m.id}`);
+      await settle();
+      return js(`(() => { const p = document.querySelector('.player'); return { text: p.innerText.replace(/\\s+/g, ' ').trim(), button: !!p.querySelector('.playbtn'), idle: p.classList.contains('idle'), chips: [...document.querySelectorAll('.pl-bar .chip')].map((c) => c.tagName + ' ' + c.innerText.trim()) }; })()`);
+    };
+    const before = await player(pre);
+    console.log(`  pre-show match page: "${before.text}" | play button: ${before.button ? 'yes' : 'NO'} | stream buttons: ${JSON.stringify(before.chips)}`);
+    if (!before.button || !/^Pre-show\b/i.test(before.text) || !/Watch the pre-show/i.test(before.text) || before.idle) throw new Error('the pre-show match page does not offer the stream');
+    await shot('around-match-pre');
+    const after = await player(post);
+    console.log(`  post-show match page: "${after.text}" | play button: ${after.button ? 'yes' : 'NO'} | stream buttons: ${JSON.stringify(after.chips)}`);
+    if (!after.button || !/^Post-show\b/i.test(after.text) || !/Watch the post-show/i.test(after.text) || after.chips.some((c) => c.includes('Channel'))) throw new Error('the post-show match page does not offer the stream');
+    await shot('around-match-post');
+    await home();
+    await tap(`.s-live .hero a[data-watch]`);
+    await until(`location.pathname === '/match/${pre.id}' && !!document.querySelector('.player iframe')`, 'Watch live to open the match page and start the stream');
+    const src = await js(`document.querySelector('.player iframe').src`);
+    console.log(`  Watch live on the pre-show: the match page opened and started ${src.split('&')[0]}`);
+    if (!src.startsWith('https://player.twitch.tv/?channel=scrimcheck_pre&')) throw new Error('Watch live did not start the pre-show stream');
+    await send('Page.navigate', { url: 'about:blank' });
+    standIn = null;
+    await send('Fetch.disable');
+  }
+  await guard('step 29');
   }
 
   console.log('=== 25. Requests the page made to our own server ===');

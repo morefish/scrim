@@ -67,7 +67,7 @@ function Group({ g, now, following, enter }: { g: ScheduleGroup; now: Date; foll
   const multi = g.stages.length > 1;
   // When every match of the event today is played the same way, the header says so once, and the rows do not repeat it.
   const shared = g.format;
-  const sub = [gameLabel(g.game), stageLabel(g.stages), g.tier ? `${g.tier.toUpperCase()}-tier` : '', shared].filter(Boolean).join(' · ');
+  const sub = [gameLabel(g.game), stageLabel(g.stages), shared].filter(Boolean).join(' · ');
   const event = { id: g.id, name: g.name, league: g.league, logo: g.logo, game: g.game };
   const motion = enterStyle(enter !== null, enter ?? 0);
   return (

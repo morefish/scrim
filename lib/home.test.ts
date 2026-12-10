@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { NOTHING, teamCard, toggleEvent, togglePlayer, toggleTeam, type Following } from './following';
 import { addDays, dayKey, dayName, dayOrDate, dayRange, shortDate, until } from './format';
-import { GAMES, eventRows, eventStage, followRows, formatLabel, gameCode, gameLabel, gameMark, isTop, justEnded, languageName, liveCounts, liveGame, liveRoom, lost, nextUp, overlay, scheduleGroups, seriesLength, shownGame, splitLive, stageLabel, streamText, suggestTeams, tabOrder, visibleRows, watchLinks } from './home';
+import { GAMES, eventRows, eventStage, followRows, formatLabel, gameCode, gameLabel, gameMark, isTop, justEnded, languageName, liveCounts, liveGame, liveRoom, lost, nextUp, onAir, overlay, scheduleGroups, seriesLength, shownGame, splitLive, stageLabel, streamOn, streamText, suggestTeams, tabOrder, visibleRows, watchLinks } from './home';
 import { seriesToEvents, toMatch } from './pandascore/normalize';
 import type { RawMatch, RawSerieFull } from './pandascore/raw';
 import type { EventSummary, Match } from './types';
@@ -727,5 +727,90 @@ describe('the games the site shows (Phase 9b)', () => {
     expect(gameMark('Rocket League')).toMatchObject({ tile: 'rl lite', code: 'RL' });
     expect(gameMark('Rocket League')?.logo).toBeUndefined();
     expect(gameMark('StarCraft 2')).toBeNull();
+  });
+});
+
+describe('the stream before and after a match (Collin, 2026-12-09)', () => {
+  // A real A-tier Call of Duty match with one stream, moved in time.
+  const base = running.find((m) => m.id === 1834890) as Match;
+  const NOW = new Date('2026-12-09T12:00:00Z');
+  const at = (minutes: number) => new Date(NOW.getTime() + minutes * 60_000).toISOString();
+  const other = [{ ...base.streams[0], url: 'https://www.twitch.tv/another_channel' }];
+  const coming = (id: number, minutes: number, more: Partial<Match> = {}): Match =>
+    ({ ...base, id, status: 'upcoming', startsAt: at(minutes), endedAt: null, winner: null, games: [], sides: base.sides.map((s) => ({ ...s, score: 0 })), ...more });
+  const ended = (id: number, minutesAgo: number, more: Partial<Match> = {}): Match =>
+    ({ ...base, id, status: 'finished', startsAt: at(-minutesAgo - 120), endedAt: at(-minutesAgo), winner: 0, ...more });
+  const live = (id: number, more: Partial<Match> = {}): Match => ({ ...base, id, ...more });
+  const ids = (list: Match[]) => list.map((m) => m.id);
+
+  it('is on from 15 minutes before the start, until an hour late, and for 10 minutes after the end', () => {
+    expect(base.status).toBe('live');
+    expect(streamOn(base, NOW)).toBe(true);
+    expect([15, 14, 0, -60].map((n) => streamOn(coming(1, n), NOW))).toEqual([true, true, true, true]);
+    expect([16, -61].map((n) => streamOn(coming(1, n), NOW))).toEqual([false, false]);
+    expect([0, 9].map((n) => streamOn(ended(1, n), NOW))).toEqual([true, true]);
+    expect(streamOn(ended(1, 10), NOW)).toBe(false);
+    // A forfeit is never played. A match called off or put off has no stream to show.
+    expect(streamOn(ended(1, 2, { forfeit: true }), NOW)).toBe(false);
+    expect(streamOn(coming(1, 5, { status: 'canceled' }), NOW)).toBe(false);
+    expect(streamOn(coming(1, 5, { status: 'postponed' }), NOW)).toBe(false);
+    expect(streamOn(coming(1, 5, { startsAt: null }), NOW)).toBe(false);
+  });
+
+  it('adds a pre-show 15 minutes before the start, and keeps it as not started', () => {
+    expect(ids(onAir([], [coming(1, 15), coming(2, 16)], NOW))).toEqual([1]);
+    const { count, top } = splitLive(onAir([], [coming(1, 15)], NOW), null);
+    expect([count, ids(top), top[0].status]).toEqual([0, [1], 'upcoming']);
+    // The game tabs count only matches being played.
+    expect(liveCounts(onAir([], [coming(1, 15)], NOW))).toEqual({});
+  });
+
+  it('holds a pre-show back while another match is live on its stream, and shows one per stream, the earliest', () => {
+    expect(ids(onAir([live(9)], [coming(1, 5)], NOW))).toEqual([9]);
+    expect(ids(onAir([live(9, { streams: other })], [coming(1, 5)], NOW))).toEqual([9, 1]);
+    // A match running 20 minutes late and the next one, both on one stream: the late one is the one on.
+    expect(ids(onAir([], [coming(2, 10), coming(1, -20)], NOW))).toEqual([1]);
+    expect(ids(onAir([], [coming(2, 10, { streams: other }), coming(1, -20)], NOW))).toEqual([1, 2]);
+  });
+
+  it('keeps a match for 10 minutes after it ends, unless its stream has moved on to the next one', () => {
+    expect(ids(onAir([], [ended(1, 5)], NOW))).toEqual([1]);
+    expect(ids(onAir([], [ended(1, 10)], NOW))).toEqual([]);
+    // The next match on the stream is in its pre-show, or live: it has the stream.
+    expect(ids(onAir([], [ended(1, 5), coming(2, 10)], NOW))).toEqual([2]);
+    expect(ids(onAir([live(2)], [ended(1, 5)], NOW))).toEqual([2]);
+    // The next match is not near yet, or is on another stream: the ended one keeps its 10 minutes.
+    expect(ids(onAir([], [ended(1, 5), coming(2, 40)], NOW))).toEqual([1]);
+    expect(ids(onAir([live(2, { streams: other })], [ended(1, 5)], NOW))).toEqual([2, 1]);
+    // Two ended on one stream: the later one.
+    expect(ids(onAir([], [ended(1, 8), ended(2, 3)], NOW))).toEqual([2]);
+  });
+
+  it('keeps a match that has just left the live list until its fresh copy comes, so its card does not blink', () => {
+    // Still live in today's list, gone from the live list: it stays, and holds its stream from the next match's pre-show.
+    expect(ids(onAir([], [live(1), coming(2, 10)], NOW))).toEqual([1]);
+    // Its fresh copy, finished, comes later in the list and wins: now the next match has the stream.
+    expect(ids(onAir([], [live(1), coming(2, 10), ended(1, 0)], NOW))).toEqual([2]);
+  });
+
+  it('adds only bigger or followed matches with both teams and a stream, and never one twice', () => {
+    const small = coming(1, 5, { tier: 'c' });
+    expect(ids(onAir([], [small], NOW))).toEqual([]);
+    expect(ids(onAir([], [small], NOW, toggleTeam(NOTHING, teamCard(small.sides[0].competitor, small.game.name))))).toEqual([1]);
+    expect(ids(onAir([], [coming(1, 5, { streams: [] })], NOW))).toEqual([]);
+    expect(ids(onAir([], [coming(1, 5, { sides: [base.sides[0]] })], NOW))).toEqual([]);
+    // A match already in the live list is not added again from an older copy. A later copy of a match wins.
+    expect(ids(onAir([live(1)], [coming(1, -5)], NOW))).toEqual([1]);
+    expect(ids(onAir([], [coming(1, 5), coming(1, 30)], NOW))).toEqual([]);
+  });
+
+  it('ranks a pre-show like a live match, and a post-show after every match still to be played', () => {
+    const big = coming(1, 5, { tier: 's' });
+    const smaller = live(2, { tier: 'b', streams: other });
+    expect(ids(splitLive(onAir([smaller], [big], NOW), null).top)).toEqual([1, 2]);
+    // A post-show of a big match comes after a C-tier match being played, which takes the featured card.
+    const lower = live(3, { tier: 'c', streams: other });
+    const after = splitLive(onAir([lower], [ended(4, 3, { tier: 's' })], NOW), null);
+    expect([after.count, ids(after.top), ids(after.low)]).toEqual([1, [3, 4], []]);
   });
 });

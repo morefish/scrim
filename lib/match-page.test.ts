@@ -3,7 +3,7 @@
 
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { afterLabel, gameRows, lineupsFor, meetingsOf, nearNow, parseMatchId, playerAddress, playsHere, refreshMs, streamNames, tally } from './match-page';
+import { afterLabel, aroundMatch, gameRows, lineupsFor, meetingsOf, nearNow, parseMatchId, playerAddress, playsHere, refreshMs, streamNames, tally } from './match-page';
 import { toLineups, toMatch } from './pandascore/normalize';
 import type { RawMatch, RawTournament } from './pandascore/raw';
 import type { Match, Stream } from './types';
@@ -107,6 +107,20 @@ describe('stream players', () => {
     const coming: Match = { ...match, status: 'upcoming' };
     expect(playsHere(coming, official)).toBe(false);
     expect(playsHere(coming, twitch)).toBe(false);
+  });
+
+  it('plays the stream from 15 minutes before the start and for 10 minutes after the end (Collin, 2026-12-09)', () => {
+    const twitch = stream('https://player.twitch.tv/?channel=abc');
+    const NOW = new Date('2026-12-09T12:00:00Z');
+    const at = (minutes: number) => new Date(NOW.getTime() + minutes * 60_000).toISOString();
+    const coming = (minutes: number): Match => ({ ...match, status: 'upcoming', startsAt: at(minutes), endedAt: null });
+    const ended = (minutesAgo: number): Match => ({ ...match, status: 'finished', endedAt: at(-minutesAgo) });
+    expect([15, 16].map((n) => playsHere(coming(n), twitch, NOW))).toEqual([true, false]);
+    expect([9, 10].map((n) => playsHere(ended(n), twitch, NOW))).toEqual([true, false]);
+    // Without the time, only the old rule. A stream with no player never plays here.
+    expect(playsHere(coming(5), twitch)).toBe(false);
+    expect(playsHere(coming(5), stream(null), NOW)).toBe(false);
+    expect([aroundMatch(coming(5), NOW), aroundMatch(ended(5), NOW), aroundMatch(match, NOW), aroundMatch(coming(30), NOW), aroundMatch(coming(5), null)]).toEqual(['pre', 'post', null, null, null]);
   });
 });
 

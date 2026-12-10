@@ -27,12 +27,11 @@ import { Back, Liquipedia, PAGE_QUERY, PageFrame, Waiting, missing, whenText } f
 
 const SETTING = { online: 'Online', in_person: 'LAN', mixed: 'Online and LAN' } as const;
 
-/** The facts under an event's name: tier, dates, where, prize, teams. Only what the data has. */
+/** The facts under an event's name: dates, where, prize, teams. Only what the data has. The tier is not shown (Collin, 2026-12-09). */
 function factsOf(e: Event): string[] {
   const place = e.country ? countryName(e.country) : e.region ? regionName(e.region) : null;
   const prize = prizeText(e.stages.map((s) => s.prizePool).find(Boolean));
   return [
-    e.tier ? `${e.tier.toUpperCase()}-tier` : null,
     e.startsAt && e.endsAt ? dateSpan(e.startsAt, e.endsAt) : null,
     [e.setting ? SETTING[e.setting] : null, place].filter(Boolean).join(', ') || null,
     prize ? `${prize} prize pool` : null,

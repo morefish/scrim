@@ -17,7 +17,7 @@ import { enterStyle, useMoved } from './Motion';
 const SETTING = { online: 'Online', in_person: 'LAN', mixed: 'Online and LAN' } as const;
 
 function facts(e: EventRow, now: Date): [string, string] {
-  const first = [gameLabel(e.game.name), e.tier ? `${e.tier.toUpperCase()}-tier` : '', eventStage(e, now)];
+  const first = [gameLabel(e.game.name), eventStage(e, now)];
   const where = [e.setting ? SETTING[e.setting] : '', e.region ? regionName(e.region) : ''].filter(Boolean).join(', ');
   const second = [e.startsAt && e.endsAt ? dateSpan(e.startsAt, e.endsAt) : '', e.teamCount ? `${e.teamCount} teams` : '', where];
   return [first.filter(Boolean).join(' · '), second.filter(Boolean).join(' · ')];
