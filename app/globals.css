@@ -353,6 +353,7 @@ button.more:hover{color:var(--tx);background:color-mix(in oklab,var(--tx) 3.5%,t
 .einfo span.elive{display:flex;align-items:center;gap:6px;font-weight:700;color:var(--live);overflow:visible}
 .foot{padding:26px 0 54px;border-top:1px solid var(--ln);font-size:14px;color:var(--t3)}
 .foot .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.foot a{text-decoration:underline;text-underline-offset:2px}
 
 /* ---------- opening a match ---------- */
 /* A whole row or card opens its match page. An empty link is laid over it, and the buttons inside sit above the link. */

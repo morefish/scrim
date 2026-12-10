@@ -48,6 +48,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <div className="wrap">
             <span>Scores can run a few minutes behind the broadcast.</span>
             <span>Source: PandaScore</span>
+            {/* The licence of the Rocket League shield asks for this credit (components/GameMark.tsx). */}
+            <span>
+              Rocket League shield: Psyonix, cut from <a href="https://commons.wikimedia.org/wiki/File:Rocket_League_logo.svg">the original</a>,{' '}
+              <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+            </span>
           </div>
         </footer>
       </body>

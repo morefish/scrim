@@ -721,11 +721,12 @@ describe('the games the site shows (Phase 9b)', () => {
   });
 
   it('gives every game a tile: its logo for seven, its code for the rest, and nothing for a game it does not know', () => {
-    expect(GAMES.filter((g) => gameMark(g.name)?.logo).map((g) => g.label)).toEqual(['CS2', 'LoL', 'Dota 2', 'Valorant', 'Call of Duty', 'Overwatch', 'PUBG']);
+    expect(GAMES.filter((g) => gameMark(g.name)?.logo).map((g) => g.label)).toEqual(['CS2', 'LoL', 'Dota 2', 'Valorant', 'Call of Duty', 'Overwatch', 'Rocket League', 'PUBG']);
     // Call of Duty shows the C of its wordmark (Collin, after Phase 9b).
     expect(gameMark('Call of Duty')).toMatchObject({ tile: 'cod lite', logo: 'cod' });
-    expect(gameMark('Rocket League')).toMatchObject({ tile: 'rl lite', code: 'RL' });
-    expect(gameMark('Rocket League')?.logo).toBeUndefined();
+    expect(gameMark('Rocket League')).toMatchObject({ tile: 'rl lite', logo: 'rl', code: 'RL' });
+    expect(gameMark('Rainbow 6 Siege')).toMatchObject({ tile: 'r6 lite', code: 'R6' });
+    expect(gameMark('Rainbow 6 Siege')?.logo).toBeUndefined();
     expect(gameMark('StarCraft 2')).toBeNull();
   });
 });

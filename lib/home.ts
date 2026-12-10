@@ -15,7 +15,7 @@ export const GAMES: { name: string; label: string; code: string; tile: string; l
   { name: 'Valorant', label: 'Valorant', code: 'VAL', tile: 'val lite', logo: 'valorant' },
   { name: 'Call of Duty', label: 'Call of Duty', code: 'CoD', tile: 'cod lite', logo: 'cod' },
   { name: 'Overwatch', label: 'Overwatch', code: 'OW', tile: 'ow lite', logo: 'ow' },
-  { name: 'Rocket League', label: 'Rocket League', code: 'RL', tile: 'rl lite' },
+  { name: 'Rocket League', label: 'Rocket League', code: 'RL', tile: 'rl lite', logo: 'rl' },
   { name: 'Rainbow 6 Siege', label: 'R6 Siege', code: 'R6', tile: 'r6 lite' },
   { name: 'PUBG', label: 'PUBG', code: 'PUBG', tile: 'pubg', logo: 'pubg' },
 ];
