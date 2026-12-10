@@ -164,6 +164,18 @@ export interface GamePlayer {
   kills: number;
   deaths: number;
   assists: number;
+  /** The six item slots at the end of the game, in slot order. An empty slot is null. */
+  items: (Item | null)[];
+  /** The neutral item at the end of the game, or null. */
+  neutral: Item | null;
+}
+
+/** A Dota 2 item. */
+export interface Item {
+  id: number;
+  name: string;
+  /** On Valve's image host. Null when the list of items has no picture of the expected shape. */
+  picture: string | null;
 }
 
 /** What OpenDota adds to one finished game of a series. */

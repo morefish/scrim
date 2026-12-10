@@ -191,7 +191,14 @@
       "deaths": 3,
       "assists": 19,
       "name": "J",
-      "personaname": "Jabz"
+      "personaname": "Jabz",
+      "item_0": 36,
+      "item_1": 600,
+      "item_2": 1944,
+      "item_3": 50,
+      "item_4": 160,
+      "item_5": 108,
+      "item_neutral": 911
     },
     {
       "account_id": 218367241,
@@ -204,7 +211,14 @@
       "deaths": 7,
       "assists": 16,
       "name": "Ken",
-      "personaname": "xd"
+      "personaname": "xd",
+      "item_0": 610,
+      "item_1": 123,
+      "item_2": 235,
+      "item_3": 1,
+      "item_4": 168,
+      "item_5": 108,
+      "item_neutral": 676
     },
     {
       "account_id": 392565237,
@@ -217,7 +231,14 @@
       "deaths": 2,
       "assists": 12,
       "name": "JACKBOYS",
-      "personaname": "熱情"
+      "personaname": "熱情",
+      "item_0": 117,
+      "item_1": 603,
+      "item_2": 147,
+      "item_3": 156,
+      "item_4": 160,
+      "item_5": 139,
+      "item_neutral": 911
     },
     {
       "account_id": 152859296,
@@ -230,7 +251,14 @@
       "deaths": 5,
       "assists": 15,
       "name": "Jhocam",
-      "personaname": "SUPERIOR Ace"
+      "personaname": "SUPERIOR Ace",
+      "item_0": 1,
+      "item_1": 1942,
+      "item_2": 232,
+      "item_3": 29,
+      "item_4": 4205,
+      "item_5": 108,
+      "item_neutral": 840
     },
     {
       "account_id": 343084576,
@@ -243,7 +271,14 @@
       "deaths": 4,
       "assists": 18,
       "name": "NARMAN",
-      "personaname": "oooohoooyyyy"
+      "personaname": "oooohoooyyyy",
+      "item_0": 108,
+      "item_1": 180,
+      "item_2": 1,
+      "item_3": 229,
+      "item_4": 102,
+      "item_5": 34,
+      "item_neutral": 1860
     },
     {
       "account_id": 177203952,
@@ -256,7 +291,14 @@
       "deaths": 5,
       "assists": 6,
       "name": "Yuma",
-      "personaname": "Yuma"
+      "personaname": "Yuma",
+      "item_0": 63,
+      "item_1": 160,
+      "item_2": 569,
+      "item_3": 108,
+      "item_4": 158,
+      "item_5": 116,
+      "item_neutral": 1862
     },
     {
       "account_id": 154974246,
@@ -269,7 +311,14 @@
       "deaths": 4,
       "assists": 9,
       "name": "RCY",
-      "personaname": "))"
+      "personaname": "))",
+      "item_0": 225,
+      "item_1": 123,
+      "item_2": 63,
+      "item_3": 116,
+      "item_4": 939,
+      "item_5": 1,
+      "item_neutral": 1720
     },
     {
       "account_id": 191362875,
@@ -282,7 +331,14 @@
       "deaths": 8,
       "assists": 10,
       "name": "Speeed",
-      "personaname": "Speeed"
+      "personaname": "Speeed",
+      "item_0": 43,
+      "item_1": 36,
+      "item_2": 254,
+      "item_3": 102,
+      "item_4": 40,
+      "item_5": 180,
+      "item_neutral": 840
     },
     {
       "account_id": 160119017,
@@ -295,7 +351,14 @@
       "deaths": 7,
       "assists": 10,
       "name": "Fayde",
-      "personaname": "myaso"
+      "personaname": "myaso",
+      "item_0": 108,
+      "item_1": 116,
+      "item_2": 77,
+      "item_3": 931,
+      "item_4": 1,
+      "item_5": 36,
+      "item_neutral": 840
     },
     {
       "account_id": 90423751,
@@ -308,7 +371,14 @@
       "deaths": 7,
       "assists": 8,
       "name": "Bignum",
-      "personaname": "oops"
+      "personaname": "oops",
+      "item_0": 43,
+      "item_1": 1854,
+      "item_2": 36,
+      "item_3": 1852,
+      "item_4": 0,
+      "item_5": 214,
+      "item_neutral": 2190
     }
   ]
 }

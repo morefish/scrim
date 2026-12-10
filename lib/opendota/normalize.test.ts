@@ -9,13 +9,15 @@ import nextConfig from '../../next.config';
 import { toMatch } from '../pandascore/normalize';
 import type { RawMatch } from '../pandascore/raw';
 import type { Competitor } from '../types';
-import { core, findTeam, fromProMatch, fromTeamMatch, heroPicture, pairGame, sameTeam, toGameDetails, toHero, winnerOf } from './normalize';
-import type { RawGame, RawHero, RawProMatch } from './raw';
+import { core, findTeam, fromProMatch, fromTeamMatch, heroPicture, itemPicture, pairGame, sameTeam, toGameDetails, toHero, toItem, winnerOf } from './normalize';
+import type { RawGame, RawHero, RawItem, RawProMatch } from './raw';
 
 const load = <T>(path: string): T => JSON.parse(readFileSync(new URL(`../../fixtures/${path}`, import.meta.url), 'utf8')) as T;
 const matches = load<RawMatch[]>('pandascore/dota2-past.json').map(toMatch);
 const pro = load<RawProMatch[]>('opendota/pro-matches.json').map(fromProMatch);
 const heroes = load<Record<string, RawHero>>('opendota/heroes.json');
+// Saved 2026-12-09, keyed by inner name as OpenDota sends it; the client keys it by number.
+const items = Object.fromEntries(Object.values(load<Record<string, RawItem>>('opendota/items.json')).map((i) => [i.id, i]));
 const game1 = load<RawGame>('opendota/match-9126223192.json');
 const game3 = load<RawGame>('opendota/match-9126560679.json');
 const match = (id: number) => matches.find((m) => m.id === id)!;
@@ -208,6 +210,40 @@ describe('heroPicture', () => {
   });
 });
 
+describe('itemPicture and toItem', () => {
+  it('builds an address on Valve\'s image host, without OpenDota\'s query string', () => {
+    expect(itemPicture('/apps/dota2/images/dota_react/items/blink.png?t=1593393829403')).toBe('https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/items/blink.png');
+    expect(itemPicture('/apps/dota2/images/dota_react/items/recipe.png?3')).toBe('https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/items/recipe.png');
+    expect(itemPicture('/apps/dota2/images/dota_react/items/blink.png')).toBe('https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/items/blink.png');
+  });
+
+  it('gives no picture for anything else', () => {
+    for (const bad of ['https://example.com/x.png', '/apps/dota2/images/dota_react/heroes/antimage.png', '/apps/dota2/images/dota_react/items/../heroes/x.png', '/apps/dota2/images/dota_react/items/sub/x.png',
+      '/apps/dota2/images/dota_react/items/Blink.png', '/apps/dota2/images/dota_react/items/x.svg', '/apps/dota2/images/dota_react/items/x.png?a/b', '/apps/dota2/images/dota_react/items/x.png#y', '', null, undefined]) {
+      expect(itemPicture(bad)).toBeNull();
+    }
+  });
+
+  it('every item in the saved list has a picture, and next.config.ts lets our server resize each one and nothing else there', () => {
+    const all = Object.values(items).map((i) => toItem(i.id, items)!);
+    expect(all.length).toBe(522);
+    expect(all.filter((i) => !i.picture)).toEqual([]);
+    const rule = (nextConfig.images!.remotePatterns as RemotePattern[])[1];
+    expect(all.filter((i) => !matchRemotePattern(rule, new URL(i.picture!)))).toEqual([]);
+    const valve = (path: string) => matchRemotePattern(rule, new URL(`https://cdn.cloudflare.steamstatic.com${path}`));
+    expect(valve('/apps/dota2/images/dota_react/heroes/antimage.png')).toBe(false);
+    expect(valve('/apps/dota2/images/dota_react/items/blink.png?t=1')).toBe(false);
+    for (const trick of ['items/..%2Fheroes%2Fantimage.png', 'items/sub/blink.png', 'items/sub%2Fblink.png', 'items/blink.png.png', 'items/.png']) {
+      expect(valve(`/apps/dota2/images/dota_react/${trick}`)).toBe(false);
+    }
+  });
+
+  it('gives an empty slot for 0 or nothing, and names an item it does not know by its number', () => {
+    expect([toItem(0, items), toItem(null, items), toItem(undefined, items)]).toEqual([null, null, null]);
+    expect(toItem(99999, items)).toEqual({ id: 99999, name: 'Item 99999', picture: null });
+  });
+});
+
 describe('toGameDetails', () => {
   it('gives every side as an index into the match\'s sides', () => {
     // Game 3 of GamerLegion (side 0) vs Team Nemesis (side 1). Team Nemesis played Radiant and won 31 kills to 21.
@@ -229,6 +265,25 @@ describe('toGameDetails', () => {
     for (const side of [0, 1] as const) {
       expect(d.draft.filter((s) => s.pick && s.side === side).map((s) => s.hero.id).sort()).toEqual(d.players[side].map((p) => p.hero.id).sort());
     }
+  });
+
+  it('gives each player\'s six slots in order, an empty slot empty, and the neutral item', () => {
+    const d = toGameDetails(3, game3, 1, heroes, items);
+    const jackboys = d.players[1].find((p) => p.name === 'JACKBOYS')!;
+    expect(jackboys.items.map((i) => i?.name)).toEqual(['Aegis of the Immortal', 'Swift Blink', 'Manta Style', 'Satanic', 'Eye of Skadi', 'Butterfly']);
+    expect(jackboys.neutral).toEqual({ id: 911, name: 'Revenant\'s Brooch', picture: 'https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/items/revenants_brooch.png' });
+    // Bignum's fifth slot was empty.
+    expect(d.players[0].find((p) => p.name === 'Bignum')!.items.map((i) => i?.id ?? null)).toEqual([43, 1854, 36, 1852, null, 214]);
+    // Every slot of all ten players has its picture.
+    expect(d.players.flat().flatMap((p) => [...p.items, p.neutral]).filter((i) => i && !i.picture)).toEqual([]);
+  });
+
+  it('copes without the list of items, or with a game saved before items were kept', () => {
+    const d = toGameDetails(3, game3, 1, heroes);
+    expect(d.players[1].find((p) => p.name === 'JACKBOYS')!.items[0]).toEqual({ id: 117, name: 'Item 117', picture: null });
+    const old: RawGame = { ...game3, players: game3.players.map(({ isRadiant, hero_id, kills, deaths, assists, name }) => ({ isRadiant, hero_id, kills, deaths, assists, name })) };
+    const p = toGameDetails(3, old, 1, heroes, items).players[0][0];
+    expect([p.items, p.neutral]).toEqual([[null, null, null, null, null, null], null]);
   });
 
   it('shows no account name, and copes with a game that has no draft', () => {

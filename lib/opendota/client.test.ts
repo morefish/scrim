@@ -4,7 +4,7 @@
 
 import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { fetchGame, fetchHeroes, fetchProMatches, fetchTeamMatches, OpenDotaError } from './client';
+import { fetchGame, fetchHeroes, fetchItems, fetchProMatches, fetchTeamMatches, OpenDotaError } from './client';
 
 const sample = JSON.parse(readFileSync(new URL('../../fixtures/opendota/match-9126223192.json', import.meta.url), 'utf8')) as Record<string, unknown>;
 const answer = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'x-rate-limit-remaining-day': '2999' } });
@@ -30,7 +30,8 @@ describe('fetchGame', () => {
     expect(url).toBe('https://api.opendota.com/api/matches/101');
     expect(init.cache).toBe('no-store');
     expect(Object.keys(g).sort()).toEqual(['dire_name', 'dire_score', 'dire_team', 'duration', 'match_id', 'picks_bans', 'players', 'radiant_name', 'radiant_score', 'radiant_team', 'radiant_win', 'start_time']);
-    expect(Object.keys(g.players[0]).sort()).toEqual(['assists', 'deaths', 'hero_id', 'isRadiant', 'kills', 'name']);
+    expect(Object.keys(g.players[0]).sort()).toEqual(['assists', 'deaths', 'hero_id', 'isRadiant', 'item_0', 'item_1', 'item_2', 'item_3', 'item_4', 'item_5', 'item_neutral', 'kills', 'name']);
+    expect(g.players[0]).toMatchObject({ item_0: 250, item_neutral: 377 });
     expect(JSON.stringify(g)).not.toContain('personaname');
     expect(JSON.stringify(g)).not.toContain('Jabz');
   });
@@ -75,10 +76,13 @@ describe('the lists', () => {
     expect(await fetchTeamMatches(77)).toEqual([{ match_id: 4, start_time: 5, radiant: true, opposing_team_name: 'C' }]);
     network.mockResolvedValueOnce(answer({ 1: { id: 1, name: 'npc_dota_hero_antimage', localized_name: 'Anti-Mage', img: '/a.png?', icon: '/b.png?', base_armor: 0 } }));
     expect(await fetchHeroes()).toEqual({ 1: { id: 1, localized_name: 'Anti-Mage', img: '/a.png?', icon: '/b.png?' } });
+    network.mockResolvedValueOnce(answer({ blink: { id: 1, dname: 'Blink Dagger', img: '/i.png?t=1', cost: 2250, attrib: [] }, recipe_x: { id: 2, img: null } }));
+    expect(await fetchItems()).toEqual({ 1: { id: 1, dname: 'Blink Dagger', img: '/i.png?t=1' }, 2: { id: 2, dname: null, img: null } });
     expect(network.mock.calls.map(([url]) => url)).toEqual([
       'https://api.opendota.com/api/proMatches',
       'https://api.opendota.com/api/teams/77/matches',
       'https://api.opendota.com/api/constants/heroes',
+      'https://api.opendota.com/api/constants/items',
     ]);
   });
 });

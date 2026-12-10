@@ -1,8 +1,8 @@
 // Turns OpenDota data into our shapes, and pairs a PandaScore game with its OpenDota game.
 // The rules are in docs/DATA-NOTES.md, "Phase 7b checks". No network here.
 
-import type { Competitor, DraftStep, GameDetails, GamePlayer, Hero } from '../types';
-import type { RawGame, RawHero, RawProMatch, RawTeam, RawTeamMatch } from './raw';
+import type { Competitor, DraftStep, GameDetails, GamePlayer, Hero, Item } from '../types';
+import type { RawGame, RawHero, RawItem, RawProMatch, RawTeam, RawTeamMatch } from './raw';
 
 /** OpenDota's game must begin this close to PandaScore's. The 8 games checked were all within 3 minutes. */
 const WINDOW_SECONDS = 600;
@@ -122,11 +122,27 @@ export function toHero(id: number, heroes: Record<string, RawHero>): Hero {
   return { id, name: h?.localized_name ?? `Hero ${id}`, picture: heroPicture(h?.img), icon: heroPicture(h?.icon) };
 }
 
+/**
+ * An item's picture: a plain file name in Valve's item folder, and nothing else. next.config.ts lets our server resize
+ * pictures from that folder with no query string, so OpenDota's "?t=…" or "?3" is dropped.
+ */
+export function itemPicture(path: string | null | undefined): string | null {
+  const m = /^(\/apps\/dota2\/images\/dota_react\/items\/[a-z0-9_-]+\.png)(?:\?[a-z0-9=]*)?$/.exec(path ?? '');
+  return m ? IMAGE_HOST + m[1] : null;
+}
+
+/** An item by its number. 0 or nothing is an empty slot. An item not in the list is named by its number, with no picture. */
+export function toItem(id: number | null | undefined, items: Record<string, RawItem>): Item | null {
+  if (!id) return null;
+  const i = items[id];
+  return { id, name: i?.dname ?? `Item ${id}`, picture: itemPicture(i?.img) };
+}
+
 /** Which side of the match won this game, by OpenDota. Index into Match.sides. */
 export const winnerOf = (g: RawGame, radiant: 0 | 1): 0 | 1 => (g.radiant_win ? radiant : radiant === 0 ? 1 : 0);
 
 /** One game's details, with every side given as an index into Match.sides. `radiant` is the side that played Radiant. */
-export function toGameDetails(number: number, g: RawGame, radiant: 0 | 1, heroes: Record<string, RawHero>): GameDetails {
+export function toGameDetails(number: number, g: RawGame, radiant: 0 | 1, heroes: Record<string, RawHero>, items: Record<string, RawItem> = {}): GameDetails {
   const dire: 0 | 1 = radiant === 0 ? 1 : 0;
   const ours = (team: number): 0 | 1 => (team === 0 ? radiant : dire);
   const draft: DraftStep[] = [...(g.picks_bans ?? [])]
@@ -135,7 +151,8 @@ export function toGameDetails(number: number, g: RawGame, radiant: 0 | 1, heroes
   const players: [GamePlayer[], GamePlayer[]] = [[], []];
   for (const p of g.players) {
     const name = p.name?.trim() || null;
-    players[ours(p.isRadiant ? 0 : 1)].push({ name, hero: toHero(p.hero_id, heroes), kills: p.kills, deaths: p.deaths, assists: p.assists });
+    const slots = [p.item_0, p.item_1, p.item_2, p.item_3, p.item_4, p.item_5].map((i) => toItem(i, items));
+    players[ours(p.isRadiant ? 0 : 1)].push({ name, hero: toHero(p.hero_id, heroes), kills: p.kills, deaths: p.deaths, assists: p.assists, items: slots, neutral: toItem(p.item_neutral, items) });
   }
   // Each side's players in the order their heroes were picked, so the list reads as that side's draft. A hero not in the draft goes last.
   const pickedAt = new Map(draft.filter((s) => s.pick).map((s, i) => [s.hero.id, i]));

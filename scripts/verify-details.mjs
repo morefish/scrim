@@ -194,7 +194,7 @@ for (const p of paired) {
       radiant_team_id: d.radiant_team_id ?? null, dire_team_id: d.dire_team_id ?? null, radiant_team: d.radiant_team ?? null, dire_team: d.dire_team ?? null,
       radiant_name: d.radiant_name ?? null, dire_name: d.dire_name ?? null,
       picks_bans: d.picks_bans ?? null,
-      players: (d.players ?? []).map((x) => ({ account_id: x.account_id, player_slot: x.player_slot, isRadiant: x.isRadiant, team_number: x.team_number, team_slot: x.team_slot, hero_id: x.hero_id, kills: x.kills, deaths: x.deaths, assists: x.assists, name: x.name ?? null, personaname: x.personaname ?? null })),
+      players: (d.players ?? []).map((x) => ({ account_id: x.account_id, player_slot: x.player_slot, isRadiant: x.isRadiant, team_number: x.team_number, team_slot: x.team_slot, hero_id: x.hero_id, kills: x.kills, deaths: x.deaths, assists: x.assists, name: x.name ?? null, personaname: x.personaname ?? null, item_0: x.item_0 ?? null, item_1: x.item_1 ?? null, item_2: x.item_2 ?? null, item_3: x.item_3 ?? null, item_4: x.item_4 ?? null, item_5: x.item_5 ?? null, item_neutral: x.item_neutral ?? null })),
     });
     console.log(`      saved as fixtures/opendota/match-${d.match_id}.json (trimmed from ${kb(got.size)})`);
   }
@@ -208,6 +208,9 @@ if (heroes) {
   console.log(`  ${list.length} heroes | a hero's fields: ${Object.keys(list[0]).join(', ')}`);
   console.log(`  heroes seen in the matches above: ${seenHeroes.size} | not in the list: ${missing.length ? missing.join(', ') : 'none'}`);
   await save(FIX_OD, 'heroes.json', Object.fromEntries(list.map((h) => [h.id, { id: h.id, name: h.name, localized_name: h.localized_name, img: h.img, icon: h.icon }])));
+  // Items (added 2026-12-09): keyed by inner name, as OpenDota sends them; only what the site reads.
+  const itemList = (await od('/constants/items'))?.body;
+  if (itemList) await save(FIX_OD, 'items.json', Object.fromEntries(Object.entries(itemList).map(([key, i]) => [key, { id: i.id, dname: i.dname ?? null, img: i.img ?? null }])));
   const one = list[0];
   for (const [label, path] of [['picture', one.img], ['small icon', one.icon]]) {
     const address = `https://cdn.cloudflare.steamstatic.com${path}`;

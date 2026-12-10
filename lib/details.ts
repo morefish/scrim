@@ -5,9 +5,9 @@
 import { remember } from './cache';
 import { getMatch, matchFailure } from './match';
 import { mayHaveDetails } from './match-page';
-import { fetchGame, fetchHeroes, fetchProMatches, fetchTeamMatches, fetchTeams, OpenDotaError } from './opendota/client';
+import { fetchGame, fetchHeroes, fetchItems, fetchProMatches, fetchTeamMatches, fetchTeams, OpenDotaError } from './opendota/client';
 import { type Candidate, findTeam, fromProMatch, fromTeamMatch, pairGame, toGameDetails, winnerOf } from './opendota/normalize';
-import type { RawHero } from './opendota/raw';
+import type { RawHero, RawItem } from './opendota/raw';
 import { PandaScoreError } from './pandascore/client';
 import type { Competitor, GameDetails, Match, MatchDetails } from './types';
 
@@ -48,10 +48,12 @@ export async function getMatchDetails(id: number): Promise<MatchDetails> {
   const match = await matchFor(id);
   if (!mayHaveDetails(match)) return NOTHING;
   const sides = [match.sides[0].competitor, match.sides[1].competitor] as [Competitor, Competitor];
-  const [candidates, heroes] = await Promise.all([
+  const [candidates, heroes, items] = await Promise.all([
     candidatesFor(match, sides, String(id)),
     // Without the list of heroes, a hero is named by its number and has no picture. The draft still shows.
     fetchHeroes().catch((err: unknown): Record<string, RawHero> => { console.error(`[details ${id}] heroes:`, err instanceof Error ? err.message : err); return {}; }),
+    // The same for items.
+    fetchItems().catch((err: unknown): Record<string, RawItem> => { console.error(`[details ${id}] items:`, err instanceof Error ? err.message : err); return {}; }),
   ]);
 
   const done = match.games.filter((g) => g.status === 'finished' && g.startedAt && g.winner !== null);
@@ -73,7 +75,7 @@ export async function getMatchDetails(id: number): Promise<MatchDetails> {
         console.error(`[details ${id}] game ${g.number}: OpenDota ${pair.id} has the other winner, left out`);
         return null;
       }
-      return toGameDetails(g.number, raw, pair.radiant, heroes);
+      return toGameDetails(g.number, raw, pair.radiant, heroes, items);
     } catch (err) {
       console.error(`[details ${id}] game ${g.number}:`, err instanceof Error ? err.message : err);
       return null;

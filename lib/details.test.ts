@@ -6,8 +6,8 @@ import { readFileSync } from 'node:fs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { detailsFailure, getMatchDetails } from './details';
 import { detailsRefreshMs, firstPick, mayHaveDetails } from './match-page';
-import { fetchGame, fetchHeroes, fetchProMatches, fetchTeamMatches, fetchTeams, OpenDotaError } from './opendota/client';
-import type { RawGame, RawHero, RawProMatch } from './opendota/raw';
+import { fetchGame, fetchHeroes, fetchItems, fetchProMatches, fetchTeamMatches, fetchTeams, OpenDotaError } from './opendota/client';
+import type { RawGame, RawHero, RawItem, RawProMatch } from './opendota/raw';
 import { fetchMatch, fetchRunning, PandaScoreError } from './pandascore/client';
 import { toMatch } from './pandascore/normalize';
 import type { RawMatch } from './pandascore/raw';
@@ -25,6 +25,7 @@ vi.mock('./opendota/client', async (original) => ({
   fetchTeamMatches: vi.fn(),
   fetchGame: vi.fn(),
   fetchHeroes: vi.fn(),
+  fetchItems: vi.fn(),
 }));
 
 const load = <T>(path: string): T => JSON.parse(readFileSync(new URL(`../fixtures/${path}`, import.meta.url), 'utf8')) as T;
@@ -42,6 +43,8 @@ beforeEach(() => {
   vi.mocked(fetchTeams).mockReset().mockResolvedValue([]);
   vi.mocked(fetchTeamMatches).mockReset().mockResolvedValue([]);
   vi.mocked(fetchHeroes).mockReset().mockResolvedValue(load<Record<string, RawHero>>('opendota/heroes.json'));
+  // Keyed by number, as the client gives it.
+  vi.mocked(fetchItems).mockReset().mockResolvedValue(Object.fromEntries(Object.values(load<Record<string, RawItem>>('opendota/items.json')).map((i) => [i.id, i])));
   // Only games 1 and 3 were saved. Game 2 answers as OpenDota does for a game it does not have.
   vi.mocked(fetchGame).mockReset().mockImplementation(async (id) => {
     if (games[id]) return games[id];
@@ -76,6 +79,15 @@ describe('getMatchDetails', () => {
     const d = await getMatchDetails(GL_NEM);
     expect(d.games.map((g) => g.number)).toEqual([1, 3]);
     expect(d.games[0].players[0][0].hero).toEqual({ id: d.games[0].players[0][0].hero.id, name: `Hero ${d.games[0].players[0][0].hero.id}`, picture: null, icon: null });
+  });
+
+  it('gives each player\'s items, and names them by number, with no picture, when the list of items cannot be had', async () => {
+    const yuma = (d: MatchDetails) => d.games[1].players[0].find((p) => p.name === 'Yuma')!;
+    expect(yuma(await getMatchDetails(GL_NEM)).items[0]).toMatchObject({ id: 63, name: 'Power Treads' });
+    vi.mocked(fetchItems).mockRejectedValue(new OpenDotaError('OpenDota answered 500 for /constants/items', 500));
+    const d = await getMatchDetails(GL_NEM);
+    expect(d.games.map((g) => g.number)).toEqual([1, 3]);
+    expect(yuma(d).items[0]).toEqual({ id: 63, name: 'Item 63', picture: null });
   });
 
   it('keeps a finished match for hours, so asking again for its details costs no PandaScore call', async () => {

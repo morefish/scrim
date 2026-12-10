@@ -435,8 +435,13 @@ a.inline{font-weight:600;color:var(--tx);text-decoration:underline;text-underlin
 .gd-n{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gd-k{margin-left:auto;font-size:13px;font-weight:500;color:var(--t2);white-space:nowrap}
 .gd-k b{margin-right:4px;font-family:var(--font-d),var(--font),sans-serif;font-weight:900;font-size:24px;line-height:1;color:var(--tx)}
-.gd-pl li{display:flex;align-items:center;gap:11px;padding:6px 0;border-top:1px solid var(--ln)}
-.gd-pl li:first-child{border-top:0}
+/* A player: hero, name, and kills on one line; the items on a second line under the name, as wide as the row past the hero. */
+.gd-pl > li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:11px;padding:6px 0;border-top:1px solid var(--ln)}
+.gd-pl > li:first-child{border-top:0}
+.gd-it{grid-column:2 / -1;display:flex;gap:3px;margin-top:5px}
+.gd-it li{width:22px;height:16px;flex:none;border-radius:3px;overflow:hidden;background:color-mix(in srgb,var(--tx) 6%,transparent)}
+.gd-it li:nth-child(7){margin-left:6px}
+.it{display:block;width:22px;height:16px;object-fit:cover}
 .hp{display:block;flex:none;border-radius:6px;background:var(--sf3);object-fit:cover}
 .gd-who{display:flex;flex-direction:column;min-width:0;line-height:1.25}
 .gd-who b{font-weight:620;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

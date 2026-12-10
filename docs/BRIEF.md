@@ -141,7 +141,7 @@ Not building these. Each is a deliberate cut.
 
 - **Native iPhone or Android apps.** Website only. An installable (home-screen) version moved to Later on 2026-12-06.
 - **Accounts and login.** Favorites live on the device in v1.
-- **Advanced stats** (per-map, per-player, K/D, economy, drafts). The data costs about €400 per game per month. *(Amended 2026-12-07, Phase 7b: one exception. A finished Dota 2 game shows its draft, each player's hero, the sides, and the kill score, from OpenDota at no cost. Everything else here stays cut.)*
+- **Advanced stats** (per-map, per-player, K/D, economy, drafts). The data costs about €400 per game per month. *(Amended 2026-12-07, Phase 7b: one exception. A finished Dota 2 game shows its draft, each player's hero, the sides, and the kill score, from OpenDota at no cost. Amended again 2026-12-09 (Collin: "can we add their items too"): and each player's six items and neutral item at the end of the game. Everything else here stays cut.)*
 - **Career history and transfer timelines.** That is Liquipedia's data. We link out instead.
 - **News, articles, editorial.**
 - **Betting odds, predictions, pick'em.**
@@ -247,7 +247,7 @@ Every package gets proposed with a one-line why before it is installed. Nothing 
 | A match page (Phase 5) | The match itself: 1 min on the server, and the page asks every 10 min until it is played. A live match comes from the running list and costs nothing. Other matches of the stage: 10 min. Lineups and recent meetings: 1 h. | 3 to open a live match, 4 for any other (up to 2 more when the stage has over 100 matches). After that, per match page someone keeps open: about 8 an hour while live, about 14 before it starts, 0 once it is over. |
 | A team page (Phase 6) | The team: 1 h. Its matches: 15 min. The page asks every 10 min. | 2 to open. Up to 5 an hour while someone keeps it open. |
 | A player page (Phase 6) | The player and their team: 1 h. Their matches and the team's: 15 min. | 4 to open for a player on a team, 2 for a solo player. Up to 10 an hour while open. |
-| Dota 2 game details (Phase 7b), from OpenDota, not PandaScore | OpenDota's latest pro games: 5 min. A game: 1 day. Heroes and the list of teams: 1 day. One team's games: 1 hour. The page asks every 5 min while a game is still missing, for 3 hours after the match. | 0 PandaScore calls. OpenDota, from its own allowance of 3,000 a day: about 5 to open a three-game match, 0 to open it again the same day. |
+| Dota 2 game details (Phase 7b), from OpenDota, not PandaScore | OpenDota's latest pro games: 5 min. A game: 1 day. Heroes, items (since 2026-12-09), and the list of teams: 1 day. One team's games: 1 hour. The page asks every 5 min while a game is still missing, for 3 hours after the match. | 0 PandaScore calls. OpenDota, from its own allowance of 3,000 a day: about 5 to open a three-game match, 0 to open it again the same day. |
 | An event page (Phase 6) | Its stages: 15 min. The open stage's standings or bracket: 5 min. Its matches: 10 min. A stage that ended over a day ago is loaded once. A stage that has not started is loaded again every 30 min. | 2 to open on a bracket stage, 3 on a table stage (up to 2 more when the stage has over 100 matches). Up to 22 an hour while a stage that is still being played stays open. |
 
 Expected total: about 250–350/hour while people are using the site, and zero when nobody is. Headroom is large.

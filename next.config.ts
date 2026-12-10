@@ -7,11 +7,17 @@ const nextConfig: NextConfig = {
     // Collin approved this file on 2026-12-07. Every other picture on the site is loaded as it is.
     // Phase 8 security review: Valve's server reads "%2F" as "/", so "heroes/**" let any picture on it through
     // ("heroes/..%2F.."). Now only a plain file name in the folder itself: letters, digits, "_" and "-". All 127 heroes pass.
-    remotePatterns: [{ protocol: 'https', hostname: 'cdn.cloudflare.steamstatic.com', port: '', pathname: '/apps/dota2/images/dota_react/heroes/+([a-z0-9_-]).png', search: '' }],
+    // Item pictures the same way (added 2026-12-09): Valve's item folder, a plain file name, no query string. Valve's are 88 × 64
+    // and about 9 KB; drawn at 22 × 16, each is resized once to 48 wide.
+    remotePatterns: [
+      { protocol: 'https', hostname: 'cdn.cloudflare.steamstatic.com', port: '', pathname: '/apps/dota2/images/dota_react/heroes/+([a-z0-9_-]).png', search: '' },
+      { protocol: 'https', hostname: 'cdn.cloudflare.steamstatic.com', port: '', pathname: '/apps/dota2/images/dota_react/items/+([a-z0-9_-]).png', search: '' },
+    ],
     // Next follows a redirect without checking the rule above again. Valve's pictures do not redirect, so none is followed.
     maximumRedirects: 0,
     // Only the two widths the page draws (48px and 34px, at 1x and 2x, round up to 48 and 96). Vercel's free plan resizes
-    // 5,000 pictures a month; with any width allowed, one script could use that up. Now at most 127 × 2 × 2 formats.
+    // 5,000 pictures a month; with any width allowed, one script could use that up. Now at most 127 × 2 × 2 formats,
+    // and for items (22px, so 48 at 1x and 2x) 522 × 1 × 2 more.
     imageSizes: [48],
     deviceSizes: [96],
     // A hero's portrait rarely changes. Kept 31 days, so a picture is resized about once a month, not every 4 hours.

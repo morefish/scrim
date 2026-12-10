@@ -1,13 +1,13 @@
 'use client';
 
 // One finished Dota 2 game, opened under its row in the Games table (Phase 7b): for each side, Radiant or Dire, its kills,
-// its five players with their heroes in the order they were picked, and its bans. The data comes from OpenDota.
+// its five players with their heroes in the order they were picked and their items at the end, and its bans. The data comes from OpenDota.
 // It is drawn only while Hide scores is off: the Games card hides itself whole otherwise.
 
 import Image from 'next/image';
 import { shortName } from '../lib/home';
 import { firstPick } from '../lib/match-page';
-import type { GameDetails, Hero, Match } from '../lib/types';
+import type { GameDetails, Hero, Item, Match } from '../lib/types';
 import { Logo } from './Logo';
 
 /**
@@ -20,6 +20,13 @@ function HeroPic({ hero, width, height, named = false }: { hero: Hero; width: nu
     return <span className="hp none" style={{ width, height }} {...name} {...(named ? { role: 'img', 'aria-label': hero.name } : { 'aria-hidden': true })} />;
   }
   return <Image className="hp" src={hero.picture} width={width} height={height} alt={named ? hero.name : ''} {...name} />;
+}
+
+/** One item slot, 22 × 16, shrunk by our server like the heroes. An empty slot keeps its place. */
+function ItemPic({ item, label }: { item: Item | null; label?: string }) {
+  if (!item) return <li className="none" aria-hidden="true" />;
+  const name = label ? `${label}: ${item.name}` : item.name;
+  return <li title={name}>{item.picture ? <Image className="it" src={item.picture} width={22} height={16} alt={name} /> : <span className="it none" role="img" aria-label={name} />}</li>;
 }
 
 export function GameDetail({ m, d, id }: { m: Match; d: GameDetails; id: string }) {
@@ -47,6 +54,12 @@ export function GameDetail({ m, d, id }: { m: Match; d: GameDetails; id: string 
                     <span className="gd-who"><b>{p.name ?? 'Player not named'}</b><span>{p.hero.name}</span></span>
                     <span className="gd-kda num" aria-hidden="true">{p.kills}/{p.deaths}/{p.assists}</span>
                     <span className="vh">{p.kills} kills, {p.deaths} deaths, {p.assists} assists</span>
+                    {p.items.some(Boolean) || p.neutral ? (
+                      <ul className="gd-it" aria-label={`${p.name ?? p.hero.name}'s items`}>
+                        {p.items.map((it, n) => <ItemPic key={n} item={it} />)}
+                        {p.neutral ? <ItemPic item={p.neutral} label="Neutral item" /> : null}
+                      </ul>
+                    ) : null}
                   </li>
                 ))}
               </ol>
@@ -60,7 +73,7 @@ export function GameDetail({ m, d, id }: { m: Match; d: GameDetails; id: string 
           );
         })}
       </div>
-      <p className="gd-src">{d.minutes} min of game time · Draft, heroes, and kills from OpenDota</p>
+      <p className="gd-src">{d.minutes} min of game time · Draft, heroes, items, and kills from OpenDota</p>
     </div>
   );
 }

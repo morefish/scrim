@@ -4,7 +4,7 @@
 // well before either limit. Everything from OpenDota is extra: when it is held back or fails, a page shows less, never an error.
 
 import { remember } from '../cache';
-import type { RawGame, RawHero, RawProMatch, RawTeam, RawTeamMatch } from './raw';
+import type { RawGame, RawHero, RawItem, RawProMatch, RawTeam, RawTeamMatch } from './raw';
 
 const BASE = 'https://api.opendota.com/api';
 const PER_MINUTE = 50;
@@ -79,7 +79,8 @@ export function fetchGame(matchId: number): Promise<RawGame> {
     radiant_team: g.radiant_team ? { name: g.radiant_team.name ?? null } : null,
     dire_team: g.dire_team ? { name: g.dire_team.name ?? null } : null,
     picks_bans: g.picks_bans?.map(({ is_pick, hero_id, team, order }) => ({ is_pick, hero_id, team, order })) ?? null,
-    players: (g.players ?? []).map(({ isRadiant, hero_id, kills, deaths, assists, name }) => ({ isRadiant, hero_id, kills, deaths, assists, name: name ?? null })),
+    players: (g.players ?? []).map(({ isRadiant, hero_id, kills, deaths, assists, name, item_0, item_1, item_2, item_3, item_4, item_5, item_neutral }) =>
+      ({ isRadiant, hero_id, kills, deaths, assists, name: name ?? null, item_0, item_1, item_2, item_3, item_4, item_5, item_neutral })),
   }), (g) => (g.picks_bans?.length ? 86_400 : 600));
 }
 
@@ -87,4 +88,10 @@ export function fetchGame(matchId: number): Promise<RawGame> {
 export function fetchHeroes(): Promise<Record<string, RawHero>> {
   return get<Record<string, RawHero>, Record<string, RawHero>>('/constants/heroes', 86_400, (all) =>
     Object.fromEntries(Object.values(all).map(({ id, localized_name, img, icon }) => [id, { id, localized_name, img: img ?? null, icon: icon ?? null }])));
+}
+
+/** Every item, with its name and picture, by its number (OpenDota lists them by inner name). About 350 KB, kept trimmed. Refreshed once a day. */
+export function fetchItems(): Promise<Record<string, RawItem>> {
+  return get<Record<string, RawItem>, Record<string, RawItem>>('/constants/items', 86_400, (all) =>
+    Object.fromEntries(Object.values(all).filter((i) => typeof i.id === 'number').map(({ id, dname, img }) => [id, { id, dname: dname ?? null, img: img ?? null }])));
 }

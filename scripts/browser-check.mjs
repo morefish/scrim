@@ -1944,6 +1944,11 @@ try {
           // Names compared the way the site shows them, trimmed (OpenDota had " 86" with a leading space, 2026-12-08).
           'players': [0, 1].every((s) => sorted(of(s).map((p) => (p.name ?? '').trim())) === sorted(g.players[s].map((p) => (p.name ?? '').trim()))),
           'draft': (od.picks_bans ?? []).length === g.draft.length,
+          // Each player's six slots in order and the neutral item, found by the player's hero (2026-12-09).
+          'items': [0, 1].every((s) => g.players[s].every((p) => {
+            const o = of(s).find((x) => x.hero_id === p.hero.id);
+            return !!o && [0, 1, 2, 3, 4, 5].map((k) => o[`item_${k}`] || 0).join() === p.items.map((i) => i?.id ?? 0).join() && (o.item_neutral || 0) === (p.neutral?.id ?? 0);
+          })),
         };
         const off = Object.entries(checks).filter(([, ok]) => !ok).map(([k]) => k);
         console.log(`    game ${g.number} = OpenDota ${g.sourceId}: ${names[g.radiant]} played Radiant ("${radiantName}" on OpenDota) | kills ${g.kills.join('-')} | draft ${g.draft.length} | ${off.length ? `DIFFERS FROM OPENDOTA: ${off.join(', ')}` : 'the same as OpenDota says'}`);
@@ -1961,7 +1966,7 @@ try {
         console.log(`  saved ${name}.png`);
       };
       // Whether the Games table fits inside its card. A card cuts off what sticks out, so the page itself does not scroll sideways.
-      const fits = () => js(`(() => { const t = document.querySelector('.gtab'); const c = document.querySelector('[data-part=games]'); const edge = c.getBoundingClientRect().right; return { table: Math.round(t.getBoundingClientRect().width), card: c.clientWidth, cut: [...c.querySelectorAll('.gd-kda, .gd-k, .gd-src, .gd-bans li')].filter((e) => e.getBoundingClientRect().right > edge).length, banLines: Math.max(...[...c.querySelectorAll('.gd-bans ul')].map((u) => new Set([...u.children].map((li) => Math.round(li.getBoundingClientRect().top))).size)) }; })()`);
+      const fits = () => js(`(() => { const t = document.querySelector('.gtab'); const c = document.querySelector('[data-part=games]'); const edge = c.getBoundingClientRect().right; return { table: Math.round(t.getBoundingClientRect().width), card: c.clientWidth, cut: [...c.querySelectorAll('.gd-kda, .gd-k, .gd-src, .gd-bans li, .gd-it li')].filter((e) => e.getBoundingClientRect().right > edge).length, itemsOut: [...c.querySelectorAll('.gd-it')].filter((u) => u.lastElementChild.getBoundingClientRect().right > u.closest('.gd-side').getBoundingClientRect().right - 8 || new Set([...u.children].map((li) => Math.round(li.getBoundingClientRect().top))).size > 1).length, banLines: Math.max(...[...c.querySelectorAll('.gd-bans ul')].map((u) => new Set([...u.children].map((li) => Math.round(li.getBoundingClientRect().top))).size)) }; })()`);
 
       // 2. On the page. The details are held back at first, to see that the Games table does not move when they arrive.
       held.length = 0;
@@ -1990,21 +1995,25 @@ try {
       const panel = await js(`(() => {
         const flat = (s) => s.replace(/\\s+/g, ' ').trim();
         const gd = document.querySelector('.gd');
-        const sides = [...gd.querySelectorAll('.gd-side')].map((s) => ({ head: flat(s.querySelector('h3').innerText), players: [...s.querySelectorAll('.gd-pl li')].map((li) => flat(li.querySelector('.gd-who b').innerText + ' ' + li.querySelector('.gd-who span').innerText + ' ' + li.querySelector('.gd-kda').innerText)), bans: s.querySelectorAll('.gd-bans li').length }));
+        const sides = [...gd.querySelectorAll('.gd-side')].map((s) => ({ head: flat(s.querySelector('h3').innerText), players: [...s.querySelectorAll('.gd-pl > li')].map((li) => flat(li.querySelector('.gd-who b').innerText + ' ' + li.querySelector('.gd-who span').innerText + ' ' + li.querySelector('.gd-kda').innerText)), bans: s.querySelectorAll('.gd-bans li').length }));
         // Hero pictures only: the two team logos in the panel's headings are loaded as they are, like every logo on the site.
         const imgs = [...gd.querySelectorAll('img.hp')];
+        const items = [...gd.querySelectorAll('img.it')];
         const sent = performance.getEntriesByType('resource').filter((r) => r.name.includes('/_next/image'));
-        return { sides, expanded: document.querySelector('.gtab .gopen').getAttribute('aria-expanded'), pictures: imgs.length, resized: imgs.filter((i) => (i.currentSrc || i.src).includes('/_next/image')).length, widest: Math.max(...imgs.map((i) => i.naturalWidth)), kb: Math.round(sent.reduce((s, r) => s + (r.encodedBodySize || r.transferSize || 0), 0) / 1024), files: sent.length };
+        const resized = (list) => list.filter((i) => (i.currentSrc || i.src).includes('/_next/image')).length;
+        return { sides, expanded: document.querySelector('.gtab .gopen').getAttribute('aria-expanded'), pictures: imgs.length, resized: resized(imgs), widest: Math.max(...imgs.map((i) => i.naturalWidth)), items: items.length, itemsResized: resized(items), itemWidest: Math.max(0, ...items.map((i) => i.naturalWidth)), slots: gd.querySelectorAll('.gd-it li').length, kb: Math.round(sent.reduce((s, r) => s + (r.encodedBodySize || r.transferSize || 0), 0) / 1024), files: sent.length };
       })()`);
       for (const s of panel.sides) console.log(`    ${s.head} | ${s.players.join(' · ')} | ${s.bans} bans`);
-      console.log(`  ${panel.pictures} hero pictures, ${panel.resized} resized by our server, the widest ${panel.widest}px | ${panel.files} picture files, ${panel.kb} KB | the open button says expanded: ${panel.expanded}`);
+      console.log(`  ${panel.pictures} hero pictures, ${panel.resized} resized by our server, the widest ${panel.widest}px | ${panel.items} item pictures in ${panel.slots} slots, ${panel.itemsResized} resized, the widest ${panel.itemWidest}px | ${panel.files} picture files, ${panel.kb} KB | the open button says expanded: ${panel.expanded}`);
+      const wantItems = [0, 1].flatMap((s) => first.players[s].flatMap((p) => [...p.items, p.neutral])).filter((i) => i?.picture).length;
+      if (panel.items !== wantItems || panel.itemsResized !== panel.items || !panel.items) throw new Error(`the panel shows ${panel.items} item pictures (${panel.itemsResized} resized); the site's answer has ${wantItems}`);
       const want = [0, 1].map((s) => first.players[s].map((p) => `${p.name ?? 'Player not named'} ${p.hero.name} ${p.kills}/${p.deaths}/${p.assists}`).join(' · '));
       if (want.join(' | ') !== panel.sides.map((s) => s.players.join(' · ')).join(' | ')) throw new Error(`the panel does not show the site's answer: expected ${want.join(' | ')}`);
       if (!panel.sides.every((s, i) => s.head.includes(`${first.kills[i]} ${first.kills[i] === 1 ? 'kill' : 'kills'}`) && s.head.includes(first.radiant === i ? 'Radiant' : 'Dire'))) throw new Error('the panel shows the wrong kills or the wrong side');
       if (panel.resized !== panel.pictures || panel.expanded !== 'true') throw new Error('a hero picture was not resized by our server, or the open button does not say it is open');
       const desk = await fits();
-      console.log(`  at 1440px: the Games table is ${desk.table}px in a card ${desk.card}px wide | things cut off: ${desk.cut} | lines of bans: ${desk.banLines}`);
-      if (desk.table > desk.card || desk.cut) throw new Error('with a game opened, the Games table is wider than its card');
+      console.log(`  at 1440px: the Games table is ${desk.table}px in a card ${desk.card}px wide | things cut off: ${desk.cut} | lines of bans: ${desk.banLines} | item rows that spill or wrap: ${desk.itemsOut}`);
+      if (desk.table > desk.card || desk.cut || desk.itemsOut) throw new Error('with a game opened, the Games table is wider than its card, or a row of items spills past its side or wraps');
       await wait(400);
       await shot('details-desktop-page', true);
       await shotCard('details-desktop');
@@ -2023,9 +2032,9 @@ try {
       await until(`[...document.querySelectorAll('.gd img')].filter((i) => i.getBoundingClientRect().top < innerHeight).every((i) => i.complete && i.naturalWidth > 0)`, 'the hero pictures on a phone', 20_000);
       const phone = await js(`({ page: document.documentElement.scrollWidth, cut: [...document.querySelectorAll('.gd-who b, .gd-who span, .gd-n')].filter((b) => b.scrollWidth > b.clientWidth + 1).map((b) => b.innerText) })`);
       const narrow = await fits();
-      console.log(`  at 360px: page width ${phone.page}px | the Games table is ${narrow.table}px in a card ${narrow.card}px wide | things cut off: ${narrow.cut} | lines of bans: ${narrow.banLines} | names cut short with "…": ${phone.cut.length ? phone.cut.join(', ') : 'none'}`);
+      console.log(`  at 360px: page width ${phone.page}px | the Games table is ${narrow.table}px in a card ${narrow.card}px wide | things cut off: ${narrow.cut} | lines of bans: ${narrow.banLines} | item rows that spill or wrap: ${narrow.itemsOut} | names cut short with "…": ${phone.cut.length ? phone.cut.join(', ') : 'none'}`);
       if (phone.page > 360) throw new Error('the match page scrolls sideways at 360px with a game opened');
-      if (narrow.table > narrow.card || narrow.cut) throw new Error('at 360px, with a game opened, the Games table is wider than its card');
+      if (narrow.table > narrow.card || narrow.cut || narrow.itemsOut) throw new Error('at 360px, with a game opened, the Games table is wider than its card, or a row of items spills past its side or wraps');
       await wait(400);
       await shotCard('details-phone-360');
       await js(`document.querySelector('.ib').click()`);

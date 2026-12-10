@@ -368,6 +368,7 @@ OpenDota also numbers each series (`series_id`). The games of one PandaScore mat
 
 - **The draft:** `picks_bans`, 24 rows in order: 10 picks and 14 bans, each with the hero and the team (0 is Radiant, 1 is Dire). Captains Mode (`game_mode` 2) in all 8.
 - **Each player:** `hero_id`, Radiant or Dire, kills, deaths, assists, and `name`, the pro name ("Yuma", "Fayde"). `personaname` is the Steam account name ("oooohoooyyyy"): do not show it. All 80 players had a pro name.
+- **Each player's items at the end (checked 2026-12-09, shown since):** `item_0` to `item_5` (0 is an empty slot), `backpack_0` to `backpack_2`, `item_neutral`, and `item_neutral2` (the neutral's enhancement). The site shows the six slots and the neutral item. Names and pictures come from `GET /constants/items` (522 items, about 350 KB, keyed by inner name, each with its number, `dname`, and `img`), trimmed and kept a day. The pictures are in Valve's item folder, 88 × 64 and about 9 KB each; OpenDota adds `?t=…` (two items `?3`), which the site drops. Saved: `fixtures/opendota/items.json`, and the item fields in both saved games.
 - **The kill score:** `radiant_score` and `dire_score` (27–27, 31–21, 14–39).
 - **The teams:** `radiant_team` and `dire_team`, each with OpenDota's own team number, name, and tag.
 - **Size:** 260 to 314 KB a game, mostly a minute-by-minute record we do not need. Our server must keep only the fields above (the saved samples are about 6 KB) and send the page less.

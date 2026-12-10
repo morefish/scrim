@@ -44,6 +44,22 @@ export interface RawGamePlayer {
   assists: number;
   /** The pro name. `personaname` (the account name) is never read. */
   name?: string | null;
+  /** Item numbers at the end of the game, by slot. 0 is an empty slot. */
+  item_0?: number | null;
+  item_1?: number | null;
+  item_2?: number | null;
+  item_3?: number | null;
+  item_4?: number | null;
+  item_5?: number | null;
+  item_neutral?: number | null;
+}
+
+/** One entry of /constants/items, which is keyed by the item's inner name. */
+export interface RawItem {
+  id: number;
+  dname?: string | null;
+  /** A path on Valve's image host, such as "/apps/dota2/images/dota_react/items/blink.png?t=1593393829403". */
+  img?: string | null;
 }
 
 /** /matches/{id}, trimmed to these fields when it arrives: the whole answer is about 300 KB. */
