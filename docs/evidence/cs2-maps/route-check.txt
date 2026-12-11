@@ -1,0 +1,35 @@
+
+FUT Esports vs Natus Vincere (1817177) -> 200 in 2316 ms | source Cito
+    [pandascore] GET /matches/running?per_page=100 -> 200 | 11 of 1000 used this hour
+    [pandascore] GET /matches/1817177 -> 200 | 12 of 1000 used this hour
+    [cito] GET /cs2/matches?from=2026-12-10&to=2026-12-10&limit=200 -> 200 | 495 left this month | 1 in our last 24 hours
+    [cito] GET /cs2/matches/cs2-match-2400790/maps -> 200 | 495 left this month | 2 in our last 24 hours
+  game 1: Ancient 10-13 | halves [[4,6],[8,5]] | pick side 1 | players 5+5 | best xfl0ud 1.02 / w0nderful 1.38
+  game 2: Dust2 11-13 | halves [[4,7],[8,5]] | pick side 0 | players 5+5 | best SunPayus 1.18 / b1t 1.16
+  veto: ban:1:Mirage ban:0:Inferno pick:1:Ancient pick:0:Dust2 ban:0:Cache ban:1:Anubis left:-:Nuke
+
+G2 vs NIP (1817176) -> 200 in 763 ms | source Cito
+    [pandascore] GET /matches/1817176 -> 200 | 13 of 1000 used this hour
+    [cito] GET /cs2/matches/cs2-match-2400789/maps -> 200 | 493 left this month | 3 in our last 24 hours
+  game 1: Nuke 13-10 | halves [[7,6],[5,5]] | pick side 1 | players 5+5 | best r1nkle 1.21 / Krimbo 1.09
+  game 2: Anubis 13-9 | halves [[8,5],[4,5]] | pick side 0 | players 5+5 | best HeavyGod 1.36 / stavn 1.17
+  veto: ban:1:Inferno ban:0:Cache pick:1:Nuke pick:0:Anubis ban:0:Mirage ban:1:Dust2 left:-:Ancient
+
+--- again: both should come from the cache, with no Cito call ---
+
+FUT Esports vs Natus Vincere (1817177) -> 200 in 311 ms | source Cito
+    calls made: none
+  game 1: Ancient 10-13 | halves [[4,6],[8,5]] | pick side 1 | players 5+5 | best xfl0ud 1.02 / w0nderful 1.38
+  game 2: Dust2 11-13 | halves [[4,7],[8,5]] | pick side 0 | players 5+5 | best SunPayus 1.18 / b1t 1.16
+  veto: ban:1:Mirage ban:0:Inferno pick:1:Ancient pick:0:Dust2 ban:0:Cache ban:1:Anubis left:-:Nuke
+
+G2 vs NIP (1817176) -> 200 in 316 ms | source Cito
+    calls made: none
+  game 1: Nuke 13-10 | halves [[7,6],[5,5]] | pick side 1 | players 5+5 | best r1nkle 1.21 / Krimbo 1.09
+  game 2: Anubis 13-9 | halves [[8,5],[4,5]] | pick side 0 | players 5+5 | best HeavyGod 1.36 / stavn 1.17
+  veto: ban:1:Inferno ban:0:Cache pick:1:Nuke pick:0:Anubis ban:0:Mirage ban:1:Dust2 left:-:Ancient
+
+FUT vs NaVi: want Ancient 10-13 (side 1 won), Dust2 11-13 (side 1 won)
+             got  Ancient 10-13 (side 1 won), Dust2 11-13 (side 1 won)
+
+RESULT: PASS

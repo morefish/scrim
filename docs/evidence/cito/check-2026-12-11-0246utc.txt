@@ -1,0 +1,31 @@
+
+=== 1. The bigger CS2 matches the site finished in the last two UTC days and today (PandaScore, through /api/matches) ===
+  GET /api/matches 2026-12-09 -> 200
+  GET /api/matches 2026-12-10 -> 200
+  GET /api/matches 2026-12-11 -> 200
+  2 finished bigger CS2 matches (tiers S, A, B; no forfeits)
+
+=== 2. Cito's CS2 matches over the same days (1 call) ===
+  GET /cs2/matches?from=2026-12-09&to=2026-12-11&limit=200 -> 200 | 234 KB | 892 ms | calls left: 499
+  37 rows (total 37) | by status: {"upcoming":6,"live":1,"completed":30}
+  MISSING  G2 vs NIP | PGL Major Singapore 2026 | s | 2026-12-10T09:03:15Z
+  found    FUT Esports vs Natus Vincere 0-2 | Cito cs2-match-2400790 0-2 same score | veto 7 steps | S-tier at Cito
+  Result: 1 of 2 found at Cito, 1 with the same series score.
+
+=== 3. Maps of two finished PGL Major matches (2 calls) ===
+  GET /cs2/matches/cs2-match-2400790/maps -> 200 | 161 KB | 162 ms | calls left: 498
+  FUT Esports vs Natus Vincere | PGL Major Singapore 2026 | PandaScore 2 games, Cito 2 maps played
+    map 1 Ancient 10-13 (halves [4,6] / [8,5]) won by Natus Vincere | PandaScore game 1: Natus Vincere agrees | 10 player lines, best w0nderful 19-8 ADR 71.5 rating 1.38
+    map 2 Dust2 11-13 (halves [4,7] / [8,5]) won by Natus Vincere | PandaScore game 2: Natus Vincere agrees | 10 player lines, best SunPayus 21-15 ADR 78.8 rating 1.18
+
+=== 4. Live CS2 matches: the site's (PandaScore, through /api/live) against Cito's (1 or 2 calls) ===
+  GET /api/live on the live site -> 200
+  1 CS2 matches live on the site: LAG Gaming vs Voca (c)
+  GET /cs2/live -> 200 | 27 KB | 199 ms | calls left: 497
+  1 live at Cito
+    LAG vs Voca | ESL Challenger League Season 52 North America Cup 4 | series 0-0 | de_nuke 3-8 round 12 | CT: team2 | snapshot 80s old | live data true
+  Result: 1 of 1 of the site's live CS2 matches found in Cito's live list.
+  GET /cs2/live/cs2-match-2401013/state -> 200 | 20 KB | 205 ms | calls left: 497
+    LAG vs Voca | de_nuke 4-8 | round 12 | CT: Voca | 10 players | fields: entityType, matchId, status, source, teams, score, currentMap, currentRound, roundTimeSeconds, roundTimeLeft, currentScoreCt, currentScoreT, ctTeam, tTeam, bombPlanted, players, liveBombEvents, roundEndEvents, latestSnapshot, tracking, dataAvailable, unavailableReason, lastVerified
+
+Calls to Cito: 4.

@@ -1,0 +1,17 @@
+
+=== 1. Dota 2 matches live on the site (PandaScore, through /api/live) ===
+  GET /api/live on the live site -> 200 | 6 KB | 185 ms
+  NOT TESTED: no Dota 2 match is live on the site right now. The two sources are still asked, once each.
+
+=== 2. OpenDota /live (no key) ===
+  GET api.opendota.com/api/live -> 200 | 108 KB | 102 ms
+  100 live games, 0 with a league or a team name
+
+=== 3. Valve GetLiveLeagueGames (Steam key) ===
+  GET IDOTA2Match_570/GetLiveLeagueGames/v1 -> 200 | 0 KB | 519 ms
+  0 live league games | status 200
+  every live league game (teams named / picks so far / heroes on the scoreboard): none
+
+=== 4. The two sources side by side ===
+
+Result: 0 Dota 2 matches live; 0 found in OpenDota's live list, 0 in Valve's live league games.

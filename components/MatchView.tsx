@@ -13,7 +13,7 @@ import { starred, type Following } from '../lib/following';
 import { dayOrDate, fmtTime, shortDate, until } from '../lib/format';
 import { useHideScores } from '../lib/hide-scores';
 import { formatLabel, gameLabel, hostName, languageName, liveGame, lost, overlay, shortName } from '../lib/home';
-import { afterLabel, aroundMatch, detailsRefreshMs, gameRows, mayHaveDetails, playerAddress, playsHere, refreshMs, streamNames, tally } from '../lib/match-page';
+import { afterLabel, aroundMatch, detailsRefreshMs, gameRows, isCs2Detailed, mayHaveDetails, playerAddress, playsHere, refreshMs, streamNames, tally } from '../lib/match-page';
 import { countryName, flagOf, pageOf } from '../lib/page-rules';
 import type { Lineup, Match, MatchDetails, MatchMore, Side, Stream } from '../lib/types';
 import { keepIfOver, useEnded } from '../lib/use-ended';
@@ -24,6 +24,7 @@ import { FollowChip, toggleSide } from './Follow';
 import { GameTabs } from './GameTabs';
 import { GameDetail } from './GameDetail';
 import { GameMark } from './GameMark';
+import { MapDetail } from './MapDetail';
 import { BackIcon, BigPlayIcon, DownIcon, OutIcon } from './icons';
 import { Flag } from './Flag';
 import { Face, Logo, useWash } from './Logo';
@@ -222,8 +223,9 @@ function Watch({ m, now }: { m: Match; now: Date }) {
 /* ---------- the games of the series ---------- */
 
 /**
- * `details`: the in-game details of a Dota 2 match, once loaded. A game that has them opens under its row.
- * `room`: a Dota 2 match, which may get details. Its rows keep room for the open button from the start, so nothing moves when it arrives.
+ * `details`: the in-game details of a Dota 2 match or the maps of a big CS2 match, once loaded. A game that has them opens under its row.
+ * `room`: a match which may get details. Its rows keep room for the open button from the start, so nothing moves when it arrives.
+ * A CS2 match's rows also keep a second line, for the map's name and its round score.
  */
 function Games({ m, details, room }: { m: Match; details: MatchDetails | undefined; room: boolean }) {
   const hide = useHideScores();
@@ -231,6 +233,8 @@ function Games({ m, details, room }: { m: Match; details: MatchDetails | undefin
   if (m.status !== 'live' && m.status !== 'finished') return null;
   const rows = gameRows(m);
   const detailOf = (n: number) => details?.games.find((g) => g.number === n);
+  const mapOf = (n: number) => details?.maps?.find((g) => g.number === n);
+  const lines = room && isCs2Detailed(m);
   return (
     <section className="card" data-part="games">
       <header className="card-h"><h2>Games</h2><span>{formatLabel(m)}</span></header>
@@ -246,24 +250,36 @@ function Games({ m, details, room }: { m: Match; details: MatchDetails | undefin
               if (r.state === 'finished') {
                 const winner = r.winner === null ? undefined : m.sides[r.winner]?.competitor;
                 const d = detailOf(r.number);
+                const md = mapOf(r.number);
                 const id = `gd-${m.id}-${r.number}`;
-                const isOpen = !!d && open.includes(r.number);
+                const isOpen = (!!d || !!md) && open.includes(r.number);
+                // The winner's rounds first, as "13–10".
+                const rounds = md && r.winner !== null ? `${md.rounds[r.winner]}–${md.rounds[r.winner === 0 ? 1 : 0]}` : null;
                 return (
                   <Fragment key={r.number}>
                     <tr className={isOpen ? 'on' : undefined}>
                       <td>
-                        {d ? (
-                          <button type="button" className="gopen" aria-expanded={isOpen} aria-controls={isOpen ? id : undefined} aria-label={`Game ${r.number}: draft and heroes`}
+                        {d || md ? (
+                          <button type="button" className="gopen" aria-expanded={isOpen} aria-controls={isOpen ? id : undefined}
+                            aria-label={md ? `Game ${r.number}, ${md.name}: rounds and players` : `Game ${r.number}: draft and heroes`}
                             onClick={() => setOpen((o) => (o.includes(r.number) ? o.filter((n) => n !== r.number) : [...o, r.number]))}>
                             Game {r.number}<DownIcon />
                           </button>
                         ) : <>Game {r.number}{room ? <span className="chev" aria-hidden="true" /> : null}</>}
+                        {lines ? <span className="gmap">{md ? md.name : ' '}</span> : null}
                       </td>
-                      <td>{winner ? <span className="w"><Logo of={winner} />{winner.name}</span> : <span className="dim">Played</span>}</td>
+                      <td>
+                        {winner ? <span className="w"><Logo of={winner} />{winner.name}</span> : <span className="dim">Played</span>}
+                        {lines ? <span className="gmap num">{rounds ?? ' '}</span> : null}
+                      </td>
                       <td className="r num">{r.minutes ? `${r.minutes} min` : ''}</td>
                       {started}
                     </tr>
-                    {isOpen ? <tr className="gdrow"><td colSpan={4}><GameDetail m={m} d={d} id={id} /></td></tr> : null}
+                    {isOpen ? (
+                      <tr className="gdrow">
+                        <td colSpan={4}>{md ? <MapDetail m={m} d={md} veto={details?.veto ?? []} id={id} /> : d ? <GameDetail m={m} d={d} id={id} /> : null}</td>
+                      </tr>
+                    ) : null}
                   </Fragment>
                 );
               }

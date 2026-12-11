@@ -10,7 +10,7 @@ Read `docs/BRIEF.md` first. Work one phase at a time. Stop at every gate.
 
 **Phase 7c (the home page at a busy hour) is CLOSED. Collin, 2026-12-07: "Close phase 7c."** Collin agreed to it at the 7b gate ("Sure") and OK'd the plan ("Ok with plan 7c"). The plan, step results, and review are under "Phase 7c plan" below.
 
-**Phase 8 (deploy for friends) is CLOSED. Collin, 2026-12-08: "I think we can close phase 8."** **Phase 9 (with 9b and 9c) is CLOSED. Collin, 2026-12-08: "We can close phase 9 also."** The project done-when list was walked the same day (under "Phase 9c" below): every item shown, or changed by Collin's own decisions (games are not followed; Hide scores is off), except the 20-visitor budget, shown in part and accepted ("Good enough for now"). **All planned phases are done.** What is left is the brief's "Later" list: Deadlock and Liquipedia photos (both need Liquipedia's data API: an approved request and a public repo), fighting games (start.gg), live Dota 2 (Steam key), Hide scores back, a limit per visitor before going public.
+**Phase 8 (deploy for friends) is CLOSED. Collin, 2026-12-08: "I think we can close phase 8."** **Phase 9 (with 9b and 9c) is CLOSED. Collin, 2026-12-08: "We can close phase 9 also."** The project done-when list was walked the same day (under "Phase 9c" below): every item shown, or changed by Collin's own decisions (games are not followed; Hide scores is off), except the 20-visitor budget, shown in part and accepted ("Good enough for now"). **All planned phases are done.** What is left is the brief's "Later" list: Deadlock and Liquipedia photos (both needed Liquipedia's data API, which refused us free access on 2026-12-10: no source for either now), fighting games (start.gg), live Dota 2 (Steam key), Hide scores back, a limit per visitor before going public.
 
 **Lighthouse is paused until the site is live.** (The site is live since Phase 8; Lighthouse now runs against https://scrim-gules.vercel.app.) Collin, 2026-12-07: "I think we can stop on running lighthouse until the site is live. It's a nice addition, but is it really necessary at this point?" So no Lighthouse runs in the gates before then. Once the site is live, it is run against the real address, at a busy hour too.
 
@@ -19,6 +19,75 @@ Read `docs/BRIEF.md` first. Work one phase at a time. Stop at every gate.
 **Phase 10 (fighting games from start.gg: Street Fighter 6 and Tekken 8) is SHELVED. Collin, 2026-12-08: "Actually, let's put the fighting game stuff on the backburner for now. I might do a separate site for just fighting games since there are so many."** It was built and checked but never deployed. All of it, with its plan, step results, and notes, is on the local branch `fighting-games` (commit `2f1bf71`, not pushed); this branch has none of it. start.gg's raw answers (`fixtures/startgg/`) and its check printouts and screenshots (`docs/evidence/phase-10/`) stay on this computer only, listed in `.git/info/exclude`: its terms forbid passing that data on. `STARTGG_TOKEN` is still in `.env.local`, unused here.
 
 **Phase 9 began as a new look for the site, made with Open Design (Collin, 2026-12-08: "Can we move on to the Open Design new look and feel for the site?").** Collin's answers: "New style, same layout"; what bothers Collin: "Too plain", "Just want fresher". Phase 9 plan below. **Collin OK'd it on 2026-12-08 ("The plan looks good")** and reconnected Open Design, with two ideas to try "if they look good": (1) "The game's icon somewhere next to whatever tournament/match is going on so at a glance people know what it's associated with"; (2) "a logo icon for the site name". Both go into the Open Design brief. Assumed: the name "Scrim" stays (the live address uses it). Game logos are their makers' trademarks: fine for friends, on the "before going public" list. Building step 1.
+
+## 2026-12-11 plan: CS2 map details for the biggest matches, from Cito's free plan (OK'd by Collin, 2026-12-11: "yes")
+
+Collin, 2026-12-11: "How about we just use this data for the tier 1 matches for now".
+
+**Status (2026-12-11): steps 1 to 5 built and checked on this computer. Step 6: Collin added `CITO_API_KEY` in Vercel ("Ok, added to vercel"), then committed and pushed.**
+- Step 1: `lib/cito/` (`client.ts`, `raw.ts`, `normalize.ts`), 19 new tests (17 on made-up Cito answers). Type-check clean; 336 tests pass. Vercel's docs confirm the shared cache: per region, shared by instances, kept through deploys, 2 MB per item (`unstable_cache`, per `node_modules/next/dist/docs`).
+- Step 2: `docs/evidence/cs2-maps/route-check.txt`. FUT vs Natus Vincere gives Ancient 10–13 and Dust2 11–13, both Natus Vincere's; G2 vs NIP pairs by its tag. 3 Cito calls (493 left); none when asked again, none after a restart.
+- Step 3: `components/MapDetail.tsx`, the second line in the Games rows, styles in `globals.css`. Screenshots in `docs/evidence/cs2-maps/`.
+- Step 4: browser check step 30 (`--cs2`) passed: nothing moved when the maps arrived, the panel shows the site's answer, nothing cut off at 1440px and 360px, 0 Cito calls. `scripts/check-bundle.mjs` now also searches for Cito's key: in no file. The whole browser check passed, every part tried, 0 Cito calls (`docs/evidence/cs2-maps/browser-check-full.txt`).
+- Step 5: `docs/BRIEF.md`, `docs/DATA-NOTES.md` ("CS2 maps on the site"), `CLAUDE.md`, this file.
+
+**Assumption.** "Tier 1" means PandaScore's top tier ("s"): Majors, IEM, BLAST, ESL Pro League. From Dec 9 to Dec 15 the site has 8 such CS2 matches (all PGL Major), none at the next tier, and 68 smaller ones.
+
+**Goal.** The match page of a finished top-tier CS2 match shows each map's name and round score. Opening a map shows its halves and each player's kills, deaths, ADR, and rating. The map veto sits under the Games table. All on Cito's free plan.
+
+**Left out for now.**
+- Live map and round score. Cito's live list gives every live match's map and round score in one call, but at one call a minute that is about 120 calls per match: the free plan would last 4 matches. It fits the $19 plan later.
+- Smaller CS2 matches.
+
+**Calls (free plan: 500 a month, 200 a day, 10 a minute).**
+- Cito is only called when someone opens the page of a finished top-tier CS2 match.
+- 1 call for that day's Cito match list, to find Cito's number for the match. Kept 6 hours while the day is today, 30 days after.
+- 1 call for the match's maps. Kept 30 days: a finished match does not change, and the free plan only has 30 days of history.
+- Answers are kept in Next's fetch cache (`cache: 'force-cache'`), which Vercel shares between server instances and keeps through restarts. `lib/cache.ts` keeps answers per instance only, which a 500-a-month plan cannot afford. Step 1 checks this in Vercel's docs first; if it does not hold, I stop and say so.
+- Estimate: a Major day (up to 8 matches) costs up to about 12 calls; a month of about 100 top CS2 matches, about 160.
+- Guard: no call once Cito's last answer says fewer than 50 calls are left this month, and at most 8 a minute and 60 a day per server instance. When held back or failing, the page shows what it shows today.
+
+**Pairing.** As Dota 2: both teams by name or by Cito's tag (PandaScore's "NIP" is Cito's "Ninjas in Pyjamas", tag NIP), start times within 3 hours, and the series score must agree. An unpaired match shows nothing extra.
+
+**Steps.**
+1. `lib/cito/` (`client.ts`, `raw.ts`, `normalize.ts`), with tests. The tests use small made-up answers in Cito's shape, not Cito's data: its terms forbid passing it on. Done when: type-check is clean and the tests pass, including the NIP tag case and a refused series-score mismatch.
+2. `/api/match/[id]/details` answers for CS2 too (`lib/details.ts`). Done when: on a local build, the FUT vs Natus Vincere quarterfinal gives Ancient 10–13 and Dust2 11–13, both won by Natus Vincere, as PandaScore says.
+3. Match page: the map name and score on each game row. Opened: halves, 5 players a team with K–D, ADR, and rating; the veto line; a source line "Maps and player stats from Cito". Not asked for while Hide scores is on, as Dota 2. Rows keep room for the open button, so nothing moves. Done when: desktop and 360px phone screenshots, nothing cut off.
+4. Browser check step 30 (`--cs2`): opens a finished top-tier CS2 match, compares maps and winners with PandaScore, and checks the panel fits on a phone. About 2 Cito calls per run. Done when: it passes, and the whole check passes.
+5. Notes: `docs/BRIEF.md` (Cito as a source, its unnamed upstream as a risk), `docs/DATA-NOTES.md`, `CLAUDE.md` (where `lib/cito/` lives), this file.
+6. Going live, a separate OK: Collin adds `CITO_API_KEY` in Vercel's project settings. Then commit and push.
+
+**Risks.**
+- Cito does not name its source. If it copies HLTV, the site rests on scraped data. The email to Cito asking is still open.
+- The free plan excludes "Build commercial products". Fine while Scrim has no ads or payments.
+- The PGL Major ends Dec 13. Top-tier CS2 likely pauses over the holidays, so for a few weeks the details will mostly show on Major matches.
+- Cito could vanish. The page then shows what it shows today.
+
+## 2026-12-11 plan: try Cito's CS2 data (OK'd by Collin, 2026-12-11: "Yes, run it")
+
+Collin made a free Cito account and added `CITO_API_KEY` to `.env.local` (checked by length only: 69 characters, which matches the length Cito's docs give). Cito's public reference (`api.citoapi.com/api/v1/openapi.json`, read 2026-12-11) has 185 CS2 routes. The ones that matter, as `https://api.citoapi.com/api/v1` plus the route, with the key sent in the `x-api-key` header:
+- `/cs2/matches?from=&to=`: matches with the event, both teams, the start time, the series score, and the veto.
+- `/cs2/matches/{id}/maps`: each map's name, score, halves, and winner, with the players' stats.
+- `/cs2/live`: live matches, each with its series score, map, map score, round, and which team is CT or T.
+- `/cs2/live/{id}/state`: a live match's round, score, sides, and players.
+- Each call counts as 1 of the 500 a month. The answer's headers give the calls left.
+
+**Goal.** Find out whether Cito's CS2 data is right and fits the site, before any money is spent or anything is built.
+
+**Approach.**
+1. Script `scripts/verify-cito.mjs`, in the style of `verify-live-dota.mjs`. It reads the key from the environment and never prints or saves it. It makes about 8 calls:
+   - **Finished matches:** 1 call for the last 2 days of Cito's CS2 matches. These are paired with the bigger CS2 matches on the site (`/api/matches`, our own route) by both team names and the start time, as Dota 2 is.
+   - **Two finished PGL Major matches:** their maps (2 calls). Check that the number of maps and the winners agree with PandaScore.
+   - **Live:** 1 call for Cito's live list, compared with the site's live CS2 matches. If one is live, its state (1 call), with how far behind it runs.
+2. Run it once now. Then run it once more while a bigger CS2 match is live and Collin is around, unless one is live at the first run. The next PGL Major matches are at 1:00 AM and 4:00 AM Pacific.
+3. Write what came back into `docs/DATA-NOTES.md`. STOP: Collin decides on the $19 plan, or on dropping it.
+
+**Kept out of the public repository:** Cito's answers. Its terms forbid passing its data on "as a data feed or API". So the samples stay in a folder git ignores (`fixtures/cito/`, added to `.gitignore`), and only the script and a written summary go in.
+
+**Done when:**
+- The script runs with Cito's own counter showing 10 calls or fewer used.
+- The notes say how many of the site's bigger CS2 matches Cito has, whether maps and winners agree for 2 matches, and what the live list held.
+- No output contains the key.
 
 ## 2026-12-09 plan: the stream before and after a match (OK'd by Collin, 2026-12-09: "Ok")
 
@@ -71,6 +140,10 @@ Collin, 2026-12-09: "can we add their items too since this is the end of the mat
    - **Script:** `scripts/verify-live-dota.mjs` (1 call to the live site's `/api/live`, 1 to OpenDota, 1 to Valve; the key sent to Valve only, never printed). Saves samples of the site's live matches only, not other people's games.
    - **Dry run, 2026-12-10 03:20 UTC, nothing live on the site** (`docs/evidence/live-dota/dry-run-2026-12-10-0320utc.txt`, exit 2): **the Steam key works** (200; 10 live league games, most with both teams named, all 10 picks, and 10 heroes on the scoreboard). OpenDota `/live`: 100 games, none with a league or a team name. Collin is on Pacific time (UTC−8), not Eastern as first said.
    - **Runs scheduled in this Claude session** (gone if the session is closed): 3:23 AM Pacific (11:23 UTC, Liquid vs LGD, 1847939) and 6:53 AM Pacific (14:53 UTC, Yandex vs 1w Team, 1847940). If the session was closed, run the script by hand while a DreamLeague match is live.
+   - **Both scheduled runs missed their matches.** The two reminders reached the session together at 2026-12-11 01:50 UTC (5:50 PM Pacific on Dec 10), hours after both matches ended. The check ran then, nothing was live, and so **nothing is confirmed yet**:
+     - The first try failed to reach the live site ("fetch failed"). A moment later `curl` got 200, so it was a passing network error: `docs/evidence/live-dota/data-check-2026-12-11-0150utc.txt`.
+     - The second try exited 2: no Dota 2 match live on the site; OpenDota `/live` had 100 games, none with a league or a team; Valve had 0 live league games. `docs/evidence/live-dota/data-check-2026-12-11-0151utc.txt`.
+     - Next chances: DreamLeague on 2026-12-11 at 11:00, 14:30 and 18:00 UTC (3:00 AM, 6:30 AM and 10:00 AM Pacific). No run is scheduled; waiting for Collin to say when.
    - Open question for the gate: whether Steam samples may sit in the public repository (Valve's API terms not read yet).
 
 ## Phase 9 plan: a fresher look, same layout (OK'd by Collin, 2026-12-08)
@@ -211,7 +284,8 @@ Collin, 2026-12-09: "can we add their items too since this is the end of the mat
 - GitHub keeps replaced commits reachable by their old ID for a while, and a force-push shows in a repository's activity. Collin chose to delete and recreate the repository (option 1 of 3).
 - [x] Collin deleted `morefish/scrim` and created it again, empty and **public** ("Done", 2026-12-08). Checked it was empty, then pushed `main` only (the local backup of the old history was not pushed). Checked: GitHub's `main` is the same as the local one, 7 commits, none by anyone but morefish with the noreply address; the repository page opens without signing in; two old commit IDs now answer 404 on GitHub, the new tip 200.
 - [x] Collin reconnected the repository in Vercel ("Vercel is reconnected too", 2026-12-08). This note's commit (`3258f49`) was the first push to the new repository: Vercel reported "Deployment has completed" on it to GitHub about 60 s later, and the site answered normally (home 200, 2 live matches).
-- [ ] Collin sends Liquipedia's request (the draft is in the chat of 2026-12-08), with the repository's address: https://github.com/morefish/scrim.
+- [x] Collin sent Liquipedia's request (the draft is in the chat of 2026-12-08), with the repository's address: https://github.com/morefish/scrim.
+- **Refused (Liquipedia's email, pasted by Collin on 2026-12-10).** No free API access for "projects looking to replicate core features of Liquipedia". They name match tickers, tournament calendars, team and player pages, spoiler-free, and a follow system, all of which this site has. They point to their own app instead. Their reason is the whole site, not what we asked for, so asking again is unlikely to change it.
 
 "That's not it" signals: none seen.
 
@@ -1060,3 +1134,9 @@ Re-capturing the samples will break the few tests that pin one known match (1834
 - 2026-12-09 — Collin asked for a Rocket League logo on its tile. Simple Icons: none (3,477 icons checked). Commons: only wordmarks, but `File:Rocket_League_logo.svg` holds the shield emblem as separate shapes (shield with the car cut out, and the ball), licensed CC BY-SA 4.0 (confirmed by OTRS on Commons), "Trademarked". The shield and ball alone, one colour, read well down to 18px (preview made). CC BY-SA needs a credit where the site shows it, and the cut-out drawing stays CC BY-SA. Asked Collin before building.
 - 2026-12-09 — Collin: "Yes" to pushing the pre-show/post-show and tier changes, and to the Rocket League shield tile with a footer credit.
 - 2026-12-09 — Rocket League shield tile built: `g-rl` in `components/GameMark.tsx`, `logo: 'rl'` in `GAMES`, footer credit in `app/layout.tsx`. tsc clean, 317 tests, build, check-bundle PASS. On the dev server: the Rocket League event page draws the shield (1 tile, 0 "RL" letters left) and the footer reads the credit; screenshots in `docs/evidence/rl-tile/`.
+- 2026-12-10 — Liquipedia refused free API access (email pasted by Collin): the site "replicates core features of Liquipedia". Deadlock and player photos have no source now; the notes say so (PROGRESS top line, BRIEF "Later" and sources table, DATA-NOTES CS2). The "Full history on Liquipedia" links are only links and stay.
+- 2026-12-10 — Researched other sources after the refusal (Collin: "look for some other solutions to finding CS2 match details also"): CS2 details, player photos, Deadlock. Findings in `docs/DATA-NOTES.md`, "After Liquipedia's refusal". Nothing built; decisions are Collin's.
+- 2026-12-11 — Live Dota 2 check (plan B step 1): both scheduled runs reached the session late, together at 01:50 UTC, after their matches. Ran then: nothing live (exit 2; one earlier try failed to reach the site). Results in `docs/DATA-NOTES.md`, "Live Dota 2 checks". Waiting for Collin to say when to try again.
+- 2026-12-11 — Cito CS2 check run (plan above; Collin: "Yes, run it"): 4 calls, 497 left. Both bigger finished CS2 matches are at Cito with the same scores (one paired only by its tag: NIP / Ninjas in Pyjamas). Maps and winners agree for FUT vs Natus Vincere. The one live CS2 match is there with map, score, round and sides, about 80 s behind. Source still not named. `docs/DATA-NOTES.md`, "Cito CS2 check". STOP: Collin decides on the $19 plan.
+- 2026-12-11 — CS2 maps from Cito built (plan above; Collin: "yes"). Steps 1 to 5 done on this computer; not committed. Type-check clean, 336 tests pass, both keys in no build file, the whole browser check passed with every part tried (0 Cito calls; 493 of 500 left this month). Two fixes to the browser check on the way: step 13 read the new map line as part of the winner (it now skips it; step 30 checks it), and step 27 now gives the test browser empty day lists too, because since 2026-12-09 real pre-shows and post-shows joined the saved busy hour and made it depend on the hour (it failed once: "15 more", 13 hidden). Noted, not changed: the busy-hour load (`--busy --load`) measured 0.149 page movement with two teams followed once (0.065 on 2026-12-09); no home page file changed in this work, and the normal run measured 0.084. Waiting for Collin: step 6 (Vercel key, commit, push).
+- 2026-12-11 — Step 6 of the CS2 maps plan: Collin added `CITO_API_KEY` in Vercel ("Ok, added to vercel"). Committed and pushed; none of the four keys is in any committed file (searched by value, 112 files).

@@ -1,0 +1,7 @@
+FUT Esports vs Natus Vincere (1817177) -> 200 in 1421 ms | source Cito
+G2 vs NIP (1817176) -> 200 in 470 ms | source Cito
+FUT Esports vs Natus Vincere (1817177) -> 200 in 313 ms | source Cito
+    calls made: none
+G2 vs NIP (1817176) -> 200 in 309 ms | source Cito
+    calls made: none
+RESULT: PASS

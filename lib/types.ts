@@ -196,9 +196,53 @@ export interface GameDetails {
   minutes: number;
 }
 
-/** The details found for a match's finished games. A game that was not found is missing from the list. */
+// The maps of the biggest finished CS2 matches (2026-12-11). They come from Cito, not PandaScore.
+
+/** One player's line on one CS2 map. */
+export interface MapPlayer {
+  name: string;
+  kills: number;
+  deaths: number;
+  /** Average damage per round. */
+  adr: number | null;
+  /** Cito's own rating, not HLTV's. */
+  rating: number | null;
+}
+
+/** What Cito adds to one finished map of a CS2 series. */
+export interface MapDetails {
+  /** The game's number in the series, as in Match.games. */
+  number: number;
+  /** As "Ancient". */
+  name: string;
+  /** Rounds won by each side, in Match.sides order. */
+  rounds: [number, number];
+  /** Rounds won by each side in the first and second half, in Match.sides order. Overtime rounds are the rest. Null when not known. */
+  halves: [[number, number], [number, number]] | null;
+  /** Index into Match.sides: the side that picked the map. Null for the map left over. */
+  pick: 0 | 1 | null;
+  /** Each side's players, in Match.sides order, best rating first. */
+  players: [MapPlayer[], MapPlayer[]];
+}
+
+/** One step of a CS2 map veto. */
+export interface VetoStep {
+  action: 'pick' | 'ban' | 'left';
+  /** Index into Match.sides. Null for the map left over. */
+  side: 0 | 1 | null;
+  /** As "Dust2". */
+  map: string;
+}
+
+/**
+ * The details found for a match's finished games. A game that was not found is missing from the list.
+ * Dota 2 fills `games`. CS2 fills `maps` and `veto` (and leaves `games` empty).
+ */
 export interface MatchDetails {
   games: GameDetails[];
+  maps?: MapDetails[];
+  /** In the order the steps were made. Empty when Cito has none. */
+  veto?: VetoStep[];
 }
 
 /** One row of a stage's standings table. */

@@ -128,12 +128,20 @@ export function refreshMs(m: Match | undefined): number | false {
   return m.status === 'live' ? 30_000 : 600_000;
 }
 
-/** Whether OpenDota could have in-game details for this match: Dota 2, two teams, at least one finished game. */
+/**
+ * Whether the match could have in-game details: two teams, at least one finished game, and either Dota 2 (from OpenDota),
+ * or a CS2 match of the top tier that is over (from Cito, whose free plan affords only those).
+ */
 export function mayHaveDetails(m: Match): boolean {
-  return m.game.slug === 'dota-2'
-    && m.sides.length === 2
+  const played = m.sides.length === 2
     && m.sides.every((s) => s.competitor.kind === 'team')
     && m.games.some((g) => g.status === 'finished' && !!g.startedAt && g.winner !== null);
+  return played && (m.game.slug === 'dota-2' || isCs2Detailed(m));
+}
+
+/** A CS2 match whose maps the server looks for at Cito: the top tier, over, and not decided by forfeit. */
+export function isCs2Detailed(m: Match): boolean {
+  return m.game.slug === 'cs-go' && m.tier === 's' && m.status === 'finished' && !m.forfeit;
 }
 
 /**
@@ -146,7 +154,7 @@ export function detailsRefreshMs(m: Match, details: MatchDetails | undefined, no
   if (m.status !== 'finished') return false;
   // The games the server can look for: a game with no start time or no winner can never have details.
   const done = m.games.filter((g) => g.status === 'finished' && !!g.startedAt && g.winner !== null).length;
-  if (details && details.games.length >= done) return false;
+  if (details && details.games.length + (details.maps?.length ?? 0) >= done) return false;
   const ended = Date.parse(m.endedAt ?? '');
   return Number.isFinite(ended) && now.getTime() - ended < 3 * 3_600_000 ? 300_000 : false;
 }

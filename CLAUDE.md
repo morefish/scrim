@@ -1,6 +1,6 @@
 # Esports Tracker (working name "Scrim")
 
-A website that shows live, recent, and coming esports matches across nine games (`GAMES` in `lib/home.ts`), with followed teams first. Data comes from PandaScore.
+A website that shows live, recent, and coming esports matches across nine games (`GAMES` in `lib/home.ts`), with followed teams first. Data comes from PandaScore; OpenDota (Dota 2) and Cito (big CS2 matches) add in-game details.
 
 ## Start here
 
@@ -27,6 +27,7 @@ Next.js 16 (App Router), React 19, TypeScript (strict), TanStack Query 5, Vitest
 | Only step 26, Dota 2 game details (about 40 s) | add `--details` |
 | Steps 24 and 27 with a saved busy hour, 19 live (about 90 s) | add `--busy` (with `--load` too: step 24 only) |
 | Only step 29, the stream before and after a match (about 30 s) | add `--around` |
+| Only step 30, the maps of a big finished CS2 match, from Cito (about 30 s) | add `--cs2` |
 | Lighthouse, phone and desktop | `node --env-file-if-exists=.env.local scripts/lighthouse.mjs docs/evidence/phase-N`. **Paused until the site is live** (Collin, 2026-12-07); then run against the real address. |
 
 The browser check exits 0 on a full pass, 2 when it passed but could not try something ("NOT TESTED"), 1 on a failure.
@@ -35,6 +36,7 @@ The browser check exits 0 on a full pass, 2 when it passed but could not try som
 
 - **Never open `.env.local`.** It holds the PandaScore token. Scripts load it themselves with `--env-file-if-exists`. Never print the token.
 - **PandaScore allows 1,000 calls an hour.** A whole browser check uses about 120, `--load` about 10, Lighthouse 4.
+- **Cito allows 500 calls a month** (free plan, `CITO_API_KEY` in `.env.local`, never printed). The site keeps Cito's answers in Next's shared cache, so the browser check usually costs none: it prints the Cito calls the server made. Never call Cito in a loop or a test.
 - **Port 3210** is used by the browser check and by Lighthouse. Run one at a time. Both need a fresh `npm run build` first.
 - **Port 3000** is the dev server. If one is already running, do not start a second.
 - A server started from Git Bash survives `kill`. Start and stop servers from a Node script, as the check scripts do.
@@ -46,6 +48,7 @@ The browser check exits 0 on a full pass, 2 when it passed but could not try som
 - `lib/*.ts`: the rules, as plain functions with tests beside them (`home.ts` for the home page, `page-rules.ts` for team, player, and event pages, `following.ts`, `match-page.ts`). Put logic here, not in components.
 - `lib/pandascore/`: the only code that talks to PandaScore. `lib/cache.ts` keeps answers so visitors share calls.
 - `lib/opendota/`: the only code that talks to OpenDota (Dota 2 drafts and heroes, since Phase 7b). No key, but 3,000 calls a day for the whole server: its guard stops at 2,500.
+- `lib/cito/`: the only code that talks to Cito (maps and player stats of finished top-tier CS2 matches, since 2026-12-11). It uses `unstable_cache`, not `lib/cache.ts` alone: 500 calls a month cannot be spent once per server instance. Its answers are never saved in the repository (terms); its tests use made-up answers.
 - `app/api/`: the site's own data routes. Browsers only ever call these.
 - `components/`: client components. `Home.tsx` loads the home page's data and hands it down.
 - `fixtures/pandascore/`: saved real answers, used by the tests.
@@ -58,7 +61,8 @@ The browser check exits 0 on a full pass, 2 when it passed but could not try som
 
 - **What is saved in the browser is applied before the first paint.** The theme (and Hide scores, while it is on), and the room for the Your teams rows are set on `<html>` by the small script in `app/layout.tsx`. The same sums are in `lib/use-following.ts`. Change both together.
 - **Hide scores is switched off for now (Phase 9b), its code kept.** `HIDE_SCORES` in `lib/hide-scores.ts` says how to bring it back; the browser check has its own `HIDE_SCORES`. When it is on, it must hide every score, winner, game result, and game number on every page: a new place that shows any of these must ask `useHideScores()`, even while it is off, so it comes back whole. Step 22 searches every page for leaks. Kill counts count as results: the Dota 2 details are not even asked for while the switch is on (step 26).
-- **The Dota 2 details panel sits in the Games table's first cell.** It must never set the table's width (`width:0;min-width:100%`), or on a phone the card cuts off its right side while the page itself does not scroll. Step 26 measures the table against its card.
+- **The Dota 2 details panel sits in the Games table's first cell.** It must never set the table's width (`width:0;min-width:100%`), or on a phone the card cuts off its right side while the page itself does not scroll. Step 26 measures the table against its card. The CS2 map panel (`MapDetail`) is drawn the same way; step 30 measures it.
+- **A big finished CS2 match keeps a second line in each Games row** (`.gmap`, empty until Cito's maps arrive), so the table does not grow when they do. Step 30 holds the maps back and checks nothing moved.
 - **Placeholders are as tall as what replaces them**, so the page does not jump while loading. Step 24 measures this. If a card changes size, change its placeholder. The featured card's slot is 413px (room for a team name on two lines), and 458px on phones (three lines).
 - **Live now shows a fixed amount** (`LIVE_ROOM` and `liveRoom` in `lib/home.ts`, since Phase 7c). The rest waits behind one 48px line, so a busy hour does not push the page down. A followed match always shows. Step 27 checks it with a saved busy hour.
 - **Live now holds more than live matches (2026-12-09).** `onAir` in `lib/home.ts` adds pre-shows (status "upcoming") and post-shows ("finished") around a match's stream. Anything that counts live matches (the game tabs, the note, `liveCounts`) must still ask for `status === 'live'`, not take the length of the list. Live now waits for today's list as well as the live list, so those cards do not arrive late and push the page down. Step 29 checks it with made-up times on real matches.

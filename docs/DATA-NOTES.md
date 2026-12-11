@@ -410,7 +410,78 @@ Two games 3 read 66 and 56 minutes on PandaScore at 18:43 UTC; OpenDota said 48 
 
 `grid.gg/open-access/` no longer describes a free tier. The page is now "Plans & Pricing" and says "Every plan on this page is commercial and custom-priced to the use case." The only free access it mentions is for professional LoL and Valorant teams. Its CS2 data covers the events in its rights deals (IEM, ESL Pro League, BLAST, CCT), live and past. **No free CS2 source is known.**
 
-**Checked again 2026-12-08** (Collin asked about live CS2 round scores): `grid.gg/open-access/` and the old application form `grid.gg/open-access-application-form/` both redirect to "Plans & Pricing", whose plans are commercial ("rights holders, sportsbooks, prediction exchanges, and media"); the only free access it names is official Riot data. A comparison at `cs2-api.org/compare/` (dated 3 Oct 2026, run by one of the providers it ranks, so not neutral) states live round-by-round data for none of its seven providers, and lists: PandaScore live from about €1,000 a month; GRID custom-priced; Abios and Oddin.gg unpublished; odds-api.io from about $65 a month; Valve's Steam Web API free but without pro matches; its own "CS2 API" free at 500 requests a month with a 60-second delay, "for building and testing", paid from $19 a month. **Still no free, legitimate source of live CS2 round scores.** Liquipedia (once access is granted) can give each finished map's name and score, entered by hand, not live.
+**Checked again 2026-12-08** (Collin asked about live CS2 round scores): `grid.gg/open-access/` and the old application form `grid.gg/open-access-application-form/` both redirect to "Plans & Pricing", whose plans are commercial ("rights holders, sportsbooks, prediction exchanges, and media"); the only free access it names is official Riot data. A comparison at `cs2-api.org/compare/` (dated 3 Oct 2026, run by one of the providers it ranks, so not neutral) states live round-by-round data for none of its seven providers, and lists: PandaScore live from about €1,000 a month; GRID custom-priced; Abios and Oddin.gg unpublished; odds-api.io from about $65 a month; Valve's Steam Web API free but without pro matches; its own "CS2 API" free at 500 requests a month with a 60-second delay, "for building and testing", paid from $19 a month. **Still no free, legitimate source of live CS2 round scores.** Liquipedia has each finished map's name and score, entered by hand, not live, but it refused us free API access on 2026-12-10.
+
+## Live Dota 2 checks
+
+`scripts/verify-live-dota.mjs` makes one call each to the live site's `/api/live`, OpenDota's `/live`, and Valve's `GetLiveLeagueGames` (Steam key), then compares them. **No pro match has been live during a run yet, so which source gives what for a live pro match is still unknown.**
+
+| When (UTC) | Live on the site | OpenDota `/live` | Valve `GetLiveLeagueGames` | Evidence |
+|---|---|---|---|---|
+| 2026-12-10 03:20 (dry run) | none | 100 games, none with a league or a team name | 200: 10 live league games, most with both teams named, all 10 picks, 10 heroes on the scoreboard | `docs/evidence/live-dota/dry-run-2026-12-10-0320utc.txt` |
+| 2026-12-11 01:51 | none | 100 games, none with a league or a team name | 200: 0 live league games | `docs/evidence/live-dota/data-check-2026-12-11-0151utc.txt` |
+
+What is known so far: the Steam key works, and Valve's list holds league games with team names, the draft, and heroes. OpenDota's free list has shown no league game in either run.
+
+## After Liquipedia's refusal: other sources (2026-12-10)
+
+Collin asked for other ways to get CS2 match details, player photos, and Deadlock. Research only, nothing built. [V] means read on the official page, or a real call. [S] means a search snippet or a third party.
+
+### CS2 match details
+
+No free, official source covers tier 1. GRID is said to hold exclusive rights to official data from ESL FACEIT Group's events (IEM, ESL Pro League) since IEM Cologne 2025 [S: GRID's announcement, 30 Jul 2025]. The cheap services do not say where their data comes from.
+
+| Source | What it gives | Cost | Terms and risk |
+|---|---|---|---|
+| Cito API (runs cs2-api.org) [V] | Finished: maps, map scores, who picked each map, player K/D/ADR/rating. Live: current map, score, round, side, on a 60-second delay. Tier 1 to 3. | Free: 500 calls a month, 200 a day, 30 days of history; "Build commercial products" not included. Starter $19 a month: 1 game, 10,000 calls, 60-second delay. | "You may display data obtained from our API in your applications." Paid plans need no credit. Data "compiled from third-party and publicly accessible sources": the upstream is not named, so it may come from HLTV. No company name or address; Illinois law; terms dated Nov 2026. |
+| BALLDONTLIE CS API [V] | Finished only: veto, map scores, side per round, player stats, from 2023. No live data. | Match data needs the $39.99 a month plan. | The clearest terms: display allowed in free or paid apps, no credit. Source not named. |
+| FACEIT Data API [V] | Finished matches played on FACEIT (ESEA and smaller events). No tier-1 LAN events. No live scores. | Key from FACEIT's App Studio; price and limits not stated. | No terms found. |
+| GGScore [V] | Finished: maps, rounds, player stats. | Free 3 calls a day; $11.99 a month for 100 a day. | Source not named. |
+| Steam `ICSGOTournaments_730` [S] | Majors' Pick'Em layout only. No maps or rounds. | Steam key. | Valve's own. Not useful here. |
+
+Ruled out: GRID Open Access (free only for pro LoL and Valorant teams), HLTV and anything built on scraping it, bo3.gg (no documented API), Abios (now a sportsbook product), SportDevs (domain gone), odds services (odds, or scores only "where available", from £49 a month), ESL, BLAST, and PGL (no public API).
+
+### Player photos: Wikidata and Wikimedia Commons
+
+- **Coverage [V, real queries]:** 25 of 25 star players were found on Wikidata, and 20 of them (80%) have a photo. Missing: sh1ro, Yatoro, Nisha, aspas, Demon1. Across all professional gamers on Wikidata, about 1 in 5 has a photo.
+- **Matching:** PandaScore gives no ID that Wikidata holds, so the key is handle plus game, confirmed by real name or country. Handles clash (NiKo matched two people), so matching should be done once, offline, and star players checked by hand.
+- **Credit:** every photo needs one: author, licence (CC BY 2.0 to 4.0, two CC BY-SA), and a link to the file. Commons' API gives these for each file (`prop=imageinfo`, `extmetadata`).
+- **Loading:** fetch a standard thumbnail size (e.g. 120px) once, on our server, with a User-Agent that names the site. Wikimedia allows loading its pictures directly in browsers but does not recommend it.
+- **Quality:** faces are clear, but the photos are often old (mostly around 2020, some from 2014 and 2018).
+- Other sources: Openverse had none of the missing players. FACEIT and Steam avatars are pictures the players choose, often not a face.
+
+### Deadlock
+
+- **Night Shift**, the weekly main series, publishes on SLMN.GG (`dlns.slmn.gg`) [V], which has no public API. Its streams are on `twitch.tv/deadlocknightshift` [V].
+- **start.gg [V, one call with our key]:** Deadlock is game 81319. It had 4 tournaments in the 6 months to 2026-12-10, the biggest with 6 entrants, and none of them Night Shift.
+- **Challonge** hosts some one-off events. Its free API allows 500 calls a month, and it is not clear whether it can read other organisers' brackets.
+- **DTV API (`dtv.gg/en/developers`) [V]:** matches, scores, maps, and tournaments. Free key: 60 calls a minute, 10,000 a month, "side projects, testing". The request is reviewed, and you sign in with Steam. Its tournament data is "Liquipedia (CC BY-SA 3.0)", so it would bring back the data Liquipedia's API refused us, under a share-alike licence.
+- **deadlock-api.com [V]:** public matchmaking games only. Nothing on tournaments.
+- **Valve** publishes nothing for Deadlock esports.
+
+### Cito CS2 check (2026-12-11)
+
+`scripts/verify-cito.mjs` ran at 02:46 UTC. It used 4 of the free plan's 500 calls a month; Cito's counter said 497 left. Output: `docs/evidence/cito/check-2026-12-11-0246utc.txt`. Cito's answers sit in `fixtures/cito/`, which git ignores.
+
+- **Finished matches.** 2 of the site's bigger CS2 matches finished from Dec 9 to Dec 11, both PGL Major quarterfinals. Cito has both, with the same series scores: G2 2–0 NIP and FUT 0–2 Natus Vincere.
+  - The script paired only FUT vs Natus Vincere. It missed G2 vs NIP because PandaScore calls the team "NIP" and Cito "Ninjas in Pyjamas", with "NIP" only as its tag. A real build must also compare Cito's tags.
+  - Cito lists Dec 11's first Major match as Vitality vs 1win. The site lists THE ONE vs Vitality. It may be one team under two names; not checked.
+- **Maps (FUT vs Natus Vincere).** Ancient 10–13 and Dust2 11–13, both won by Natus Vincere. This agrees with PandaScore's game winners. Each map had its halves (for example 4–6 and 8–5), 10 player lines (kills, deaths, ADR, rating), and a veto of 7 steps.
+- **Live.** The one CS2 match live on the site, LAG Gaming vs Voca (C-tier, ESL Challenger League NA), was in Cito's live list. It had the map (Nuke), the map score, the round, and which team was CT. Its state call gave 4–8, round 12, Voca on CT, and 10 players.
+  - **Delay:** Cito's latest snapshot was about 80 seconds old (free plan: 60-second delay).
+  - Cito's tracking says it polled this match 848 times in 45 minutes, about every 3 seconds.
+- **Where the data comes from is still not said.** The `source` field reads only "cito" on matches and "live" on live data.
+
+### CS2 maps on the site (2026-12-11)
+
+Built from Cito's free plan for finished top-tier CS2 matches (plan in `PROGRESS.md`, OK'd by Collin). What the build found in Cito's answers:
+
+- **The day list already holds each map** (name, score, halves, winner, who picked it), but not the players. So a match costs 2 calls: its day's list, then its maps (`/cs2/matches/{id}/maps`) for the player lines. One day's list was 37 rows and 359 KB; one match's maps 258 KB, mostly bomb events and weapon counts the site drops. Both are far under Vercel's 2 MB limit for a cached item; the site caches the trimmed answer anyway.
+- **Map names:** the maps call says "Ancient" and "Dust2"; the veto says "ancient" and "dust2". The site writes both as the first.
+- **A map the series did not need** is listed with status "map_not_played" and no score. It is left out.
+- **Rating is Cito's own** ("cito_rating_1"), not HLTV's. The site labels the column "Rating", with "Cito's own rating" on hover.
+- **Pairing rule** (`lib/cito/normalize.ts`): start times within 3 hours (PandaScore's is the real start, Cito's the planned one: 12:24 and 12:00 for FUT vs Natus Vincere); both teams match by name or Cito's tag, one way round and not the other; no second Cito match qualifies. Then Cito's map winners must give PandaScore's series score, and a map whose winner is not PandaScore's winner of that game is left out. The series score is checked on the maps, not the day list, because the list may be up to 2 hours old.
+- **Checked on a local build** (`docs/evidence/cs2-maps/route-check.txt`): both Major quarterfinals paired, G2 vs NIP by the tag. FUT vs Natus Vincere: Ancient 10–13 and Dust2 11–13, as PandaScore says. G2 vs NIP: Nuke 13–10 and Anubis 13–9. 3 Cito calls the first time (493 left), none when asked again, and none after the server restarted (`route-check-after-restart.txt`): the shared cache held.
 
 ## Not yet verified
 
@@ -422,5 +493,7 @@ Two games 3 read 66 and 56 minutes on PandaScore at 18:43 UTC; OpenDota said 48 
 ## Licensing reminder
 
 `fixtures/pandascore/` holds raw API responses. PandaScore's terms bar passing raw data to third parties. Keep the repository private while these files are in it.
+
+Cito's answers are never in the repository: `fixtures/cito/` is git-ignored, and the tests use made-up answers in Cito's shape. Cito's terms forbid passing its data on "as a data feed or API".
 
 `fixtures/opendota/` holds OpenDota answers, trimmed to the fields the site reads. Their terms were not found (see "Phase 7b checks"). Hero pictures are Valve's. Both need a look before going public.

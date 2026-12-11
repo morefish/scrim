@@ -454,6 +454,21 @@ a.inline{font-weight:600;color:var(--tx);text-decoration:underline;text-underlin
 .gd-bans ul{display:flex;flex-wrap:wrap;gap:4px}
 .gd-bans .hp{border-radius:4px;filter:grayscale(1);opacity:.7}
 .gd-src{margin-top:10px;font-size:13px;color:var(--t3)}
+/* A big finished CS2 match (2026-12-11): each row's second line holds the map's name and the winner's round score. The line is there
+   from the start, empty, so the table does not grow when Cito's maps arrive. The score sits under the winner's name, past the logo. */
+.gtab .gmap{display:block;margin-top:3px;font-size:13px;font-weight:500;color:var(--t2);line-height:1.3}
+.gtab .w + .gmap{padding-left:34px}
+/* Opened, a map lists each side's players in a small table. It sits inside the Games table, so it undoes that table's cells. */
+.md-h{margin:0 0 4px;font-size:13px;color:var(--t2)}
+.gtab .md-pl{width:100%;border-collapse:collapse;font-size:14px}
+.gtab .md-pl th{padding:6px 0 4px;font-size:12px;font-weight:500;color:var(--t3);text-align:left}
+.gtab .md-pl th.r{text-align:right}
+.gtab .md-pl abbr{text-decoration:none}
+.gtab .md-pl td{padding:6px 0;border-top:1px solid var(--ln);font-weight:400;white-space:nowrap}
+.gtab .md-pl td:first-child{width:100%;max-width:0;overflow:hidden;text-overflow:ellipsis;font-weight:620}
+.gtab .md-pl .r{padding-left:12px}
+.md-veto{margin-top:12px;font-size:13px;line-height:1.5;color:var(--t2)}
+.md-veto > span{margin-right:4px;font-weight:620;color:var(--tx)}
 .lus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:0 8px 6px}
 .lu h3{padding:8px 12px 10px;font-weight:650;font-size:14px}
 .lu h3 a{display:inline-flex;align-items:center;gap:9px}

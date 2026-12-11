@@ -173,9 +173,19 @@ describe('mayHaveDetails', () => {
   it('is true only for a Dota 2 match of two teams with a finished game', () => {
     const m = toMatch(byId(GL_NEM));
     expect(mayHaveDetails(m)).toBe(true);
-    expect(mayHaveDetails({ ...m, game: { ...m.game, slug: 'cs-go' } })).toBe(false);
+    expect(mayHaveDetails({ ...m, game: { ...m.game, slug: 'valorant' } })).toBe(false);
     expect(mayHaveDetails({ ...m, sides: m.sides.slice(0, 1) })).toBe(false);
     expect(mayHaveDetails({ ...m, games: m.games.map((g) => ({ ...g, status: 'upcoming' as const, winner: null })) })).toBe(false);
+  });
+
+  it('is true for CS2 only when the match is of the top tier, over, and not decided by forfeit (Cito)', () => {
+    const m = toMatch(byId(GL_NEM));
+    const cs = { ...m, game: { ...m.game, slug: 'cs-go' }, tier: 's' as const, status: 'finished' as const, forfeit: false };
+    expect(mayHaveDetails(cs)).toBe(true);
+    expect(mayHaveDetails({ ...cs, tier: 'a' })).toBe(false);
+    expect(mayHaveDetails({ ...cs, status: 'live' })).toBe(false);
+    expect(mayHaveDetails({ ...cs, forfeit: true })).toBe(false);
+    expect(mayHaveDetails({ ...cs, sides: cs.sides.slice(0, 1) })).toBe(false);
   });
 });
 
@@ -193,6 +203,12 @@ describe('detailsRefreshMs', () => {
 
   it('stops once every finished game has its details', () => {
     expect(detailsRefreshMs(m, { games: [game(1), game(2), game(3)] }, at(0.5))).toBe(false);
+  });
+
+  it('counts a CS2 match\'s maps as its details', () => {
+    const map = (number: number) => ({ number }) as unknown as NonNullable<MatchDetails['maps']>[number];
+    expect(detailsRefreshMs(m, { games: [], maps: [map(1), map(2)] }, at(0.5))).toBe(300_000);
+    expect(detailsRefreshMs(m, { games: [], maps: [map(1), map(2), map(3)] }, at(0.5))).toBe(false);
   });
 
   it('does not wait for a game that can never have details: one with no winner or no start time', () => {
