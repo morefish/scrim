@@ -2,13 +2,12 @@
 
 // "Live now": one featured match, a card for each other bigger match, and a compact list for the rest.
 
-import Link from 'next/link';
 import { useState, useSyncExternalStore } from 'react';
 import { useView } from '../app/providers';
 import { NOTHING, starred, type Following } from '../lib/following';
 import { dayOrDate, fmtTime, until } from '../lib/format';
 import { useHideScores } from '../lib/hide-scores';
-import { formatLabel, gameCode, gameLabel, hostName, languageName, liveGame, liveRoom, seriesLength, shortName, splitLive, streamText, watchLinks } from '../lib/home';
+import { formatLabel, gameCode, gameLabel, hostName, languageName, liveGame, liveRoom, seriesLength, shortName, splitLive, watchLinks } from '../lib/home';
 import { aroundMatch, playsHere } from '../lib/match-page';
 import type { Competitor, Match } from '../lib/types';
 import { Star, StarButton, toggleSide } from './Follow';
@@ -58,8 +57,8 @@ const AROUND = { pre: 'Pre-show', post: 'Post-show' } as const;
 /**
  * The featured card. It holds a live match, or, when `up` gives the time now, the next match to come ("Up next").
  * The two must not be mistaken for each other. The coming match has no red and no pulsing dot, a clock time where
- * the score would be, a quieter glow, and no white button.
- * It can also hold a match whose stream is on around it (`aroundMatch`): a pre-show has the red and the white button,
+ * the score would be, a quieter glow, and no links to stream sites.
+ * It can also hold a match whose stream is on around it (`aroundMatch`): a pre-show has the red,
  * with its start time where the score would be; a post-show keeps the final score.
  */
 function Hero({ m, following, up = null, now = null }: { m: Match; following: Following; up?: Date | null; now?: Date | null }) {
@@ -74,9 +73,14 @@ function Hero({ m, following, up = null, now = null }: { m: Match; following: Fo
   const starts = clock && at ? until(at, clock) : '';
   // "Starts in 5h 20m". Once the start time has passed: "Starting soon".
   const startsText = starts.startsWith('in ') ? <>Starts <b>{starts}</b></> : starts;
+  // A tap on the card opens the match page. When the stream can play there, the press is noted, so the page starts it
+  // as it opens (Collin, 2026-12-11: the card replaced the "Watch live" button). Opened in a new tab, it waits for a press on play.
+  const here = !up && !!main && playsHere(m, main, now);
+  // Every site the stream is on, main first. A coming match has none: the card opens its page.
+  const out = up || !main ? [] : [main, ...more];
   return (
     <article className={`hero wash${up ? ' up' : ''}`} style={style} data-match={m.id} data-on={on ?? undefined}>
-      <MatchLink m={m} />
+      <MatchLink m={m} note={here ? 'the stream starts' : undefined} onClick={here ? () => { view.watch.current = m.id; } : undefined} />
       <header className="hero-top">
         <span className="ev">
           <span className="tag"><GameMark game={m.game.name} />{gameLabel(m.game.name)}</span>
@@ -108,26 +112,18 @@ function Hero({ m, following, up = null, now = null }: { m: Match; following: Fo
         <div className="side"><Logo of={b.competitor} full /><h3>{b.competitor.name}<FollowSide c={b.competitor} game={m.game.name} following={following} /></h3></div>
       </div>
       {clock || hide ? null : <Pills m={m} />}
-      <footer className="hero-bot">
-        <span className="dim">{main ? `${main.official ? 'Official stream' : 'Stream'} · ${streamText(m)}` : 'No stream listed'}</span>
-        {up ? (
-          <span className="acts"><Link className="btn" href={`/match/${m.id}`} prefetch={false}>Match details</Link></span>
-        ) : main ? (
+      {/* The card itself plays a stream that can play inside our page (see above). A stream that cannot gets the white button, and every site it is on a link out. */}
+      {out.length ? (
+        <footer className="hero-bot">
           <span className="acts">
-            {/* A stream that can play inside our own page opens there. Every site it is on also gets a link out. */}
-            {/* The press is noted, so the match page starts the stream as it opens. Opened in a new tab, it waits for a press on play. */}
-            {playsHere(m, main, now) ? (
-              <Link className="btn pri" href={`/match/${m.id}`} prefetch={false} data-watch onClick={() => { view.watch.current = m.id; }}><PlayIcon />Watch live</Link>
-            ) : (
-              <a className="btn pri" href={main.url} {...OUT}><PlayIcon />Watch on {hostName(main.host)}<OutIcon /></a>
-            )}
-            {(playsHere(m, main, now) ? [main, ...more] : more).map((s) => (
+            {main && !here ? <a className="btn pri" href={main.url} {...OUT}><PlayIcon />Watch on {hostName(main.host)}<OutIcon /></a> : null}
+            {(here ? out : out.slice(1)).map((s) => (
               // The key goes before the spread: after it, React asks for keys on the link's own children (see MatchView's stream bar).
               <a key={s.url} className="btn" href={s.url} {...OUT} aria-label={`Watch on ${hostName(s.host)}`}>{hostName(s.host)}<OutIcon /></a>
             ))}
           </span>
-        ) : null}
-      </footer>
+        </footer>
+      ) : null}
     </article>
   );
 }

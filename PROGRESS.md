@@ -20,11 +20,41 @@ Read `docs/BRIEF.md` first. Work one phase at a time. Stop at every gate.
 
 **Phase 9 began as a new look for the site, made with Open Design (Collin, 2026-12-08: "Can we move on to the Open Design new look and feel for the site?").** Collin's answers: "New style, same layout"; what bothers Collin: "Too plain", "Just want fresher". Phase 9 plan below. **Collin OK'd it on 2026-12-08 ("The plan looks good")** and reconnected Open Design, with two ideas to try "if they look good": (1) "The game's icon somewhere next to whatever tournament/match is going on so at a glance people know what it's associated with"; (2) "a logo icon for the site name". Both go into the Open Design brief. Assumed: the name "Scrim" stays (the live address uses it). Game logos are their makers' trademarks: fine for friends, on the "before going public" list. Building step 1.
 
+## 2026-12-11 plan: a quieter featured card, and the event page's teams first (OK'd by Collin, 2026-12-11: "yes, build it")
+
+**Status (2026-12-11): steps 1 to 5 built and checked; step 6: committed and pushed.** Type-check clean, 336 tests pass, the whole browser check passed with every part tried (`docs/evidence/card-and-teams/browser-check-full.txt`, pictures beside it). One tap on the featured card started the stream (a live match and a pre-show); the card had no "Watch live" or stream line. On both events checked, Teams was the first card, a team opened to the players the data has, each a link to its player page, inside the card at 1440 and 360px; the event pages moved 0.006 and 0.005 while loading. Three fixes to the browser check on the way: step 12 opens its live match from another card (a tap on the featured card now starts the stream); a name clash; and step 15 lets a match that has just ended stay as a post-show (the 2026-12-09 rule, which that step predated: it failed only when no match followed on the stream).
+
+Collin, 2026-12-11: "For the main card on the homepage, remove the Watch live button since clicking on the card itself does the same thing. Remove the official stream, etc. language in the bottom left. On the event page(s), move the teams component above the standings/bracket right under the event banner and have a dropdown for each team that shows the players instead of a line with elipses how it is now."
+
+**Goal.** The featured card has no "Watch live" button and no stream line; a tap on the card does what the button did. On an event page the Teams card comes first, and each team opens to show its players.
+
+**Approach.**
+- Featured card (`Hero` in `components/LiveSection.tsx`):
+  - The "Watch live" button and the left-hand line ("Official stream · English on Twitch", "No stream listed") go.
+  - Not quite the same today: the button also starts the stream as the match page opens; a tap on the card opens the page with the player waiting for a press. So on the featured card only, a tap on the card now notes the press as the button did (`view.watch`), and the stream starts.
+  - Assumed: "Match details" on the coming-match card goes too (the card opens the same page). The small buttons to other sites (Twitch ↗, YouTube ↗) and "Watch on Twitch ↗" (a stream that cannot play inside our page) stay: a tap on the card cannot do those. With none of them, the bottom line is left out.
+  - The card keeps its height (413px, 458px on phones), so nothing under it moves.
+- Event page (`components/EventView.tsx`):
+  - Assumed: each stage has its own teams (the Major's first stage 16, its playoffs 8), so the Teams card goes right under the stage tabs, the first card, full width, above the bracket or standings, and changes with the tab. (Above the tabs it would change when a tab below it is pressed.)
+  - Each team row: logo, name (a link to the team page, as now), and a button with an arrow, like "Game 1 ⌄" on match pages. Opened, it lists the players the team entered with: handle, flag, real name, each a link to the player's page. All start closed; several can be open.
+  - The card shows at once (its data comes with the event), with the stage's placeholder under it, so nothing moves when the stage loads. "Show all N teams" stays.
+  - The Matches card moves into the Teams card's old place in the side column.
+
+**Steps.**
+1. Featured card. Screenshots: live and coming, desktop and phone.
+2. Event page. Screenshots: a bracket stage and a standings stage, a team open, desktop and phone (360px).
+3. Browser check: step 12 and step 29 tap the card instead of "Watch live" (one tap from home to a playing stream); the event step opens a team and checks its players against the data and that nothing is cut off; step 24 checks the pages do not move.
+4. Type-check, tests, the whole browser check.
+5. Notes (`CLAUDE.md`, this file).
+6. Commit and push, with the notes on the Cito key: the push also gives the live site the corrected key (Collin: "Yeah, but first I have a couple more changes").
+
+**Done when.** The featured card has no button or line and one tap on it starts the stream on the match page; on an event page Teams is the first card under the stage tabs, a team opens to its players as the data has them, nothing cut off at 360px, nothing moving while loading; type-check, tests, and the whole browser check pass.
+
 ## 2026-12-11 plan: CS2 map details for the biggest matches, from Cito's free plan (OK'd by Collin, 2026-12-11: "yes")
 
 Collin, 2026-12-11: "How about we just use this data for the tier 1 matches for now".
 
-**Status (2026-12-11): steps 1 to 5 built and checked on this computer. Step 6: Collin added `CITO_API_KEY` in Vercel ("Ok, added to vercel"), then committed and pushed.**
+**Status (2026-12-11): steps 1 to 5 built and checked on this computer. Step 6: Collin added `CITO_API_KEY` in Vercel ("Ok, added to vercel"), then committed and pushed (`f4f86e0`). On the live site the code is up, but its server sees no key yet: 0 Cito calls, no maps.**
 - Step 1: `lib/cito/` (`client.ts`, `raw.ts`, `normalize.ts`), 19 new tests (17 on made-up Cito answers). Type-check clean; 336 tests pass. Vercel's docs confirm the shared cache: per region, shared by instances, kept through deploys, 2 MB per item (`unstable_cache`, per `node_modules/next/dist/docs`).
 - Step 2: `docs/evidence/cs2-maps/route-check.txt`. FUT vs Natus Vincere gives Ancient 10–13 and Dust2 11–13, both Natus Vincere's; G2 vs NIP pairs by its tag. 3 Cito calls (493 left); none when asked again, none after a restart.
 - Step 3: `components/MapDetail.tsx`, the second line in the Games rows, styles in `globals.css`. Screenshots in `docs/evidence/cs2-maps/`.
@@ -1140,3 +1170,5 @@ Re-capturing the samples will break the few tests that pin one known match (1834
 - 2026-12-11 — Cito CS2 check run (plan above; Collin: "Yes, run it"): 4 calls, 497 left. Both bigger finished CS2 matches are at Cito with the same scores (one paired only by its tag: NIP / Ninjas in Pyjamas). Maps and winners agree for FUT vs Natus Vincere. The one live CS2 match is there with map, score, round and sides, about 80 s behind. Source still not named. `docs/DATA-NOTES.md`, "Cito CS2 check". STOP: Collin decides on the $19 plan.
 - 2026-12-11 — CS2 maps from Cito built (plan above; Collin: "yes"). Steps 1 to 5 done on this computer; not committed. Type-check clean, 336 tests pass, both keys in no build file, the whole browser check passed with every part tried (0 Cito calls; 493 of 500 left this month). Two fixes to the browser check on the way: step 13 read the new map line as part of the winner (it now skips it; step 30 checks it), and step 27 now gives the test browser empty day lists too, because since 2026-12-09 real pre-shows and post-shows joined the saved busy hour and made it depend on the hour (it failed once: "15 more", 13 hidden). Noted, not changed: the busy-hour load (`--busy --load`) measured 0.149 page movement with two teams followed once (0.065 on 2026-12-09); no home page file changed in this work, and the normal run measured 0.084. Waiting for Collin: step 6 (Vercel key, commit, push).
 - 2026-12-11 — Step 6 of the CS2 maps plan: Collin added `CITO_API_KEY` in Vercel ("Ok, added to vercel"). Committed and pushed; none of the four keys is in any committed file (searched by value, 112 files).
+- 2026-12-11 — Live check after `f4f86e0` (Vercel: deployed 07:44 UTC): the CS2 panel code is in the live scripts, but the details of 1817177 come back empty, and Cito's count shows the live server made no calls (493 → 491 by Collin's dev server, 490 after one check call). So the live server does not see `CITO_API_KEY`. Waiting for Collin to check the variable in Vercel (name, Production) and redeploy.
+- 2026-12-11 — Quieter featured card and teams-first event page built (plan above; Collin: "yes, build it"). Whole browser check passed, every part tried. Committed and pushed with the Cito key notes; the push also starts the deploy that gives the live site the corrected `CITO_API_KEY`.

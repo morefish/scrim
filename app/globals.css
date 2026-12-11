@@ -188,7 +188,7 @@ kbd{display:grid;place-items:center;min-width:24px;height:24px;font:600 13px/1 v
 
 /* featured live match */
 /* The card holds one height in every state: live, live with scores hidden, and "Up next". Its placeholder has the same height, so the schedule under it does not move when the data arrives. 413px is a live card with its row of games and a team name
-   on two lines (Phase 9's bigger names wrap: "Spirit Academy Green", 2026-12-08). With one line it is 388px, and the extra room goes between its rows. */
+   on two lines (Phase 9's bigger names wrap: "Spirit Academy Green", 2026-12-08). With one line it is 388px, and the extra room goes between its rows. Since 2026-12-11 the bottom line holds only links to stream sites, and is left out without them: the card keeps its height. */
 .hero{border-radius:28px;padding:21px 26px;display:grid;grid-template-columns:minmax(0,1fr);gap:20px;min-height:413px;align-content:space-between}
 .s-live > .skel{height:413px}
 /* The few words shown when nothing is on, or when the scores cannot be had, fill the same slot, so nothing below moves. */
@@ -230,7 +230,7 @@ kbd{display:grid;place-items:center;min-width:24px;height:24px;font:600 13px/1 v
 .gm b{font-weight:700;color:var(--tx)}
 .gm.on{color:var(--tx);background:color-mix(in oklab,var(--live) 15%,var(--sf));box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--live) 28%,transparent)}
 .gm.no{background:none;box-shadow:inset 0 0 0 1px var(--ln2);color:var(--t3)}
-.hero-bot{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:18px;border-top:1px solid var(--ln);font-size:14px}
+.hero-bot{display:flex;align-items:center;justify-content:flex-end;gap:14px;padding-top:18px;border-top:1px solid var(--ln);font-size:14px}
 .acts{display:flex;gap:10px}
 
 /* other live matches */
@@ -549,8 +549,9 @@ a.inline{font-weight:600;color:var(--tx);text-decoration:underline;text-underlin
 .stagebar .days{max-width:100%;overflow-x:auto;scrollbar-width:none}
 .stagebar .day{display:inline-flex;align-items:center;gap:7px}
 .stagebar .note{font-size:14px;color:var(--t3)}
-.stage,.stage.mgrid{margin-top:16px}
-.stage > .card + .card{margin-top:20px}
+.stage{margin-top:16px}
+/* The Teams card comes first (2026-12-11), then the bracket, or the standings beside the matches, or the placeholder. */
+.stage > * + *{margin-top:20px}
 .stab{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px}
 .stab th{padding:6px 20px 10px;text-align:left;font-weight:500;font-size:13px;color:var(--t3)}
 .stab td{height:50px;padding:0 20px;border-top:1px solid var(--ln)}
@@ -599,6 +600,13 @@ a.inline{font-weight:600;color:var(--tx);text-decoration:underline;text-underlin
 .tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));padding-bottom:8px}
 .tgrid .trow .lg{--s:36px}
 .tinfo b .star{display:inline-grid;margin-left:6px;vertical-align:-2px;color:var(--fav)}
+/* A team opens to the players it entered with: the row is a button laid over it, the name a link above that (to the team page). */
+.trow .tname{position:relative;z-index:2}
+.trow .tname:hover{text-decoration:underline;text-underline-offset:3px}
+.tchev{display:grid;place-items:center;color:var(--t2)}
+.tchev svg{transition:transform .18s}
+.trow.open .tchev svg{transform:rotate(180deg)}
+.tplayers .roster{padding-top:0}
 
 /* ---------- smaller screens ---------- */
 @media (max-width:1120px){

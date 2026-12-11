@@ -243,7 +243,7 @@ try {
     const text = (s) => document.querySelector(s)?.innerText.replace(/\\s+/g, ' ').trim() ?? null;
     const brand = getComputedStyle(document.querySelector('.brand'));
     return {
-      liveNote: text('.s-live .note'), featured: text('.hero:not(.up) .duel'), featuredEvent: text('.hero:not(.up) .ev'), watch: document.querySelector('.hero:not(.up) .btn')?.href ?? null,
+      liveNote: text('.s-live .note'), featured: text('.hero:not(.up) .duel'), featuredEvent: text('.hero:not(.up) .ev'), watch: document.querySelector('.hero:not(.up) > a.mlink')?.href ?? null,
       liveCards: q('.lc'), alsoLive: q('.low .mini'), scheduleEvents: q('.sched .grp'), scheduleRows: q('.sched .row'), liveRows: q('.sched .row.live'),
       bigEvents: q('.erow'), tabs: q('.tab'), tabsWithLiveCount: q('.tab .n'), logos: q('.lg img'), initialsTiles: q('.lg.ini'), flippedLogos: q('.lg.inv'),
       colorOnFeatured: document.querySelector('.hero:not(.up)')?.getAttribute('style') ?? null,
@@ -684,15 +684,19 @@ try {
   await until(`!!document.querySelector('.s-live .hero, .s-live .empty') && !!document.querySelector('.sched .grp:not(.skel), .sched .empty')`, 'the home page');
   await js(`window.__marker = 'same page'`);
   const liveNow = (await api('/api/live')).matches;
-  const onHome = await js(`[...document.querySelectorAll('.s-live [data-match]')].map((e) => Number(e.dataset.match))`);
-  const liveMatch = onHome.map((id) => liveNow.find((m) => m.id === id)).find((m) => m && m.sides.length === 2 && playable(m));
+  // A tap on the featured card is a press on play (2026-12-11), so this step opens a live match a way that is not:
+  // another live card, or else the featured match's row in the schedule. Step 12's end taps the featured card itself.
+  const onHome = await js(`[...document.querySelectorAll('.s-live [data-match]')].filter((e) => e.getClientRects().length).map((e) => ({ id: Number(e.dataset.match), featured: e.classList.contains('hero'), row: !!document.querySelector('.sched .row[data-match="' + e.dataset.match + '"]') }))`);
+  const usable = onHome.map((x) => ({ ...x, m: liveNow.find((m) => m.id === x.id) })).filter((x) => x.m && x.m.sides.length === 2 && playable(x.m));
+  const via = usable.find((x) => !x.featured) ?? usable.find((x) => x.row);
+  const liveMatch = via?.m ?? null;
   let played = false;
   if (!liveMatch) {
-    console.log(`  NOT TESTED: no live match with a Twitch, YouTube, or Kick stream is on the home page right now (${liveNow.length} live).`);
+    console.log(`  NOT TESTED: no live match with a Twitch, YouTube, or Kick stream is on the home page right now, other than the featured card with no schedule row (${liveNow.length} live).`);
   } else {
-    const heroLink = await js(`document.querySelector('.hero:not(.up) .btn.pri')?.getAttribute('href') ?? null`);
-    console.log(`  featured card's main button leads to: ${heroLink}`);
-    await tap(`.s-live [data-match="${liveMatch.id}"]`);
+    const heroLink = await js(`document.querySelector('.hero:not(.up) > a.mlink')?.getAttribute('href') ?? null`);
+    console.log(`  a tap on the featured card leads to: ${heroLink} | this step opens match ${liveMatch.id} from ${via.featured ? 'its row in the schedule' : 'its card in Live now'}`);
+    await tap(via.featured ? `.sched .row[data-match="${liveMatch.id}"]` : `.s-live [data-match="${liveMatch.id}"]`);
     await matchReady(liveMatch.id);
     const p = await readMatch();
     const fresh = (await api(`/api/match/${liveMatch.id}`)).match;
@@ -767,19 +771,25 @@ try {
     }
     await size(1440, 900);
 
-    // "Watch live" on the featured card: one click from the home page to a running stream.
+    // A tap on the featured card: one tap from the home page to a running stream. The card replaced its "Watch live"
+    // button, and its stream line went (Collin, 2026-12-11).
     await tap('.back');
     await until(`location.pathname === '/' && !!document.querySelector('.s-live .hero, .s-live .empty')`, 'the home page');
     playerOn = false;
-    const watch = await js(`(() => { const a = document.querySelector('.hero:not(.up) .btn.pri'); return a && a.hasAttribute('data-watch') ? { href: a.getAttribute('href'), text: a.innerText.trim(), id: Number(document.querySelector('.hero:not(.up)').dataset.match), others: [...document.querySelectorAll('.hero:not(.up) .acts a.btn:not(.pri)')].map((b) => b.innerText.trim() + ' → ' + new URL(b.href).hostname) } : null; })()`);
+    const card = await js(`(() => { const h = document.querySelector('.s-live .hero'); return h ? { buttons: [...h.querySelectorAll('.btn')].map((b) => b.innerText.trim()), line: h.querySelector('.hero-bot .dim')?.innerText.trim() ?? null } : null; })()`);
+    if (card) {
+      console.log(`  featured card: its buttons ${card.buttons.length ? card.buttons.map((b) => JSON.stringify(b)).join(', ') : 'none'} | a stream line: ${card.line ? JSON.stringify(card.line) + ' (bad)' : 'none'}`);
+      if (card.line || card.buttons.some((b) => /^(Watch live|Match details)$/.test(b))) throw new Error('the featured card still has its "Watch live" or "Match details" button, or its stream line');
+    }
+    const watch = await js(`(() => { const h = document.querySelector('.hero:not(.up)'), a = h?.querySelector(':scope > a.mlink[data-watch]'); return a ? { href: a.getAttribute('href'), id: Number(h.dataset.match), others: [...h.querySelectorAll('.acts a.btn:not(.pri)')].map((b) => b.innerText.trim() + ' → ' + new URL(b.href).hostname) } : null; })()`);
     if (!watch) {
-      console.log('  the featured match has no stream that plays here, so its "Watch live" button was not tested');
+      console.log('  the featured match has no stream that plays here, so a tap on its card starting the stream was not tested');
     } else {
-      console.log(`  featured card buttons: "${watch.text}" → ${watch.href} | links out: ${watch.others.join(', ') || 'none'}`);
+      console.log(`  a tap on the featured card leads to ${watch.href} | links out: ${watch.others.join(', ') || 'none'}`);
       playerOn = true;
-      await tap('.hero:not(.up) .btn.pri');
-      await until(`document.querySelector('.mp')?.dataset.match === '${watch.id}' && !!document.querySelector('.player iframe')`, 'the stream to start after "Watch live"', 30_000);
-      console.log(`  one click on "Watch live" opened the match page with the player already started: yes | address: ${await js('location.pathname + location.search')} | page title: ${JSON.stringify(await js('document.title'))}`);
+      await tap('.hero:not(.up) > a.mlink');
+      await until(`document.querySelector('.mp')?.dataset.match === '${watch.id}' && !!document.querySelector('.player iframe')`, 'the stream to start after a tap on the featured card', 30_000);
+      console.log(`  one tap on the featured card opened the match page with the player already started: yes | address: ${await js('location.pathname + location.search')} | page title: ${JSON.stringify(await js('document.title'))}`);
       await lookInside(await js(`document.querySelector('.player iframe').src`));
       // The same address opened again, as a reload or a copied link would: nothing may start by itself.
       await send('Page.reload');
@@ -953,10 +963,12 @@ try {
     const t0 = Date.now();
     console.log(`  match ${ending.id} | schedule row before: ${ending.row}`);
     await until(`document.querySelector('.sched [data-match="${ending.id}"]')?.classList.contains('fin')`, 'the schedule row to turn to Final', 50_000);
-    const done = await js(`({ row: document.querySelector('.sched [data-match="${ending.id}"]').innerText.replace(/\\s+/g, ' ').trim(), inLiveNow: !!document.querySelector('.s-live [data-match="${ending.id}"]'), asked: window.__asked })`);
+    // Since 2026-12-09 a match that has just ended may stay under Live now as a post-show, for 10 minutes, when no match
+    // follows on its stream. Anything else there is wrong.
+    const done = await js(`(() => { const c = document.querySelector('.s-live [data-match="${ending.id}"]'); return { row: document.querySelector('.sched [data-match="${ending.id}"]').innerText.replace(/\\s+/g, ' ').trim(), inLiveNow: !!c && c.dataset.on !== 'post', post: c?.dataset.on === 'post', asked: window.__asked }; })()`);
     console.log(`  after ${((Date.now() - t0) / 1000).toFixed(0)} s (the next refresh of the live list): ${done.row}`);
-    console.log(`  still under Live now: ${done.inLiveNow ? 'YES (bad)' : 'no'} | times the page asked for that one match: ${done.asked}`);
-    if (done.inLiveNow || done.asked < 1 || done.asked > 2) throw new Error('the ended match was not looked up once');
+    console.log(`  still under Live now: ${done.inLiveNow ? 'YES (bad)' : done.post ? 'as a Post-show (no match follows on its stream)' : 'no'} | times the page asked for that one match: ${done.asked}`);
+    if (done.inLiveNow || done.asked < 1 || done.asked > 2) throw new Error('the ended match was not looked up once, or it is still shown as live');
   }
   await js(`if (window.__realFetch) window.fetch = window.__realFetch`);
 
@@ -1050,7 +1062,7 @@ try {
     await js(`document.querySelector('.ib').click()`);
     await settle();
   };
-  const eventReady = (id) => until(`document.querySelector('.mp')?.dataset.event === '${id}' && !!document.querySelector('.stage [data-part]')`, `the page of event ${id}`, 30_000);
+  const eventReady = (id) => until(`document.querySelector('.mp')?.dataset.event === '${id}' && !!document.querySelector('.stage[data-stage] [data-part]')`, `the page of event ${id}`, 30_000);
   const teamReady = (id) => until(`document.querySelector('.mp')?.dataset.team === '${id}' && !!document.querySelector('[data-part=results] :is(.srow, .mini, .quiet)')`, `the page of team ${id}`, 30_000);
   const playerReady = (id) => until(`document.querySelector('.mp')?.dataset.player${id ? ` === '${id}'` : ''} && !!document.querySelector('[data-part=results] :is(.srow, .mini, .quiet)')`, 'the player page', 30_000);
   const openStage = async (e, stage) => {
@@ -1078,12 +1090,17 @@ try {
   const seen = { tables: 0, brackets: 0, teams: 0, players: 0 };
   let known = null; // one team and one of its results, for the link checks further down
 
+  // How much the event page moves while it loads. Since 2026-12-11 the Teams card shows at once, above the stage's placeholder.
+  const { identifier: shiftWatch } = await send('Page.addScriptToEvaluateOnNewDocument', { source: "window.__shift = 0; new PerformanceObserver((l) => { for (const x of l.getEntries()) if (!x.hadRecentInput) window.__shift += x.value; }).observe({ type: 'layout-shift', buffered: true });" });
   for (const e of chosen) {
     const slug = e.game.slug;
     console.log(`  --- ${e.name} (${e.game.name}) ---`);
     await send('Page.navigate', { url: `${SITE}/event/${e.id}` });
     await eventReady(e.id);
     await settle();
+    const moved = await js('window.__shift ?? null');
+    console.log(`    the event page moved while it loaded: layout shift ${moved === null ? "not measured" : moved.toFixed(3)} (good is 0.1 or less)`);
+    if (moved > 0.25) throw new Error(`the event page of ${e.name} moves too much while it loads: ${moved.toFixed(3)}`);
     const head = await js(`({
       title: document.title, name: ${tidy}(document.querySelector('.phead h1')), facts: ${tidy}(document.querySelector('.ph-facts')),
       tabs: [...document.querySelectorAll('.stagebar .day')].map((b) => b.innerText.trim() + (b.getAttribute('aria-pressed') === 'true' ? ' (open)' : '')),
@@ -1167,12 +1184,38 @@ try {
       console.log('    this event has no bracket stage');
     }
 
-    // A team of the event, opened with a click on the Teams list.
+    // The Teams card is the stage's first card. A tap on a team opens the players it entered with; its name opens the
+    // team page (Collin, 2026-12-11: a dropdown in place of one cut-off line of names).
     const stage = teamsOf(e);
     await openStage(e, stage);
     await until(`!!document.querySelector('[data-part=teams] .trow')`, 'the Teams list', 30_000);
     const lineup = stage.lineups.slice(0, 8).find((l) => l.players.length > 0) ?? stage.lineups[0];
-    await tap(`[data-part=teams] [data-team="${lineup.team.id}"] .mlink`);
+    const sel = `[data-part=teams] [data-team="${lineup.team.id}"]`;
+    const order = await js(`({ first: document.querySelector('.stage[data-stage]')?.firstElementChild?.dataset.part ?? null, open: document.querySelectorAll('[data-part=teams] .tplayers').length, rows: [...document.querySelectorAll('[data-part=teams] .tinfo > span')].slice(0, 3).map((x) => x.innerText.trim()) })`);
+    console.log(`    ${stage.name}: the first card under the stage tabs: ${order.first} | teams open before any tap: ${order.open} | under the names: ${order.rows.join(' | ')}`);
+    if (order.first !== 'teams') throw new Error(`the Teams card is not the first card of ${stage.name}`);
+    if (order.open) throw new Error('a team is open before any tap');
+    if (lineup.players.length) {
+      // The arrow is not above the row's button, so a tap on it reaches the button. The middle of the row can be the name.
+      await tap(`${sel} .tchev`);
+      await until(`!!document.querySelector('${sel} .tplayers .roster li')`, 'the players of a team to open', 10_000);
+      const inCard = `(() => { const t = document.querySelector('${sel}'), c = document.querySelector('[data-part=teams]').getBoundingClientRect(); return { expanded: t.querySelector('button.mlink').getAttribute('aria-expanded'), handles: [...t.querySelectorAll('.tplayers .pn b')].map((b) => b.innerText.trim()), links: [...t.querySelectorAll('.tplayers a')].map((a) => a.getAttribute('href')), inside: [...t.querySelectorAll('.tplayers li')].every((li) => { const r = li.getBoundingClientRect(); return r.left >= c.left - 0.5 && r.right <= c.right + 0.5; }) }; })()`;
+      const wide = await js(inCard);
+      const want = lineup.players.map((p) => p.handle);
+      const pages = lineup.players.map((p) => `/player/${p.id}`);
+      console.log(`    a tap on ${lineup.team.name} opens its players: ${wide.handles.join(' · ')} | the data has ${want.join(' · ')} | each opens its player page: ${[...wide.links].sort().join() === [...pages].sort().join() ? 'yes' : 'NO'} | inside the card at 1440px: ${wide.inside ? 'yes' : 'NO'}`);
+      if (wide.expanded !== 'true' || [...wide.handles].sort().join() !== [...want].sort().join() || [...wide.links].sort().join() !== [...pages].sort().join()) throw new Error(`the players of ${lineup.team.name} do not match the data`);
+      await shot(`event-${slug}-teams`);
+      await size(360, 780, true);
+      await settle();
+      const narrow = await js(inCard);
+      console.log(`    the same players at 360px: inside the card: ${narrow.inside ? 'yes' : 'NO'}`);
+      await size(1440, 900);
+      await settle();
+      if (!wide.inside || !narrow.inside) throw new Error(`the players of ${lineup.team.name} spill out of the Teams card`);
+      await onPhone(`the Teams card with ${lineup.team.name} open`, `event-${slug}-teams`);
+    }
+    await tap(`${sel} .tname`);
     await teamReady(lineup.team.id);
     await settle();
     const teamData = await api(`/api/team/${lineup.team.id}`);
@@ -1267,6 +1310,8 @@ try {
       console.log(`      the team card on the player page opens: ${await text('.phead h1')}`);
     }
   }
+
+  await send('Page.removeScriptToEvaluateOnNewDocument', { identifier: shiftWatch });
 
   if (chosen.length < 2) {
     console.log(`  NOT TESTED in two games: ${chosen.length} bigger event(s) with teams could be found right now.`);
@@ -2336,7 +2381,7 @@ try {
     console.log(`  1440 wide: heading "${wide.heading}" | note "${wide.note}"`);
     for (const k of ['pre', 'live', 'post']) console.log(`    ${k}: ${JSON.stringify(wide[k])}`);
     console.log(`    held back shown: ${wide.held ? 'YES' : 'no'} | ended 12 minutes ago shown: ${wide.gone ? 'YES' : 'no'} | live counts on the game tabs: ${JSON.stringify(wide.tabCounts)}`);
-    if (!wide.pre?.featured || wide.pre.on !== 'pre' || wide.pre.tag !== 'Pre-show' || !/Starts in [78]m/.test(wide.pre.text) || wide.pre.watch !== `/match/${pre.id}`) throw new Error('the pre-show is not the featured card, with its tag, its start, and a Watch live button to our match page');
+    if (!wide.pre?.featured || wide.pre.on !== 'pre' || wide.pre.tag !== 'Pre-show' || !/Starts in [78]m/.test(wide.pre.text) || wide.pre.watch !== `/match/${pre.id}`) throw new Error('the pre-show is not the featured card, with its tag, its start, and a tap that starts the stream on our match page');
     if (!wide.live || wide.live.featured || wide.live.on !== null || wide.live.tag !== 'Game 2') throw new Error('the live match is not a card of its own, marked as game 2');
     if (!wide.post || wide.post.on !== 'post' || wide.post.tag !== 'Post-show' || !/\bFinal\b/.test(wide.post.text) || !/\b2\b[\s\S]*\b0\b/.test(wide.post.text)) throw new Error('the post-show card does not show its tag and its final score');
     if (wide.held || wide.gone) throw new Error('a match shows that should not: one whose stream is showing another match, or one that ended over 10 minutes ago');
@@ -2352,7 +2397,7 @@ try {
     await shot('around-phone-360');
     await size(1440, 900);
 
-    // The match pages: the player offers the stream around the match. Opened by Watch live, it starts at once.
+    // The match pages: the player offers the stream around the match. Opened by a tap on the featured card, it starts at once.
     const player = async (m) => {
       await send('Page.navigate', { url: `${SITE}/match/${m.id}` });
       await until(`!!document.querySelector('.player .playbtn, .player b')`, `match page ${m.id}`);
@@ -2369,10 +2414,10 @@ try {
     await shot('around-match-post');
     await home();
     await tap(`.s-live .hero a[data-watch]`);
-    await until(`location.pathname === '/match/${pre.id}' && !!document.querySelector('.player iframe')`, 'Watch live to open the match page and start the stream');
+    await until(`location.pathname === '/match/${pre.id}' && !!document.querySelector('.player iframe')`, 'a tap on the featured card to open the match page and start the stream');
     const src = await js(`document.querySelector('.player iframe').src`);
-    console.log(`  Watch live on the pre-show: the match page opened and started ${src.split('&')[0]}`);
-    if (!src.startsWith('https://player.twitch.tv/?channel=scrimcheck_pre&')) throw new Error('Watch live did not start the pre-show stream');
+    console.log(`  a tap on the pre-show card: the match page opened and started ${src.split('&')[0]}`);
+    if (!src.startsWith('https://player.twitch.tv/?channel=scrimcheck_pre&')) throw new Error('a tap on the pre-show card did not start its stream');
     await send('Page.navigate', { url: 'about:blank' });
     standIn = null;
     await send('Fetch.disable');

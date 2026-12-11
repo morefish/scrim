@@ -24,6 +24,8 @@ import { Logo, useWash } from './Logo';
 import { MatchLink } from './MatchLink';
 import { Mini, leadOf } from './Mini';
 import { Back, Liquipedia, PAGE_QUERY, PageFrame, Waiting, missing, whenText } from './PageParts';
+import { DownIcon } from './icons';
+import { Roster } from './TeamView';
 
 const SETTING = { online: 'Online', in_person: 'LAN', mixed: 'Online and LAN' } as const;
 
@@ -159,24 +161,41 @@ function StageMatches({ matches, now }: { matches: Match[]; now: Date }) {
   );
 }
 
+/**
+ * The stage's teams, the first card under the stage tabs (Collin, 2026-12-11). A tap on a team opens the players it
+ * entered with, under it; its name opens the team page. All start closed, and several can be open.
+ */
 function Teams({ lineups, following }: { lineups: Lineup[]; following: Following }) {
   const [all, setAll] = useState(false);
+  const [open, setOpen] = useState<number[]>([]);
   if (!lineups.length) return null;
   const shown = all || lineups.length <= 9 ? lineups : lineups.slice(0, 8);
   return (
     <section className="card" data-part="teams">
       <header className="card-h"><h2>Teams</h2><span>{lineups.length}, with the lineup each entered</span></header>
       <div className="tgrid">
-        {shown.map((l) => (
-          <div className="trow" key={l.team.id} data-team={l.team.id}>
-            <Link className="mlink" href={pageOf(l.team)} prefetch={false} aria-label={`Open ${l.team.name}`} />
-            <Logo of={l.team} />
-            <span className="tinfo">
-              <b>{l.team.name}{starred(following, l.team) ? <Star /> : null}</b>
-              <span>{l.players.map((p) => p.handle).join(' · ') || 'Lineup not listed'}</span>
-            </span>
-          </div>
-        ))}
+        {shown.map((l) => {
+          const isOpen = open.includes(l.team.id);
+          const n = l.players.length;
+          const id = `lineup-${l.team.id}`;
+          return (
+            <div className="tteam" key={l.team.id} data-team={l.team.id}>
+              <div className={`trow${isOpen ? ' open' : ''}`}>
+                {n ? (
+                  <button type="button" className="mlink" aria-expanded={isOpen} aria-controls={isOpen ? id : undefined} aria-label={`${l.team.name}: ${n} ${n === 1 ? 'player' : 'players'}`}
+                    onClick={() => setOpen((o) => (o.includes(l.team.id) ? o.filter((x) => x !== l.team.id) : [...o, l.team.id]))} />
+                ) : null}
+                <Logo of={l.team} />
+                <span className="tinfo">
+                  <b><Link className="tname" href={pageOf(l.team)} prefetch={false}>{l.team.name}</Link>{starred(following, l.team) ? <Star /> : null}</b>
+                  <span>{n ? `${n} ${n === 1 ? 'player' : 'players'}` : 'Lineup not listed'}</span>
+                </span>
+                {n ? <span className="tchev" aria-hidden="true"><DownIcon /></span> : null}
+              </div>
+              {isOpen ? <div className="tplayers" id={id}><Roster players={l.players} all /></div> : null}
+            </div>
+          );
+        })}
       </div>
       {shown.length < lineups.length ? <button className="more" type="button" onClick={() => setAll(true)}>Show all {lineups.length} teams</button> : null}
     </section>
@@ -206,42 +225,52 @@ function StageBody({ eventId, stage, now, following }: { eventId: number; stage:
   const newer = new Map(fresh.map((m) => [m.id, m]));
   const bracket = page?.bracket ? page.bracket.map((b) => ({ ...b, match: newer.get(b.match.id) ?? b.match })) : null;
 
+  // The teams come with the event, so they show at once, above the stage's placeholder: nothing above it moves when the stage loads.
+  const teams = <Teams lineups={stage.lineups} following={following} />;
+
   if (!page) {
-    return q.isError
-      ? <div className="empty"><b>This stage is unavailable right now</b>{missing(q.error) ? 'It is no longer part of this event.' : 'The page tries again every minute.'}</div>
-      : <div className="skel" style={{ height: 420 }} aria-busy="true" />;
+    return (
+      <div className="stage">
+        {teams}
+        {q.isError
+          ? <div className="empty"><b>This stage is unavailable right now</b>{missing(q.error) ? 'It is no longer part of this event.' : 'The page tries again every minute.'}</div>
+          : <div className="skel" style={{ height: 420 }} aria-busy="true" />}
+      </div>
+    );
   }
 
   if (stage.hasBracket) {
     return (
       <div className="stage" data-stage={stage.id}>
+        {teams}
         <section className="card" data-part="bracket">
           <header className="card-h"><h2>Bracket</h2><span>{bracket ? `${bracket.length} ${bracket.length === 1 ? 'match' : 'matches'}` : ''}</span></header>
           {!bracket ? <p className="quiet">The bracket is unavailable right now.</p>
             : bracket.length ? <Bracket bracket={bracket} now={now} />
             : <p className="quiet">The bracket has not been drawn yet.</p>}
         </section>
-        <Teams lineups={stage.lineups} following={following} />
       </div>
     );
   }
 
   return (
-    <div className="stage mgrid" data-stage={stage.id}>
-      <div className="mcol">
-        <section className="card" data-part="standings">
-          <header className="card-h"><h2>Standings</h2><span>{page.standings?.length && !hide ? 'Won – lost' : ''}</span></header>
-          {/* A table with its numbers taken out would still give the results away by its order. */}
-          {hide ? <p className="quiet">The standings are hidden while Hide scores is on.</p>
-            : !page.standings ? <p className="quiet">The standings are unavailable right now.</p>
-            : page.standings.length ? <Standings rows={page.standings} following={following} />
-            : <p className="quiet">This stage has no standings table yet.</p>}
-        </section>
+    <div className="stage" data-stage={stage.id}>
+      {teams}
+      <div className="mgrid">
+        <div className="mcol">
+          <section className="card" data-part="standings">
+            <header className="card-h"><h2>Standings</h2><span>{page.standings?.length && !hide ? 'Won – lost' : ''}</span></header>
+            {/* A table with its numbers taken out would still give the results away by its order. */}
+            {hide ? <p className="quiet">The standings are hidden while Hide scores is on.</p>
+              : !page.standings ? <p className="quiet">The standings are unavailable right now.</p>
+              : page.standings.length ? <Standings rows={page.standings} following={following} />
+              : <p className="quiet">This stage has no standings table yet.</p>}
+          </section>
+        </div>
+        <aside className="mrail">
+          {matches ? <StageMatches matches={matches} now={now} /> : <section className="card"><header className="card-h"><h2>Matches</h2></header><p className="quiet">The matches are unavailable right now.</p></section>}
+        </aside>
       </div>
-      <aside className="mrail">
-        {matches ? <StageMatches matches={matches} now={now} /> : <section className="card"><header className="card-h"><h2>Matches</h2></header><p className="quiet">The matches are unavailable right now.</p></section>}
-        <Teams lineups={stage.lineups} following={following} />
-      </aside>
     </div>
   );
 }

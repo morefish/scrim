@@ -95,10 +95,13 @@ export function MatchList({ title, note, matches, who, now, limit, part, none }:
   );
 }
 
-/** Players in a list, each opening their own page. Role first for games that number their positions. */
-export function Roster({ players }: { players: Player[] }) {
+/**
+ * Players in a list, each opening their own page. Role first for games that number their positions.
+ * A team's roster leaves out players who are no longer active; an event's lineup (`all`) is everyone the team entered with.
+ */
+export function Roster({ players, all = false }: { players: Player[]; all?: boolean }) {
   const order = (p: Player) => (p.role && /^\d$/.test(p.role) ? Number(p.role) : 9);
-  const list = [...players].filter((p) => p.active).sort((a, b) => order(a) - order(b) || a.handle.localeCompare(b.handle));
+  const list = [...players].filter((p) => all || p.active).sort((a, b) => order(a) - order(b) || a.handle.localeCompare(b.handle));
   return (
     <ul className="roster">
       {list.map((p) => (

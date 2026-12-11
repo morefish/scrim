@@ -443,7 +443,7 @@ What a visitor gets:
 - **The match page** has the two sides with the score (or the start time), a Follow button for each side, the stream, a Games table, the lineups entered for the event, the other matches of the stage, and recent meetings of the two teams.
 - **Streams play inside the page, after one press.** Twitch, YouTube, and Kick. Any other site is a link out. Nothing is loaded from a stream site before the visitor presses play.
 - **Every listed stream has a button**, other languages included (Collin asked for these in Phase 4). The official stream comes first, then English, then the rest.
-- **"Watch live" on the featured card** opens the match page with the stream already started. Each site the match is on also keeps a link out.
+- **A tap on the featured card** opens the match page with the stream already started, when the stream plays inside the page. Each site the match is on also keeps a link out. (Until 2026-12-11 a "Watch live" button did this, beside a line naming the stream. Collin removed both: "clicking on the card itself does the same thing".)
 - **After a match ends:** a YouTube stream is offered as "Replay" and plays inside the page. A Twitch or Kick stream is offered as "Channel" and links out, because that address shows whatever the channel is showing now.
 - **The way back keeps your place.** The game tab, the day, and the lower-tiers switch are the same after a visit to a match page.
 - **A match that ends turns to Final at once on the home page.** Before, its schedule row could say Live for another minute or two.
@@ -464,7 +464,7 @@ Technical choices:
 - **A match that has not started is asked for every 10 minutes**, not every minute near its start. The running list says when it starts, at no cost. A match that is over is never asked for again.
 - **The stage's other matches follow the running list too.** That list is loaded rarely. Live scores are laid on top of it in the browser, and a match that has just ended is asked for by its number, the same way as on the home page (`lib/use-ended.ts`).
 - **Stream addresses from the data are not trusted.** Each is checked against the three known player shapes and built again from its parts (`playerAddress` in `lib/match-page.ts`).
-- **"Watch live" is remembered in the page, not in the address.** The match page starts the stream only when that button was pressed in the same tab. A link that is copied, typed, reloaded, or opened in a new tab waits for a press on play. So nobody can be sent a link that starts a stream by itself.
+- **"Watch live" is remembered in the page, not in the address.** The match page starts the stream only when the featured card was pressed in the same tab (the "Watch live" button until 2026-12-11). A link that is copied, typed, reloaded, or opened in a new tab waits for a press on play. So nobody can be sent a link that starts a stream by itself.
 - **The home page's choices live above the pages** (`app/providers.tsx`), so they survive a visit to a match page. They are not saved across a reload.
 - **The tab title** ("Team A vs Team B") is set in the browser once the match has loaded. A shared link shows "Match · Scrim" until then.
 - **A "page does not exist" page** in the site's own style (`app/not-found.tsx`).
@@ -485,7 +485,7 @@ What a visitor gets:
 
 - **A team page.** The next match (or the live one), the matches after it, results with a win or loss on each, the roster, and the events the team has played in. The last five results show as squares in the header.
 - **A player page.** Name, country, role, team, the team's next match, the matches the player played in, and teammates. A solo player (StarCraft) has their own coming matches and no team.
-- **An event page.** Tier, dates, place, prize pool, number of teams, and one tab per stage. A table stage shows standings (matches and games, won and lost), the stage's matches, and the teams with the lineups they entered. A bracket stage shows the bracket.
+- **An event page.** Tier, dates, place, prize pool, number of teams, and one tab per stage. A table stage shows standings (matches and games, won and lost), the stage's matches, and the teams with the lineups they entered. A bracket stage shows the bracket. (Since 2026-12-11, Collin: each stage starts with its teams, right under the stage tabs; a tap on a team opens the players it entered with, its name opens the team page.)
 - **The bracket** is rounds from left to right, with lines from each match to the next. A double-elimination bracket shows the upper bracket, the grand final, and the lower bracket. An empty slot says where its team comes from: "Winner of Quarterfinal 2", "Loser of Upper Final". On a phone the bracket is a list, round after round.
 - **One link out.** "Full history on Liquipedia" on each page opens Liquipedia's search for that name.
 - **Names are links everywhere.** Search results, Your teams, Big events, the schedule's event names, and the match page's team names, lineup players, and event name all open the new pages. A tap on a result opens its match.
