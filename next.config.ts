@@ -1,6 +1,13 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
+  // Tailwind CSS v4 (Phase 11, 2026-12-17), through its Turbopack loader as Next's own docs give it
+  // (node_modules/next/dist/docs/app/getting-started/css.md). Only our own CSS: flag-icons' stylesheet in node_modules is left as it is.
+  turbopack: {
+    rules: {
+      '*.css': { condition: { not: 'foreign' }, loaders: ['@tailwindcss/turbopack'] },
+    },
+  },
   images: {
     // Dota 2 hero portraits on the match page (Phase 7b). Valve's are 256 × 144 and about 61 KB; our server shrinks each
     // once to the size drawn, about 3 KB, and keeps it. Only Valve's hero folder may be resized, with no query string.

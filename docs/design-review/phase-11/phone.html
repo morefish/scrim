@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scrim · Phase 11 drawing · phone (360px)</title>
+<!-- A viewer only: the same drawing (home.html) at a phone's width, 360px, to scroll in a desktop browser. -->
+<style>
+  body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;gap:14px;padding:20px 0;background:#2a2d33;font:13px system-ui,sans-serif;color:#cfd3da}
+  nav{display:flex;gap:6px;align-items:center}
+  button{font:inherit;color:inherit;background:#3a3e46;border:1px solid #4a4f58;border-radius:6px;padding:5px 10px;cursor:pointer}
+  button[aria-pressed="true"]{background:#e8eaee;color:#16181c}
+  iframe{width:360px;height:calc(100vh - 90px);min-height:640px;border:0;border-radius:4px;background:#0d0f12;box-shadow:0 10px 40px #0008}
+</style>
+</head>
+<body>
+<nav>Featured card:
+  <button data-feat="navi" aria-pressed="true">NAVI vs Aurora</button>
+  <button data-feat="pgm">PGM vs Huntsmen (best of 5)</button>
+  <button data-feat="spirit">Spirit vs LEGION</button>
+</nav>
+<iframe src="home.html?feat=navi" title="The home page at 360px"></iframe>
+<script>
+  const frame = document.querySelector('iframe');
+  for (const b of document.querySelectorAll('button')) b.addEventListener('click', () => {
+    frame.src = 'home.html?feat=' + b.dataset.feat;
+    for (const o of document.querySelectorAll('button')) o.setAttribute('aria-pressed', String(o === b));
+  });
+</script>
+</body>
+</html>

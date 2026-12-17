@@ -1,0 +1,11 @@
+Built CSS, 2026-12-17
+main:     52,427 bytes (site styles) + 33,437 (flag-icons, on pages with flags)
+redesign: 61831 bytes (site styles) + 33,437 (flag-icons, unchanged)
+
+Layer order in the built CSS: properties, theme, base, legacy, components, utilities
+Keyframes: live-ring, breathe, rise, pop, star-pop, ring, page-in (the site's own; 'pulse' renamed live-ring, as Tailwind adds its own pulse unlayered when the name is used)
+Classes Tailwind makes from today's code (none on any element; words in text): collapse visible absolute fixed hidden table transform resize outline paused running
+Excluded with @source not inline(): ring (Follow.tsx's burst), inline (not-found link)
+site styles  main: 52427 bytes, gzip 11963, brotli 10627
+site styles  redesign: 61831 bytes, gzip 13589, brotli 12043
+added: 9404 bytes, gzip +1626, brotli +1416

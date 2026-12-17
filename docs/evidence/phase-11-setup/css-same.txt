@@ -1,0 +1,15 @@
+css-same.mjs compare: the 10 pages saved from main (before), each drawn with main's CSS and with redesign's CSS, 2026-12-17
+pages: {"home":"/","match":"/match/1872330","event":"/event/11290","team":"/team/139124","player":"/player/41089"}
+  event-desktop    1440x1486  same, pixel for pixel
+  event-phone      360x2521  same (the files differ, no pixel does)
+  home-desktop     1440x7280  same, pixel for pixel
+  home-phone       360x8000  same, pixel for pixel
+  match-desktop    1440x1948  same (the files differ, no pixel does)
+  match-phone      360x2650  same (the files differ, no pixel does)
+  player-desktop   1440x2078  same (the files differ, no pixel does)
+  player-phone     360x2946  same, pixel for pixel
+  team-desktop     1440x2078  same (the files differ, no pixel does)
+  team-phone       360x3250  same (the files differ, no pixel does)
+every page is the same
+
+Sanity checks of the tool itself: before vs before -> every page the same; before vs a copy with --bg changed -> all 10 pages DIFFERENT.

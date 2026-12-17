@@ -2,8 +2,93 @@
    a cool ink page, live cards lit by their teams' colours through a fine weave, and a tile in each game's colour.
    Two typefaces, set by next/font in app/layout.tsx: Big Shoulders Display (--font-d) for the name, titles and every score,
    Instrument Sans (--font) for everything you read. The contrast ratios are in docs/design-review/phase-9/notes.md. */
+/* ---------- Tailwind CSS v4 and shadcn/ui (Phase 11, set up 2026-12-17) ----------
+   The old styles below are kept whole, inside the layer "legacy", while the pages are rebuilt one by one (step 3 on).
+   Layers decide before weight does, and CSS outside any layer beats every layer, so without this the old
+   button{background:none;border:0} would quietly beat each Tailwind background on a button. In this order Tailwind's
+   classes win over the old rules; among themselves the old rules keep their order and weight.
+   Not yet: Tailwind's reset (preflight) and shadcn's base rules (a border and outline colour on every element). Either
+   would change today's pages; they come with step 6, when the old styles go. */
+@layer theme, base, legacy, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+/* Classes are looked for in the site's own code only: docs/ holds the drawn pages, full of Tailwind classes. */
+@source "../app";
+@source "../components";
+@source "../lib";
+/* Two old class names are also Tailwind classes, and Tailwind's would win: "ring" (the gold ring when a star is tapped,
+   components/Follow.tsx) and "inline" (a link on the not-found page). Tailwind does not make these two exact classes until
+   the old styles go (step 6); "ring-2" or "inline-flex" still work. Checked 2026-12-17: the 11 other classes Tailwind made
+   from today's code (hidden, table, fixed ...) are words in text, on no element. */
+@source not inline("ring inline");
+
+/* Dark only (Collin, 2026-12-16): shadcn's "dark:" classes always apply. */
+@custom-variant dark {
+  @slot;
+}
+
+/* shadcn/ui's tokens, as Tailwind colours (bg-card, text-muted-foreground ...), with the approved drawing's values
+   (docs/design-review/phase-11/build.mjs). Fonts from next/font (app/layout.tsx). Tailwind's own radius scale is kept,
+   as the drawing used it. */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-live: var(--live-red);
+  --color-brand: var(--brand-red);
+  --color-fav: var(--fav-gold);
+  --font-sans: var(--font), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-d), var(--font), sans-serif;
+}
+@layer base {
+  :root {
+    --radius: 0.625rem;
+    --background: oklch(0.155 0.011 250);
+    --foreground: oklch(0.97 0.004 250);
+    --card: oklch(0.192 0.012 250);
+    --card-foreground: oklch(0.97 0.004 250);
+    --popover: oklch(0.205 0.012 250);
+    --popover-foreground: oklch(0.97 0.004 250);
+    --primary: oklch(0.93 0.006 250);
+    --primary-foreground: oklch(0.2 0.012 250);
+    --secondary: oklch(0.24 0.013 250);
+    --secondary-foreground: oklch(0.97 0.004 250);
+    --muted: oklch(0.24 0.013 250);
+    --muted-foreground: oklch(0.71 0.014 250);
+    --accent: oklch(0.265 0.014 250);
+    --accent-foreground: oklch(0.97 0.004 250);
+    --destructive: oklch(0.704 0.191 22.216);
+    --border: oklch(1 0 0 / 0.085);
+    --input: oklch(1 0 0 / 0.13);
+    --ring: oklch(0.8 0.1 240);
+    --live-red: oklch(0.68 0.2 20);
+    --brand-red: #e0283c;
+    --fav-gold: oklch(0.85 0.15 84);
+  }
+}
+
+
+/* ---------- the old styles (Phase 9 onwards) ---------- */
 @property --c1{syntax:'<color>';inherits:true;initial-value:#7f8799}
 @property --c2{syntax:'<color>';inherits:true;initial-value:#7f8799}
+@layer legacy {
 :root{
   --bg:oklch(.17 .014 240);--sf:oklch(.212 .016 240);--sf2:oklch(.243 .017 240);--sf3:oklch(.305 .018 240);
   --ln:oklch(1 0 0 / .08);--ln2:oklch(1 0 0 / .17);
@@ -79,9 +164,11 @@ kbd{display:grid;place-items:center;min-width:24px;height:24px;font:600 13px/1 v
 .tab-more{gap:4px}
 
 /* ---------- shared bits ---------- */
-.pulse{display:inline-block;flex:none;width:8px;height:8px;border-radius:50%;background:var(--live);box-shadow:0 0 0 0 color-mix(in oklab,var(--live) 60%,transparent);animation:pulse 2s infinite}
+.pulse{display:inline-block;flex:none;width:8px;height:8px;border-radius:50%;background:var(--live);box-shadow:0 0 0 0 color-mix(in oklab,var(--live) 60%,transparent);animation:live-ring 2s infinite}
 .pulse.s{width:6px;height:6px}
-@keyframes pulse{70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
+/* Named live-ring, not pulse, since Phase 11 (2026-12-17): Tailwind has its own "pulse", which it adds outside any layer
+   whenever that name is used, and it would win over this one. */
+@keyframes live-ring{70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
 .livetag{display:inline-flex;align-items:center;gap:7px;height:24px;padding:0 9px 0 8px;border-radius:8px;background:color-mix(in oklab,var(--live) 13%,var(--sf));font-weight:700;font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--live);white-space:nowrap}
 .tag{display:inline-flex;align-items:center;gap:6px;flex:none;height:24px;padding:0 9px 0 3px;border-radius:8px;background:color-mix(in oklab,var(--tx) 9%,var(--sf));box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--tx) 6%,transparent);font-weight:650;font-size:13px;color:var(--t2);white-space:nowrap}
 .tag:not(:has(.gi)){padding-left:9px} /* a label with no game tile: "Radiant", "First pick", a game the site does not know */
@@ -786,3 +873,5 @@ main.in-back{--in-x:-24px}
 @keyframes page-in{from{opacity:0;translate:var(--in-x) 0}}
 
 @media (prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
+
+} /* end of @layer legacy */
