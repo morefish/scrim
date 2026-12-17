@@ -79,10 +79,14 @@ export function seriesLength(m: Match): number {
   return Math.max(Math.min(m.games.length || need, need), played);
 }
 
-/** "Group D", "4 groups", or "3 stages". */
+/**
+ * Only the stage, in as few words as the data allows (Collin, 2026-12-16): "Playoffs", "Group D".
+ * Several groups at once are "Group Stage". Different stages are each named, in order: "Group Stage · Playoffs".
+ */
 export function stageLabel(stages: string[]): string {
-  if (stages.length === 1) return stages[0];
-  return `${stages.length} ${stages.every((s) => /^group\b/i.test(s)) ? 'groups' : 'stages'}`;
+  const groups = stages.filter((s) => /^group\b/i.test(s));
+  const names = stages.map((s) => (groups.length > 1 && groups.includes(s) ? 'Group Stage' : s));
+  return [...new Set(names)].join(' · ');
 }
 
 /** How many matches are live in each game, by game name. */
@@ -244,8 +248,6 @@ export interface ScheduleGroup {
   matches: Match[];
   /** Matches where neither team is known yet. They are counted, not listed. */
   undecided: number;
-  /** "Best of 3", when every match of the event that day is played that way, the undecided ones too. Else an empty text. */
-  format: string;
 }
 
 /**
@@ -263,17 +265,12 @@ export function scheduleGroups(matches: Match[], opts: { game: string | null; fo
     .filter((m) => m.status !== 'canceled' && m.status !== 'postponed')
     .filter((m) => inGame(m.game.name, opts.game))
     .sort(byStart);
-  const formats = new Map<number, Set<string>>();
   for (const m of pool) {
     let g = groups.get(m.event.id);
     if (!g) {
-      g = { id: m.event.id, name: m.event.name, league: m.event.league, logo: m.event.logo, game: m.game.name, tier: m.tier, stages: [], startsAt: m.startsAt ?? '', live: false, interest: 2, matches: [], undecided: 0, format: '' };
+      g = { id: m.event.id, name: m.event.name, league: m.event.league, logo: m.event.logo, game: m.game.name, tier: m.tier, stages: [], startsAt: m.startsAt ?? '', live: false, interest: 2, matches: [], undecided: 0 };
       groups.set(g.id, g);
-      formats.set(g.id, new Set());
     }
-    const seen = formats.get(g.id) as Set<string>;
-    seen.add(formatLabel(m));
-    g.format = seen.size === 1 ? formatLabel(m) : '';
     if (!g.stages.includes(m.stage.name)) g.stages.push(m.stage.name);
     if (tierRank(m.tier) < tierRank(g.tier)) g.tier = m.tier;
     g.interest = Math.min(g.interest, interest(f, m));
@@ -315,7 +312,7 @@ export interface EventRow extends EventSummary {
 }
 
 /**
- * "Big events", the trending list in the side column: events that are under way.
+ * The Events card's Ongoing tab (it was "Big events" until 2026-12-16), the trending list in the side column: events that are under way.
  * Shown: the bigger ones (tier s, a, b), any event the visitor follows, and any event one of their teams is seen playing in.
  * The order, each line breaking ties in the one before:
  *   1. events the visitor follows;
@@ -343,6 +340,31 @@ export function eventRows(events: EventSummary[], live: Match[], game: string | 
     .map((e) => ({ ...e, live: live.filter((m) => m.status === 'live' && m.event.id === e.id).length, followed: followsEvent(f, e.id), mine: mine.get(e.id)?.size ?? 0 }))
     .filter((e) => inGame(e.game.name, game) && (isTop(e) || e.followed || e.mine > 0))
     .sort((a, b) => rank(a) - rank(b) || b.mine - a.mine || tierRank(a.tier) - tierRank(b.tier) || b.live - a.live || (a.startsAt ?? '9').localeCompare(b.startsAt ?? '9') || a.id - b.id);
+}
+
+/** The Events card's tabs (Collin, 2026-12-16). Ongoing is `eventRows`. */
+export type EventsTab = 'ongoing' | 'upcoming' | 'finished';
+
+/** How far ahead Upcoming looks, and how long Finished keeps an event (Collin, 2026-12-16: "a week or two out", "a couple few days"). */
+export const UPCOMING_DAYS = 14;
+export const FINISHED_DAYS = 3;
+const DAY = 86_400_000;
+
+/** Upcoming: only the biggest events (tier s), starting within `UPCOMING_DAYS`, soonest first. */
+export function upcomingEvents(events: EventSummary[], now: Date): EventSummary[] {
+  const t = now.getTime();
+  return events
+    .filter((e) => e.tier === 's' && !!e.startsAt && Date.parse(e.startsAt) - t <= UPCOMING_DAYS * DAY)
+    .sort((a, b) => (a.startsAt ?? '').localeCompare(b.startsAt ?? '') || a.id - b.id);
+}
+
+/** Finished: the bigger events Ongoing shows (tiers s, a, b), for `FINISHED_DAYS` after they end, the most recently ended first. */
+export function finishedEvents(events: EventSummary[], now: Date): EventSummary[] {
+  const t = now.getTime();
+  const ended = (e: EventSummary) => (e.endsAt ? Date.parse(e.endsAt) : NaN);
+  return events
+    .filter((e) => isTop(e) && ended(e) <= t && t - ended(e) <= FINISHED_DAYS * DAY)
+    .sort((a, b) => (b.endsAt ?? '').localeCompare(a.endsAt ?? '') || a.id - b.id);
 }
 
 /** One line of "Your teams": a followed team or player, and the one match worth showing for it. */

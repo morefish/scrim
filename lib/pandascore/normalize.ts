@@ -124,29 +124,48 @@ export function seriesToEvents(series: RawSerieFull[], now: Date): EventSummary[
   const at = (iso: string | null | undefined) => (iso ? Date.parse(iso) : NaN);
   const events: EventSummary[] = [];
   for (const s of series) {
-    const stages = [...s.tournaments].sort((a, b) => (a.begin_at ?? '').localeCompare(b.begin_at ?? '') || a.name.localeCompare(b.name));
+    const stages = stagesOf(s);
     // A stage with no end date yet counts as open if it is still to come or began within the last two weeks.
     const alive = stages.filter((x) => (x.end_at ? t - at(x.end_at) <= 24 * HOUR : at(x.begin_at) > t - 14 * 24 * HOUR));
     if (!alive.length) continue;
     const current = alive.find((x) => at(x.begin_at) <= t && !(t > at(x.end_at))) ?? alive.find((x) => at(x.begin_at) > t) ?? alive[alive.length - 1];
-    const tiers = stages.map((x) => toTier(x.tier)).filter((x): x is Tier => x !== null);
-    events.push({
-      id: s.id,
-      name: `${s.league.name} ${s.full_name}`,
-      league: s.league.name,
-      logo: leagueLogo(s.league),
-      game: toGame(s.videogame),
-      tier: tiers.sort((a, b) => TIERS.indexOf(a) - TIERS.indexOf(b))[0] ?? null,
-      startsAt: s.begin_at ?? stages[0].begin_at ?? null,
-      endsAt: s.end_at ?? stages[stages.length - 1].end_at ?? null,
-      region: current.region ?? null,
-      country: current.country ?? null,
-      setting: SETTING[current.type ?? ''] ?? null,
-      teamCount: 0,
-      stages: stages.map((x) => ({ id: x.id, name: x.name, startsAt: x.begin_at ?? null, endsAt: x.end_at ?? null })),
-    });
+    events.push(serieToEvent(s, stages, current));
   }
   return events;
+}
+
+/**
+ * Whole events from PandaScore's "past series" list (2026-12-16, for the Finished tab), every one of them: the page picks by end date.
+ * Region and setting come from the last stage. A series with no stage is left out.
+ */
+export function pastSeriesToEvents(series: RawSerieFull[]): EventSummary[] {
+  return series.flatMap((s) => {
+    const stages = stagesOf(s);
+    return stages.length ? [serieToEvent(s, stages, stages[stages.length - 1])] : [];
+  });
+}
+
+/** A series' stages in the order they are played. */
+const stagesOf = (s: RawSerieFull) => [...s.tournaments].sort((a, b) => (a.begin_at ?? '').localeCompare(b.begin_at ?? '') || a.name.localeCompare(b.name));
+
+/** One event in our shape. `stages` in order (`stagesOf`), and `current`, the stage that gives the region and setting. */
+function serieToEvent(s: RawSerieFull, stages: RawSerieFull['tournaments'], current: RawSerieFull['tournaments'][number]): EventSummary {
+  const tiers = stages.map((x) => toTier(x.tier)).filter((x): x is Tier => x !== null);
+  return {
+    id: s.id,
+    name: `${s.league.name} ${s.full_name}`,
+    league: s.league.name,
+    logo: leagueLogo(s.league),
+    game: toGame(s.videogame),
+    tier: tiers.sort((a, b) => TIERS.indexOf(a) - TIERS.indexOf(b))[0] ?? null,
+    startsAt: s.begin_at ?? stages[0].begin_at ?? null,
+    endsAt: s.end_at ?? stages[stages.length - 1].end_at ?? null,
+    region: current.region ?? null,
+    country: current.country ?? null,
+    setting: SETTING[current.type ?? ''] ?? null,
+    teamCount: 0,
+    stages: stages.map((x) => ({ id: x.id, name: x.name, startsAt: x.begin_at ?? null, endsAt: x.end_at ?? null })),
+  };
 }
 
 /** The players each team entered for one stage. This is the lineup for a match in that stage. */

@@ -11,7 +11,7 @@
 // "--around" runs only the step for the stream before and after a match (29), with made-up times on real matches.
 // "--cs2" runs only the step for the maps of a big finished CS2 match, from Cito (30). It does not ask Cito itself: Cito's free
 //   plan is small, and the site keeps Cito's answers in its shared cache, so a run usually costs no Cito call at all.
-// It writes screenshots (desktop, light theme, one game, phone at 360px, search, following, match pages,
+// It writes screenshots (desktop, the Events tabs, one game, phone at 360px, search, following, match pages,
 // team, player, and event pages) and prints:
 //   - whether the event, team, and player pages show what the data says, for two events in two games,
 //     with a standings table and a bracket, and whether every link into them works
@@ -38,6 +38,10 @@ const PAGES_ONLY = process.argv.includes('--pages') || LOAD_ONLY || DETAILS_ONLY
 // Hide scores is switched off in the site for now (Phase 9b, HIDE_SCORES in lib/hide-scores.ts). Its parts of this check
 // (step 22, and parts of steps 26 and 27) wait for it. Set this to true when it comes back.
 const HIDE_SCORES = false;
+// "Your teams" is off the home page for now (Collin, 2026-12-16; components/Home.tsx says how to bring it back). The parts of
+// this check that look at its card wait for it; following is checked through the Follow buttons and the order of the page.
+// Set this to true when it comes back.
+const YOUR_TEAMS = false;
 // "--site=<address>" checks a deployed copy instead of starting one here (Phase 8). The server's own log cannot be read
 // from here then: its PandaScore calls are in the host's log.
 const SITE_ARG = process.argv.find((a) => a.startsWith('--site='));
@@ -108,7 +112,7 @@ try {
     console.log(`  ${what}: HTTP ${status}`);
     if (status !== 400) throw new Error(`/api/matches accepted ${what}`);
   }
-  for (const [what, url] of [['a one-letter search', '/api/search?q=a'], ['a 41-letter search', `/api/search?q=${'x'.repeat(41)}`], ['team numbers that are not numbers', '/api/following?teams=1669,abc'], ['31 teams at once', `/api/following?teams=${Array.from({ length: 31 }, (_, i) => i + 1).join(',')}`]]) {
+  for (const [what, url] of [['an events list that does not exist', '/api/events?when=later'], ['a one-letter search', '/api/search?q=a'], ['a 41-letter search', `/api/search?q=${'x'.repeat(41)}`], ['team numbers that are not numbers', '/api/following?teams=1669,abc'], ['31 teams at once', `/api/following?teams=${Array.from({ length: 31 }, (_, i) => i + 1).join(',')}`]]) {
     const status = (await fetch(SITE + url)).status;
     console.log(`  ${what}: HTTP ${status}`);
     if (status !== 400) throw new Error(`${url.split('?')[0]} accepted ${what}`);
@@ -245,32 +249,74 @@ try {
     return {
       liveNote: text('.s-live .note'), featured: text('.hero:not(.up) .duel'), featuredEvent: text('.hero:not(.up) .ev'), watch: document.querySelector('.hero:not(.up) > a.mlink')?.href ?? null,
       liveCards: q('.lc'), alsoLive: q('.low .mini'), scheduleEvents: q('.sched .grp'), scheduleRows: q('.sched .row'), liveRows: q('.sched .row.live'),
-      bigEvents: q('.erow'), tabs: q('.tab'), tabsWithLiveCount: q('.tab .n'), logos: q('.lg img'), initialsTiles: q('.lg.ini'), flippedLogos: q('.lg.inv'),
+      events: q('.erow'), tabs: q('.tab'), tabsWithLiveCount: q('.tab .n'), logos: q('.lg img'), initialsTiles: q('.lg.ini'), flippedLogos: q('.lg.inv'),
       colorOnFeatured: document.querySelector('.hero:not(.up)')?.getAttribute('style') ?? null,
       fontsLoaded: [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family + ' ' + f.stretch).slice(0, 3), brandStretch: brand.fontStretch,
       railVisibleWithoutScrolling: document.querySelector('.rail').getBoundingClientRect().top < innerHeight,
-      yourTeamsOnFirstVisit: text('.s-teams .quiet'), teamsSuggested: q('.s-teams [data-suggest]'),
+      yourTeamsCard: !!document.querySelector('.s-teams'),
+      scheduleSubLines: [...new Set([...document.querySelectorAll('.sched .grp-n > span')].map((s) => s.innerText.trim()))],
       sourceCredit: document.querySelector('.foot').innerText.includes('Source: PandaScore'),
     };
   })()`);
   for (const [k, v] of Object.entries(facts)) console.log(`  ${k}: ${JSON.stringify(v)}`);
+  // Less wordy (Collin, 2026-12-16): no count or "updated" note over Live now, no Your teams card, and only the stage under an event's name.
+  if (facts.liveNote) throw new Error(`Live now still has a note while the scores are fresh: "${facts.liveNote}"`);
+  if (facts.yourTeamsCard !== YOUR_TEAMS) throw new Error(`the Your teams card is ${facts.yourTeamsCard ? 'on' : 'off'} the home page`);
+  const wordy = facts.scheduleSubLines.find((s) => /\b(best of|first to)\b/i.test(s) || /^(CS2|LoL|Dota 2|Valorant|Call of Duty|Overwatch|Rocket League|R6 Siege|PUBG)\b/.test(s));
+  if (wordy) throw new Error(`a schedule event says more than its stage under its name: "${wordy}"`);
   await noTier('the home page');
   await shot('home-desktop');
   await shot('home-desktop-full', true);
 
   await guard('step 1');
-  console.log('=== 2. Light theme ===');
-  await js(`document.querySelector('.ib').click()`);
-  await settle();
-  console.log(`  theme on the page: ${await js('document.documentElement.dataset.theme')} | stored: ${await js(`localStorage.getItem('theme')`)}`);
-  await shot('home-desktop-light');
-  await js(`document.querySelector('.ib').click()`);
+  // The light theme was checked here until the site became dark only (Collin, 2026-12-16).
+  console.log('=== 2. Dark only, and the Events card: Ongoing, Upcoming, Finished (2026-12-16) ===');
+  {
+    // No light and dark switch. A browser that saved the light theme before still gets the dark page.
+    const switches = await js(`document.querySelectorAll('.top .ib, .top [aria-label*="theme" i]').length`);
+    await js(`localStorage.setItem('theme', 'light')`);
+    await send('Page.reload');
+    await until(`!!document.querySelector('.s-live .hero, .s-live .empty') && !!document.querySelector('.sched .grp:not(.skel), .sched .empty') && !!document.querySelector('.s-events .erow, .s-events .quiet')`, 'the home page after a reload');
+    const scheme = await js(`getComputedStyle(document.documentElement).colorScheme`);
+    const bg = await js(`getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()`);
+    await js(`localStorage.removeItem('theme')`);
+    console.log(`  a light and dark switch in the header: ${switches ? 'YES (bad)' : 'none'} | with "light" saved from before, the page is: ${scheme} (--bg ${bg})`);
+    if (switches || scheme !== 'dark') throw new Error('the site can still be light');
+
+    // Each tab against the site's own lists. Upcoming and Finished leave out an event that is still under way.
+    const ongoingIds = new Set(((await api('/api/events')).events ?? []).map((e) => e.id));
+    const DAY = 86_400_000;
+    for (const [label, when] of [['Upcoming', 'upcoming'], ['Finished', 'finished'], ['Ongoing', null]]) {
+      await js(`[...document.querySelectorAll('.s-events .day')].find((b) => b.innerText.trim() === '${label}').click()`);
+      await until(`document.querySelector('.s-events .day[aria-pressed=true]')?.innerText.trim() === '${label}' && !document.querySelector('.s-events .eskel') && !!document.querySelector('.s-events .erow, .s-events .quiet')`, `the ${label} tab`);
+      await js(`document.querySelector('.s-events .more')?.click()`);
+      await wait(300);
+      const shown = await js(`[...document.querySelectorAll('.s-events .erow')].map((r) => ({ id: Number(r.dataset.event), name: r.querySelector('b').innerText.trim(), line: r.querySelector('.einfo > span').innerText.trim(), star: !!r.querySelector('.starbtn') }))`);
+      const quiet = await js(`document.querySelector('.s-events .quiet')?.innerText ?? null`);
+      console.log(`  ${label}: ${shown.length} event(s)${quiet ? `, it says "${quiet}"` : ''}${shown.length ? ` | ${shown.slice(0, 3).map((x) => `${x.name}: ${x.line}`).join(' ; ')}` : ''}`);
+      await noTier(`the ${label} tab`);
+      if (!when) continue; // Ongoing is Big events as it was: checked against the data in steps 8, 9 and 19.
+      const now = Date.now();
+      const list = (await api(`/api/events?when=${when}`)).events ?? [];
+      // The route's own rule, read again from the data it gives: the biggest events, starting within two weeks; or the bigger ones, ended within three days.
+      const bad = list.find((e) => (when === 'upcoming' ? e.tier !== 's' || !e.startsAt || Date.parse(e.startsAt) - now > 14 * DAY : !['s', 'a', 'b'].includes(e.tier) || !e.endsAt || now - Date.parse(e.endsAt) > 3 * DAY || Date.parse(e.endsAt) > now));
+      if (bad) throw new Error(`/api/events?when=${when} gave ${bad.name}, which its rule leaves out`);
+      const want = list.filter((e) => !ongoingIds.has(e.id));
+      console.log(`    the data gives ${list.length}, ${list.length - want.length} of them still under way | the tab shows the rest, in its order: ${shown.map((x) => x.id).join() === want.map((e) => e.id).join() ? 'yes' : `NO: ${want.map((e) => e.name).join(', ') || 'none'}`}`);
+      if (shown.map((x) => x.id).join() !== want.map((e) => e.id).join()) throw new Error(`the ${label} tab does not show what the data gives`);
+      const said = when === 'upcoming' ? /^Starts \w{3}, \w{3} \d{1,2}$/ : /^Ended \w{3}, \w{3} \d{1,2}$/;
+      if (shown.some((x) => !said.test(x.line))) throw new Error(`an event in the ${label} tab does not say when it ${when === 'upcoming' ? 'starts' : 'ended'}`);
+      if (when === 'finished' && shown.some((x) => x.star)) throw new Error('a finished event offers a star to follow it');
+      if (!shown.length && !quiet) throw new Error(`the ${label} tab is empty and says nothing`);
+      await shot(`home-desktop-events-${when}`);
+    }
+  }
 
   console.log('=== 3. One game ===');
   const picked = await js(`(() => { const t = [...document.querySelectorAll('.tab')].find((b) => b.querySelector('.n')) ?? document.querySelectorAll('.tab')[1]; t.click(); return t.innerText.replace(/\\s+/g, ' ').trim(); })()`);
   await settle();
   console.log(`  clicked the tab: ${picked} | pressed tab now: ${await js(`document.querySelector('.tab[aria-pressed=true]').innerText.trim()`)}`);
-  console.log(`  schedule events: ${await js(`document.querySelectorAll('.sched .grp').length`)} | every schedule event is that game: ${await js(`(() => { const g = document.querySelector('.tab[aria-pressed=true]').innerText.trim(); return [...document.querySelectorAll('.sched .grp-n > span')].every((s) => s.innerText.startsWith(g)); })()`)}`);
+  console.log(`  schedule events: ${await js(`document.querySelectorAll('.sched .grp').length`)} | every schedule event is that game: ${await js(`(() => { const g = document.querySelector('.tab[aria-pressed=true]').dataset.game; return [...document.querySelectorAll('.sched .grp')].every((e) => e.dataset.game === g); })()`)}`);
   await shot('home-desktop-one-game');
   await js(`document.querySelector('.tab').click()`);
 
@@ -409,7 +455,7 @@ try {
   console.log('=== 8. Your games come first: follow a Dota 2 team and a CS2 team ===');
   // Games are not followed directly since Phase 9b: a followed team brings its game first. Team Spirit plays Dota 2, NAVI (3216) CS2.
   const MINE = [{ name: 'Dota 2', label: 'Dota 2', team: 1669, search: 'team spirit' }, { name: 'Counter-Strike', label: 'CS2', team: 3216, search: 'natus vincere' }];
-  // The page from top to bottom, each item with its game: tabs, featured card and live cards, "Also live", the schedule, Big events.
+  // The page from top to bottom, each item with its game: tabs, featured card and live cards, "Also live", the schedule, Events.
   // Game labels are read as written in the page, not as styled.
   const layout = () => js(`(async () => {
     const [live, events] = await Promise.all([
@@ -423,9 +469,9 @@ try {
       tabs: [...document.querySelectorAll('.tab')].slice(1).map((t) => ({ id: t.firstChild.textContent.trim(), name: t.firstChild.textContent.trim(), game: t.firstChild.textContent.trim() })),
       cards: [...document.querySelectorAll('.s-live .hero:not(.up), .s-live .lc')].map((el) => { const m = match.get(Number(el.dataset.match)); return { id: Number(el.dataset.match), game: el.querySelector('.ev .tag').textContent.trim(), name: teams(m), tier: m?.tier ?? null }; }),
       also: [...document.querySelectorAll('.s-live .mini')].map((el) => { const m = match.get(Number(el.dataset.match)); return { id: Number(el.dataset.match), game: m?.game.name ?? '?', name: teams(m) }; }),
-      schedule: [...document.querySelectorAll('.sched .grp[data-event]')].map((el) => ({ id: Number(el.dataset.event), game: el.querySelector('.grp-n > span').textContent.split(' · ')[0].trim(), name: el.querySelector('.grp-n b').textContent, live: !!el.querySelector('.row.live') })),
+      schedule: [...document.querySelectorAll('.sched .grp[data-event]')].map((el) => ({ id: Number(el.dataset.event), game: el.dataset.game, name: el.querySelector('.grp-n b').textContent, live: !!el.querySelector('.row.live') })),
       events: [...document.querySelectorAll('.s-events .erow')].map((el) => ({ id: Number(el.dataset.event), game: eventGame.get(Number(el.dataset.event)) ?? '?', name: el.querySelector('b').textContent })),
-      suggested: [...document.querySelectorAll('.s-teams [data-suggest]')].map((el) => ({ id: Number(el.dataset.suggest), game: el.querySelector('.tinfo > span').textContent.trim(), name: el.querySelector('.tinfo b').textContent })),
+      suggested: [...document.querySelectorAll('.s-teams [data-suggest]')].map((el) => ({ id: Number(el.dataset.suggest), game: el.querySelector('.tinfo > span').textContent.trim(), name: el.querySelector('.tinfo b').textContent })), // empty while Your teams is off
       liveInMine: live.filter((m) => m.status === 'live' && m.sides.length === 2 && ${JSON.stringify(MINE.map((g) => g.name))}.includes(m.game.name)).length,
     };
   })()`);
@@ -438,17 +484,18 @@ try {
     const found = await lookUp(g.search);
     if (!found.rows.some((r) => r.kind === 'team' && r.id === g.team)) throw new Error(`search for "${g.search}" did not list team ${g.team} (${g.label})`);
     await js(`document.querySelector('.results [data-team="${g.team}"] .chip').click()`);
-    await until(`!!document.querySelector('.s-teams [data-follow="team-${g.team}"]')`, `team ${g.team} to appear in Your teams`);
+    await until(`document.querySelector('.results [data-team="${g.team}"] .chip')?.getAttribute('aria-pressed') === 'true'`, `the Follow button of team ${g.team} to say Following`);
+    if (YOUR_TEAMS) await until(`!!document.querySelector('.s-teams [data-follow="team-${g.team}"]')`, `team ${g.team} to appear in Your teams`);
     await key('Escape', 'Escape', 27);
   };
-  // Unfollows them all from Your teams: Edit, the star on each row, Done.
+  // Unfollows them all the way they were followed: search, and the Follow button again. (From Your teams while it was on the page.)
   const unfollowAll = async () => {
-    await js(`document.querySelector('.s-teams .lnk').click()`);
     for (const g of MINE) {
-      await js(`document.querySelector('.s-teams [data-follow="team-${g.team}"] .starbtn').click()`);
-      await until(`!document.querySelector('.s-teams [data-follow="team-${g.team}"]')`, `team ${g.team} to leave Your teams`);
+      await lookUp(g.search);
+      await js(`document.querySelector('.results [data-team="${g.team}"] .chip').click()`);
+      await until(`document.querySelector('.results [data-team="${g.team}"] .chip')?.getAttribute('aria-pressed') === 'false'`, `the Follow button of team ${g.team} to turn off`);
+      await key('Escape', 'Escape', 27);
     }
-    await js(`document.querySelector('.s-teams .lnk')?.click()`);
   };
 
   const plain = await layout();
@@ -462,11 +509,11 @@ try {
   console.log(`  followed Team Spirit (Dota 2) and NAVI (CS2): featured ${brief(yours.cards, 1)} | tabs ${yours.tabs.slice(0, 4).map((t) => t.name).join(', ')}`);
   console.log(`    schedule: ${brief(yours.schedule, 5)}`);
   const count = (list) => `${list.filter(mine).length} of ${list.length}`;
-  console.log(`    in your games: live cards ${count(yours.cards)} | Also live ${count(yours.also)} | schedule events ${count(yours.schedule)} | Big events ${count(yours.events)}`);
-  console.log(`    teams suggested before: ${brief(plain.suggested)} | now: ${brief(yours.suggested)}`);
-  const checks = { tabs: comesFirst(yours.tabs, mine), 'live cards': comesFirst(yours.cards, mine), 'Also live': comesFirst(yours.also, mine), schedule: comesFirst(yours.schedule, mine), 'Big events': comesFirst(yours.events, mine), 'suggested teams': comesFirst(yours.suggested, mine) };
+  console.log(`    in your games: live cards ${count(yours.cards)} | Also live ${count(yours.also)} | schedule events ${count(yours.schedule)} | Events ${count(yours.events)}`);
+  if (YOUR_TEAMS) console.log(`    teams suggested before: ${brief(plain.suggested)} | now: ${brief(yours.suggested)}`);
+  const checks = { tabs: comesFirst(yours.tabs, mine), 'live cards': comesFirst(yours.cards, mine), 'Also live': comesFirst(yours.also, mine), schedule: comesFirst(yours.schedule, mine), Events: comesFirst(yours.events, mine), ...(YOUR_TEAMS ? { 'suggested teams': comesFirst(yours.suggested, mine) } : {}) };
   console.log(`  nothing from another game sits above your games: ${yesNo(checks)}`);
-  for (const [what, was, now] of [['schedule', plain.schedule, yours.schedule], ['live cards', plain.cards, yours.cards], ['Big events', plain.events, yours.events]]) {
+  for (const [what, was, now] of [['schedule', plain.schedule, yours.schedule], ['live cards', plain.cards, yours.cards], ['Events', plain.events, yours.events]]) {
     const above = was.find((x, i) => !mine(x) && was.slice(i + 1).some(mine)); // the first item of another game that sat above one of yours
     if (!above) { console.log(`    ${what}: nothing from another game was above your games to begin with`); continue; }
     const place = (list) => list.findIndex((x) => x.id === above.id) + 1;
@@ -494,14 +541,14 @@ try {
     featured: Number(document.querySelector('.hero:not(.up)')?.dataset.match ?? 0),
     featuredTeams: [...document.querySelectorAll('.hero:not(.up) h3')].map((h) => h.innerText.trim()).join(' vs ') || null,
     tabs: [...document.querySelectorAll('.tab')].slice(1, 5).map((t) => t.firstChild.textContent.trim()),
-    firstBigEvent: document.querySelector('.erow b')?.innerText ?? null,
+    firstBigEvent: document.querySelector('.s-events .erow b')?.innerText ?? null,
     firstScheduleEvents: [...document.querySelectorAll('.sched .grp')].slice(0, 3).map((g) => g.querySelector('.grp-n b').innerText),
-    yourTeams: [...document.querySelectorAll('.s-teams [data-follow]')].map((r) => r.innerText.replace(/\\s+/g, ' ').trim()),
+    yourTeams: [...document.querySelectorAll('.s-teams [data-follow]')].map((r) => r.innerText.replace(/\\s+/g, ' ').trim()), // empty while Your teams is off
     stars: document.querySelectorAll('.s-live .starbtn[aria-pressed=true], .s-live .star, .sched .star').length,
     stored: localStorage.getItem('following'),
   })`);
   const before8 = await state();
-  console.log(`  before: featured ${before8.featuredTeams} (match ${before8.featured}) | tabs ${before8.tabs.join(', ')} | first big event: ${before8.firstBigEvent} | saved list: ${before8.stored}`);
+  console.log(`  before: featured ${before8.featuredTeams} (match ${before8.featured}) | tabs ${before8.tabs.join(', ')} | first event: ${before8.firstBigEvent} | saved list: ${before8.stored}`);
 
   // Pick a team to follow: one in a live match that is NOT the featured one, smaller events first.
   // If nothing else is live, pick a team from the last event in today's schedule.
@@ -538,15 +585,17 @@ try {
   // What must be true while that team is followed. Used now, and again after the reload.
   let alsoFollowed = null; // the number of the event followed later in this step
   const followedLooksRight = async (label) => {
-    await until(`!!document.querySelector('.s-teams [data-follow="team-${target.team}"]')`, `${target.name} to appear in Your teams (${label})`);
-    await until(`!!document.querySelector('.s-teams [data-follow="team-${target.team}"] .tstat')`, `${target.name}'s match to appear in Your teams (${label})`, 25_000);
+    if (YOUR_TEAMS) {
+      await until(`!!document.querySelector('.s-teams [data-follow="team-${target.team}"]')`, `${target.name} to appear in Your teams (${label})`);
+      await until(`!!document.querySelector('.s-teams [data-follow="team-${target.team}"] .tstat')`, `${target.name}'s match to appear in Your teams (${label})`, 25_000);
+    }
     const stillLive = target.live && await js(`fetch('/api/live').then((r) => r.json()).then((b) => b.matches.some((m) => m.id === ${target.match} && m.status === 'live'))`);
     if (stillLive) await until(`Number(document.querySelector('.hero:not(.up)')?.dataset.match) === ${target.match}`, `${target.name}'s live match to become the featured card (${label})`);
     else if (target.live) console.log(`  (${label}: that match has just ended, so the featured card could not be checked)`);
     // The team's event leads the schedule. Only the event followed further down this step may sit above it: both are followed, and the tie goes to the tier and then the earlier start.
     else await until(`(() => { const ids = [...document.querySelectorAll('.sched .grp:not(:has(.row.live))')].map((g) => g.dataset.event); const at = ids.indexOf('${target.event}'); return at >= 0 && ids.slice(0, at).every((id) => id === '${alsoFollowed}'); })()`, `${target.eventName} to move up the schedule (${label})`);
     const s = await state();
-    console.log(`  ${label}: featured ${s.featuredTeams} (match ${s.featured}) | Your teams: ${s.yourTeams.join(' ; ')} | stars on the page: ${s.stars} | schedule starts with: ${s.firstScheduleEvents.join(' ; ')}`);
+    console.log(`  ${label}: featured ${s.featuredTeams} (match ${s.featured})${YOUR_TEAMS ? ` | Your teams: ${s.yourTeams.join(' ; ')}` : ''} | stars on the page: ${s.stars} | schedule starts with: ${s.firstScheduleEvents.join(' ; ')}`);
     if (!JSON.parse(s.stored ?? '{}').teams?.some((t) => t.id === target.team)) throw new Error(`${label}: the team is not in the saved list`);
     if (!s.stars) throw new Error(`${label}: no star is shown next to the followed team`);
     return s;
@@ -556,17 +605,18 @@ try {
   else if (target.live) console.log(`  the featured card changed: ${before8.featured !== target.match ? 'yes' : 'NO'}`);
 
   // Follow an event from the page itself. (Games were followed here too until Phase 9b, when following a game went.)
-  const lastEvent = await js(`(() => { const rows = [...document.querySelectorAll('.erow')]; const r = rows.at(-1); if (!r || rows.length < 2) return null; r.querySelector('.starbtn').click(); return { id: r.dataset.event, name: r.querySelector('b').innerText }; })()`);
-  if (lastEvent) await until(`document.querySelector('.erow')?.dataset.event === '${lastEvent.id}'`, 'the followed event to move to the top of Big events');
+  const lastEvent = await js(`(() => { const rows = [...document.querySelectorAll('.s-events .erow')]; const r = rows.at(-1); if (!r || rows.length < 2) return null; r.querySelector('.starbtn').click(); return { id: r.dataset.event, name: r.querySelector('b').innerText }; })()`);
+  if (lastEvent) await until(`document.querySelector('.s-events .erow')?.dataset.event === '${lastEvent.id}'`, 'the followed event to move to the top of Events');
+  else console.log('  NOT TESTED: Events lists fewer than two events under way, so following one from the card was not tried.');
   alsoFollowed = lastEvent?.id ?? null;
   const mid = await state();
   console.log(`  tabs now ${mid.tabs.join(', ')}`);
-  console.log(`  followed the last big event (${lastEvent?.name ?? 'none to follow'}): first big event now ${mid.firstBigEvent}`);
+  console.log(`  followed the last event under way (${lastEvent?.name ?? 'none to follow'}): first event now ${mid.firstBigEvent}`);
 
   await send('Page.reload');
   await until(`!!document.querySelector('.s-live .hero, .s-live .empty') && !!document.querySelector('.sched .grp:not(.skel), .sched .empty') && !!document.querySelector('.s-events .erow, .s-events .quiet')`, 'the home page to show data after the reload');
   const after8 = await followedLooksRight('after a reload');
-  console.log(`  after a reload: tabs ${after8.tabs.join(', ')} | first big event: ${after8.firstBigEvent}`);
+  console.log(`  after a reload: tabs ${after8.tabs.join(', ')} | first event: ${after8.firstBigEvent}`);
   console.log(`  saved list is the same as before the reload: ${after8.stored === mid.stored ? 'yes' : 'NO'} (${after8.stored.length} characters, kept in this browser only)`);
   if (after8.stored !== mid.stored || after8.tabs.join() !== mid.tabs.join() || after8.firstBigEvent !== mid.firstBigEvent) throw new Error('the page is not the same after a reload');
   await settle();
@@ -576,8 +626,8 @@ try {
   console.log('=== 10. Phone, 360 wide, with a follow list and with search open ===');
   await size(360, 780, true);
   await settle();
-  const phone2 = await js(`({ pageWidth: document.documentElement.scrollWidth, screenWidth: innerWidth, teamsBeforeSchedule: (() => { const top = (s) => document.querySelector(s).getBoundingClientRect().top; return top('.s-live') < top('.s-teams') && top('.s-teams') < top('.s-sched'); })() })`);
-  console.log(`  page width ${phone2.pageWidth}px on a ${phone2.screenWidth}px screen | sideways scrolling: ${phone2.pageWidth > phone2.screenWidth ? 'YES (bad)' : 'none'} | Your teams sits between Live now and the schedule: ${phone2.teamsBeforeSchedule}`);
+  const phone2 = await js(`({ pageWidth: document.documentElement.scrollWidth, screenWidth: innerWidth, order: (() => { const top = (s) => document.querySelector(s)?.getBoundingClientRect().top ?? NaN; return ${YOUR_TEAMS} ? top('.s-live') < top('.s-teams') && top('.s-teams') < top('.s-sched') : top('.s-live') < top('.s-sched') && top('.s-sched') < top('.s-events'); })() })`);
+  console.log(`  page width ${phone2.pageWidth}px on a ${phone2.screenWidth}px screen | sideways scrolling: ${phone2.pageWidth > phone2.screenWidth ? 'YES (bad)' : 'none'} | ${YOUR_TEAMS ? 'Your teams sits between Live now and the schedule' : 'Live now, the schedule, then Events'}: ${phone2.order}`);
   // A card hides what runs past its edge, so the page width alone would not catch a cut-off button or name.
   const cut = await js(`(() => {
     const hero = document.querySelector(".hero");
@@ -606,17 +656,25 @@ try {
   await settle();
 
   console.log('=== 11. Unfollowing puts things back ===');
-  await js(`document.querySelector('.s-teams .lnk').click()`);
-  await js(`document.querySelector('.s-teams [data-follow="team-${target.team}"] .starbtn').click()`);
-  await until(`!document.querySelector('.s-teams [data-follow="team-${target.team}"]')`, 'the team to leave Your teams');
-  // The button that was pressed is gone with its row. Keyboard focus must land on something in the panel, not on nothing.
-  await wait(150);
-  const focus = await js(`document.querySelector('.s-teams').contains(document.activeElement) ? document.activeElement.innerText.trim() || document.activeElement.getAttribute('aria-label') : null`);
-  console.log(`  keyboard focus after the row left: ${focus ? `on "${focus}"` : 'LOST (bad)'}`);
-  if (!focus) throw new Error('keyboard focus was lost when a row left Your teams');
-  await js(`document.querySelector('.s-teams .lnk')?.click()`);
+  if (YOUR_TEAMS) {
+    await js(`document.querySelector('.s-teams .lnk').click()`);
+    await js(`document.querySelector('.s-teams [data-follow="team-${target.team}"] .starbtn').click()`);
+    await until(`!document.querySelector('.s-teams [data-follow="team-${target.team}"]')`, 'the team to leave Your teams');
+    // The button that was pressed is gone with its row. Keyboard focus must land on something in the panel, not on nothing.
+    await wait(150);
+    const focus = await js(`document.querySelector('.s-teams').contains(document.activeElement) ? document.activeElement.innerText.trim() || document.activeElement.getAttribute('aria-label') : null`);
+    console.log(`  keyboard focus after the row left: ${focus ? `on "${focus}"` : 'LOST (bad)'}`);
+    if (!focus) throw new Error('keyboard focus was lost when a row left Your teams');
+    await js(`document.querySelector('.s-teams .lnk')?.click()`);
+  } else {
+    // The way it was followed: search, and the Follow button again.
+    await lookUp(target.name.slice(0, 40));
+    await js(`document.querySelector('.results [data-team="${target.team}"] .chip').click()`);
+    await until(`document.querySelector('.results [data-team="${target.team}"] .chip')?.getAttribute('aria-pressed') === 'false'`, 'the Follow button to turn off');
+    await key('Escape', 'Escape', 27);
+  }
   const end = await state();
-  console.log(`  unfollowed ${target.name}: Your teams now ${end.yourTeams.length ? end.yourTeams.join(' ; ') : 'empty'} | featured ${end.featuredTeams} (match ${end.featured}) | still in the saved list: ${JSON.parse(end.stored).teams.some((t) => t.id === target.team) ? 'YES (bad)' : 'no'}`);
+  console.log(`  unfollowed ${target.name}: ${YOUR_TEAMS ? `Your teams now ${end.yourTeams.length ? end.yourTeams.join(' ; ') : 'empty'} | ` : ''}featured ${end.featuredTeams} (match ${end.featured}) | still in the saved list: ${JSON.parse(end.stored).teams.some((t) => t.id === target.team) ? 'YES (bad)' : 'no'}`);
   if (JSON.parse(end.stored).teams.some((t) => t.id === target.team)) throw new Error('unfollowing did not remove the team from the saved list');
 
   await guard('step 11');
@@ -853,10 +911,6 @@ try {
     if (!/Final/.test(p.middle)) throw new Error('a finished match does not say Final');
     await shot('match-finished-desktop');
     await shot('match-finished-desktop-full', true);
-    await js(`document.querySelector('.ib').click()`);
-    await settle();
-    await shot('match-finished-desktop-light');
-    await js(`document.querySelector('.ib').click()`);
     if (await js(`!!document.querySelector('.playbtn')`)) {
       playerOn = true;
       await tap('.playbtn');
@@ -884,8 +938,8 @@ try {
   await until(`!!document.querySelector('.sched .row.up')`, 'tomorrow to show a match that has not started');
   // Pick the game of the first match that has not started, so two choices are set: a game and a day.
   const chosen = await js(`(() => {
-    const game = document.querySelector('.sched .grp:has(.row.up) .grp-n > span').innerText.split(' · ')[0];
-    const tab = [...document.querySelectorAll('.tab')].find((t) => t.childNodes[0].textContent.trim() === game);
+    const game = document.querySelector('.sched .grp:has(.row.up)').dataset.game;
+    const tab = [...document.querySelectorAll('.tab')].find((t) => t.dataset.game === game);
     tab?.click();
     return { game, tabFound: !!tab };
   })()`);
@@ -993,9 +1047,12 @@ try {
       const real = window.__realFetch = window.fetch;
       const json = (body, res) => new Response(JSON.stringify(body), { status: res.status, headers: { 'content-type': 'application/json' } });
       window.fetch = async (...args) => {
-        const url = String(args[0]), res = await real(...args);
+        const url = String(args[0]);
+        // Counted when the page asks, not when the answer comes back: the server may have to ask PandaScore first (2026-12-16).
+        if (url.endsWith('/api/match/${sibling.id}')) window.__asked++;
+        const res = await real(...args);
         if (url.includes('/api/live')) { const body = await res.json(); body.matches = body.matches.filter((m) => m.id !== ${sibling.id}); if (window.__phase === 'live') body.matches.push(${JSON.stringify(fake)}); return json(body, res); }
-        if (url.endsWith('/api/match/${sibling.id}')) { window.__asked++; const body = await res.json(); Object.assign(body.match, { status: 'finished', winner: 0, endedAt: new Date().toISOString(), sides: body.match.sides.map((s, i) => ({ ...s, score: i === 0 ? 2 : 0 })) }); return json(body, res); }
+        if (url.endsWith('/api/match/${sibling.id}')) { const body = await res.json(); Object.assign(body.match, { status: 'finished', winner: 0, endedAt: new Date().toISOString(), sides: body.match.sides.map((s, i) => ({ ...s, score: i === 0 ? 2 : 0 })) }); return json(body, res); }
         return res;
       };
     })()`);
@@ -1006,9 +1063,12 @@ try {
     await js(`window.__phase = 'over'`);
     t0 = Date.now();
     await until(`!/^Live/.test(${rowText})`, 'the stage row to stop saying Live', 50_000);
-    await wait(1500);
+    const gone = Date.now();
+    // The answer for that one match can take a few seconds when the server has to ask PandaScore. Up to 15 s, then judged.
+    if (sibling.status === 'upcoming') await until(`/^Final/.test(${rowText})`, 'the stage row to say Final', 15_000).catch(() => {});
+    else await wait(1500);
     const after = await js(`({ row: ${rowText}, asked: window.__asked })`);
-    console.log(`  after it left the live list (${((Date.now() - t0) / 1000).toFixed(0)} s): ${after.row} | times the page asked for that one match: ${after.asked}`);
+    console.log(`  after it left the live list (${((gone - t0) / 1000).toFixed(0)} s, then ${((Date.now() - gone) / 1000).toFixed(1)} s for the answer): ${after.row} | times the page asked for that one match: ${after.asked}`);
     if (sibling.status === 'upcoming' && (!/^Final .*2 – 0/.test(after.row) || after.asked < 1 || after.asked > 2)) throw new Error('a match that ended was not turned to Final in the stage list of a match page');
     if (sibling.status === 'finished' && after.row !== before) throw new Error('the stage list of a match page did not go back to the finished result');
     await js(`if (window.__realFetch) window.fetch = window.__realFetch`);
@@ -1053,14 +1113,6 @@ try {
     await size(1440, 900);
     await settle();
     if (w.page > w.screen) throw new Error(`${what} scrolls sideways on a phone`);
-  };
-  // The same page in the light theme, then back to dark.
-  const inLight = async (name) => {
-    await js(`document.querySelector('.ib').click()`);
-    await settle();
-    await shot(name, true);
-    await js(`document.querySelector('.ib').click()`);
-    await settle();
   };
   const eventReady = (id) => until(`document.querySelector('.mp')?.dataset.event === '${id}' && !!document.querySelector('.stage[data-stage] [data-part]')`, `the page of event ${id}`, 30_000);
   const teamReady = (id) => until(`document.querySelector('.mp')?.dataset.team === '${id}' && !!document.querySelector('[data-part=results] :is(.srow, .mini, .quiet)')`, `the page of team ${id}`, 30_000);
@@ -1169,7 +1221,6 @@ try {
       if (b.boxes) seen.brackets++;
       await shot(`event-${slug}-bracket`);
       await shot(`event-${slug}-bracket-full`, true);
-      await inLight(`event-${slug}-bracket-light`);
       await onPhone(`the bracket of ${e.name}`, `event-${slug}-bracket`);
       // A bracket match with a team in it opens its match page. Back returns to the event.
       const boxed = (data.bracket ?? []).find((x) => x.match.sides.length > 0);
@@ -1256,7 +1307,6 @@ try {
     await js('scrollTo(0, 0)');
     await shot(`team-${slug}`);
     await shot(`team-${slug}-full`, true);
-    await inLight(`team-${slug}-light`);
     await onPhone(`the team page of ${tp.name}`, `team-${slug}`);
     // An event in the team's Events card opens that event. Back returns to the team.
     const listed = await js(`document.querySelector('[data-part=events] .erow')?.dataset.event ?? null`);
@@ -1321,7 +1371,7 @@ try {
   }
 
   await guard('step 17');
-  console.log('=== 18. Following from a team page, and the way to it from Your teams ===');
+  console.log(`=== 18. Following from a team page${YOUR_TEAMS ? ', and the way to it from Your teams' : ''} ===`);
   if (!known) {
     console.log('  NOT TESTED: no team page was opened in step 17.');
   } else {
@@ -1331,19 +1381,28 @@ try {
     await until(`document.querySelector('.ph-acts .chip[aria-pressed]').getAttribute('aria-pressed') === 'true'`, 'the Follow button to turn on');
     const saved = await js(`JSON.parse(localStorage.getItem('following')).teams.map((t) => t.id + ' ' + t.name + ' ' + t.game)`);
     console.log(`  pressed Follow on ${known.team.name}: the button reads "${await text('.ph-acts .chip[aria-pressed]')}" | saved list: ${JSON.stringify(saved)}`);
-    await tap('.back');
-    await until(`!!document.querySelector('.s-teams [data-follow="team-${known.team.id}"]')`, 'the team in Your teams on the home page', 30_000);
-    console.log(`  back on the scores, Your teams shows: ${await text(`.s-teams [data-follow="team-${known.team.id}"]`)}`);
-    await tap(`.s-teams [data-follow="team-${known.team.id}"] .nlink`);
-    await teamReady(known.team.id);
-    console.log(`  a click on its name in Your teams opens: ${await text('.phead h1')} | still following: ${await js(`document.querySelector('.ph-acts .chip[aria-pressed]').getAttribute('aria-pressed')`)}`);
+    if (YOUR_TEAMS) {
+      await tap('.back');
+      await until(`!!document.querySelector('.s-teams [data-follow="team-${known.team.id}"]')`, 'the team in Your teams on the home page', 30_000);
+      console.log(`  back on the scores, Your teams shows: ${await text(`.s-teams [data-follow="team-${known.team.id}"]`)}`);
+      await tap(`.s-teams [data-follow="team-${known.team.id}"] .nlink`);
+      await teamReady(known.team.id);
+      console.log(`  a click on its name in Your teams opens: ${await text('.phead h1')} | still following: ${await js(`document.querySelector('.ph-acts .chip[aria-pressed]').getAttribute('aria-pressed')`)}`);
+    } else {
+      // The press is kept: the page opened again says Following.
+      await send('Page.reload');
+      await teamReady(known.team.id);
+      const still = await js(`document.querySelector('.ph-acts .chip[aria-pressed]').getAttribute('aria-pressed')`);
+      console.log(`  the team page opened again: still following: ${still}`);
+      if (still !== 'true') throw new Error('the follow pressed on a team page was not kept');
+    }
     await tap('.ph-acts .chip[aria-pressed]');
     await until(`document.querySelector('.ph-acts .chip[aria-pressed]').getAttribute('aria-pressed') === 'false'`, 'the Follow button to turn off');
     console.log(`  pressed again: "${await text('.ph-acts .chip[aria-pressed]')}" | saved teams: ${await js(`JSON.parse(localStorage.getItem('following')).teams.length`)}`);
   }
 
   await guard('step 18');
-  console.log('=== 19. The ways into the new pages: a match page, Big events, the schedule, and search ===');
+  console.log('=== 19. The ways into the new pages: a match page, Events, the schedule, and search ===');
   if (!known) {
     console.log('  NOT TESTED: no team page was opened in step 17.');
   } else {
@@ -1380,12 +1439,12 @@ try {
       const row = await js(`({ id: document.querySelector('.s-events .erow').dataset.event, name: document.querySelector('.s-events .erow b').innerText.trim() })`);
       await tap('.s-events .erow .mlink');
       await eventReady(row.id);
-      console.log(`  a row in Big events (${row.name}) opens the event page of: ${await text('.phead h1')}`);
+      console.log(`  a row in Events (${row.name}) opens the event page of: ${await text('.phead h1')}`);
       await js('history.back()');
       await until(`!!document.querySelector('.sched .grp:not(.skel), .sched .empty')`, 'the home page again');
       await settle();
     } else {
-      console.log('  Big events is empty right now, so its link was not tested');
+      console.log('  Events is empty right now, so its link was not tested');
     }
     if (await js(`!!document.querySelector('.sched .grp-h .nlink')`)) {
       const row = await js(`({ id: document.querySelector('.sched .grp').dataset.event, name: document.querySelector('.sched .grp-h .nlink').innerText.trim() })`);
@@ -1629,8 +1688,8 @@ try {
     await send('Page.navigate', { url: SITE });
     await homeReady();
     await settle();
-    const mine = known ? await text(`.s-teams [data-follow="team-${known.team.id}"] .tstat`) : null;
-    console.log(`  home, today: ${await js(`document.querySelectorAll('.hero:not(.up), .lc, .s-live .mini').length`)} live matches shown, ${await js(`document.querySelectorAll('.sched .row').length`)} schedule rows${known ? ` | Your teams, ${known.team.name}: ${mine ?? 'no match to show'}` : ''}`);
+    const mine = known && YOUR_TEAMS ? await text(`.s-teams [data-follow="team-${known.team.id}"] .tstat`) : null;
+    console.log(`  home, today: ${await js(`document.querySelectorAll('.hero:not(.up), .lc, .s-live .mini').length`)} live matches shown, ${await js(`document.querySelectorAll('.sched .row').length`)} schedule rows${known && YOUR_TEAMS ? ` | Your teams, ${known.team.name}: ${mine ?? 'no match to show'}` : ''}`);
     const featured = await js(`(document.querySelector('.s-live .hero:not(.up)')?.innerText ?? '').replace(/\\s+/g, ' ').trim().slice(0, 110)`);
     if (featured) console.log(`    the featured live card reads: ${featured}`);
     await clean('the home page, today');
@@ -1735,7 +1794,7 @@ try {
     if (!quiet) {
       console.log('  NOT TESTED: every game in the tabs has a match today, so the "nothing on" state was not seen.');
     } else {
-      console.log(`  a game with nothing on today (${quiet}): Live now says "${(await words('.s-live .empty'))[0]}" | the schedule says "${(await words('.sched .empty'))[0]}" | Big events says "${(await words('.s-events .quiet'))[0] ?? 'it has events'}"`);
+      console.log(`  a game with nothing on today (${quiet}): Live now says "${(await words('.s-live .empty'))[0]}" | the schedule says "${(await words('.sched .empty'))[0]}" | Events says "${(await words('.s-events .quiet'))[0] ?? 'it has events'}"`);
       await shot('state-home-nothing-on');
     }
 
@@ -1763,7 +1822,7 @@ try {
     await shot('state-home-stale');
     await block();
     await until(`!document.querySelector('.s-live .note.stale')`, 'the note to clear once the route works again', 50_000);
-    console.log(`  the route works again: the note reads "${(await words('.s-live .note'))[0]}"`);
+    console.log(`  the route works again: the note is ${(await words('.s-live .note'))[0] ?? 'gone'}`);
     // The device goes offline. No request fails, because none is sent, so the note must not wait for a failure.
     const offline = (off) => send('Network.emulateNetworkConditions', { offline: off, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
     await offline(true);
@@ -1771,7 +1830,7 @@ try {
     console.log(`  the device goes offline: the note reads "${(await words('.s-live .note'))[0]}"`);
     await offline(false);
     await until(`!document.querySelector('.s-live .note.stale')`, 'the note to clear once the device is back online', 50_000);
-    console.log(`  back online: the note reads "${(await words('.s-live .note'))[0]}"`);
+    console.log(`  back online: the note is ${(await words('.s-live .note'))[0] ?? 'gone'}`);
 
     // The same for the other pages, each with only its own route failing.
     for (const [what, pattern, url, selector, want] of [
@@ -1828,14 +1887,15 @@ try {
       return { standIn: true, id, before };
     })()`);
     if (!eventLine) {
-      console.log('  NOT TESTED: Big events is empty, or today has no match to stand in, so the "live now" line of an event was not seen.');
+      console.log('  NOT TESTED: Events is empty, or today has no match to stand in, so the "live now" line of an event was not seen.');
     } else {
       await until(`!!document.querySelector('.s-events .erow[data-event="${eventLine.id}"] .elive')`, 'the "live now" line of a big event (the live list is asked again every 30 seconds)', 50_000);
       const after = await js(`(() => { const row = document.querySelector('.s-events .erow[data-event="${eventLine.id}"]'); const name = row.querySelector('.einfo b'); return { lines: [...row.querySelectorAll('.einfo > *')].map((s) => s.innerText.replace(/\\s+/g, ' ').trim()), height: Math.round(row.getBoundingClientRect().height), cut: [...row.querySelectorAll('.einfo > span')].filter((s) => s.scrollWidth > s.clientWidth + 1).length }; })()`);
       const was = eventLine.before ? eventLine.before.height : eventLine.heightOfAnother;
       console.log(`  a big event with a match live${eventLine.standIn ? ' (STAND-IN: a match of today was handed to the page as live in this event)' : ' (a real one)'}: its lines read "${after.lines.join(' | ')}"${eventLine.before ? ` | before: "${eventLine.before.lines.join(' | ')}"` : ''}`);
       console.log(`    row height ${after.height}px, ${eventLine.before ? 'before' : 'a row with no live match'} ${was}px | lines cut short: ${after.cut}`);
-      if (!/^\d+ live now$/.test(after.lines.at(-1) ?? '') || after.lines.length !== 3) throw new Error(`a big event with a live match reads "${after.lines.join(' | ')}"`);
+      // Since 2026-12-16 a row is its name and one short line, and the live line reads "1 live" in place of the stage.
+      if (!/^\d+ live$/.test(after.lines.at(-1) ?? '') || after.lines.length !== 2) throw new Error(`a big event with a live match reads "${after.lines.join(' | ')}"`);
       if (eventLine.before && after.height !== eventLine.before.height) throw new Error(`the row of a big event changed height when a match went live: ${eventLine.before.height}px to ${after.height}px`);
       await js(`document.querySelector('.s-events').scrollIntoView({ block: 'center' })`);
       await shot('events-live-line');
@@ -1897,14 +1957,16 @@ try {
         await send('Emulation.setCPUThrottlingRate', { rate: 1 });
       }
       const p = await js('window.__perf');
-      const sizes = await js(`(() => { const h = (s) => Math.round(document.querySelector(s)?.getBoundingClientRect().height ?? 0); return { card: h('.s-teams'), row: document.querySelector('.s-teams > .trow')?.getBoundingClientRect().height ?? 0, picks: document.querySelectorAll('.s-teams [data-suggest]').length, picksRoom: (() => { const a = document.querySelector('.s-teams .chips'), b = document.querySelector('.s-teams .quiet.hint'); return a && b ? Math.round((b.getBoundingClientRect().top - a.getBoundingClientRect().bottom) * 10) / 10 : 0; })(), introH: document.querySelector('.s-teams > .quiet')?.getBoundingClientRect().height ?? 0, teams: h('.s-teams') - h('.s-teams .card-h'), rows: document.querySelectorAll('.s-teams > .trow').length, head: h('.sched .sec-h'), live: h('.s-live') - h('.s-live .sec-h') }; })()`);
+      const sizes = await js(`(() => { const h = (s) => Math.round(document.querySelector(s)?.getBoundingClientRect().height ?? 0); return { card: h('.s-teams'), row: document.querySelector('.s-teams > .trow')?.getBoundingClientRect().height ?? 0, picks: document.querySelectorAll('.s-teams [data-suggest]').length, picksRoom: (() => { const a = document.querySelector('.s-teams .chips'), b = document.querySelector('.s-teams .quiet.hint'); return a && b ? Math.round((b.getBoundingClientRect().top - a.getBoundingClientRect().bottom) * 10) / 10 : 0; })(), introH: document.querySelector('.s-teams > .quiet')?.getBoundingClientRect().height ?? 0, teams: h('.s-teams') - h('.s-teams .card-h'), rows: document.querySelectorAll('.s-teams > .trow').length, head: h('.sched .sec-h'), live: h('.s-live') - h('.s-live .sec-h'), events: h('.s-events'), eventRows: document.querySelectorAll('.s-events .erow').length, eventsHeld: (() => { const s = document.createElement('div'); s.className = 'eskel'; document.querySelector('.s-events').append(s); const x = getComputedStyle(s).height; s.remove(); return x; })() }; })()`);
       const kb = (n) => `${Math.round((n ?? 0) / 1024)} KB`;
       const total = Object.values(weight).reduce((a, b) => a + b, 0);
       console.log(`  on ${what}: layout shift ${p.shift.toFixed(3)} (good is 0.1 or less) | biggest thing drawn at ${p.biggest?.at ?? '?'} ms (${p.biggest?.what ?? '?'}: "${p.biggest?.text ?? ''}") | time the page was too busy to respond: ${Math.round(p.blocked)} ms`);
       console.log(`    weight as sent: ${kb(total)} in all | scripts ${kb(weight.Script)} | styles ${kb(weight.Stylesheet)} | fonts ${kb(weight.Font)} | images ${kb(weight.Image)} | data ${kb((weight.Fetch ?? 0) + (weight.XHR ?? 0))} | page ${kb(weight.Document)}`);
-      console.log(`    heights once loaded: Your teams ${sizes.teams}px under its title (${sizes.rows} teams) | the schedule's header ${sizes.head}px | Live now ${sizes.live}px under its title`);
+      console.log(`    heights once loaded: ${YOUR_TEAMS ? `Your teams ${sizes.teams}px under its title (${sizes.rows} teams) | ` : ''}the schedule's header ${sizes.head}px | Live now ${sizes.live}px under its title`);
       // The Your teams card is drawn before the page runs, as an empty card of the size it will have. Both sizes are printed side by side.
-      console.log(`    the Your teams card: ${sizes.card}px once loaded (${sizes.picks} teams suggested, taking ${sizes.picksRoom}px; a row is ${sizes.row}px; the first-visit text ${sizes.introH}px) | held before the page ran: ${p.early ?? '?'}px`);
+      if (YOUR_TEAMS) console.log(`    the Your teams card: ${sizes.card}px once loaded (${sizes.picks} teams suggested, taking ${sizes.picksRoom}px; a row is ${sizes.row}px; the first-visit text ${sizes.introH}px) | held before the page ran: ${p.early ?? '?'}px`);
+      // The Events card sits alone in the side column, or last on a phone, so nothing under it moves when it grows. Its size is printed for a person to read.
+      else console.log(`    the Events card: ${sizes.events}px once loaded, ${sizes.eventRows} event(s) under way | its rows' placeholder holds ${sizes.eventsHeld}`);
       // Each thing that was, for a moment, the biggest drawn. The last one is what the score is measured on.
       console.log(`    in turn the biggest thing drawn: ${(p.tried ?? []).join(' | ') || 'nothing recorded'}`);
       // The big slot of Live now holds a live match, the next match, or a few words. Its placeholder must be as tall as what replaces it.
@@ -1915,14 +1977,18 @@ try {
       for (const s of p.shifts.filter((x) => x.value >= 0.005).slice(0, 6)) console.log(`    moved ${s.value.toFixed(3)} at ${s.at} ms: ${s.what.join(', ')}`);
       weight = null;
       // The first-visit text is in the page from the first paint. A new visitor must see it; someone who follows a team must never see it, not for one frame.
-      const marked = await js(`document.documentElement.hasAttribute('data-mine')`);
-      console.log(`    the first-visit text in Your teams: ${p.intro ? 'drawn' : 'never drawn'} | <html> marked as following a team: ${marked ? 'yes' : 'no'}`);
-      if (p.intro === follow || marked !== follow) throw new Error(`the Your teams first-visit text was ${p.intro ? 'drawn' : 'not drawn'} and <html> was ${marked ? '' : 'not '}marked, on ${what}`);
+      if (YOUR_TEAMS) {
+        const marked = await js(`document.documentElement.hasAttribute('data-mine')`);
+        console.log(`    the first-visit text in Your teams: ${p.intro ? 'drawn' : 'never drawn'} | <html> marked as following a team: ${marked ? 'yes' : 'no'}`);
+        if (p.intro === follow || marked !== follow) throw new Error(`the Your teams first-visit text was ${p.intro ? 'drawn' : 'not drawn'} and <html> was ${marked ? '' : 'not '}marked, on ${what}`);
+      }
       // The browser makers' own scale: up to 0.1 is good, over 0.25 is poor. Poor fails the check. In between is said out loud and left to a person.
       if (p.shift > 0.25) throw new Error(`the home page moves too much while it loads on ${what}: layout shift ${p.shift.toFixed(3)}`);
       if (p.shift > 0.1) console.log(`    MORE THAN GOOD: ${p.shift.toFixed(3)} is over the 0.1 that counts as good, and under the 0.25 that counts as poor.`);
     }
 
+    // The Your teams card's own checks, from here to the end of this step, wait for it to come back (YOUR_TEAMS).
+    if (YOUR_TEAMS) {
     // The first-visit text can only be drawn before the page is running if the server's own page holds it.
     const sent = await js(`fetch('/', { cache: 'no-store' }).then((r) => r.text()).then((t) => t.includes('Follow a team and its next match is pinned here'))`);
     console.log(`  the page as the server sends it holds the Your teams first-visit text: ${sent ? 'yes' : 'NO (bad)'}`);
@@ -1962,6 +2028,7 @@ try {
         if (back.intro || back.wrong) throw new Error('coming back to the home page showed the Your teams card in the wrong state for a moment');
       }
     }
+    } // the end of the Your teams card's own checks
     await send('Network.setCacheDisabled', { cacheDisabled: false });
     if (BUSY) await busyLive(false);
     await send('Page.removeScriptToEvaluateOnNewDocument', { identifier });
@@ -2085,10 +2152,6 @@ try {
       await wait(400);
       await shot('details-desktop-page', true);
       await shotCard('details-desktop');
-      await js(`document.querySelector('.ib').click()`);
-      await settle();
-      await shotCard('details-desktop-light');
-      await js(`document.querySelector('.ib').click()`);
 
       // 4. A phone, 360 wide.
       await size(360, 800, true);
@@ -2105,10 +2168,6 @@ try {
       if (narrow.table > narrow.card || narrow.cut || narrow.itemsOut) throw new Error('at 360px, with a game opened, the Games table is wider than its card, or a row of items spills past its side or wraps');
       await wait(400);
       await shotCard('details-phone-360');
-      await js(`document.querySelector('.ib').click()`);
-      await settle();
-      await shotCard('details-phone-360-light');
-      await js(`document.querySelector('.ib').click()`);
       await size(1440, 900);
 
       // 5. Hide scores on: no details on the page, and none asked for. (Off while Hide scores is switched off.)
@@ -2238,14 +2297,8 @@ try {
       }
     }
 
-    // The light theme, on a desktop, closed.
+    // A screenshot in the light theme was taken here until the site became dark only (2026-12-16).
     await size(1440, 900);
-    await wait(600);
-    await home();
-    await js(`document.querySelector('.ib').click()`);
-    await settle();
-    await shot('busy-desktop-light');
-    await js(`document.querySelector('.ib').click()`);
     await busyLive(false);
   }
   await guard('step 27');
@@ -2362,11 +2415,10 @@ try {
         return e ? { on: e.dataset.on ?? null, featured: e.classList.contains('hero'), tag: e.querySelector('.livetag')?.textContent.trim() ?? null, text: e.innerText.replace(/\\s+/g, ' ').trim(), watch: e.querySelector('a[data-watch]')?.getAttribute('href') ?? null } : null;
       };
       return {
-        heading: s.querySelector('h2').innerText.trim(), note: s.querySelector('.note').innerText.trim(), line: s.querySelector('.livemore')?.innerText.replace(/\\s+/g, ' ').trim() ?? null,
+        heading: s.querySelector('h2').innerText.trim(), note: s.querySelector('.note')?.innerText.trim() ?? null, line: s.querySelector('.livemore')?.innerText.replace(/\\s+/g, ' ').trim() ?? null,
         live: about(${live.id}), pre: about(${pre.id}), post: about(${post.id}), held: !!s.querySelector('[data-match="${held.id}"]'), gone: !!s.querySelector('[data-match="${gone.id}"]'),
         tabCounts: [...document.querySelectorAll('.tab .n')].map((n) => Number(n.innerText.trim())),
         sideways: document.documentElement.scrollWidth > innerWidth,
-        noteLines: Math.round(s.querySelector('.note').getBoundingClientRect().height / parseFloat(getComputedStyle(s.querySelector('.note')).lineHeight)),
       };
     })()`);
     const home = async () => {
@@ -2378,22 +2430,23 @@ try {
 
     await size(1440, 900);
     const wide = await home();
-    console.log(`  1440 wide: heading "${wide.heading}" | note "${wide.note}"`);
+    console.log(`  1440 wide: heading "${wide.heading}" | note: ${wide.note === null ? 'none' : `"${wide.note}"`}`);
     for (const k of ['pre', 'live', 'post']) console.log(`    ${k}: ${JSON.stringify(wide[k])}`);
     console.log(`    held back shown: ${wide.held ? 'YES' : 'no'} | ended 12 minutes ago shown: ${wide.gone ? 'YES' : 'no'} | live counts on the game tabs: ${JSON.stringify(wide.tabCounts)}`);
     if (!wide.pre?.featured || wide.pre.on !== 'pre' || wide.pre.tag !== 'Pre-show' || !/Starts in [78]m/.test(wide.pre.text) || wide.pre.watch !== `/match/${pre.id}`) throw new Error('the pre-show is not the featured card, with its tag, its start, and a tap that starts the stream on our match page');
     if (!wide.live || wide.live.featured || wide.live.on !== null || wide.live.tag !== 'Game 2') throw new Error('the live match is not a card of its own, marked as game 2');
     if (!wide.post || wide.post.on !== 'post' || wide.post.tag !== 'Post-show' || !/\bFinal\b/.test(wide.post.text) || !/\b2\b[\s\S]*\b0\b/.test(wide.post.text)) throw new Error('the post-show card does not show its tag and its final score');
     if (wide.held || wide.gone) throw new Error('a match shows that should not: one whose stream is showing another match, or one that ended over 10 minutes ago');
-    if (!/^1 match · updated /.test(wide.note)) throw new Error(`the note does not count only the match being played: "${wide.note}"`);
+    // The note that counted the matches being played went (Collin, 2026-12-16: too wordy). The game tabs still count only those.
+    if (wide.note !== null) throw new Error(`Live now has a note while its scores are fresh: "${wide.note}"`);
     if (wide.tabCounts.reduce((a, b) => a + b, 0) !== 1) throw new Error('the game tabs count more than the one match being played');
     await noTier('Live now with a pre-show and a post-show');
     await shot('around-desktop');
 
     await size(360, 780, true);
     const narrow = await home();
-    console.log(`  360 wide: featured ${narrow.pre?.featured ? 'the pre-show' : 'NOT the pre-show'} | the note is ${narrow.noteLines} line(s) | the line reads "${narrow.line}" | sideways scrolling: ${narrow.sideways ? 'YES' : 'no'}`);
-    if (!narrow.pre?.featured || narrow.live || narrow.post || !/^2 more live/.test(narrow.line ?? '') || narrow.sideways || narrow.noteLines !== 1) throw new Error('on a phone, the pre-show is not featured with the other two behind the line, the note is not one line, or the page scrolls sideways');
+    console.log(`  360 wide: featured ${narrow.pre?.featured ? 'the pre-show' : 'NOT the pre-show'} | note: ${narrow.note === null ? 'none' : `"${narrow.note}"`} | the line reads "${narrow.line}" | sideways scrolling: ${narrow.sideways ? 'YES' : 'no'}`);
+    if (!narrow.pre?.featured || narrow.live || narrow.post || !/^2 more live/.test(narrow.line ?? '') || narrow.sideways || narrow.note !== null) throw new Error('on a phone, the pre-show is not featured with the other two behind the line, Live now has a note, or the page scrolls sideways');
     await shot('around-phone-360');
     await size(1440, 900);
 
@@ -2522,10 +2575,6 @@ try {
       await wait(400);
       await shot('cs2-maps-desktop-page', true);
       await shotCard('cs2-maps-desktop');
-      await js(`document.querySelector('.ib').click()`);
-      await settle();
-      await shotCard('cs2-maps-desktop-light');
-      await js(`document.querySelector('.ib').click()`);
 
       // 4. A phone, 360 wide.
       await size(360, 800, true);
@@ -2541,10 +2590,6 @@ try {
       if (narrow.table > narrow.card || narrow.cut) throw new Error('at 360px, with a map opened, the Games table is wider than its card, or something in it sticks out');
       await wait(400);
       await shotCard('cs2-maps-phone-360');
-      await js(`document.querySelector('.ib').click()`);
-      await settle();
-      await shotCard('cs2-maps-phone-360-light');
-      await js(`document.querySelector('.ib').click()`);
       await size(1440, 900);
 
       // 5. Hide scores on: no maps on the page, and none asked for. (Off while Hide scores is switched off.)

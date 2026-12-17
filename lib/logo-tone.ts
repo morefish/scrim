@@ -5,7 +5,6 @@
 // PandaScore's image host allows this (it sends Access-Control-Allow-Origin: *).
 
 import { useEffect, useSyncExternalStore } from 'react';
-import type { Theme } from './theme';
 
 export interface Tone {
   /** The logo's main vivid color, or null for a logo with no real color. */
@@ -114,10 +113,9 @@ export function useTone(url: string | null | undefined, fetch = true): Tone | nu
   return tone;
 }
 
-/** "inv" flips a dark one-color logo to light (or the reverse). "plate" puts a very dark logo on a light tile. */
-export function fit(tone: Tone | null, theme: Theme): '' | 'inv' | 'plate' {
+/** On the dark page (the only one since 2026-12-16): "inv" flips a dark one-color logo to light. "plate" puts a very dark logo on a light tile. */
+export function fit(tone: Tone | null): '' | 'inv' | 'plate' {
   if (!tone) return '';
-  const dark = theme === 'dark';
-  if (tone.vivid < 0.12 && (dark ? tone.lum < 0.32 : tone.lum > 0.8)) return 'inv';
-  return dark && tone.lum < 0.2 ? 'plate' : '';
+  if (tone.vivid < 0.12 && tone.lum < 0.32) return 'inv';
+  return tone.lum < 0.2 ? 'plate' : '';
 }

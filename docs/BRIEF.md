@@ -21,7 +21,7 @@ It is **not** a wiki. It does not try to match Liquipedia's depth. It beats Liqu
 These come from what makes Apple Sports work, adapted to esports.
 
 1. **Score in one second.** Opening the app shows scores. No splash, no feed, no menu first.
-2. **Favorites first.** A favorite's live match is the featured card. "Your teams" tops the side column on desktop and comes right after Live now on phones. *(Reworded 2026-12-06 to match the approved layout.)*
+2. **Favorites first.** A favorite's live match is the featured card. "Your teams" tops the side column on desktop and comes right after Live now on phones. *(Reworded 2026-12-06 to match the approved layout. Since 2026-12-16 Your teams is off the home page for now; followed teams still come first everywhere.)*
 3. **One schedule, all games.** One day at a time, mixed across games, grouped by event. Game tabs narrow it. No per-game silos. *(Reworded 2026-12-06.)*
 4. **Two taps to anything.** Home → match. Home → team. Never a "transition page."
 5. **Always a way to watch.** A live match without a Watch button is a bug.
@@ -65,10 +65,10 @@ One family, Archivo (variable), in three widths. No monospace. No all-caps excep
 
 **Layout**
 
-- Max width 1296px. Header: wordmark, search, theme switch. (The Hide scores switch is off since Phase 9b.)
+- Max width 1296px. Header: wordmark, search. (The theme switch went on 2026-12-16: the site is dark only. The Hide scores switch is off since Phase 9b.)
 - Game tabs sit under the header and stay pinned while scrolling. Games with live matches show a red dot and a count. This is how you move between esports.
-- Home has two columns. Main column: Live now, then Schedule. Side column (380px, stays in view): Your teams, then Big events.
-- Under 1120px wide it becomes one column, in this order: Live now, Your teams, Schedule, Big events.
+- Home has two columns. Main column: Live now, then Schedule. Side column (380px, stays in view): Events. (Your teams, then Big events, until 2026-12-16.)
+- Under 1120px wide it becomes one column, in this order: Live now, Schedule, Events.
 - Under 720px wide it is the phone layout. Search becomes an icon. Schedule rows stack the two teams.
 
 **Components**
@@ -77,8 +77,8 @@ One family, Archivo (variable), in three widths. No monospace. No all-caps excep
 - **Live card.** Two stacked team rows with scores, for the other top-tier live matches.
 - **Also live.** A compact list of lower-tier live matches.
 - **Schedule.** Day buttons (yesterday to three days ahead). Every tier is listed: there was a "Lower tiers" switch until 2026-12-08, when Collin asked for one list with the bigger events higher. One card per event. A row reads: status or time, team, score, team, meta. Winner bold, loser dimmed. Long events show six rows and a "Show all" button.
-- **Your teams.** One row per followed team: live score, next start time, or last result.
-- **Big events.** Logo, name, game, tier, stage, dates, team count, live count.
+- **Your teams.** One row per followed team: live score, next start time, or last result. (Off the home page since 2026-12-16, its code kept.)
+- **Events** (was Big events, 2026-12-16). Three tabs: Ongoing, Upcoming, Finished. A row: the game's tile, the organiser's logo and name, and one short line (the stage or the live count, the start date, or the end date).
 - **Match page.** Wide header: logos 128px, score or start time, Follow buttons. Left: stream panel, then a Games table. Right: Lineups, then more matches from the same stage.
 - **Cards.** 20–26px corners, 1px border, no shadows.
 - **Logos.** Dark one-color logos are flipped to white on dark backgrounds. A team with no logo gets an initials tile. An undecided team gets a dashed circle.
@@ -89,7 +89,7 @@ One family, Archivo (variable), in three widths. No monospace. No all-caps excep
 
 | Area | What it does |
 |---|---|
-| Home dashboard | Live now, Your teams, Big events, and the day's schedule |
+| Home dashboard | Live now, Events, and the day's schedule (Your teams is off for now, 2026-12-16) |
 | Schedule | Day buttons. Local time zone. Game tabs. Every tier, bigger events higher |
 | Live updates | Status and series score refresh without reload (see risk R1) |
 | Favorites | One-tap star on teams, games, players, tournaments. Stored on the device |
@@ -100,7 +100,7 @@ One family, Archivo (variable), in three widths. No monospace. No all-caps excep
 | Tournament page | Bracket or standings, schedule, teams, prize pool, tier |
 | Search | Find any team, player, or tournament |
 | Spoiler-free mode (the "Hide scores" switch) | Hides scores and results everywhere |
-| Light and dark theme | Dark by default. One switch |
+| ~~Light and dark theme~~ | Dark only since 2026-12-16 (Collin: "This is just going to be a dark mode site") |
 | Deep-history link | "Full history on Liquipedia ↗" on team and player pages |
 
 Ideas added beyond the request: spoiler-free mode, trending ranking, head-to-head, team form, the Liquipedia link-out, local time zones.
@@ -692,6 +692,12 @@ Code review (one independent review, read-only, before the gate): no leak with H
   - **The word "tier" is off the site** (Collin: "It can still be in the backend so you know what matches are higher tier than others, but I don't think it's necessary for users to see"). Gone: "S-tier" on schedule events, Big events, and event pages; "Tier 2" on the "Also live" card; "lower-tier" in Live now's note (now "smaller"). The data keeps the tier for ordering, as before. The browser check fails if the word shows on the home page, tomorrow's schedule, an event page, or Live now.
   - **Rocket League's tile shows its shield** (Collin: "Is there no Rocket League logo we can add to the icon?"). Simple Icons has none; Commons has only wordmarks, but `File:Rocket_League_logo.svg` holds the shield emblem as its own shapes. The shield (with the car cut into it) and the ball are drawn in one colour, unchanged. That file is CC BY-SA 4.0, so the drawing is too, and the footer credits it ("Rocket League shield: Psyonix, cut from the original, CC BY-SA 4.0", with links). Still Psyonix's trademark: on the "before going public" list with the other game logos. R6 Siege still shows its code.
 - **2026-12-11, CS2 maps from Cito** (Collin: "How about we just use this data for the tier 1 matches for now", then "yes" to the plan in `PROGRESS.md`). "Tier 1" taken as PandaScore's top tier. On a finished top-tier CS2 match, each row of the Games card has a second line: the map's name, and under the winner the round score, winner first ("13–10"). The line is kept, empty, from the start, so nothing moves when the maps arrive. The open button shows, per side: its rounds, its halves, "Their pick", and five players with K–D, ADR, and Cito's rating, best first; then the whole map veto, and "Maps, rounds, and player stats from Cito". Smaller CS2 matches and live CS2 maps are left out: the free plan cannot afford them. Code: `lib/cito/` (the only code that calls Cito), `isCs2Detailed` in `lib/match-page.ts`, `components/MapDetail.tsx`; checked by step 30 of the browser check.
+- **2026-12-16, a cleaner home page** (Collin: "I think it's too verbose in areas ... it should be obvious to the people coming here what the site is for"; plan in `PROGRESS.md`, "This is ok to build"):
+  - **Live now has no note.** "4 matches · updated 1:39 AM" is gone. Only when updates stop does a note show ("No update since 1:39 AM, still trying").
+  - **Under an event's name in the schedule, only the stage:** "Playoffs", "Group D", "Group Stage" for several groups, "Group Stage · Playoffs" for two stages on one day. The game's name (its tile shows it) and "Best of 3" are gone from the schedule; the match page still says the format. Rounds ("Upper Bracket Semifinal") are in each match's own name in the data and are not shown (Collin did not answer; the stage only was the default).
+  - **Your teams is off the home page**, its code kept ("I might come back to it later"). `components/Home.tsx` says how to bring it back; the browser check has `YOUR_TEAMS`. The stars stay, and followed teams and events still come first everywhere.
+  - **Dark only** ("get rid of the option to switch between dark and light mode"). The switch, the light colours, and `lib/theme.ts` are gone; a browser that saved "light" gets the dark page.
+  - **Events replaces Big events**, with three tabs. Ongoing: as Big events was. Upcoming: only PandaScore's top tier ("tier 1 important tournaments"), starting in the next 14 days ("a week or two out"), soonest first. Finished: the bigger events (top three tiers), for 3 days after they end ("a couple few days"), newest first. An event still under way shows only in Ongoing. Rows are one short line: the dates, team count, Online/LAN, and region are gone. Upcoming uses the upcoming list search already asks for (no new call); Finished asks PandaScore's past list at most once an hour per server, only once someone opens the tab. Not shown: a finished event's winner (the list gives only its number). Rules: `upcomingEvents` and `finishedEvents` in `lib/home.ts`; checked by step 2 of the browser check.
 
 ### Still open (checked in the phase named)
 

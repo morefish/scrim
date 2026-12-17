@@ -36,7 +36,7 @@ export function GameTabs({ game, onGame, live, others = [] }: Props) {
           <Glide at={glide} />
           <button className="tab" type="button" aria-pressed={!game} onClick={() => onGame(null)}>All games</button>
           {tabs.map((name, i) => (
-            <button className={`tab${i > 9 && name !== game ? ' x' : ''}`} type="button" key={name} aria-pressed={game === name} onClick={() => onGame(name)}>
+            <button className={`tab${i > 9 && name !== game ? ' x' : ''}`} type="button" key={name} data-game={name} aria-pressed={game === name} onClick={() => onGame(name)}>
               {gameLabel(name)}
               {game !== name && counts[name] ? <span className="n" aria-label={`${counts[name]} live`}><i className="pulse s" />{counts[name]}</span> : null}
             </button>

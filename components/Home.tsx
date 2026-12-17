@@ -1,15 +1,16 @@
 'use client';
 
-// The home page: game tabs, Live now, the schedule, Your teams, and Big events.
+// The home page: game tabs, Live now, the schedule, and Events.
 // It loads its data from our own /api routes and refreshes on a timer, with no page reload.
 // What the visitor follows comes first everywhere.
 
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { useState } from 'react';
 import { useView } from '../app/providers';
 import { LIVE, getJson } from '../lib/fetch-json';
 import { teamIds } from '../lib/following';
 import { DAY_OFFSETS, addDays, dayKey, dayRange } from '../lib/format';
-import { nextUp, onAir, overlay, suggestTeams } from '../lib/home';
+import { nextUp, onAir, overlay, type EventsTab } from '../lib/home';
 import type { EventSummary, Match } from '../lib/types';
 import { useEnded } from '../lib/use-ended';
 import { useFollowing } from '../lib/use-following';
@@ -19,7 +20,6 @@ import { GameTabs } from './GameTabs';
 import { LiveSection } from './LiveSection';
 import { Main } from './Motion';
 import { Schedule } from './Schedule';
-import { YourTeams } from './YourTeams';
 
 export function Home() {
   const now = useNow();
@@ -47,6 +47,16 @@ export function Home() {
     queryKey: ['events'],
     queryFn: ({ signal }) => getJson<{ events: EventSummary[] }>('/api/events', signal),
     refetchInterval: 300_000,
+  });
+  // The Events card's Upcoming and Finished tabs (2026-12-16). Each list is asked for only once its tab is opened.
+  // They change slowly, and the server keeps them an hour.
+  const [eventsTab, setEventsTab] = useState<EventsTab>('ongoing');
+  const tabQ = useQuery({
+    queryKey: ['events', eventsTab],
+    enabled: eventsTab !== 'ongoing',
+    queryFn: ({ signal }) => getJson<{ events: EventSummary[] }>(`/api/events?when=${eventsTab}`, signal),
+    refetchInterval: 1_800_000,
+    staleTime: 600_000,
   });
 
   // The next and last matches of followed teams. The route takes at most 30 teams.
@@ -89,12 +99,12 @@ export function Home() {
   const around = todayMatches ?? (todayQ.errorUpdateCount ? [] : undefined);
   const onNow = live && around && now ? onAir(live, [...around, ...ended], now, following) : undefined;
 
-  // Every match the page knows about, one copy each.
-  const known = new Map<number, Match>();
-  for (const m of [...(mineQ.data?.matches ?? []), ...(dayMatches ?? []), ...fresh]) known.set(m.id, m);
-  // Undefined until the lists they are picked from have arrived or failed. The card holds their room until then.
-  const lookedFor = (live || liveQ.errorUpdateCount) && (day !== today || dayMatches || dayQ.errorUpdateCount);
-  const suggestions = lookedFor ? suggestTeams([...(live ?? []), ...(day === today ? dayMatches ?? [] : [])], following, game, 4) : undefined;
+  // "Your teams" is off the home page for now (Collin, 2026-12-16: "put the Your teams thing to the side for now, I might come back to it later").
+  // Its card is kept in components/YourTeams.tsx. To bring it back, put it first in the rail again, with what it was given:
+  //   following, matches (every match the page knows about: the followed teams' list, the day's, and `fresh`, one copy each),
+  //   state ('ready' with no team followed or once mineQ has its own answer, 'failed', else 'loading'),
+  //   suggestions (suggestTeams over the live and today's matches, 4 of them, once those lists have arrived or failed), game, now.
+  // The room for its rows is still set before the first paint (app/layout.tsx, lib/use-following.ts).
 
   return (
     <>
@@ -106,15 +116,13 @@ export function Home() {
             <Schedule now={now} day={day} onDay={setDay} game={game} matches={dayMatches} failed={dayQ.isError} following={following} />
           </div>
           <aside className="rail">
-            <YourTeams
-              following={following}
-              matches={[...known.values()]}
-              state={teams === '' || (mineQ.isSuccess && !mineQ.isPlaceholderData) ? 'ready' : mineQ.isError ? 'failed' : 'loading'}
-              suggestions={suggestions}
-              game={game}
-              now={now}
-            />
-            <EventsCard events={eventsQ.data?.events} failed={eventsQ.isError} live={live ?? []} known={[...(mineQ.data?.matches ?? []), ...fresh]} game={game} now={now} following={following} />
+            <EventsCard
+              tab={eventsTab}
+              onTab={setEventsTab}
+              other={eventsTab === 'ongoing' ? undefined : tabQ.data?.events}
+              otherFailed={tabQ.isError}
+              events={eventsQ.data?.events}
+              failed={eventsQ.isError} live={live ?? []} known={[...(mineQ.data?.matches ?? []), ...fresh]} game={game} now={now} following={following} />
           </aside>
         </div>
       </Main>

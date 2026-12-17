@@ -98,6 +98,14 @@ export async function fetchUpcomingSeries(): Promise<RawSerieFull[]> {
 }
 
 /**
+ * Events that have ended, the most recently ended first (the Events card's Finished tab, 2026-12-16). Refreshed every hour.
+ * 100 rows reached back 31 days when checked (scripts/verify-events.mjs); the tab needs 3.
+ */
+export async function fetchPastSeries(): Promise<RawSerieFull[]> {
+  return (await get<RawSerieFull[]>('/series/past?sort=-end_at&per_page=100', 3600)).data;
+}
+
+/**
  * The coming matches and the latest results of a set of teams, in two calls. Refreshed every 15 minutes.
  * `ids` must already be sorted, so the same set of teams always shares one cached answer.
  */

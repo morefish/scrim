@@ -268,19 +268,13 @@ export function LiveSection({ live, failed, updatedAt, game, next, now, followin
 
   // A refresh is due every 30 seconds. With none for 90, the scores are old whatever the reason: a failed request, a device that is offline, or a request that hangs.
   const stale = failed || (!!now && now.getTime() - updatedAt > 90_000);
-  const word = count === 1 ? 'match' : 'matches';
-  // What is live, in words. With only smaller matches on, the note says so: the card under the heading is not one of them.
-  // The count is of matches being played. A pre-show or post-show card says what it is on its own tag. Naming them here too
-  // made the note two lines on a phone, which pushed the page down as it loaded.
-  const said = top.length ? (count ? `${count} ${word} · ` : '') : count ? `${count} smaller ${word} live · ` : up ? 'Nothing live right now · ' : '';
   return (
     <section className="s-live">
       <div className="sec-h">
         <h2>{up ? 'Up next' : <>{count || top.length ? <i className="pulse" /> : null}Live now</>}</h2>
-        {/* When a refresh fails, the last scores stay on screen. The note says they are no longer being updated. */}
-        <span className={`note${stale ? ' stale' : ''}`}>
-          {said}{stale ? `no update since ${fmtTime(updatedAt)}, still trying` : `updated ${fmtTime(updatedAt)}`}
-        </span>
+        {/* When a refresh fails, the last scores stay on screen, and only then is there a note: they are no longer being updated.
+            The count and "updated" time that stood here went (Collin, 2026-12-16: too wordy). */}
+        {stale ? <span className="note stale">No update since {fmtTime(updatedAt)}, still trying</span> : null}
       </div>
       {top.length ? (
         <Hero m={top[0]} following={following} now={now} key={top[0].id} />

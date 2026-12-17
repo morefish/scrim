@@ -5,7 +5,6 @@
 
 import { useState, type CSSProperties } from 'react';
 import { fit, record, thumb, useTone } from '../lib/logo-tone';
-import { useTheme } from '../lib/theme';
 
 export interface LogoSource {
   name: string;
@@ -26,21 +25,20 @@ function initials(t: LogoSource): string {
  * with no logo it shows nothing, not initials.
  */
 export function Logo({ of: t, full = false, mini = false }: { of: LogoSource | null | undefined; full?: boolean; mini?: boolean }) {
-  const theme = useTheme();
   if (!t) return mini ? null : <span className="lg tbd" aria-hidden="true" />;
-  const url = theme === 'dark' ? t.logoDark ?? t.logo : t.logo ?? t.logoDark ?? null;
+  // The page is always dark (2026-12-16): a logo made for a dark background comes first.
+  const url = t.logoDark ?? t.logo;
   if (!url) return mini ? null : <span className="lg ini" aria-hidden="true">{initials(t)}</span>;
   return <Picture key={url} url={url} full={full} mini={mini} fallback={initials(t)} />;
 }
 
 function Picture({ url, full, mini, fallback }: { url: string; full: boolean; mini: boolean; fallback: string }) {
-  const theme = useTheme();
   const tone = useTone(url, false);
   // 0: the small copy. 1: the full-size image. 2: no image could be loaded.
   const [step, setStep] = useState(full ? 1 : 0);
   if (step > 1) return mini ? null : <span className="lg ini" aria-hidden="true">{fallback}</span>;
   return (
-    <span className={`lg${mini ? ' org' : ''} ${fit(tone, theme)}`}>
+    <span className={`lg${mini ? ' org' : ''} ${fit(tone)}`}>
       <img
         src={step === 0 ? thumb(url) : url}
         crossOrigin="anonymous"

@@ -4,8 +4,8 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { NOTHING, teamCard, toggleEvent, togglePlayer, toggleTeam, type Following } from './following';
 import { addDays, dayKey, dayName, dayOrDate, dayRange, shortDate, until } from './format';
-import { GAMES, eventRows, eventStage, followRows, formatLabel, gameCode, gameLabel, gameMark, isTop, justEnded, languageName, liveCounts, liveGame, liveRoom, lost, nextUp, onAir, overlay, scheduleGroups, seriesLength, shownGame, splitLive, stageLabel, streamOn, streamText, suggestTeams, tabOrder, visibleRows, watchLinks } from './home';
-import { seriesToEvents, toMatch } from './pandascore/normalize';
+import { GAMES, eventRows, eventStage, finishedEvents, followRows, formatLabel, gameCode, gameLabel, gameMark, isTop, justEnded, languageName, liveCounts, liveGame, liveRoom, lost, nextUp, onAir, overlay, scheduleGroups, seriesLength, shownGame, splitLive, stageLabel, streamOn, streamText, suggestTeams, tabOrder, upcomingEvents, visibleRows, watchLinks } from './home';
+import { pastSeriesToEvents, seriesToEvents, toMatch } from './pandascore/normalize';
 import type { RawMatch, RawSerieFull } from './pandascore/raw';
 import type { EventSummary, Match } from './types';
 
@@ -40,8 +40,11 @@ describe('labels', () => {
 
   it('describes stages', () => {
     expect(stageLabel(['Playoffs'])).toBe('Playoffs');
-    expect(stageLabel(['Group A', 'Group B', 'Group C'])).toBe('3 groups');
-    expect(stageLabel(['Group A', 'Playoffs'])).toBe('2 stages');
+    expect(stageLabel(['Group D'])).toBe('Group D');
+    expect(stageLabel(['Group A', 'Group B', 'Group C'])).toBe('Group Stage');
+    expect(stageLabel(['Group A', 'Playoffs'])).toBe('Group A · Playoffs');
+    expect(stageLabel(['Group A', 'Group B', 'Playoffs'])).toBe('Group Stage · Playoffs');
+    expect(stageLabel(['Group Stage', 'Group A', 'Group B'])).toBe('Group Stage');
   });
 
   it('names languages, and leaves an unknown code alone', () => {
@@ -266,18 +269,6 @@ describe('schedule', () => {
     expect(groups.reduce((n, g) => n + g.undecided, 0)).toBe(open.length);
   });
 
-  it('names the format of an event only when every match that day shares it, the undecided ones too', () => {
-    const base = upcoming.find((m) => m.sides.length === 2) as Match;
-    const bo3 = { ...base, format: { ...base.format, type: 'best_of' as const, games: 3 } };
-    const group = (list: Match[]) => scheduleGroups(list, { game: null })[0];
-    expect(group([{ ...bo3, id: 1 }, { ...bo3, id: 2 }]).format).toBe('Best of 3');
-    expect(group([{ ...bo3, id: 1 }, { ...bo3, id: 2, format: { ...bo3.format, games: 5 } }]).format).toBe('');
-    // A final with no teams yet is counted, not listed. If it is a best of 5, the header must not say "Best of 3".
-    const final = { ...bo3, id: 3, sides: [], format: { ...bo3.format, games: 5 } };
-    expect(group([{ ...bo3, id: 1 }, final]).format).toBe('');
-    expect(group([{ ...bo3, id: 1 }, { ...final, format: bo3.format }]).format).toBe('Best of 3');
-  });
-
   it('shortens a long event to its unfinished matches and the last results', () => {
     const base = past.find((m) => m.status === 'finished') as Match;
     const make = (id: number, status: Match['status']): Match => ({ ...base, id, status, startsAt: new Date(CAPTURED.getTime() + id * 60_000).toISOString() });
@@ -299,7 +290,7 @@ describe('schedule', () => {
 
 describe('big events', () => {
   it('says where each event is right now', () => {
-    expect(eventStage(event('Call of Duty League'), EVENTS_AT)).toBe('4 groups');
+    expect(eventStage(event('Call of Duty League'), EVENTS_AT)).toBe('Group Stage');
     expect(eventStage(event('DreamLeague'), EVENTS_AT)).toBe('Group Stage');
     // The major is between its last group stage and its playoffs.
     expect(eventStage(event('PGL Major'), EVENTS_AT)).toMatch(/^Playoffs from .*10/);
@@ -328,6 +319,40 @@ describe('big events', () => {
     expect(ranks).toEqual([...ranks].sort((a, b) => a - b));
     expect(rows.find((e) => e.league === 'Call of Duty League')?.live).toBe(2);
     expect(eventRows(events, running, 'Call of Duty').every((e) => e.game.name === 'Call of Duty')).toBe(true);
+  });
+});
+
+describe('the Events card: Upcoming and Finished (2026-12-16)', () => {
+  /** When the past-events sample was captured (scripts/verify-events.mjs). */
+  const PAST_AT = new Date('2026-12-16T09:30:00Z');
+  const ended = pastSeriesToEvents(load<RawSerieFull[]>('series-past.json'));
+  const coming = seriesToEvents(load<RawSerieFull[]>('series-upcoming.json'), EVENTS_AT);
+
+  it('shows only the biggest events starting in the next two weeks, soonest first', () => {
+    expect(coming.some((e) => e.tier !== 's')).toBe(true);
+    expect(upcomingEvents(coming, EVENTS_AT).map((e) => e.name)).toEqual(['RLCS Club Championship Kick-Off 2027', 'Call of Duty League Major 1 Qualifiers 2027']);
+    // The Call of Duty League Championship is tier s too, but seven months away.
+    expect(coming.some((e) => e.name.startsWith('Call of Duty League Championship') && e.tier === 's')).toBe(true);
+    // Two weeks, to the minute.
+    const at = (iso: string) => ({ ...coming[0], tier: 's' as const, startsAt: iso });
+    expect(upcomingEvents([at('2026-12-20T19:08:00Z')], EVENTS_AT)).toHaveLength(1);
+    expect(upcomingEvents([at('2026-12-20T19:09:00Z')], EVENTS_AT)).toHaveLength(0);
+  });
+
+  it('shows the bigger events that ended in the last three days, the most recently ended first', () => {
+    expect(ended.some((e) => !isTop(e))).toBe(true);
+    expect(finishedEvents(ended, PAST_AT).map((e) => e.name)).toEqual([
+      'Red Bull Home Ground 2026',
+      'Call of Duty League Kickoff Classic 2027',
+      'DreamLeague Season 30 2026',
+      'RLCS Club Championship Kick-Off 2027',
+      'PGL Major Singapore 2026',
+      'IntoTheTV x SOOP SC2 League Premier #2 2026',
+    ]);
+    // At 22:00 on Dec 16 DreamLeague (ended 22:18 on Dec 13) is still in its three days; RLCS (21:34) is not.
+    expect(finishedEvents(ended, new Date('2026-12-16T22:00:00Z')).map((e) => e.name)).toEqual(['Red Bull Home Ground 2026', 'Call of Duty League Kickoff Classic 2027', 'DreamLeague Season 30 2026']);
+    // An event that has not ended yet is not finished.
+    expect(finishedEvents([{ ...ended[0], tier: 's', endsAt: '2026-12-16T10:00:00Z' }], PAST_AT)).toEqual([]);
   });
 });
 
