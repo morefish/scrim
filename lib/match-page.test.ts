@@ -3,7 +3,7 @@
 
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { afterLabel, aroundMatch, gameRows, lineupsFor, meetingsOf, nearNow, parseMatchId, playerAddress, playsHere, refreshMs, streamNames, tally } from './match-page';
+import { aroundMatch, byDay, gameRows, lineupsFor, meetingsOf, nearNow, parseMatchId, playerAddress, playsHere, refreshMs, streamLanguages, streamNames } from './match-page';
 import { toLineups, toMatch } from './pandascore/normalize';
 import type { RawMatch, RawTournament } from './pandascore/raw';
 import type { Match, Stream } from './types';
@@ -89,6 +89,10 @@ describe('stream players', () => {
     // A YouTube address has no channel name in it, so those are numbered.
     expect(streamNames([on('https://www.youtube.com/watch?v=aaa'), on('https://www.youtube.com/watch?v=bbb')])).toEqual(['YouTube · English · 1', 'YouTube · English · 2']);
     expect(streamNames([])).toEqual([]);
+    // The buttons leave out the site, which their icon shows (Collin, 2026-12-17).
+    expect(streamLanguages([on('https://www.twitch.tv/esl_dota2'), on('https://www.youtube.com/watch?v=abc'), on('https://kick.com/cct_cs', 'ru')])).toEqual(['English', 'English', 'Russian']);
+    expect(streamLanguages([on('https://www.twitch.tv/esl_dota2'), on('https://www.twitch.tv/esl_dota2ember'), on('https://www.twitch.tv/esl_dota2', 'ru')]))
+      .toEqual(['English · esl_dota2', 'English · esl_dota2ember', 'Russian']);
     // In the saved samples, no match offers two buttons with the same words.
     for (const m of everySample) expect(new Set(streamNames(m.streams)).size, String(m.id)).toBe(m.streams.length);
   });
@@ -103,7 +107,6 @@ describe('stream players', () => {
     const over: Match = { ...match, status: 'finished' };
     expect(playsHere(over, official)).toBe(true);
     expect(playsHere(over, twitch)).toBe(false);
-    expect([afterLabel(official), afterLabel(twitch)]).toEqual(['Replay', 'Channel']);
     const coming: Match = { ...match, status: 'upcoming' };
     expect(playsHere(coming, official)).toBe(false);
     expect(playsHere(coming, twitch)).toBe(false);
@@ -195,6 +198,13 @@ describe('more from the stage', () => {
     expect(nearNow([at(8, null), at(4, 0.5)], now, 1).map((m) => m.id)).toEqual([4]);
     expect(nearNow([], now)).toEqual([]);
   });
+
+  it('puts matches in runs by the local day, those with no time last', () => {
+    const local = (d: number, h: number, id: number): Match => ({ ...match, id, startsAt: new Date(2026, 11, d, h).toISOString() });
+    const runs = byDay([local(18, 9, 3), { ...match, id: 9, startsAt: null }, local(17, 23, 2), local(17, 1, 1), local(19, 0, 4)]);
+    expect(runs.map((r) => [r.key, r.matches.map((m) => m.id)])).toEqual([['2026-12-17', [1, 2]], ['2026-12-18', [3]], ['2026-12-19', [4]], ['tbd', [9]]]);
+    expect(byDay([])).toEqual([]);
+  });
 });
 
 describe('past meetings', () => {
@@ -202,7 +212,6 @@ describe('past meetings', () => {
     expect(pastOfEither.length).toBe(84);
     const meetings = meetingsOf(match, pastOfEither);
     expect(meetings.map((p) => [p.id, p.sides.map((s) => `${s.competitor.name} ${s.score}`).join(', '), p.winner])).toEqual([[1834878, 'Cloud9 New York 3, M80 Boston 1', 0]]);
-    expect(tally(meetings)).toEqual([1, 0]);
   });
 
   it('turns each meeting to face the same way as the match', () => {
@@ -212,7 +221,6 @@ describe('past meetings', () => {
     expect(meeting.winner).toBe(1);
     const original = pastOfEither.find((p) => p.id === 1834878) as Match;
     expect(meeting.games.map((g) => g.winner)).toEqual(original.games.map((g) => (g.winner === null ? null : 1 - g.winner)));
-    expect(tally([meeting])).toEqual([0, 1]);
   });
 
   it('leaves out the match itself, unfinished matches, and a solo player who shares a team\'s number', () => {

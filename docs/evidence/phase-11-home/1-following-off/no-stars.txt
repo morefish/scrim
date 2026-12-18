@@ -1,0 +1,24 @@
+No star or Follow button on any page type (2026-12-17, Phase 11 step 3 piece 1, following switched off).
+Pages drawn by this build with scripts/css-same.mjs snap: {
+  "home": "/",
+  "match": "/match/1865419",
+  "event": "/event/11290",
+  "team": "/team/138419",
+  "player": "/player/30235"
+}
+Counted in each drawn page: star buttons (class starbtn), star marks (class="star"), Follow buttons (aria-label="Follow ...").
+
+  now     event-desktop        star buttons 0 | star marks 0 | Follow buttons 0
+  now     event-phone          star buttons 0 | star marks 0 | Follow buttons 0
+  now     home-desktop         star buttons 0 | star marks 0 | Follow buttons 0
+  now     home-phone           star buttons 0 | star marks 0 | Follow buttons 0
+  now     match-desktop        star buttons 0 | star marks 0 | Follow buttons 0
+  now     match-phone          star buttons 0 | star marks 0 | Follow buttons 0
+  now     player-desktop       star buttons 0 | star marks 0 | Follow buttons 0
+  now     player-phone         star buttons 0 | star marks 0 | Follow buttons 0
+  now     team-desktop         star buttons 0 | star marks 0 | Follow buttons 0
+  now     team-phone           star buttons 0 | star marks 0 | Follow buttons 0
+
+Control, the same count on pages saved before the change (step 2's css-same run):
+  before  home-desktop         star buttons 25 | Follow buttons 25
+  before  team-desktop         star buttons 0 | Follow buttons 1

@@ -1,5 +1,6 @@
 // The match page's rules, worked out from plain match data. No React, no network.
 
+import { dayKey } from './format';
 import { hostName, languageName, seriesLength, streamOn } from './home';
 import type { GameDetails, Lineup, Match, MatchDetails, Stream } from './types';
 
@@ -79,8 +80,11 @@ export function streamNames(streams: Stream[]): string[] {
   });
 }
 
-/** What a stream link leads to once the match is over. */
-export const afterLabel = (s: Stream): 'Replay' | 'Channel' => (s.host === 'youtube.com' ? 'Replay' : 'Channel');
+/**
+ * The words on the stream buttons (Collin, 2026-12-17): the site is shown by its icon, so a button says only the language,
+ * with the channel (or a number) when the same site runs two streams in that language. `streamNames` stays the full name.
+ */
+export const streamLanguages = (streams: Stream[]): string[] => streamNames(streams).map((n) => n.split(' · ').slice(1).join(' · '));
 
 export interface GameRow {
   number: number;
@@ -164,6 +168,21 @@ export function firstPick(d: GameDetails): 0 | 1 | null {
   return d.draft.find((s) => s.pick)?.side ?? null;
 }
 
+/**
+ * Matches in start order, in runs by the visitor's day (Collin, 2026-12-17: the event's Matches card by day).
+ * Matches with no start time come last, as their own run with the key "tbd".
+ */
+export function byDay(matches: Match[]): { key: string; first: string | null; matches: Match[] }[] {
+  const runs = new Map<string, { key: string; first: string | null; matches: Match[] }>();
+  const sorted = [...matches].sort((a, b) => (a.startsAt ?? '9').localeCompare(b.startsAt ?? '9') || a.id - b.id);
+  for (const m of sorted) {
+    const key = m.startsAt ? dayKey(m.startsAt) : 'tbd';
+    if (!runs.has(key)) runs.set(key, { key, first: m.startsAt, matches: [] });
+    runs.get(key)!.matches.push(m);
+  }
+  return [...runs.values()];
+}
+
 /** Up to `limit` matches: the ones that start nearest to now, in start order. A match with no start time counts as far away. */
 export function nearNow(matches: Match[], now: Date, limit = 8): Match[] {
   const far = (m: Match) => (m.startsAt ? Math.abs(Date.parse(m.startsAt) - now.getTime()) : Infinity);
@@ -193,11 +212,6 @@ export function meetingsOf(m: Match, past: Match[], limit = 5): Match[] {
     .flatMap((p) => (plays(p, 0, a) && plays(p, 1, b) ? [p] : plays(p, 0, b) && plays(p, 1, a) ? [flipped(p)] : []))
     .sort((x, y) => when(y).localeCompare(when(x)) || y.id - x.id)
     .slice(0, limit);
-}
-
-/** How many of the meetings each side of the match won: [first side, second side]. */
-export function tally(meetings: Match[]): [number, number] {
-  return [meetings.filter((p) => p.winner === 0).length, meetings.filter((p) => p.winner === 1).length];
 }
 
 /** The lineup of each side of the match, in side order. Null for a side with none listed, and for solo players. */

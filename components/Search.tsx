@@ -15,6 +15,7 @@ import { FollowChip } from './Follow';
 import { GameMark } from './GameMark';
 import { SearchIcon } from './icons';
 import { Face, Logo } from './Logo';
+import { cn } from '../lib/utils';
 
 const game = (name: string | null): string => (name ? gameLabel(name) : '');
 
@@ -78,17 +79,27 @@ export function Search() {
   );
 
   return (
+    // Phase 11: Tailwind, as the approved drawing. On a phone (under 768px) the box is a search icon at the right of the header,
+    // and opens across the header when tapped; Esc folds it back.
     <div
-      className={`searchbox${open ? ' open' : ''}`}
+      className={cn('searchbox relative min-w-0 max-w-[420px] flex-1 max-md:static max-md:max-w-none max-md:flex-none', open && 'open max-md:absolute max-md:inset-x-4 max-md:top-2')}
       ref={box}
       // Tabbing out of the box closes the results. A tap that moves focus nowhere does not.
       onBlur={(e) => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setOpen(false); }}
     >
       {/* A tap on the box opens it again when it was closed with the cursor still in it. */}
-      <label className="search" onClick={() => setOpen(true)}>
+      <label
+        className={cn(
+          'search group flex h-10 cursor-text items-center gap-2.5 rounded-lg border border-input bg-card/60 pl-3.5 pr-2 text-sm text-muted-foreground shadow-xs transition-[border-color,box-shadow] hover:border-ring/40 focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50 [&>svg]:size-4 [&>svg]:flex-none',
+          !open && 'max-md:w-10 max-md:gap-0 max-md:cursor-pointer max-md:justify-center max-md:border-transparent max-md:bg-transparent max-md:p-0 max-md:shadow-none max-md:hover:bg-accent max-md:[&>svg]:size-5',
+          open && 'max-md:bg-card',
+        )}
+        onClick={() => setOpen(true)}
+      >
         <SearchIcon />
         <input
           ref={input}
+          className={cn('min-w-0 flex-1 border-0 bg-transparent text-foreground outline-none [font:inherit] placeholder:text-muted-foreground max-md:text-base [&::-webkit-search-cancel-button]:hidden', !open && 'max-md:w-0 max-md:flex-none max-md:opacity-0')}
           type="search"
           value={text}
           maxLength={40}
@@ -100,21 +111,21 @@ export function Search() {
           onFocus={() => setOpen(true)}
           onKeyDown={(e) => { if (e.key === 'Enter') setQ(typed); }}
         />
-        <kbd>/</kbd>
+        <kbd className="rounded border border-border bg-muted px-1.5 py-0.5 font-sans text-[11px] leading-none text-muted-foreground group-focus-within:hidden max-md:hidden">/</kbd>
       </label>
 
       {open && typed.length >= 2 ? (
-        <div className="results" role="region" aria-label="Search results" aria-live="polite" aria-busy={waiting}>
+        <div className="results absolute inset-x-0 top-[calc(100%+8px)] max-h-[min(72vh,640px)] overflow-y-auto rounded-xl border border-border bg-popover pb-2 pt-1.5 text-popover-foreground shadow-lg max-md:max-h-[calc(100dvh-84px)]" role="region" aria-label="Search results" aria-live="polite" aria-busy={waiting}>
           {typed === q && found.isError ? (
-            <p className="quiet">{found.error instanceof LoadError && found.error.said ? found.error.said : 'Search is unavailable right now.'}</p>
+            <p className="quiet px-5 pb-2.5 pt-3.5 text-sm text-muted-foreground">{found.error instanceof LoadError && found.error.said ? found.error.said : 'Search is unavailable right now.'}</p>
           ) : !data ? (
-            <p className="quiet">Searching…</p>
+            <p className="quiet px-5 pb-2.5 pt-3.5 text-sm text-muted-foreground">Searching…</p>
           ) : none ? (
-            <p className="quiet">No team, player, or current event matches “{typed}”.</p>
+            <p className="quiet px-5 pb-2.5 pt-3.5 text-sm text-muted-foreground">No team, player, or current event matches “{typed}”.</p>
           ) : (
             // Each new set of results fades up row by row (Phase 9d). The search words in the keys start it again for the next search.
             <>
-              {data.teams.length ? <h3 className="res-h">Teams</h3> : null}
+              {data.teams.length ? <h3 className="res-h px-5 pb-1 pt-3.5 text-xs font-medium uppercase tracking-wider text-muted-foreground">Teams</h3> : null}
               {data.teams.map((t, i) => (
                 <div className="trow enter" style={{ '--i': i } as CSSProperties} key={`${q}t${t.id}`} data-team={t.id}>
                   {rowLink(`/team/${t.id}`, [t.name, game(t.game)].filter(Boolean).join(', '))}
@@ -123,7 +134,7 @@ export function Search() {
                   <FollowChip on={followsTeam(following, t.id)} name={[t.name, game(t.game)].filter(Boolean).join(', ')} onToggle={() => changeFollowing((f) => toggleTeam(f, t))} />
                 </div>
               ))}
-              {data.players.length ? <h3 className="res-h">Players</h3> : null}
+              {data.players.length ? <h3 className="res-h px-5 pb-1 pt-3.5 text-xs font-medium uppercase tracking-wider text-muted-foreground">Players</h3> : null}
               {data.players.map((p, i) => (
                 <div className="trow enter" style={{ '--i': data.teams.length + i } as CSSProperties} key={`${q}p${p.id}`} data-player={p.id}>
                   {rowLink(`/player/${p.id}`, [p.name, game(p.game)].filter(Boolean).join(', '))}
@@ -132,7 +143,7 @@ export function Search() {
                   <FollowChip on={followsPlayer(following, p.id)} name={[p.name, game(p.game)].filter(Boolean).join(', ')} onToggle={() => changeFollowing((f) => togglePlayer(f, p))} />
                 </div>
               ))}
-              {data.events.length ? <h3 className="res-h">Events</h3> : null}
+              {data.events.length ? <h3 className="res-h px-5 pb-1 pt-3.5 text-xs font-medium uppercase tracking-wider text-muted-foreground">Events</h3> : null}
               {data.events.map((e, i) => (
                 <div className="trow enter" style={{ '--i': data.teams.length + data.players.length + i } as CSSProperties} key={`${q}e${e.id}`} data-event={e.id}>
                   {rowLink(`/event/${e.id}`, e.name)}

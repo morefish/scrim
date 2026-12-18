@@ -1,45 +1,32 @@
 'use client';
 
-// "Events" in the side column (Collin, 2026-12-16; it was "Big events"): three tabs.
-// Ongoing: the bigger events under way. Upcoming: the biggest, starting in the next two weeks. Finished: the bigger ones, for three days after.
-// The rules are in lib/home.ts (eventRows, upcomingEvents, finishedEvents).
+// "Events" in the side column, one pane (Collin, 2026-12-16: "all on one pane, with different sections ... get rid of the
+// finished section"). Ongoing: the bigger events under way, each with its stage. Upcoming: the biggest, starting in the next
+// two weeks, each with its start date. Both are asked for with the page. The rules are in lib/home.ts (eventRows,
+// upcomingEvents). Phase 11: shadcn's Card and Tailwind, as the approved drawing (docs/design-review/phase-11/home.html).
 
 import Link from 'next/link';
-import { useRef, useState } from 'react';
+import type { ReactNode } from 'react';
 import { NOTHING, followsEvent, toggleEvent, type Following } from '../lib/following';
-import { eventRows, eventStage, gameLabel, type EventsTab } from '../lib/home';
+import { eventRows, eventStage } from '../lib/home';
 import type { EventSummary, Match } from '../lib/types';
 import { changeFollowing } from '../lib/use-following';
 import { StarButton } from './Follow';
 import { GameMark } from './GameMark';
 import { Logo } from './Logo';
-import { Glide, enterStyle, useGlide, useMoved } from './Motion';
-
-const TABS: { key: EventsTab; label: string }[] = [
-  { key: 'ongoing', label: 'Ongoing' },
-  { key: 'upcoming', label: 'Upcoming' },
-  { key: 'finished', label: 'Finished' },
-];
+import { enterStyle, useMoved } from './Motion';
+import { Card } from './ui/card';
 
 /** "Thu, Dec 18". */
 const day = (iso: string | null): string => (iso ? new Date(iso).toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' }) : '');
 
-/** What the tab says when it has nothing to show. */
-const NONE: Record<EventsTab, (game: string) => string> = {
-  ongoing: (g) => `No big ${g}events on right now.`,
-  upcoming: (g) => `No big ${g}events in the next two weeks.`,
-  finished: (g) => `No big ${g}events ended in the last three days.`,
-};
-
 interface Props {
-  tab: EventsTab;
-  onTab: (tab: EventsTab) => void;
-  /** The events under way. Undefined while the first load is running. Ongoing shows them; the other tabs leave them out. */
+  /** The events under way. Undefined while the first load is running. */
   events: EventSummary[] | undefined;
   failed: boolean;
-  /** The open tab's own list when it is Upcoming or Finished. Undefined while it loads. */
-  other: EventSummary[] | undefined;
-  otherFailed: boolean;
+  /** The biggest events starting in the next two weeks. Undefined while it loads. */
+  upcoming: EventSummary[] | undefined;
+  upcomingFailed: boolean;
   live: Match[];
   /** Live matches, and the followed teams' own next and last matches. An event moves up when the visitor's teams are seen playing in it. */
   known: Match[];
@@ -48,70 +35,76 @@ interface Props {
   following?: Following;
 }
 
-export function EventsCard({ tab, onTab, events, failed, other, otherFailed, live, known, game, now, following = NOTHING }: Props) {
-  const [all, setAll] = useState(false);
-  const strip = useRef<HTMLDivElement>(null);
-  const glide = useGlide(strip, tab);
-  // After the visitor picks another game or tab, the rows fade up one after another; never on the first load (Phase 9d).
-  const moved = useMoved(now ? `${game}|${tab}` : null);
+/** A section's heading and what is under it. The first heading sits closer to the pane's title; the second has a line above it. */
+const Section = ({ name, title, first, children }: { name: string; title: string; first: boolean; children: ReactNode }) => (
+  <div data-section={name} className={first ? undefined : 'mt-2 border-t border-border/60'}>
+    <h3 className={`px-5 pb-1 text-xs font-medium uppercase tracking-wider text-muted-foreground max-md:px-4 ${first ? 'pt-3' : 'pt-4'}`}>{title}</h3>
+    {children}
+  </div>
+);
 
-  const ongoing = events && now ? eventRows(events, live, game, following, known) : [];
-  // An event that is still under way stays in Ongoing only, whatever the slower lists say.
+/** A section's one line when it has no rows. */
+const Quiet = ({ children }: { children: ReactNode }) => <p className="quiet px-5 pb-3 pt-1 text-sm text-muted-foreground max-md:px-4">{children}</p>;
+
+export function EventsCard({ events, failed, upcoming, upcomingFailed, live, known, game, now, following = NOTHING }: Props) {
+  // After the visitor picks another game, the rows fade up one after another; never on the first load (Phase 9d).
+  const moved = useMoved(now ? `${game}` : null);
+
+  const ongoing = events && now ? eventRows(events, live, game, following, known) : undefined;
+  // Every ongoing event, with no "Show all" (Collin, 2026-12-17).
+  const shown = ongoing ?? [];
+  // An event that is still under way stays in Ongoing only. Upcoming waits for the list of events under way, so an event never
+  // shows there for a moment and then leaves.
   const on = new Set(events?.map((e) => e.id));
-  const list = tab === 'ongoing' ? (events ? ongoing : undefined) : other?.filter((e) => (!game || e.game.name === game) && !on.has(e.id));
-  const down = tab === 'ongoing' ? failed : otherFailed;
-  const rows = list ?? [];
-  const shown = all || rows.length <= 5 ? rows : rows.slice(0, 4);
-  const pick = (t: EventsTab) => { setAll(false); onTab(t); };
+  const coming = upcoming && now && (events || failed) ? upcoming.filter((e) => (!game || e.game.name === game) && !on.has(e.id)) : undefined;
+
+  const row = (e: EventSummary, line: string, i: number) => {
+    const motion = enterStyle(moved, i);
+    return (
+      // The game's tile big, the organiser's logo small before the name (Collin, 2026-12-09). The whole row opens the event's page.
+      <div className={`erow flex items-center gap-3 px-5 py-2.5 max-md:px-4 [&>.gi]:[--g:36px] ${motion.className ?? ''}`} style={motion.style} key={`${game}-${e.id}`} data-event={e.id}>
+        <Link className="mlink" href={`/event/${e.id}`} prefetch={false} aria-label={`Open ${e.name}`} />
+        <GameMark game={e.game.name} />
+        <div className="min-w-0 flex-1">
+          <p className="flex items-start gap-2 text-sm leading-tight [&>.org]:mr-0 [&>.org]:mt-px"><Logo of={{ name: e.league, logo: e.logo }} mini /><b className="line-clamp-2 font-semibold">{e.name}</b></p>
+          <p className="eline mt-0.5 text-xs text-muted-foreground">{line}</p>
+        </div>
+        {/* Draws nothing while following is switched off (lib/use-following.ts). */}
+        <StarButton on={followsEvent(following, e.id)} name={e.name} onToggle={() => changeFollowing((f) => toggleEvent(f, { id: e.id, name: e.name, league: e.league, logo: e.logo, game: e.game.name }))} />
+      </div>
+    );
+  };
 
   return (
-    <section className="s-events card">
-      <header className="card-h">
-        <h2>Events</h2>
-        {/* The schedule's day buttons, with the same sliding highlight. */}
-        <div className={`days etabs${glide ? ' glided' : ''}`} role="group" aria-label="Events" ref={strip}>
-          <Glide at={glide} />
-          {TABS.map((t) => (
-            <button className="day" type="button" key={t.key} aria-pressed={t.key === tab} onClick={() => pick(t.key)}>{t.label}</button>
-          ))}
-        </div>
+    // Level with the featured card while the page has two columns: the Live now title is 32px, with 16px under it.
+    <Card className="s-events gap-0 py-0 shadow-sm ring-border min-[1121px]:mt-12">
+      <header className="px-5 pb-1 pt-5 max-md:px-4">
+        <h2 className="font-display text-2xl font-bold leading-none">Events</h2>
       </header>
-      {!list || !now ? (
-        down ? <p className="quiet">Events are unavailable right now.</p> : <div className="eskel" aria-busy="true" />
-      ) : rows.length ? (
-        shown.map((e, i) => {
-          const playing = tab === 'ongoing' ? (e as (typeof ongoing)[number]).live : 0;
-          const followed = followsEvent(following, e.id);
-          const motion = enterStyle(moved, i);
-          return (
-            <div className={`erow${motion.className ? ` ${motion.className}` : ''}`} style={motion.style} key={`${tab}-${game}-${e.id}`} data-event={e.id}>
-              {/* The whole row opens the event's page. The star sits above the link. */}
-              <Link className="mlink" href={`/event/${e.id}`} prefetch={false} aria-label={`Open ${e.name}`} />
-              {/* The game's tile big, the organiser's logo small before the name (Collin, 2026-12-09). */}
-              <GameMark game={e.game.name} />
-              {/* One short line (Collin, 2026-12-16: less wordy): where an event is, when it starts, or when it ended. */}
-              <span className="einfo">
-                <b><Logo of={{ name: e.league, logo: e.logo }} mini />{e.name}</b>
-                {playing ? <span className="elive"><i className="pulse s" />{playing} live</span>
-                  : <span>{tab === 'ongoing' ? eventStage(e, now) : tab === 'upcoming' ? `Starts ${day(e.startsAt)}` : `Ended ${day(e.endsAt)}`}</span>}
-              </span>
-              {/* A finished event has nothing left to follow. */}
-              {tab === 'finished' ? null : (
-                <StarButton
-                  on={followed}
-                  name={e.name}
-                  onToggle={() => changeFollowing((f) => toggleEvent(f, { id: e.id, name: e.name, league: e.league, logo: e.logo, game: e.game.name }))}
-                />
-              )}
-            </div>
-          );
-        })
-      ) : (
-        <p className="quiet">{NONE[tab](game ? `${gameLabel(game)} ` : '')}</p>
-      )}
-      {shown.length < rows.length ? (
-        <button className="more" type="button" onClick={() => setAll(true)}>Show all {rows.length} events</button>
+      <Section name="ongoing" title="Ongoing" first>
+        {/* One placeholder holds both sections (about three rows and two), and Upcoming is drawn only once its list is in:
+            nothing already drawn in the pane moves when the lists arrive (step 24). */}
+        {!ongoing ? (
+          failed ? <Quiet>Unavailable right now.</Quiet> : <div className="eskel h-[325px]" aria-busy="true" />
+        ) : ongoing.length ? (
+          shown.map((e, i) => row(e, eventStage(e, now as Date), i))
+        ) : (
+          <Quiet>None on right now.</Quiet>
+        )}
+      </Section>
+      {coming || (upcomingFailed && ongoing) ? (
+        <Section name="upcoming" title="Upcoming" first={false}>
+          <div className="pb-2">
+            {!coming ? (
+              <Quiet>Unavailable right now.</Quiet>
+            ) : coming.length ? (
+              coming.map((e, i) => row(e, day(e.startsAt), shown.length + i))
+            ) : (
+              <Quiet>None in the next two weeks.</Quiet>
+            )}
+          </div>
+        </Section>
       ) : null}
-    </section>
+    </Card>
   );
 }

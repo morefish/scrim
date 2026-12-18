@@ -1,0 +1,104 @@
+=== 0. The data route refuses ranges the page never asks for ===
+  a day last January: HTTP 400
+  a ten-day range: HTTP 400
+  nonsense: HTTP 400
+  an events list that does not exist: HTTP 400
+  the Finished events list, gone since Phase 11: HTTP 400
+  a one-letter search: HTTP 400
+  a 41-letter search: HTTP 400
+  team numbers that are not numbers: HTTP 400
+  31 teams at once: HTTP 400
+  PandaScore calls caused: 0
+=== 1. Desktop, 1440 wide ===
+  liveNote: null
+  featured: "SAW 1–0 Game 2 · Best of 3 Lazer Cats"
+  featuredEvent: "CS2 Roman Imperium Cup Season 10 2026 Playoffs"
+  watch: "http://127.0.0.1:3210/match/1865620"
+  liveCards: 0
+  alsoLive: 3
+  scheduleEvents: 22
+  scheduleRows: 71
+  liveRows: 9
+  events: 1
+  tabs: 10
+  tabsWithLiveCount: 3
+  logos: 143
+  initialsTiles: 23
+  flippedLogos: 5
+  colorOnFeatured: "--c2: rgb(118 61 190);"
+  fontsLoaded: ["Big Shoulders normal","Instrument Sans 100%"]
+  brandStretch: "100%"
+  railVisibleWithoutScrolling: true
+  yourTeamsCard: false
+  scheduleSubLines: ["Group Stage","Playoffs","Group B","Group Stage · Playoffs","Group C","Group A"]
+  sourceCredit: true
+  no "tier" on the home page
+  saved home-desktop.png
+  saved home-desktop-full.png
+=== 2. Dark only, and Events in one pane: Ongoing, then Upcoming (Phase 11) ===
+  a light and dark switch in the header: none | with "light" saved from before, the page is: dark (--bg lab(4.4437% -1.33002 -3.45889))
+  tabs or other buttons in Events: none | sections: ONGOING then UPCOMING, in that order: yes
+  the pane's top against the featured card's: 0px
+  Ongoing: 1 event(s) | Call of Duty League Major 1 Qualifiers 2027: Group Stage
+  Upcoming: 0 event(s) | "None in the next two weeks."
+    0 of the ongoing events have a match live now, and say: (none to look at)
+    the data gives 0 upcoming, 0 of them still under way | the section shows the rest, in its order: yes
+  Upcoming with a STAND-IN (2 events under way handed to the page as upcoming, starting in 2 and 3 days): Spike Series Convergence EMEA - Türkiye 2026: Sat, Dec 19 ; European Pro League Season 11 2026: Sun, Dec 20
+  saved home-desktop-events-upcoming-standin.png
+  no "tier" on Events
+  saved home-desktop-events.png
+=== 3. One game ===
+  clicked the tab: CS2 5 | pressed tab now: CS2
+  schedule events: 16 | every schedule event is that game: true
+  saved home-desktop-one-game.png
+=== 4. Tomorrow, every tier ===
+  day: Fri 18 | events: 23 | rows: 47 | rows with a start time: 47
+  no "tier" on tomorrow's schedule
+  saved home-desktop-tomorrow-full.png
+=== 5. Phone, 360 wide ===
+  page width 360px on a 360px screen | sideways scrolling: none
+  saved home-phone-360.png
+  saved home-phone-360-full.png
+  featured card's games: fit the screen | a swipe along them lands on: the games
+=== 6. A live score changes with no reload ===
+  watching match 1865620 (SAW) | on screen now:  1 0  | schedule row: 1 – 0
+  after 17 s:  2 0  | schedule row: 2 – 0
+  page reloaded: no | refreshes of live data seen: 1
+  the changed number popped: in Live now yes | in its schedule row yes | numbers popping on the page: 3
+=== 7. Search finds a known team and a known player ===
+  pressing "/" puts the cursor in the search box: true
+  "team spirit" finds Team Spirit in Dota 2: yes, as "Team Spirit" (Dota 2)
+    all teams shown: Spirit (CS2) | Team Spirit (Dota 2) | Team Spirit (LoL) | Spirit Academy Black (CS2) | Spirit Academy Green (CS2) | Spirit Academy (CS2) | Spirit HU (CS2)
+  saved search-desktop.png
+    the open search box sits right of the logo, on the same line: yes (box starts 238px from the left, logo ends at 206px)
+  "team spirit" finds Spirit in CS2: yes, as "Spirit" (CS2)
+  "navi" finds Natus Vincere in CS2: yes, as "Natus Vincere" (CS2)
+  "navi" finds Natus Vincere in Dota 2: yes, as "Natus Vincere" (Dota 2)
+  "s1mple" finds s1mple: yes, as "s1mple" (Aleksandr Kostyliev · CS2 · BC.Game Esports)
+    all players shown: s1mple (Aleksandr Kostyliev · CS2 · BC.Game Esports) | s1mple (Paavan Gupta · Valorant) | xrts1mple (Ruitao Xiao · CS2 · Souls-Land)
+  "yatoro" finds Yatoro: yes, as "Yatoro" (Ilya Mulyarchuk · Dota 2 · Team Spirit)
+  a search with no match says: "No team, player, or current event matches “zzqqxx”."
+  Esc closes the results: true | what was typed is kept: true
+  a tap elsewhere closes the results: true | a tap on the box brings them back: true
+=== 8. Following is switched off: no star or Follow button, and a list saved earlier changes nothing ===
+  nothing followed: featured SAW vs Lazer Cats (CS2) | tabs CS2, LoL, Dota 2, Valorant
+    schedule: CIS Battle Season 5 2026 (Dota 2, live) ; EPL Masters Season 4 2026 (Dota 2, live) ; Roman Imperium Cup Season 10 2026 (Counter-Strike, live) ; ESL Challenger League Europe Finals season 52 2026 (Counter-Strike, live) ; VCT Americas Kickoff: Last Chance Qualifier 2027 (Valorant, live)
+  a list saved earlier (Team Spirit, NAVI, Call of Duty League Major 1 Qualifiers 2027): featured SAW vs Lazer Cats (CS2) | tabs CS2, LoL, Dota 2, Valorant | stars and Follow buttons on the page: 0
+    schedule: CIS Battle Season 5 2026 (Dota 2, live) ; EPL Masters Season 4 2026 (Dota 2, live) ; Roman Imperium Cup Season 10 2026 (Counter-Strike, live) ; ESL Challenger League Europe Finals season 52 2026 (Counter-Strike, live) ; VCT Americas Kickoff: Last Chance Qualifier 2027 (Valorant, live)
+  the page is in the same order as with nothing saved: yes
+  search for "team spirit": 7 results, 0 Follow buttons | the saved list left as it was: yes
+=== 10. Phone, 360 wide, with search open ===
+  page width 360px on a 360px screen | sideways scrolling: none | Live now, the schedule, then Events: true
+  featured card: 1 stream icon(s) shown | anything cut off at the card edge: Watch on Twitch (bad) | both team names start level: true
+CHECK FAILED: the featured card does not fit a 360px phone
+=== Test browser ===
+  extensions synced into the throwaway profile: 0
+=== Browser console ===
+  clean: no errors, no warnings, no failed requests
+=== PandaScore calls made by the server ===
+  23 calls | 285 of 1000 used this hour
+=== Cito calls made by the server ===
+  0 calls
+=== Result ===
+  FAILED
+exit 1

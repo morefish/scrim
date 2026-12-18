@@ -33,6 +33,16 @@ export function dayName(t: Date | string, now: Date): string {
   return new Date(t).toLocaleDateString([], { weekday: 'long' });
 }
 
+/** A heading over a day of matches: "Today", "Tomorrow", "Yesterday", or "Mon, Dec 14" ("Mon, Dec 14, 2025" in another year). */
+export function dayHeading(t: Date | string, now: Date): string {
+  const k = dayKey(t);
+  if (k === dayKey(now)) return 'Today';
+  if (k === dayKey(addDays(now, 1))) return 'Tomorrow';
+  if (k === dayKey(addDays(now, -1))) return 'Yesterday';
+  const d = new Date(t);
+  return d.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric', ...(d.getFullYear() === now.getFullYear() ? {} : { year: 'numeric' }) });
+}
+
 /** "Today", "Tomorrow", "Friday" for the days around now. Further away, the date: "Jan 15". */
 export function dayOrDate(t: Date | string, now: Date): string {
   const days = Math.abs(new Date(t).getTime() - now.getTime()) / 86_400_000;

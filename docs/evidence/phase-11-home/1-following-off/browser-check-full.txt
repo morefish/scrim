@@ -1,0 +1,336 @@
+=== 0. The data route refuses ranges the page never asks for ===
+  a day last January: HTTP 400
+  a ten-day range: HTTP 400
+  nonsense: HTTP 400
+  an events list that does not exist: HTTP 400
+  a one-letter search: HTTP 400
+  a 41-letter search: HTTP 400
+  team numbers that are not numbers: HTTP 400
+  31 teams at once: HTTP 400
+  PandaScore calls caused: 0
+=== 1. Desktop, 1440 wide ===
+  liveNote: null
+  featured: "PURE 0 – 1 Game 2 Best of 3 HOTU"
+  featuredEvent: "CS2 DraculaN Season 8 2026 Playoffs"
+  watch: "http://127.0.0.1:3210/match/1865419"
+  liveCards: 0
+  alsoLive: 3
+  scheduleEvents: 22
+  scheduleRows: 73
+  liveRows: 6
+  events: 1
+  tabs: 10
+  tabsWithLiveCount: 2
+  logos: 147
+  initialsTiles: 23
+  flippedLogos: 1
+  colorOnFeatured: "--c1: rgb(221 253 0);"
+  fontsLoaded: ["Big Shoulders normal","Instrument Sans 100%"]
+  brandStretch: "100%"
+  railVisibleWithoutScrolling: true
+  yourTeamsCard: false
+  scheduleSubLines: ["Group Stage","Playoffs","Group B","Group Stage · Playoffs","Group C","Group A"]
+  sourceCredit: true
+  no "tier" on the home page
+  saved home-desktop.png
+  saved home-desktop-full.png
+=== 2. Dark only, and the Events card: Ongoing, Upcoming, Finished (2026-12-16) ===
+  a light and dark switch in the header: none | with "light" saved from before, the page is: dark (--bg lab(4.4437% -1.33002 -3.45889))
+  Upcoming: 0 event(s), it says "No big events in the next two weeks."
+  no "tier" on the Upcoming tab
+    the data gives 0, 0 of them still under way | the tab shows the rest, in its order: yes
+  saved home-desktop-events-upcoming.png
+  Finished: 0 event(s), it says "No big events ended in the last three days."
+  no "tier" on the Finished tab
+    the data gives 0, 0 of them still under way | the tab shows the rest, in its order: yes
+  saved home-desktop-events-finished.png
+  Ongoing: 1 event(s) | Call of Duty League Major 1 Qualifiers 2027: Group Stage
+  no "tier" on the Ongoing tab
+=== 3. One game ===
+  clicked the tab: CS2 4 | pressed tab now: CS2
+  schedule events: 16 | every schedule event is that game: true
+  saved home-desktop-one-game.png
+=== 4. Tomorrow, every tier ===
+  day: Fri 18 | events: 23 | rows: 45 | rows with a start time: 45
+  no "tier" on tomorrow's schedule
+  saved home-desktop-tomorrow-full.png
+=== 5. Phone, 360 wide ===
+  page width 360px on a 360px screen | sideways scrolling: none
+  saved home-phone-360.png
+  saved home-phone-360-full.png
+  featured card's games: wider than the screen, so they scroll | a swipe along them lands on: the games
+=== 6. A live score changes with no reload ===
+  watching match 1865419 (PURE) | on screen now: 0 1  | schedule row: 0 – 1
+  after 14 s: 1 1  | schedule row: 1 – 1
+  page reloaded: no | refreshes of live data seen: 1
+  the changed number popped: in Live now yes | in its schedule row yes | numbers popping on the page: 2
+=== 7. Search finds a known team and a known player ===
+  pressing "/" puts the cursor in the search box: true
+  "team spirit" finds Team Spirit in Dota 2: yes, as "Team Spirit" (Dota 2)
+    all teams shown: Spirit (CS2) | Team Spirit (Dota 2) | Team Spirit (LoL) | Spirit Academy Black (CS2) | Spirit Academy Green (CS2) | Spirit Academy (CS2) | Spirit HU (CS2)
+  saved search-desktop.png
+    the open search box sits right of the logo, on the same line: yes (box starts 262px from the left, logo ends at 234px)
+  "team spirit" finds Spirit in CS2: yes, as "Spirit" (CS2)
+  "navi" finds Natus Vincere in CS2: yes, as "Natus Vincere" (CS2)
+  "navi" finds Natus Vincere in Dota 2: yes, as "Natus Vincere" (Dota 2)
+  "s1mple" finds s1mple: yes, as "s1mple" (Aleksandr Kostyliev · CS2 · BC.Game Esports)
+    all players shown: s1mple (Aleksandr Kostyliev · CS2 · BC.Game Esports) | s1mple (Paavan Gupta · Valorant) | xrts1mple (Ruitao Xiao · CS2 · Souls-Land)
+  "yatoro" finds Yatoro: yes, as "Yatoro" (Ilya Mulyarchuk · Dota 2 · Team Spirit)
+  a search with no match says: "No team, player, or current event matches “zzqqxx”."
+  Esc closes the results: true | what was typed is kept: true
+  a tap elsewhere closes the results: true | a tap on the box brings them back: true
+=== 8. Following is switched off: no star or Follow button, and a list saved earlier changes nothing ===
+  nothing followed: featured PURE vs HOTU (CS2) | tabs CS2, LoL, Dota 2, Valorant
+    schedule: CIS Battle Season 5 2026 (Dota 2, live) ; EPL Masters Season 4 2026 (Dota 2, live) ; Roman Imperium Cup Season 10 2026 (Counter-Strike, live) ; DraculaN Season 8 2026 (Counter-Strike, live) ; Epicbet Open Season 2 2026 (Counter-Strike, live)
+  a list saved earlier (Team Spirit, NAVI, Call of Duty League Major 1 Qualifiers 2027): featured PURE vs HOTU (CS2) | tabs CS2, LoL, Dota 2, Valorant | stars and Follow buttons on the page: 0
+    schedule: CIS Battle Season 5 2026 (Dota 2, live) ; EPL Masters Season 4 2026 (Dota 2, live) ; Roman Imperium Cup Season 10 2026 (Counter-Strike, live) ; DraculaN Season 8 2026 (Counter-Strike, live) ; Epicbet Open Season 2 2026 (Counter-Strike, live)
+  the page is in the same order as with nothing saved: yes
+  search for "team spirit": 7 results, 0 Follow buttons | the saved list left as it was: yes
+=== 10. Phone, 360 wide, with search open ===
+  page width 360px on a 360px screen | sideways scrolling: none | Live now, the schedule, then Events: true
+  featured card: 1 button(s) | anything cut off at the card edge: no | both team names start level: true
+  saved phone-360-step10.png
+  saved phone-360-step10-full.png
+  search on the phone: box 328px wide, results from 16px to 344px with 7 rows | sideways scrolling: none
+  saved search-phone-360.png
+  Esc folds search back into its icon: true
+=== 12. A live match page, opened from the home page, plays its stream ===
+  a tap on the featured card leads to: /match/1865419 | this step opens match 1865420 from its card in Live now
+  opened match 1865420 by clicking its card | page reloaded: no | address: /match/1865420
+  page title: "Eternal Fire vs Monte · Scrim" | CS2 DraculaN Season 8 2026 Playoffs
+  header: Eternal Fire vs Monte | 0 – 1 GAME 2 Best of 3
+  stream panel: "LIVE Watch the official stream Kick · English" | players loaded before any click: 0
+  streams offered: Kick · English (plays here) | Kick · Turkish (plays here) | Twitch · Russian (plays here)
+  lineups: EF: MisteM, regali, Soulfly, Kvem, jottAAA | MNTE: sdy, mantuu, CYPHER, br0, st0m4k
+  More from Playoffs 8 of 29 matches: Final ENVY 2 – 1 EF | Final ILLYR 0 – 2 9INE | Final BAL BA 0 – 2 HT | …
+  Recent meetings These two have not played each other recently.
+  score on the page: 0 – 1 | /api/match says: Eternal Fire 0, Monte 1 (live)
+  games: Game 1 / Monte / 45 min | Game 2 / Live now | Game 3 / If needed
+  saved match-live-desktop.png
+  pressed play | player address: https://player.kick.com/draculancs?autoplay=true
+  player is named "Stream: Kick · English" | allowed: autoplay; fullscreen; encrypted-media; picture-in-picture | fills the 16:9 panel: true (806 x 453)
+  keyboard focus after pressing play is on: the player
+  inside the player: "Counter-Strike 2 ENVY v ETERNAL FIRE | DAY 3 | DRACULAN SEASON 8 DRACULANCS LIVE 1.8K watching 05:23:38 LIVE Visit KICK for HD quality"
+  video: 1280px wide, running, with sound, clock went from 0.5 s to 5.5 s in 5 s
+  the stream is playing inside our page: yes
+  saved match-live-playing-desktop.png
+  picked another stream (Kick · Turkish) | player address now: https://player.kick.com/rootthegamer?autoplay=true
+  on a 360px phone: page width 360px | sideways scrolling: none | anything past the screen edge: no | both names start level: true
+  phone layout, top to bottom: stream, games, lineups, stage, meetings | player 328 x 185
+  saved match-live-phone-360.png
+  saved match-live-phone-360-full.png
+  a stream button with a very long name: 328px wide on a 360px screen | page width 360px | cut short, page not widened: yes
+  featured card: its buttons "Kick" | a stream line: none
+  a tap on the featured card leads to /match/1865419 | links out: Kick → kick.com
+  one tap on the featured card opened the match page with the player already started: yes | address: /match/1865419 | page title: "PURE vs HOTU · Scrim"
+  inside the player: "Counter-Strike 2 HOTU v PURE | DAY 3 | DRACULAN SEASON 8 DRACULANCSb LIVE 1.1K watching 05:13:33 LIVE Visit KICK for HD quality"
+  video: 1280px wide, running, with sound, clock went from 0.1 s to 5.1 s in 5 s
+  the stream is playing inside our page: yes
+  the same address opened again (a reload, or a copied link): players started with no press on play: 0
+  another site, player.twitch.tv: match 1865620, "SAW vs Lazer Cats · Scrim" (live)
+  pressed play | player address: https://player.twitch.tv/?channel=roman&parent=127.0.0.1&autoplay=true
+  inside the player: "Catch roman right after this ad break; stick around to support the stream! Ad (0:10) Ad Learn More Volume 720P60"
+  video: 1920px wide, running, with sound, clock went from 0.1 s to 5 s in 5 s
+  the stream is playing inside our page: yes
+  saved match-live-playing-twitch.png
+  stream sites tested with a live match: player.kick.com, player.twitch.tv
+=== 13. A finished match page shows the result of each game ===
+  page title: "Revenant XSpark vs Sharper Esport · Scrim" | Valorant VCT Pacific Kickoff - Last Chance Qualifier 2026 Playoffs
+  header: Revenant XSpark vs Sharper Esport | 0 – 2 Final Best of 3 Today
+  stream panel: "This match has ended Twitch shows the channel, not a replay of this match." | players loaded before any click: 0
+  streams offered: Channel · Twitch · English (link out)
+  lineups: RXS: HellfightR, Lightningfast, Hoax, venka, DcRulz | SPE: PTC, Kadoom, Laz, Apinya, NIZ
+  More from Playoffs 5 matches: Final KRY 1 – 2 MeatZn | Dec 18 SPE vs MeatZn | Dec 18 RXS vs KRY | …
+  Recent meetings These two have not played each other recently.
+  final score on the page: Revenant XSpark 0 – 2 Sharper Esport | loser dimmed: yes / no
+    Game 1 | Sharper Esport | 42 min | 12:04 AM
+    Game 2 | Sharper Esport | 40 min | 1:03 AM
+  per-game results match the data (2 games): yes
+  saved match-finished-desktop.png
+  saved match-finished-desktop-full.png
+  this match has no recording that plays here, so the replay was not tested
+=== 14. A match that has not started, and the way back keeps the game and the day ===
+  "Scores" leads back to: / | page title: "Scrim · live esports scores"
+  chose on the home page: {"tab":"Valorant","day":"Fri 18"}
+  opened match 1872246 by clicking its schedule row | status: upcoming
+  page title: "Nongshim RedForce vs Rex Regum Qeon · Scrim" | Valorant Gwangju Esports Series 2026 Group Stage
+  header: Nongshim RedForce vs Rex Regum Qeon | 9:00 PM Tomorrow in 35h 13m Best of 3
+  stream panel: "No stream listed This event has not listed one yet." | players loaded before any click: 0
+  streams offered: none
+  lineups: NS: Rb, UdoTan, Francis, Ivy, Xross | RRQ: Autumn, xffero, Monyet, xavi8k, Jemkin
+  More from Group Stage 3 matches: Dec 19 Gen.G vs QTD | Dec 19 Gen.G vs RRQ | Dec 20 NS vs QTD
+  Recent meetings NS 1 – 1 RRQ Aug 9 NS 1 – 2 RRQ Feb 13 NS 3 – 2 RRQ
+  Games card shown: false (a match that has not started has none)
+  pressed tab on the match page: Valorant
+  saved match-upcoming-desktop.png
+  after the browser's Back button: {"tab":"Valorant","day":"Fri 18"} | kept: yes
+  after the page's own "Scores" button: {"tab":"Valorant","day":"Fri 18"} | kept: yes
+  "All games" on the match page leads to: / with "All games" pressed | page title: "Scrim · live esports scores"
+  the page was never reloaded along the way: true
+=== 15. A match that ends turns to Final at once ===
+  match 1872351 | schedule row before: Live MODUS 0 – 0 Monaspa Game 1
+  after 30 s (the next refresh of the live list): Final MODUS 0 – 0 Monaspa
+  still under Live now: no | times the page asked for that one match: 1
+  match page 1875597 (finished) | row of match 1875599 in its stage list, before: Dec 18 SPE vs MeatZn
+  after it joined the live list (30 s): Live SPE 1 – 0 MeatZn
+  after it left the live list (31 s, then 0.2 s for the answer): Final SPE 2 – 0 MeatZn | times the page asked for that one match: 1
+=== 16. Addresses that lead nowhere ===
+  a match number that is not a number: HTTP 400 | A match is asked for by its number.
+  match number 0: HTTP 400 | A match is asked for by its number.
+  a ten-digit match number: HTTP 400 | A match is asked for by its number.
+  the extras of a bad number: HTTP 400 | A match is asked for by its number.
+  a match that does not exist: HTTP 404 | There is no match with that number.
+  its extras: HTTP 404 | There is no match with that number.
+  a match page for a bad number: HTTP 404 | our own "This page does not exist" page
+  a page that does not exist: HTTP 404 | our own "This page does not exist" page
+  the page of a match that does not exist says: "There is no match with that number It may have been taken off the schedule. The scores page has what is on now."
+=== 17. Event, team, and player pages, for two events that are on now in two different games ===
+  bigger events on now: 1 | looked at: Call of Duty League Major 1 Qualifiers 2027 (Call of Duty)
+  NOT TESTED in two games: 0 bigger event(s) with teams could be found right now.
+=== 18. Following from a team page ===
+  off: following is switched off (Phase 11), so there is no Follow button to press
+=== 19. The ways into the new pages: a match page, Events, the schedule, and search ===
+  NOT TESTED: no team page was opened in step 17.
+=== 20. A player with no team (a one-on-one game) ===
+  "SHIN" | Shin Hee-bum StarCraft 2 | team button: none | side column: none
+  Last 5 results, latest first: lost, won, won, lost, lost | 10 of their own results, each with a win or loss | L | herO | 0 – 4 | Playoffs | Dec 11 || W | Rogue | 2 – 1 | Group C | Dec 10
+  saved player-solo.png
+=== 21. Addresses of the new pages that lead nowhere ===
+  a team number that is not a number: HTTP 400
+  player number 0: HTTP 400
+  a ten-digit event number: HTTP 400
+  a stage that is not a number: HTTP 400
+  a team page for a bad number: HTTP 404
+  an event page for a bad number: HTTP 404
+  PandaScore calls caused by those: 0
+  a team that does not exist: HTTP 404 | There is no team with that number.
+  a player that does not exist: HTTP 404 | There is no player with that number.
+  an event that does not exist: HTTP 404 | There is no event with that number.
+  a stage of another event: HTTP 404 | There is no stage with that number.
+  the team page for a number that does not exist says: "There is no team with that number The address may be mistyped. Search at the top of the page finds teams, players, and events."
+  the player page for a number that does not exist says: "There is no player with that number The address may be mistyped. Search at the top of the page finds teams, players, and events."
+  the event page for a number that does not exist says: "There is no event with that number The address may be mistyped. Search at the top of the page finds teams, players, and events."
+=== 22. Hide scores: no score, winner, standings, or game result on any page ===
+  off: Hide scores is switched off in the site for now (Phase 9b), so there is nothing to try
+=== 23. What each page shows while loading, when nothing is on, and when the data cannot be had ===
+  the home page, before its data arrives: 3 placeholder blocks, 3 parts marked as loading for screen readers, error messages: none
+  saved state-home-loading.png
+  a match page, before its data arrives: 3 placeholder blocks, 1 parts marked as loading for screen readers, error messages: none
+  saved state-match-loading.png
+  NOT TESTED: no team was at hand to look at while loading.
+  a game with nothing on today (LoL): Live now says "Nothing big is live in LoL right now Pick a day in the schedule below to see what is coming." | the schedule says "No LoL matches on Thursday, December 17 Pick another day." | Events says "No big LoL events on right now."
+  saved state-home-nothing-on.png
+  home with the data routes failing: "Scores are unavailable right now The page keeps trying every 30 seconds." | "The schedule is unavailable right now The page keeps trying." | "Events are unavailable right now."
+  saved state-home-unavailable.png
+  the routes work again: Live now came back by itself after 31 s, with no reload
+  the live route fails while 4 live matches are on screen: 4 still shown | the note reads "No update since 9:49 AM, still trying"
+  saved state-home-stale.png
+  the route works again: the note is gone
+  the device goes offline: the note reads "No update since 9:50 AM, still trying"
+  back online: the note is gone
+  a match page with its route failing: "This match is unavailable right now The page tries again every minute."
+  saved state-match-unavailable.png
+  NOT TESTED: nothing was at hand to open a team page with its route failing.
+  NOT TESTED: nothing was at hand to open an event page, one stage failing with its route failing.
+  search with its route failing: "Search is unavailable right now."
+  a big event with a match live (STAND-IN: a match of today was handed to the page as live in this event): its lines read "Call of Duty League Major 1 Qualifiers 2027 | 1 live" | before: "Call of Duty League Major 1 Qualifiers 2027 | Group Stage"
+    row height 82px, before 82px | lines cut short: 0
+  saved events-live-line.png
+=== 24. The home page as it loads: how much moves, when the biggest thing is drawn, and what it weighs ===
+  on a desktop, 1440 wide: layout shift 0.031 (good is 0.1 or less) | biggest thing drawn at 84 ms (B: "0") | time the page was too busy to respond: 0 ms
+    weight as sent: 1038 KB in all | scripts 168 KB | styles 14 KB | fonts 87 KB | images 725 KB | data 31 KB | page 13 KB
+    heights once loaded: the schedule's header 42px | Live now 710px under its title
+    the Events card: 164px once loaded, 1 event(s) under way | its rows' placeholder holds 328px
+    in turn the biggest thing drawn: 28 ms: H2, 6622 px2 (sec-h > H2, 154x36) | 52 ms: B, 8094 px2 (einfo > B, 284x38) | 84 ms: B, 13528 px2 (big > B, 86x108)
+    the big slot of Live now: 413px, holding a live match | its placeholder holds 413px
+    moved 0.030 at 72 ms: s-sched sched pushed off the screen
+  on a phone, 360 wide, on a slow connection: layout shift 0.013 (good is 0.1 or less) | biggest thing drawn at 652 ms (H2: "SCHEDULE") | time the page was too busy to respond: 109 ms
+    weight as sent: 951 KB in all | scripts 168 KB | styles 14 KB | fonts 87 KB | images 638 KB | data 31 KB | page 13 KB
+    heights once loaded: the schedule's header 86px | Live now 538px under its title
+    the Events card: 202px once loaded, 1 event(s) under way | its rows' placeholder holds 328px
+    in turn the biggest thing drawn: 652 ms: H2, 6624 px2 (sec-h > H2, 182x30)
+    the big slot of Live now: 458px, holding a live match | its placeholder holds 458px
+    moved 0.012 at 2175 ms: s-sched sched 64px down
+  on a desktop, with two teams followed: layout shift 0.031 (good is 0.1 or less) | biggest thing drawn at 88 ms (B: "0") | time the page was too busy to respond: 0 ms
+    weight as sent: 1038 KB in all | scripts 168 KB | styles 14 KB | fonts 87 KB | images 725 KB | data 31 KB | page 13 KB
+    heights once loaded: the schedule's header 42px | Live now 710px under its title
+    the Events card: 164px once loaded, 1 event(s) under way | its rows' placeholder holds 328px
+    in turn the biggest thing drawn: 32 ms: H2, 6622 px2 (sec-h > H2, 154x36) | 52 ms: B, 8094 px2 (einfo > B, 284x38) | 88 ms: B, 13528 px2 (big > B, 86x108)
+    the big slot of Live now: 413px, holding a live match | its placeholder holds 413px
+    moved 0.030 at 71 ms: s-sched sched pushed off the screen
+=== 26. The draft, heroes, and kills of a finished Dota 2 game (Phase 7b) ===
+  Team Synapse vs Legends Gaming (CIS Battle Season 5 2026, c-tier, match 1872330): 2 of 2 finished games have details
+    game 1 = OpenDota 9149342109: Legends Gaming played Radiant ("Legends Gaming" on OpenDota) | kills 25-45 | draft 24 | the same as OpenDota says
+    game 2 = OpenDota 9149427967: Team Synapse played Radiant ("Team Synapse" on OpenDota) | kills 32-44 | draft 24 | the same as OpenDota says
+  the Games table before the details arrived: 2 rows keeping room for the button | after: 2 open buttons | the table moved: no
+    TS Dire First pick 25 kills | rubikon155 Monkey King 4/8/5 · Stoic Witch Doctor 5/12/12 · Jeezy Nyx Assassin 7/11/10 · emptiness死 Doom 5/8/10 · Player not named Sand King 2/6/7 | 7 bans
+    Legends Gaming Radiant 45 kills | takizawa Largo 8/2/16 · armageddon Shadow Demon 8/4/23 · asdekor_r Jakiro 5/9/27 · nattynarwhal_ Void Spirit 10/4/20 · selfhate Clinkz 14/6/21 | 7 bans
+  24 hero pictures, 24 resized by our server, the widest 48px | 65 item pictures in 70 slots, 65 resized, the widest 48px | 65 picture files, 37 KB | the open button says expanded: true
+  at 1440px: the Games table is 806px in a card 806px wide | things cut off: 0 | lines of bans: 1 | item rows that spill or wrap: 0
+  saved details-desktop-page.png
+  saved details-desktop.png
+  at 360px: page width 360px | the Games table is 326px in a card 326px wide | things cut off: 0 | lines of bans: 1 | item rows that spill or wrap: 0 | names cut short with "…": none
+  saved details-phone-360.png
+=== 27. Live now at a busy hour: a fixed room, and one line for the rest (Phase 7c) ===
+  A SAVED BUSY HOUR: 19 live matches are given to this test browser in place of what is live now (fixtures/live-busy.json).
+  on a desktop, 1440 wide: the featured card, 2 more card(s), 3 "Also live" row(s) | the line reads "13 more live CS2 9Dota 2 3Valorant 1 Show", 48px tall | a screen reader hears "13 more live matches: CS2 9, Dota 2 3, Valorant 1. Show", collapsed
+    the counts by game it gives: 9 3 1 | of the matches not shown: 9 3 1
+  saved busy-desktop.png
+    tapped: 19 of 19 live matches shown | the line moved 0px | it reads "13 more live CS2 9Dota 2 3Valorant 1 Hide" | sideways scrolling: none
+  no "tier" on Live now at a busy hour, opened, on a desktop, 1440 wide
+  saved busy-desktop-open.png
+    by keyboard: Enter closed it, Space opened it | focus stayed on the line: yes
+    left open, then a game with nothing live, then All games again: the line comes back closed
+  on a phone, 360 wide: the featured card, 0 more card(s), 0 "Also live" row(s) | the line reads "18 more live CS2 11Dota 2 5Valorant 2 Show", 48px tall, its game counts cut short to fit | a screen reader hears "18 more live matches: CS2 11, Dota 2 5, Valorant 2. Show", collapsed
+    the counts by game it gives: 11 5 2 | of the matches not shown: 11 5 2
+  saved busy-phone-360.png
+    tapped: 19 of 19 live matches shown | the line moved 0px | it reads "18 more live CS2 11Dota 2 5Valorant 2 Hide" | sideways scrolling: none
+  no "tier" on Live now at a busy hour, opened, on a phone, 360 wide
+  saved busy-phone-360-open.png
+    by keyboard: Enter closed it, Space opened it | focus stayed on the line: yes
+    left open, then a game with nothing live, then All games again: the line comes back closed
+=== 28. A little motion (Phase 9d) ===
+  first load: 0 things animating, the page itself included | sliding highlights placed: tabs yes, days yes
+  tomorrow: the day highlight was moving at 110 ms (646 -> 704), and ended 1px off the new day | event cards fading in: 23 of 23
+  a game tab: the tab highlight ended 1px off it
+  off: following is switched off (Phase 11), so there is no star to bounce
+  page changes: the match page arrived as "in-fwd", the scores after "Scores" as "in-back"
+  with reduce motion on: event cards animating 0 | the highlight's glide 0s
+  saved motion-home.png
+=== 29. The stream before and after a match: on 15 minutes before the start, and 10 minutes after the end (2026-12-09) ===
+  MADE-UP TIMES on real matches: live 1875597, pre-show 1872330, post-show 1876427, held back 1876428, ended too long ago 1876429
+  1440 wide: heading "LIVE NOW" | note: none
+    pre: {"on":"pre","featured":true,"tag":"Pre-show","text":"Dota 2 CIS Battle Season 5 2026 Group Stage PRE-SHOW Team Synapse 10:00 AM Starts in 8m Best of 3 Legends Gaming Twitch","watch":"/match/1872330"}
+    live: {"on":null,"featured":false,"tag":"Game 2","text":"Valorant VCT Pacific Kickoff - Last Chance Qualifier 2026 GAME 2 Revenant XSpark 0 Sharper Esport 1 Twitch English Best of 3","watch":null}
+    post: {"on":"post","featured":false,"tag":"Post-show","text":"Dota 2 IESF World Championship 2026 POST-SHOW Greece 2 Argentina 0 Twitch English Final","watch":null}
+    held back shown: no | ended 12 minutes ago shown: no | live counts on the game tabs: [1]
+  no "tier" on Live now with a pre-show and a post-show
+  saved around-desktop.png
+  360 wide: featured the pre-show | note: none | the line reads "2 more live Dota 2 1Valorant 1 Show" | sideways scrolling: no
+  saved around-phone-360.png
+  pre-show match page: "PRE-SHOW Watch the pre-show Twitch · English" | play button: yes | stream buttons: ["BUTTON Twitch · English"]
+  saved around-match-pre.png
+  post-show match page: "POST-SHOW Watch the post-show Twitch · English" | play button: yes | stream buttons: ["BUTTON Twitch · English"]
+  saved around-match-post.png
+  a tap on the pre-show card: the match page opened and started https://player.twitch.tv/?channel=scrimcheck_pre
+=== 30. The maps of a big finished CS2 match, from Cito (2026-12-11) ===
+  NOT TESTED: no finished top-tier CS2 match of the last three days has maps from Cito.
+=== 25. Requests the page made to our own server ===
+  {"/api/live":53,"/api/events":32,"/api/matches":53,"/api/search":7,"/api/match/:id":21,"/api/match/:id/more":17,"/api/player/:id":2,"/api/team/:id":1,"/api/event/:id":1,"/api/match/:id/details":2} over 440 s
+=== Test browser ===
+  extensions synced into the throwaway profile: 0
+=== Browser console ===
+  clean: no errors, no warnings, no failed requests
+  caused on purpose by asking for things that do not exist:
+    network error: Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:3210/api/match/999999999
+    network error: Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:3210/api/match/999999999/more
+    network error: Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:3210/api/team/999999999
+    network error: Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:3210/api/player/999999999
+    network error: Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:3210/api/event/999999999
+=== PandaScore calls made by the server ===
+  80 calls | 115 of 1000 used this hour
+=== Cito calls made by the server ===
+  0 calls
+=== Result ===
+  passed what it could try, but 6 part(s) could not be tried: see the lines marked "NOT TESTED"
+exit 2

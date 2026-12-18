@@ -5,12 +5,11 @@
 // What the visitor follows comes first everywhere.
 
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
-import { useState } from 'react';
 import { useView } from '../app/providers';
 import { LIVE, getJson } from '../lib/fetch-json';
 import { teamIds } from '../lib/following';
 import { DAY_OFFSETS, addDays, dayKey, dayRange } from '../lib/format';
-import { nextUp, onAir, overlay, type EventsTab } from '../lib/home';
+import { nextUp, onAir, overlay } from '../lib/home';
 import type { EventSummary, Match } from '../lib/types';
 import { useEnded } from '../lib/use-ended';
 import { useFollowing } from '../lib/use-following';
@@ -48,13 +47,11 @@ export function Home() {
     queryFn: ({ signal }) => getJson<{ events: EventSummary[] }>('/api/events', signal),
     refetchInterval: 300_000,
   });
-  // The Events card's Upcoming and Finished tabs (2026-12-16). Each list is asked for only once its tab is opened.
-  // They change slowly, and the server keeps them an hour.
-  const [eventsTab, setEventsTab] = useState<EventsTab>('ongoing');
-  const tabQ = useQuery({
-    queryKey: ['events', eventsTab],
-    enabled: eventsTab !== 'ongoing',
-    queryFn: ({ signal }) => getJson<{ events: EventSummary[] }>(`/api/events?when=${eventsTab}`, signal),
+  // Events' Upcoming section, asked for with the page since it became one pane (Phase 11; it was a tab, 2026-12-16).
+  // It changes slowly, and the server keeps it an hour.
+  const upcomingQ = useQuery({
+    queryKey: ['events', 'upcoming'],
+    queryFn: ({ signal }) => getJson<{ events: EventSummary[] }>('/api/events?when=upcoming', signal),
     refetchInterval: 1_800_000,
     staleTime: 600_000,
   });
@@ -110,17 +107,17 @@ export function Home() {
     <>
       <GameTabs game={game} onGame={setGame} live={live ?? []} others={dayMatches} />
       <Main>
-        <div className="wrap page">
-          <div className="col">
+        {/* Phase 11: the drawing's layout, a 360px side column for Events; one column at 1120px and under, as before
+            (the parts then take the order set in app/globals.css: Live now, the schedule, Events). */}
+        <div className="wrap page grid grid-cols-[minmax(0,1fr)_360px] items-start gap-8 pb-16 pt-8 max-[1120px]:grid-cols-[minmax(0,1fr)] max-md:pb-10 max-md:pt-5">
+          <div className="col grid min-w-0 grid-cols-[minmax(0,1fr)] gap-10 max-[1120px]:contents">
             <LiveSection live={onNow} failed={liveQ.isError || liveQ.isPaused} updatedAt={liveQ.dataUpdatedAt} game={game} next={next} now={now} following={following} />
             <Schedule now={now} day={day} onDay={setDay} game={game} matches={dayMatches} failed={dayQ.isError} following={following} />
           </div>
-          <aside className="rail">
+          <aside className="rail sticky top-[74px] grid max-h-[calc(100vh-90px)] min-w-0 grid-cols-[minmax(0,1fr)] gap-5 overflow-y-auto pb-5 [scrollbar-width:none] max-[1120px]:contents [&::-webkit-scrollbar]:hidden">
             <EventsCard
-              tab={eventsTab}
-              onTab={setEventsTab}
-              other={eventsTab === 'ongoing' ? undefined : tabQ.data?.events}
-              otherFailed={tabQ.isError}
+              upcoming={upcomingQ.data?.events}
+              upcomingFailed={upcomingQ.isError}
               events={eventsQ.data?.events}
               failed={eventsQ.isError} live={live ?? []} known={[...(mineQ.data?.matches ?? []), ...fresh]} game={game} now={now} following={following} />
           </aside>

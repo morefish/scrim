@@ -6,6 +6,15 @@
 import { useSyncExternalStore } from 'react';
 import { NOTHING, parse, type Following } from './following';
 
+/**
+ * Switched off for now (Collin, Phase 11, 2026-12-16: "Remove the favoriting feature entirely from the site for now").
+ * Every page still asks useFollowing(), which answers an empty list: nothing is put first, and no star is marked.
+ * The stars and Follow buttons draw nothing (components/Follow.tsx). A list saved earlier stays in the browser, unread
+ * and unchanged. app/layout.tsx still reads it before the first paint, for the Your teams card, which is off too.
+ * To bring it back: set this to true, and set FOLLOWING in scripts/browser-check.mjs to true.
+ */
+export const FOLLOWING = false;
+
 const KEY = 'following';
 const listeners = new Set<() => void>();
 
@@ -17,6 +26,7 @@ let memory: string | null = null;
 let blocked = false;
 
 function read(): Following {
+  if (!FOLLOWING) return NOTHING;
   let text = memory;
   if (!blocked) {
     try { text = localStorage.getItem(KEY); } catch { blocked = true; }
@@ -53,6 +63,7 @@ export const useFollowing = (): Following => useSyncExternalStore(subscribe, rea
 
 /** Changes the follow list and saves it. Pass a function from the current list to the new one. */
 export function changeFollowing(change: (now: Following) => Following): void {
+  if (!FOLLOWING) return;
   const before = read();
   const after = change(before);
   // A change that hands back the very same list changed nothing: nothing to save, nobody to tell.

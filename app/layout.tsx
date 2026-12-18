@@ -45,8 +45,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <Header />
           {children}
         </Providers>
-        <footer className="foot">
-          <div className="wrap">
+        {/* Phase 11: the drawing's footer. */}
+        <footer className="foot border-t border-border text-xs text-muted-foreground [&_a]:underline [&_a]:underline-offset-2">
+          <div className="wrap flex flex-wrap justify-between gap-4 py-6 max-md:flex-col max-md:gap-2">
             <span>Scores can run a few minutes behind the broadcast.</span>
             <span>Source: PandaScore</span>
             {/* The licence of the Rocket League shield asks for this credit (components/GameMark.tsx). */}

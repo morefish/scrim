@@ -8,7 +8,7 @@ import { useEffect, useMemo } from 'react';
 import { LIVE, getJson } from '../lib/fetch-json';
 import { followsPlayer, refreshPlayerTeam, togglePlayer } from '../lib/following';
 import { gameLabel } from '../lib/home';
-import { countryName, facing, flagOf, pageOf, roleName, splitMatches } from '../lib/page-rules';
+import { countryName, facing, flagOf, pageOf, splitMatches } from '../lib/page-rules';
 import type { Competitor, PlayerPage } from '../lib/types';
 import { useEnded } from '../lib/use-ended';
 import { changeFollowing, useFollowing } from '../lib/use-following';
@@ -17,8 +17,9 @@ import { useTitle } from '../lib/use-title';
 import { Flag } from './Flag';
 import { FollowChip } from './Follow';
 import { Face, Logo, useWash } from './Logo';
-import { Back, Liquipedia, PAGE_QUERY, PageFrame, Waiting } from './PageParts';
-import { Form, MatchList, NextCard, Roster } from './TeamView';
+import { Back, CHIP, COL, CRUMBS, DIM, EV, GRID, Liquipedia, PAGE, PAGE_QUERY, PHEAD, PH_ACTS, PH_FACTS, PH_MAIN, PH_TITLE, PageFrame, Waiting } from './PageParts';
+import { cn } from '../lib/utils';
+import { Form, MatchList, NextCard } from './TeamView';
 
 export function PlayerView({ id }: { id: number }) {
   const clock = useNow();
@@ -57,20 +58,21 @@ export function PlayerView({ id }: { id: number }) {
   const [next, ...later] = upcoming ?? [];
   const realName = [player.firstName, player.lastName].filter(Boolean).join(' ');
   // The country is a flag before the facts, or its name among them when there is no flag for it.
-  const facts = [realName, flagOf(player.country) ? null : countryName(player.country), roleName(player.role), game ? gameLabel(game) : null].filter(Boolean);
+  // No position or game here (Collin, 2026-12-17).
+  const facts = [realName, flagOf(player.country) ? null : countryName(player.country)].filter(Boolean);
   const card = { id: player.id, name: player.handle, realName: realName || null, photo: player.photo, game, team: team && { id: team.id, name: team.name } };
 
   return (
     <PageFrame>
-      <div className="wrap mp" data-player={player.id}>
-        <nav className="crumbs" aria-label="Breadcrumb"><Back /><span className="ev"><span className="dim kind">Player</span></span></nav>
-        <article className="phead wash" style={wash}>
+      <div className={PAGE} data-player={player.id}>
+        <nav className={CRUMBS} aria-label="Breadcrumb"><Back /><span className={EV}><span className={cn(DIM, 'kind')}>Player</span></span></nav>
+        <article className={PHEAD} style={wash}>
           <Face photo={player.photo} />
-          <div className="ph-main">
-            <h1>{player.handle}</h1>
-            <p className="ph-facts"><Flag code={player.country} />{facts.map((x) => <span key={x}>{x}</span>)}</p>
-            <div className="ph-acts">
-              {team ? <Link className="chip" href={pageOf(team)} prefetch={false} data-team={team.id}><Logo of={team} />{team.name}</Link> : null}
+          <div className={PH_MAIN}>
+            <h1 className={PH_TITLE}>{player.handle}</h1>
+            <p className={PH_FACTS}><Flag code={player.country} />{facts.map((x) => <span key={x}>{x}</span>)}</p>
+            <div className={PH_ACTS}>
+              {team ? <Link className={CHIP} href={pageOf(team)} prefetch={false} data-team={team.id}><Logo of={team} />{team.name}</Link> : null}
               <FollowChip
                 on={followsPlayer(following, player.id)}
                 name={[player.handle, game ? gameLabel(game) : ''].filter(Boolean).join(', ')}
@@ -82,36 +84,24 @@ export function PlayerView({ id }: { id: number }) {
           {results ? <Form results={results} who={mine} now={now} /> : null}
         </article>
 
-        <div className="mgrid">
-          <div className="mcol">
+        <div className={GRID}>
+          <div className={`mcol ${COL}`}>
             {next ? <NextCard m={next} mine={mine} now={now} /> : null}
-            {later.length ? <MatchList title="After that" matches={later} who={mine} now={now} limit={4} part="upcoming" none="" /> : null}
-            <MatchList
-              title="Recent matches"
-              note={team ? 'The ones they played in' : 'Latest first'}
-              matches={results}
-              who={mine}
-              now={now}
-              limit={10}
-              part="results"
-              none="No matches are listed for this player."
-            />
+            {/* On desktop the two lists side by side (Collin, 2026-12-17); one list alone keeps the team page's main column width. */}
+            <div className={cn('lists grid items-start gap-6 max-md:gap-4', later.length ? 'grid-cols-[minmax(0,1fr)_minmax(0,1fr)] max-[1120px]:grid-cols-[minmax(0,1fr)]' : 'grid-cols-[minmax(0,1fr)] min-[1121px]:max-w-[calc(100%-392px)]')}>
+              {later.length ? <MatchList title="After that" matches={later} who={mine} now={now} part="upcoming" none="" /> : null}
+              <MatchList
+                title="Recent matches"
+                matches={results}
+                who={mine}
+                now={now}
+                limit={10}
+                part="results"
+                none="No matches are listed for this player."
+              />
+            </div>
           </div>
-          {team ? (
-            <aside className="mrail">
-              <section className="card" data-part="team">
-                <header className="card-h"><h2>Team</h2><span>{game ? gameLabel(game) : ''}</span></header>
-                <div className="erow">
-                  <Link className="mlink" href={pageOf(team)} prefetch={false} aria-label={`Open ${team.name}`} />
-                  <Logo of={team} />
-                  <span className="einfo"><b>{team.name}</b><span>{countryName(team.country) ?? 'Team'}</span></span>
-                </div>
-                {!page.teammates ? <p className="quiet">Teammates are unavailable right now.</p>
-                  : page.teammates.some((p) => p.active) ? <><h3 className="res-h">Teammates</h3><Roster players={page.teammates} /></>
-                  : null}
-              </section>
-            </aside>
-          ) : null}
+          {/* No Team card: the team is the button under the name (Collin, 2026-12-17). */}
         </div>
       </div>
     </PageFrame>

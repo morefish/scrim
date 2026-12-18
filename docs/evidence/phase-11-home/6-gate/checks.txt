@@ -1,0 +1,9 @@
+== type-check
+clean
+== tests
+ Test Files  18 passed (18)
+      Tests  339 passed (339)
+== build
+✓ Compiled successfully in 420ms
+== check-bundle
+PASS: neither key is in the build output.

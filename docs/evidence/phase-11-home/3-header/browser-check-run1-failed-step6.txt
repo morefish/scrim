@@ -1,0 +1,77 @@
+=== 0. The data route refuses ranges the page never asks for ===
+  a day last January: HTTP 400
+  a ten-day range: HTTP 400
+  nonsense: HTTP 400
+  an events list that does not exist: HTTP 400
+  the Finished events list, gone since Phase 11: HTTP 400
+  a one-letter search: HTTP 400
+  a 41-letter search: HTTP 400
+  team numbers that are not numbers: HTTP 400
+  31 teams at once: HTTP 400
+  PandaScore calls caused: 0
+=== 1. Desktop, 1440 wide ===
+  liveNote: null
+  featured: "PURE 0 – 1 Game 2 Best of 3 HOTU"
+  featuredEvent: "CS2 DraculaN Season 8 2026 Playoffs"
+  watch: "http://127.0.0.1:3210/match/1865419"
+  liveCards: 0
+  alsoLive: 3
+  scheduleEvents: 22
+  scheduleRows: 73
+  liveRows: 11
+  events: 1
+  tabs: 10
+  tabsWithLiveCount: 3
+  logos: 147
+  initialsTiles: 23
+  flippedLogos: 1
+  colorOnFeatured: "--c1: rgb(221 253 0);"
+  fontsLoaded: ["Big Shoulders normal","Instrument Sans 100%"]
+  brandStretch: "100%"
+  railVisibleWithoutScrolling: true
+  yourTeamsCard: false
+  scheduleSubLines: ["Group Stage","Playoffs","Group B","Group Stage · Playoffs","Group C","Group A"]
+  sourceCredit: true
+  no "tier" on the home page
+  saved home-desktop.png
+  saved home-desktop-full.png
+=== 2. Dark only, and Events in one pane: Ongoing, then Upcoming (Phase 11) ===
+  a light and dark switch in the header: none | with "light" saved from before, the page is: dark (--bg lab(4.4437% -1.33002 -3.45889))
+  tabs or other buttons in Events: none | sections: ONGOING then UPCOMING, in that order: yes
+  the pane's top against the featured card's: 0px
+  Ongoing: 1 event(s) | Call of Duty League Major 1 Qualifiers 2027: Group Stage
+  Upcoming: 0 event(s) | "None in the next two weeks."
+    0 of the ongoing events have a match live now, and say: (none to look at)
+    the data gives 0 upcoming, 0 of them still under way | the section shows the rest, in its order: yes
+  Upcoming with a STAND-IN (2 events under way handed to the page as upcoming, starting in 2 and 3 days): Spike Series Convergence EMEA - Türkiye 2026: Sat, Dec 19 ; European Pro League Season 11 2026: Sun, Dec 20
+  saved home-desktop-events-upcoming-standin.png
+  no "tier" on Events
+  saved home-desktop-events.png
+=== 3. One game ===
+  clicked the tab: CS2 7 | pressed tab now: CS2
+  schedule events: 16 | every schedule event is that game: true
+  saved home-desktop-one-game.png
+=== 4. Tomorrow, every tier ===
+  day: Fri 18 | events: 23 | rows: 45 | rows with a start time: 45
+  no "tier" on tomorrow's schedule
+  saved home-desktop-tomorrow-full.png
+=== 5. Phone, 360 wide ===
+  page width 360px on a 360px screen | sideways scrolling: none
+  saved home-phone-360.png
+  saved home-phone-360-full.png
+  featured card's games: wider than the screen, so they scroll | a swipe along them lands on: the games
+=== 6. A live score changes with no reload ===
+  watching match 1865419 (PURE) | on screen now: 0 1  | schedule row: 0 – 1
+CHECK FAILED: timed out waiting for the score to change on screen
+=== Test browser ===
+  extensions synced into the throwaway profile: 0
+=== Browser console ===
+  network error: Failed to load resource: net::ERR_CONNECTION_RESET http://127.0.0.1:3210/api/live
+  network error: Failed to load resource: net::ERR_CONNECTION_REFUSED http://127.0.0.1:3210/api/live
+=== PandaScore calls made by the server ===
+  6 calls | 162 of 1000 used this hour
+=== Cito calls made by the server ===
+  0 calls
+=== Result ===
+  FAILED
+exit 1

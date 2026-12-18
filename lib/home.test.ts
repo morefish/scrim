@@ -4,8 +4,8 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { NOTHING, teamCard, toggleEvent, togglePlayer, toggleTeam, type Following } from './following';
 import { addDays, dayKey, dayName, dayOrDate, dayRange, shortDate, until } from './format';
-import { GAMES, eventRows, eventStage, finishedEvents, followRows, formatLabel, gameCode, gameLabel, gameMark, isTop, justEnded, languageName, liveCounts, liveGame, liveRoom, lost, nextUp, onAir, overlay, scheduleGroups, seriesLength, shownGame, splitLive, stageLabel, streamOn, streamText, suggestTeams, tabOrder, upcomingEvents, visibleRows, watchLinks } from './home';
-import { pastSeriesToEvents, seriesToEvents, toMatch } from './pandascore/normalize';
+import { GAMES, eventRows, eventStage, followRows, formatLabel, gameCode, gameLabel, gameMark, isTop, justEnded, languageName, liveCounts, liveGame, liveRoom, lost, nextUp, onAir, overlay, scheduleGroups, seriesLength, shownGame, splitLive, stageLabel, streamOn, streamText, suggestTeams, tabOrder, upcomingEvents, watchLinks } from './home';
+import { seriesToEvents, toMatch } from './pandascore/normalize';
 import type { RawMatch, RawSerieFull } from './pandascore/raw';
 import type { EventSummary, Match } from './types';
 
@@ -269,15 +269,6 @@ describe('schedule', () => {
     expect(groups.reduce((n, g) => n + g.undecided, 0)).toBe(open.length);
   });
 
-  it('shortens a long event to its unfinished matches and the last results', () => {
-    const base = past.find((m) => m.status === 'finished') as Match;
-    const make = (id: number, status: Match['status']): Match => ({ ...base, id, status, startsAt: new Date(CAPTURED.getTime() + id * 60_000).toISOString() });
-    const long = [...Array.from({ length: 8 }, (_, i) => make(i, 'finished')), make(8, 'live'), make(9, 'upcoming'), make(10, 'upcoming')];
-    const shown = visibleRows(long, false);
-    expect(shown.map((m) => m.id)).toEqual([5, 6, 7, 8, 9, 10]);
-    expect(visibleRows(long, true)).toHaveLength(11);
-    expect(visibleRows(long.slice(0, 7), false)).toHaveLength(7);
-  });
 
   it('prefers the live copy of a match', () => {
     const live = running.find((m) => m.id === 1834890) as Match;
@@ -322,10 +313,7 @@ describe('big events', () => {
   });
 });
 
-describe('the Events card: Upcoming and Finished (2026-12-16)', () => {
-  /** When the past-events sample was captured (scripts/verify-events.mjs). */
-  const PAST_AT = new Date('2026-12-16T09:30:00Z');
-  const ended = pastSeriesToEvents(load<RawSerieFull[]>('series-past.json'));
+describe("Events' Upcoming section (2026-12-16)", () => {
   const coming = seriesToEvents(load<RawSerieFull[]>('series-upcoming.json'), EVENTS_AT);
 
   it('shows only the biggest events starting in the next two weeks, soonest first', () => {
@@ -337,22 +325,6 @@ describe('the Events card: Upcoming and Finished (2026-12-16)', () => {
     const at = (iso: string) => ({ ...coming[0], tier: 's' as const, startsAt: iso });
     expect(upcomingEvents([at('2026-12-20T19:08:00Z')], EVENTS_AT)).toHaveLength(1);
     expect(upcomingEvents([at('2026-12-20T19:09:00Z')], EVENTS_AT)).toHaveLength(0);
-  });
-
-  it('shows the bigger events that ended in the last three days, the most recently ended first', () => {
-    expect(ended.some((e) => !isTop(e))).toBe(true);
-    expect(finishedEvents(ended, PAST_AT).map((e) => e.name)).toEqual([
-      'Red Bull Home Ground 2026',
-      'Call of Duty League Kickoff Classic 2027',
-      'DreamLeague Season 30 2026',
-      'RLCS Club Championship Kick-Off 2027',
-      'PGL Major Singapore 2026',
-      'IntoTheTV x SOOP SC2 League Premier #2 2026',
-    ]);
-    // At 22:00 on Dec 16 DreamLeague (ended 22:18 on Dec 13) is still in its three days; RLCS (21:34) is not.
-    expect(finishedEvents(ended, new Date('2026-12-16T22:00:00Z')).map((e) => e.name)).toEqual(['Red Bull Home Ground 2026', 'Call of Duty League Kickoff Classic 2027', 'DreamLeague Season 30 2026']);
-    // An event that has not ended yet is not finished.
-    expect(finishedEvents([{ ...ended[0], tier: 's', endsAt: '2026-12-16T10:00:00Z' }], PAST_AT)).toEqual([]);
   });
 });
 

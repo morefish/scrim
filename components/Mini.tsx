@@ -9,6 +9,7 @@ import type { Match } from '../lib/types';
 import { Logo } from './Logo';
 import { MatchLink } from './MatchLink';
 import { Score } from './Motion';
+import { cn } from '../lib/utils';
 
 /** `lead` is the word or the date at the row's left edge. */
 export function Mini({ x, lead }: { x: Match; lead: string }) {
@@ -18,12 +19,13 @@ export function Mini({ x, lead }: { x: Match; lead: string }) {
   const played = !hide && (x.status === 'live' || x.status === 'finished');
   const dim = (i: 0 | 1) => (!hide && lost(x, i) ? ' lose' : '');
   return (
-    <div className="mini" data-match={x.id}>
+    // Phase 11: the home page's row. The old divider (a background) gives way to a border between two rows.
+    <div className="mini grid min-h-12 grid-cols-[64px_minmax(0,1fr)_56px_minmax(0,1fr)] items-center gap-2 bg-none px-5 text-sm font-medium max-md:px-4 [:is(.mini,.srow)+&]:border-t [:is(.mini,.srow)+&]:border-border/60" data-match={x.id}>
       <MatchLink m={x} note={lead} />
-      <span className={`mlead${x.status === 'live' ? ' lv' : ''}`}>{lead}</span>
-      <span className={`mt m0${dim(0)}`}><span>{shortName(a?.competitor)}</span><Logo of={a?.competitor} /></span>
-      <span className="msc num">{played ? <><Score value={a?.score ?? 0} of={`${x.id}-0`} /> – <Score value={b?.score ?? 0} of={`${x.id}-1`} /></> : <i>vs</i>}</span>
-      <span className={`mt m1${dim(1)}`}><Logo of={b?.competitor} /><span>{shortName(b?.competitor)}</span></span>
+      <span className={cn('mlead text-xs', x.status === 'live' ? 'lv gap-1.5 font-semibold' : 'font-normal text-muted-foreground')}>{lead}</span>
+      <span className={cn(`mt m0${dim(0)}`, 'gap-2 [&_.lg]:[--s:24px]', dim(0) && 'font-normal text-muted-foreground')}><span>{shortName(a?.competitor)}</span><Logo of={a?.competitor} /></span>
+      <span className="msc num font-display text-lg font-bold">{played ? <><Score value={a?.score ?? 0} of={`${x.id}-0`} /> <span className="text-muted-foreground/50">–</span> <Score value={b?.score ?? 0} of={`${x.id}-1`} /></> : <i>vs</i>}</span>
+      <span className={cn(`mt m1${dim(1)}`, 'gap-2 [&_.lg]:[--s:24px]', dim(1) && 'font-normal text-muted-foreground')}><Logo of={b?.competitor} /><span>{shortName(b?.competitor)}</span></span>
     </div>
   );
 }

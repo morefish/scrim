@@ -1,0 +1,415 @@
+=== 0. The data route refuses ranges the page never asks for ===
+  a day last January: HTTP 400
+  a ten-day range: HTTP 400
+  nonsense: HTTP 400
+  an events list that does not exist: HTTP 400
+  the Finished events list, gone since Phase 11: HTTP 400
+  a one-letter search: HTTP 400
+  a 41-letter search: HTTP 400
+  team numbers that are not numbers: HTTP 400
+  31 teams at once: HTTP 400
+  PandaScore calls caused: 0
+=== 1. Desktop, 1440 wide ===
+  liveNote: null
+  featured: null
+  featuredEvent: null
+  watch: null
+  liveCards: 0
+  alsoLive: 0
+  scheduleEvents: 23
+  scheduleRows: 72
+  liveRows: 0
+  events: 1
+  tabs: 10
+  tabsWithLiveCount: 0
+  logos: 139
+  initialsTiles: 22
+  flippedLogos: 7
+  colorOnFeatured: null
+  fontsLoaded: ["Big Shoulders normal","Instrument Sans 100%"]
+  brandStretch: "100%"
+  railVisibleWithoutScrolling: true
+  yourTeamsCard: false
+  scheduleSubLines: ["Group Stage","Playoffs","Group Stage · Playoffs","Group B","Group C","Group A"]
+  sourceCredit: true
+  no "tier" on the home page
+  saved home-desktop.png
+  saved home-desktop-full.png
+=== 2. Dark only, and Events in one pane: Ongoing, then Upcoming (Phase 11) ===
+  a light and dark switch in the header: none | with "light" saved from before, the page is: dark (--bg lab(4.4437% -1.33002 -3.45889))
+  tabs or other buttons in Events: none | sections: ONGOING then UPCOMING, in that order: yes
+  the pane's top against the featured card's: 0px
+  Ongoing: 1 event(s) | Call of Duty League Major 1 Qualifiers 2027: Group Stage
+  Upcoming: 0 event(s) | "None in the next two weeks."
+    0 of the ongoing events have a match live now, and say: (none to look at)
+    the data gives 0 upcoming, 0 of them still under way | the section shows the rest, in its order: yes
+  Upcoming with a STAND-IN (2 events under way handed to the page as upcoming, starting in 2 and 3 days): Spike Series Convergence EMEA - Türkiye 2026: Sat, Dec 19 ; European Pro League Season 11 2026: Sun, Dec 20
+  saved home-desktop-events-upcoming-standin.png
+  no "tier" on Events
+  saved home-desktop-events.png
+=== 3. One game ===
+  clicked the tab: CS2 | pressed tab now: CS2
+  schedule events: 17 | every schedule event is that game: true
+  saved home-desktop-one-game.png
+=== 4. Tomorrow, every tier ===
+  day: Fri 18 | events: 25 | rows: 59 | rows with a start time: 59
+  no "tier" on tomorrow's schedule
+  saved home-desktop-tomorrow-full.png
+=== 5. Phone, 360 wide ===
+  page width 360px on a 360px screen | sideways scrolling: none
+  saved home-phone-360.png
+  saved home-phone-360-full.png
+  no featured match, so swiping along its games was not tested
+=== 6. A live score changes with no reload ===
+  No match is live right now, so this could not be tested.
+=== 7. Search finds a known team and a known player ===
+  pressing "/" puts the cursor in the search box: true
+  "team spirit" finds Team Spirit in Dota 2: yes, as "Team Spirit" (Dota 2)
+    all teams shown: Spirit (CS2) | Team Spirit (Dota 2) | Team Spirit (LoL) | Spirit Academy Black (CS2) | Spirit Academy Green (CS2) | Spirit Academy (CS2) | Spirit HU (CS2)
+  saved search-desktop.png
+    the open search box sits right of the logo, on the same line: yes (box starts 238px from the left, logo ends at 206px)
+  "team spirit" finds Spirit in CS2: yes, as "Spirit" (CS2)
+  "navi" finds Natus Vincere in CS2: yes, as "Natus Vincere" (CS2)
+  "navi" finds Natus Vincere in Dota 2: yes, as "Natus Vincere" (Dota 2)
+  "s1mple" finds s1mple: yes, as "s1mple" (Aleksandr Kostyliev · CS2 · BC.Game Esports)
+    all players shown: s1mple (Aleksandr Kostyliev · CS2 · BC.Game Esports) | s1mple (Paavan Gupta · Valorant) | xrts1mple (Ruitao Xiao · CS2 · Souls-Land)
+  "yatoro" finds Yatoro: yes, as "Yatoro" (Ilya Mulyarchuk · Dota 2 · Team Spirit)
+  a search with no match says: "No team, player, or current event matches “zzqqxx”."
+  Esc closes the results: true | what was typed is kept: true
+  a tap elsewhere closes the results: true | a tap on the box brings them back: true
+=== 8. Following is switched off: no star or Follow button, and a list saved earlier changes nothing ===
+  nothing followed: featured none | tabs CS2, LoL, Dota 2, Valorant
+    schedule: CIS Battle Season 5 2026 (Dota 2) ; EPL Masters Season 4 2026 (Dota 2) ; Roman Imperium Cup Season 10 2026 (Counter-Strike) ; DraculaN Season 8 2026 (Counter-Strike) ; ESL Challenger League Europe Finals season 52 2026 (Counter-Strike)
+  a list saved earlier (Team Spirit, NAVI, Call of Duty League Major 1 Qualifiers 2027): featured none | tabs CS2, LoL, Dota 2, Valorant | stars and Follow buttons on the page: 0
+    schedule: CIS Battle Season 5 2026 (Dota 2) ; EPL Masters Season 4 2026 (Dota 2) ; Roman Imperium Cup Season 10 2026 (Counter-Strike) ; DraculaN Season 8 2026 (Counter-Strike) ; ESL Challenger League Europe Finals season 52 2026 (Counter-Strike)
+  the page is in the same order as with nothing saved: yes
+  search for "team spirit": 7 results, 0 Follow buttons | the saved list left as it was: yes
+=== 10. Phone, 360 wide, with search open ===
+  page width 360px on a 360px screen | sideways scrolling: none | Live now, the schedule, then Events: true
+  featured card: 0 stream icon(s) shown | anything cut off at the card edge: no | both team names start level: true
+  saved phone-360-step10.png
+  saved phone-360-step10-full.png
+  saved events-phone-360.png
+  search on the phone: box 328px wide, results from 16px to 344px with 7 rows | sideways scrolling: none
+  saved search-phone-360.png
+  Esc folds search back into its icon: true
+=== 12. A live match page, opened from the home page, plays its stream ===
+  NOT TESTED: no live match with a Twitch, YouTube, or Kick stream is on the home page right now, other than the featured card with no schedule row (0 live).
+=== 13. A finished match page shows the result of each game ===
+  the match page moved while it loaded: layout shift 0.005 (good is 0.1 or less) | 0.005 group/card flex flex-col overflow-hidden rounded-xl bg-card text-sm text-card-foregr
+  page title: "Revenant XSpark vs Sharper Esport · Scrim" | Valorant VCT Pacific Kickoff - Last Chance Qualifier 2026 Playoffs
+  header: Revenant XSpark vs Sharper Esport | 0–2 Final Best of 3 Today
+  stream panel: "This match has ended Twitch shows the channel, not a replay of this match." | players loaded before any click: 0
+  streams offered: English (link out)
+  lineups: RXS: HellfightR, Lightningfast, Hoax, venka, DcRulz | SPE: PTC, Kadoom, Laz, Apinya, NIZ
+  More from Playoffs: Final KRY 1 – 2 MeatZn | Dec 18 SPE vs MeatZn | Dec 18 RXS vs KRY | …
+  Recent meetings These two have not played each other recently.
+  final score on the page: Revenant XSpark 0 – 2 Sharper Esport | loser dimmed: yes / no
+    Game 1 | Sharper Esport | 42 min | 12:04 AM
+    Game 2 | Sharper Esport | 40 min | 1:03 AM
+  per-game results match the data (2 games): yes
+  saved match-finished-desktop.png
+  saved match-finished-desktop-full.png
+  this match has no recording that plays here, so the replay was not tested
+=== 14. A match that has not started, and the way back keeps the game and the day ===
+  "Scores" leads back to: / | page title: "Scrim · live esports scores"
+  chose on the home page: {"tab":"Valorant","day":"Fri 18"}
+  opened match 1872246 by clicking its schedule row | status: upcoming
+  page title: "Nongshim RedForce vs Rex Regum Qeon · Scrim" | Valorant Gwangju Esports Series 2026 Group Stage
+  header: Nongshim RedForce vs Rex Regum Qeon | 9:00 PM Tomorrow in 24h 8m Best of 3
+  stream panel: "No stream listed This event has not listed one yet." | players loaded before any click: 0
+  streams offered: none
+  lineups: NS: Rb, UdoTan, Francis, Ivy, Xross | RRQ: Autumn, xffero, Monyet, xavi8k, Jemkin
+  More from Group Stage: Dec 19 Gen.G vs QTD | Dec 19 Gen.G vs RRQ | Dec 20 NS vs QTD
+  Recent meetings Aug 9 NS 1 – 2 RRQ Feb 13 NS 3 – 2 RRQ
+  Games card shown: false (a match that has not started has none)
+  pressed tab on the match page: Valorant
+  saved match-upcoming-desktop.png
+  after the browser's Back button: {"tab":"Valorant","day":"Fri 18"} | kept: yes
+  after the page's own "Scores" button: {"tab":"Valorant","day":"Fri 18"} | kept: yes
+  "All games" on the match page leads to: / with "All games" pressed | page title: "Scrim · live esports scores"
+  the page was never reloaded along the way: true
+=== 15. A match that ends turns to Final at once ===
+  NOT TESTED: no live match is in today's schedule right now.
+  match page 1875597 (finished) | row of match 1875599 in its stage list, before: Dec 18 SPE vs MeatZn
+  after it joined the live list (30 s): Live SPE 1 – 0 MeatZn
+  after it left the live list (30 s, then 0.2 s for the answer): Final SPE 2 – 0 MeatZn | times the page asked for that one match: 1
+=== 16. Addresses that lead nowhere ===
+  a match number that is not a number: HTTP 400 | A match is asked for by its number.
+  match number 0: HTTP 400 | A match is asked for by its number.
+  a ten-digit match number: HTTP 400 | A match is asked for by its number.
+  the extras of a bad number: HTTP 400 | A match is asked for by its number.
+  a match that does not exist: HTTP 404 | There is no match with that number.
+  its extras: HTTP 404 | There is no match with that number.
+  a match page for a bad number: HTTP 404 | our own "This page does not exist" page
+  a page that does not exist: HTTP 404 | our own "This page does not exist" page
+  the page of a match that does not exist says: "There is no match with that number It may have been taken off the schedule. The scores page has what is on now."
+=== 17. Event, team, and player pages, for two events that are on now in two different games ===
+  bigger events on now: 1 | smaller: 23 | looked at: Call of Duty League Major 1 Qualifiers 2027 (Call of Duty); CIS Battle Season 5 2026 (Dota 2); EPL Masters Season 4 2026 (Dota 2); ESL Challenger League Europe Finals season 52 2026 (Counter-Strike); DraculaN Season 8 2026 (Counter-Strike); Roman Imperium Cup Season 10 2026 (Counter-Strike); ESL Challenger League South America Finals season 52 2026 (Counter-Strike)
+  too few bigger events have their teams listed, so 2 smaller one(s) are used
+  --- CIS Battle Season 5 2026 (Dota 2), a smaller event ---
+    the event page moved while it loaded: layout shift 0.003 (good is 0.1 or less)
+    event page: "CIS Battle Season 5 2026" | Dec 14 – 29 Online, Eastern Europe $20,000 prize pool 10 teams | tab title: CIS Battle Season 5 2026 · Scrim
+    stages: Group Stage (open) | Playoffs | Liquipedia link: https://liquipedia.net/dota2/index.php?search=CIS%20Battle%20Season%205%202026
+    Group Stage: standings table with 10 rows | the data has 10 | same as the data: yes
+      1 | MODUS | 6 – 0 | 12 – 2
+      2 | 4Pirates | 3 – 1 | 6 – 3
+      3 | Legends Gaming | 2 – 0 | 4 – 1
+    matches listed: 8 (8 of 45, nearest to now) | the data has 45 | teams listed: 8 (10, with the lineup each entered)
+  no "tier" on the event page of CIS Battle Season 5 2026
+  saved event-dota-2-standings.png
+  saved event-dota-2-standings-full.png
+    at 360px, the standings of CIS Battle Season 5 2026: page width 360px on a 360px screen | sideways scrolling: none
+  saved event-dota-2-standings-phone-360.png
+    a click on the first name in the table (MODUS) opens the team page of: MODUS
+    Playoffs: bracket with 14 matches | the data has 14 | teams placed: 0, the data has 0
+      Upper bracket: Quarterfinals x4, Semifinals x2 (lines: pair), Final x1 (lines: pair)
+      Lower bracket: Round 1 x2, Quarterfinals x2 (lines: line), Semifinal x1 (lines: pair), Final x1 (lines: line)
+      Grand final: the final x1
+      empty slots read: To be decided | Winner of Quarterfinal 2 | Winner of Quarterfinal 1 | Winner of Quarterfinal 3 | Winner of Quarterfinal 4
+      first matches: Quarterfinal 1 Dec 26 12:00 AM To be decided To be decided || Quarterfinal 2 Dec 26 3:00 AM To be decided To be decided
+      every match fits inside the card at 1440px: yes
+  saved event-dota-2-bracket.png
+  saved event-dota-2-bracket-full.png
+    at 360px, the bracket of CIS Battle Season 5 2026: page width 360px on a 360px screen | sideways scrolling: none
+  saved event-dota-2-bracket-phone-360.png
+    Group Stage: the first card under the stage tabs: teams | teams open before any tap: 0 | under the names: 5 players | 9 players | 5 players
+    a tap on Yellow Submarine opens its players: Rincyq · Rain · Vazya · mrls · aik | the data has Vazya · aik · Rain · Rincyq · mrls | each opens its player page: yes | inside the card at 1440px: yes
+  saved event-dota-2-teams.png
+    the same players at 360px: inside the card: yes
+    at 360px, the Teams card with Yellow Submarine open: page width 360px on a 360px screen | sideways scrolling: none
+  saved event-dota-2-teams-phone-360.png
+    team page, opened from the event's Teams list: "Yellow Submarine" | Dota 2 Russia | tab title: Yellow Submarine · Scrim
+      Last 5 results, latest first: won, lost, won, won, lost
+      next: Next match vs Zero Tenacity CIS Battle Season 5 2026 · Group Stage · Best of 3 6:00 AM Tomorrow · in 9h 6m | 4 more after that
+      results shown: 10 ("Show all 28") | the data has 28 | latest: W | PuckChamp | 2 – 0 | Group B | Dec 17
+      roster (2): Shigetsu Maxim Popadinec Position 1 | Rain Aleksandr Nekrasov Position 2
+      events: CIS Battle Season 5 2026 | EPL Masters Season 4 2026 | DreamLeague Season 30 2026 | 1win Essence Season 3 2026 | Liquipedia link: https://liquipedia.net/dota2/index.php?search=Yellow%20Submarine
+      flags: 2 of 2 players whose country has one (Ukraine, Russia) | photos: 0 | blank pictures: 2
+      latest result reads as the data says ("W | PuckChamp | 2 – 0"): yes
+  saved team-dota-2.png
+  saved team-dota-2-full.png
+    at 360px, the team page of Yellow Submarine: page width 360px on a 360px screen | sideways scrolling: none
+  saved team-dota-2-phone-360.png
+      a click on the first event in its Events card (CIS Battle Season 5 2026) opens the event page of: CIS Battle Season 5 2026
+    player page, opened from the roster: "Shigetsu" | Maxim Popadinec Position 1 Dota 2 | team: Yellow Submarine | tab title: Shigetsu · Scrim
+      no form | next: Next match vs Zero Tenacity CIS Battle Season 5 2026 · Group Stage · Best of 3 6:00 AM Tomorrow · in 9h 6m
+      matches shown: 10 (0 for the current team, with a win or loss) | the data has 40 | latest: Dec 17 KALMY 2 – 0 ICxI
+      teammates (1): Rain
+      country: the flag of Ukraine | picture: the blank picture
+  saved player-dota-2.png
+  saved player-dota-2-full.png
+    at 360px, the player page of Shigetsu: page width 360px on a 360px screen | sideways scrolling: none
+  saved player-dota-2-phone-360.png
+      the team button on the player page leads back to: Yellow Submarine
+      the team card on the player page opens: Yellow Submarine
+  --- DraculaN Season 8 2026 (Counter-Strike), a smaller event ---
+    the event page moved while it loaded: layout shift 0.003 (good is 0.1 or less)
+    event page: "DraculaN Season 8 2026" | Dec 15 – 20 LAN, Romania 39,000 United States Dollar prize pool 18 teams | tab title: DraculaN Season 8 2026 · Scrim
+    stages: Group D | Group H | Group E | Group G | Group A | Group B | Group C | Group F | Playoffs (open) | Liquipedia link: https://liquipedia.net/counterstrike/index.php?search=DraculaN%20Season%208%202026
+    Group D: standings table with 3 rows | the data has 3 | same as the data: yes
+      1 | BBL | 2 – 0 | 2 – 0
+      2 | WBT | 2 – 1 | 3 – 1
+      3 | Aimclub Academy | 0 – 3 | 0 – 4
+    matches listed: 4 (4 matches) | the data has 4 | teams listed: 3 (3, with the lineup each entered)
+  no "tier" on the event page of DraculaN Season 8 2026
+  saved event-cs-go-standings.png
+  saved event-cs-go-standings-full.png
+    at 360px, the standings of DraculaN Season 8 2026: page width 360px on a 360px screen | sideways scrolling: none
+  saved event-cs-go-standings-phone-360.png
+    a click on the first name in the table (BBL) opens the team page of: BBL
+    Playoffs: bracket with 30 matches | the data has 30 | teams placed: 44, the data has 44
+      Upper bracket: Round 1 x8, Quarterfinals x4 (lines: pair), Semifinals x2 (lines: pair), Final x1 (lines: pair)
+      Lower bracket: Round 1 x4, Round 2 x4 (lines: line), Round 3 x2 (lines: pair), Quarterfinals x2 (lines: line), Semifinals x1 (lines: pair), Final x1 (lines: line)
+      Grand final: the final x1
+      empty slots read: Winner of Semifinal 2 | Winner of Semifinal 1 | Winner of Round 2 match 1 | Winner of Round 2 match 2 | Winner of Round 2 match 3
+      first matches: Round 1 match 1 Final Inner Circle Esports 2 PURE 1 || Round 1 match 2 Final HOTU 0 WBT 2
+      every match fits inside the card at 1440px: no, the rounds scroll sideways
+  saved event-cs-go-bracket.png
+  saved event-cs-go-bracket-full.png
+    at 360px, the bracket of DraculaN Season 8 2026: page width 360px on a 360px screen | sideways scrolling: none
+  saved event-cs-go-bracket-phone-360.png
+    a click on a bracket match (Lower Bracket Round 2 match 1) opens the match page of: Luminosity vs HOTU
+    Group D: the first card under the stage tabs: teams | teams open before any tap: 0 | under the names: 5 players | 5 players | 5 players
+    a tap on WBT opens its players: DemQQ · Psycho · s4ltovsk1yy · Smash · tyr1k- | the data has Psycho · s4ltovsk1yy · DemQQ · Smash · tyr1k- | each opens its player page: yes | inside the card at 1440px: yes
+  saved event-cs-go-teams.png
+    the same players at 360px: inside the card: yes
+    at 360px, the Teams card with WBT open: page width 360px on a 360px screen | sideways scrolling: none
+  saved event-cs-go-teams-phone-360.png
+    team page, opened from the event's Teams list: "WBT" | CS2 Ukraine | tab title: WBT · Scrim
+      Last 5 results, latest first: lost, won, won, lost, won
+      next: Next match vs Hype Tech DraculaN Season 8 2026 · Playoffs · Best of 3 4:00 AM Tomorrow · in 7h 5m
+      results shown: 10 ("Show all 39") | the data has 39 | latest: L | Inner Circle Esports | 0 – 2 | Playoffs | Dec 17
+      roster (5): DemQQ Sergiy Demchenko | Psycho Alexandr Zlobin | s4ltovsk1yy Kyrylo Lytvynov | Smash Aleksandr Turchin | tyr1k- Maksym Tur
+      events: DraculaN Season 8 2026 | CCT Europe Series #15 2026 | European Pro League Season 10 2026 | NODWIN Clutch Series Season 14 2026 | Liquipedia link: https://liquipedia.net/counterstrike/index.php?search=WBT
+      flags: 5 of 5 players whose country has one (Ukraine, Ukraine, Ukraine, Ukraine, Ukraine) | photos: 1 | blank pictures: 4
+      latest result reads as the data says ("L | Inner Circle Esports | 0 – 2"): yes
+  saved team-cs-go.png
+  saved team-cs-go-full.png
+    at 360px, the team page of WBT: page width 360px on a 360px screen | sideways scrolling: none
+  saved team-cs-go-phone-360.png
+      a click on the first event in its Events card (DraculaN Season 8 2026) opens the event page of: DraculaN Season 8 2026
+    player page, opened from the roster: "DemQQ" | Sergiy Demchenko CS2 | team: WBT | tab title: DemQQ · Scrim
+      Last 5 results, latest first: lost, won, won, lost, won | next: Next match vs Hype Tech DraculaN Season 8 2026 · Playoffs · Best of 3 4:00 AM Tomorrow · in 7h 4m
+      matches shown: 10 (10 for the current team, with a win or loss) | the data has 40 | latest: L vs Inner Circle Esports 0 – 2 Playoffs Dec 17
+      teammates (4): Psycho, s4ltovsk1yy, Smash, tyr1k-
+      country: the flag of Ukraine | picture: the blank picture
+  saved player-cs-go.png
+  saved player-cs-go-full.png
+    at 360px, the player page of DemQQ: page width 360px on a 360px screen | sideways scrolling: none
+  saved player-cs-go-phone-360.png
+      the team button on the player page leads back to: WBT
+      the team card on the player page opens: WBT
+  in two games (Dota 2 and Counter-Strike): event pages 2, team pages 2, player pages 2 | standings tables shown: 2 | brackets shown: 2
+=== 18. Following from a team page ===
+  off: following is switched off (Phase 11), so there is no Follow button to press
+=== 19. The ways into the new pages: a match page, Events, the schedule, and search ===
+  a result row on the team page opens its match: PuckChamp vs Yellow Submarine
+  the event name on the match page opens: EPL Masters Season 4 2026
+  team names in the match header are links: PuckChamp -> /team/128357 | Yellow Submarine -> /team/1931
+  a player in the lineups (krol9ash) opens the player page of: krol9ash
+  the first team name in the match header opens the team page of: PuckChamp
+  a row in Events (Call of Duty League Major 1 Qualifiers 2027) opens the event page of: Call of Duty League Major 1 Qualifiers 2027
+  an event name in the schedule (CIS Battle Season 5 2026) opens the event page of: CIS Battle Season 5 2026
+  a click on the search result for "Yellow Submarine" opens the team page of: Yellow Submarine | results closed: true
+=== 20. A player with no team (a one-on-one game) ===
+  "SHIN" | Shin Hee-bum StarCraft 2 | team button: none | side column: none
+  Last 5 results, latest first: lost, won, won, lost, lost | 10 of their own results, each with a win or loss | L | herO | 0 – 4 | Playoffs | Dec 11 || W | Rogue | 2 – 1 | Group C | Dec 10
+  saved player-solo.png
+=== 21. Addresses of the new pages that lead nowhere ===
+  a team number that is not a number: HTTP 400
+  player number 0: HTTP 400
+  a ten-digit event number: HTTP 400
+  a stage that is not a number: HTTP 400
+  a team page for a bad number: HTTP 404
+  an event page for a bad number: HTTP 404
+  PandaScore calls caused by those: 0
+  a team that does not exist: HTTP 404 | There is no team with that number.
+  a player that does not exist: HTTP 404 | There is no player with that number.
+  an event that does not exist: HTTP 404 | There is no event with that number.
+  a stage of another event: HTTP 404 | There is no stage with that number.
+  the team page for a number that does not exist says: "There is no team with that number The address may be mistyped. Search at the top of the page finds teams, players, and events."
+  the player page for a number that does not exist says: "There is no player with that number The address may be mistyped. Search at the top of the page finds teams, players, and events."
+  the event page for a number that does not exist says: "There is no event with that number The address may be mistyped. Search at the top of the page finds teams, players, and events."
+=== 22. Hide scores: no score, winner, standings, or game result on any page ===
+  off: Hide scores is switched off in the site for now (Phase 9b), so there is nothing to try
+=== 23. What each page shows while loading, when nothing is on, and when the data cannot be had ===
+  the home page, before its data arrives: 3 placeholder blocks, 3 parts marked as loading for screen readers, error messages: none
+  saved state-home-loading.png
+  a match page, before its data arrives: 3 placeholder blocks, 1 parts marked as loading for screen readers, error messages: none
+  saved state-match-loading.png
+  a team page, before its data arrives: 3 placeholder blocks, 1 parts marked as loading for screen readers, error messages: none
+  saved state-team-loading.png
+  the held requests were let go, and the team page filled in: Yellow Submarine
+  a game with nothing on today (LoL): Live now says "Nothing big is live in LoL right now Pick a day in the schedule below to see what is coming." | the schedule says "No LoL matches on Thursday, December 17 Pick another day." | Events says "None on right now."
+  saved state-home-nothing-on.png
+  home with the data routes failing: "Scores are unavailable right now The page keeps trying every 30 seconds." | "The schedule is unavailable right now The page keeps trying." | "Unavailable right now."
+  saved state-home-unavailable.png
+  the routes work again: Live now came back by itself after 31 s, with no reload
+  the live route fails while 0 live matches are on screen: 0 still shown | the note reads "No update since 8:56 PM, still trying"
+  saved state-home-stale.png
+  the route works again: the note is gone
+  the device goes offline: the note reads "No update since 8:57 PM, still trying"
+  back online: the note is gone
+  a match page with its route failing: "This match is unavailable right now The page tries again every minute."
+  saved state-match-unavailable.png
+  a team page with its route failing: "This team is unavailable right now The page tries again every minute."
+  saved state-team-unavailable.png
+  an event page, one stage failing with its route failing: "This stage is unavailable right now The page tries again every minute." | the event's own header still shows: CIS Battle Season 5 2026
+  saved state-event-unavailable.png
+  search with its route failing: "Search is unavailable right now."
+=== 24. The home page as it loads: how much moves, when the biggest thing is drawn, and what it weighs ===
+  on a desktop, 1440 wide: layout shift 0.001 (good is 0.1 or less) | biggest thing drawn at 108 ms (big time num block whitespace-nowrap text-center text-[72px] font-extrabold leading-[.85] max-md:text-[42px]: "9:00 PM") | time the page was too busy to respond: 0 ms
+    weight as sent: 1134 KB in all | scripts 183 KB | styles 17 KB | fonts 87 KB | images 799 KB | data 34 KB | page 14 KB
+    heights once loaded: the schedule's header 40px | Live now 328px under its title
+    the Events card: 242px once loaded (1 events, ongoing and upcoming) | while its lists loaded: 405px
+    in turn the biggest thing drawn: 36 ms: H2, 6536 px2 (sec-h > H2, 152x36) | 92 ms: line-clamp-2 font-semibold, 8712 px2 (flex items-start gap-2 text-sm leading-tight [&>.org]:mr-0 [&>.org]:mt-px > B, 248x35) | 108 ms: big time num block whitespace-nowrap text-center text-[72px] font-extrabold leading-[.85] max-md:text-[42px], 19092 px2 (mid gap-2 max-md:gap-1.5 > DIV, 222x61)
+    the big slot of Live now: 312px, holding the next match | its placeholder holds 312px
+  on a phone, 360 wide, on a slow connection: layout shift 0.003 (good is 0.1 or less) | biggest thing drawn at 2460 ms (big time num block whitespace-nowrap text-center text-[72px] font-extrabold leading-[.85] max-md:text-[42px]: "9:00 PM") | time the page was too busy to respond: 80 ms
+    weight as sent: 1169 KB in all | scripts 183 KB | styles 17 KB | fonts 87 KB | images 834 KB | data 34 KB | page 14 KB
+    heights once loaded: the schedule's header 80px | Live now 266px under its title
+    the Events card: 242px once loaded (1 events, ongoing and upcoming) | while its lists loaded: 405px
+    in turn the biggest thing drawn: 768 ms: H2, 5976 px2 (sec-h > H2, 163x30) | 2460 ms: big time num block whitespace-nowrap text-center text-[72px] font-extrabold leading-[.85] max-md:text-[42px], 6700 px2 (mid gap-2 max-md:gap-1.5 > DIV, 134x36)
+    the big slot of Live now: 254px, holding the next match | its placeholder holds 254px
+  on a desktop, with two teams followed: layout shift 0.001 (good is 0.1 or less) | biggest thing drawn at 100 ms (big time num block whitespace-nowrap text-center text-[72px] font-extrabold leading-[.85] max-md:text-[42px]: "9:00 PM") | time the page was too busy to respond: 0 ms
+    weight as sent: 1134 KB in all | scripts 183 KB | styles 17 KB | fonts 87 KB | images 799 KB | data 34 KB | page 14 KB
+    heights once loaded: the schedule's header 40px | Live now 328px under its title
+    the Events card: 242px once loaded (1 events, ongoing and upcoming) | while its lists loaded: 405px
+    in turn the biggest thing drawn: 32 ms: H2, 6536 px2 (sec-h > H2, 152x36) | 88 ms: line-clamp-2 font-semibold, 8712 px2 (flex items-start gap-2 text-sm leading-tight [&>.org]:mr-0 [&>.org]:mt-px > B, 248x35) | 100 ms: big time num block whitespace-nowrap text-center text-[72px] font-extrabold leading-[.85] max-md:text-[42px], 19092 px2 (mid gap-2 max-md:gap-1.5 > DIV, 222x61)
+    the big slot of Live now: 312px, holding the next match | its placeholder holds 312px
+=== 26. The draft, heroes, and kills of a finished Dota 2 game (Phase 7b) ===
+  Team Synapse vs Legends Gaming (CIS Battle Season 5 2026, c-tier, match 1872330): 2 of 2 finished games have details
+    game 1 = OpenDota 9149342109: Legends Gaming played Radiant ("Legends Gaming" on OpenDota) | kills 25-45 | draft 24 | the same as OpenDota says
+    game 2 = OpenDota 9149427967: Team Synapse played Radiant ("Team Synapse" on OpenDota) | kills 32-44 | draft 24 | the same as OpenDota says
+  the Games table before the details arrived: 2 rows keeping room for the button | after: 2 open buttons | the table moved: no
+    TS Dire First pick 25 kills | rubikon155 Monkey King 4/8/5 · Stoic Witch Doctor 5/12/12 · Jeezy Nyx Assassin 7/11/10 · emptiness死 Doom 5/8/10 · Player not named Sand King 2/6/7 | 7 bans
+    Legends Gaming Radiant 45 kills | takizawa Largo 8/2/16 · armageddon Shadow Demon 8/4/23 · asdekor_r Jakiro 5/9/27 · nattynarwhal_ Void Spirit 10/4/20 · selfhate Clinkz 14/6/21 | 7 bans
+  24 hero pictures, 24 resized by our server, the widest 48px | 65 item pictures in 70 slots, 65 resized, the widest 48px | 65 picture files, 37 KB | the open button says expanded: true
+  at 1440px: the Games table is 840px in a card 840px wide | things cut off: 0 | lines of bans: 1 | item rows that spill or wrap: 0
+  saved details-desktop-page.png
+  saved details-desktop.png
+  at 360px: page width 360px | the Games table is 328px in a card 328px wide | things cut off: 0 | lines of bans: 1 | item rows that spill or wrap: 0 | names cut short with "…": none
+  saved details-phone-360.png
+=== 27. Live now at a busy hour: a fixed room, and one line for the rest (Phase 7c) ===
+  A SAVED BUSY HOUR: 19 live matches are given to this test browser in place of what is live now (fixtures/live-busy.json).
+  on a desktop, 1440 wide: the featured card, 2 more card(s), 3 "Also live" row(s) | the line reads "13 more live CS2 9 · Dota 2 3 · Valorant 1 Show", 48px tall | a screen reader hears "13 more live matches: CS2 9, Dota 2 3, Valorant 1. Show", collapsed
+    the counts by game it gives: 9 3 1 | of the matches not shown: 9 3 1
+  saved busy-desktop.png
+    tapped: 19 of 19 live matches shown | the line moved 0px | it reads "13 more live CS2 9 · Dota 2 3 · Valorant 1 Hide" | sideways scrolling: none
+  no "tier" on Live now at a busy hour, opened, on a desktop, 1440 wide
+  saved busy-desktop-open.png
+    by keyboard: Enter closed it, Space opened it | focus stayed on the line: yes
+    left open, then a game with nothing live, then All games again: the line comes back closed
+  on a phone, 360 wide: the featured card, 0 more card(s), 0 "Also live" row(s) | the line reads "18 more live CS2 11 · Dota 2 5 · Valorant 2 Show", 48px tall, its game counts cut short to fit | a screen reader hears "18 more live matches: CS2 11, Dota 2 5, Valorant 2. Show", collapsed
+    the counts by game it gives: 11 5 2 | of the matches not shown: 11 5 2
+  saved busy-phone-360.png
+    tapped: 19 of 19 live matches shown | the line moved 0px | it reads "18 more live CS2 11 · Dota 2 5 · Valorant 2 Hide" | sideways scrolling: none
+  no "tier" on Live now at a busy hour, opened, on a phone, 360 wide
+  saved busy-phone-360-open.png
+    by keyboard: Enter closed it, Space opened it | focus stayed on the line: yes
+    left open, then a game with nothing live, then All games again: the line comes back closed
+=== 28. A little motion (Phase 9d) ===
+  first load: 0 things animating, the page itself included | sliding highlights placed: tabs yes, days yes
+  tomorrow: the day highlight was moving at 110 ms (671 -> 726), and ended 1px off the new day | event cards fading in: 25 of 25
+  a game tab: the tab highlight ended 0px off it
+  off: following is switched off (Phase 11), so there is no star to bounce
+  page changes: the match page arrived as "in-fwd", the scores after "Scores" as "in-back"
+  with reduce motion on: event cards animating 0 | the highlight's glide 0s
+  saved motion-home.png
+=== 29. The stream before and after a match: on 15 minutes before the start, and 10 minutes after the end (2026-12-09) ===
+  MADE-UP TIMES on real matches: live 1875597, pre-show 1872330, post-show 1876427, held back 1876428, ended too long ago 1876429
+  1440 wide: heading "LIVE NOW" | note: none
+    pre: {"on":"pre","featured":true,"tag":"Pre-show","text":"Dota 2 CIS Battle Season 5 2026 Group Stage Pre-show Team Synapse 9:07 PM Starts in 8m · Best of 3 Legends Gaming","watch":"/match/1872330"}
+    live: {"on":null,"featured":false,"tag":"Game 2","text":"Valorant VCT Pacific Kickoff - Last Chance Qualifier 2026 Game 2 Revenant XSpark 0 Sharper Esport 1 Best of 3","watch":null}
+    post: {"on":"post","featured":false,"tag":"Post-show","text":"Dota 2 IESF World Championship 2026 Post-show Greece 2 Argentina 0 Final","watch":null}
+    held back shown: no | ended 12 minutes ago shown: no | live counts on the game tabs: [1]
+  no "tier" on Live now with a pre-show and a post-show
+  saved around-desktop.png
+  360 wide: featured the pre-show | note: none | the line reads "2 more live Dota 2 1 · Valorant 1 Show" | sideways scrolling: no
+  saved around-phone-360.png
+  pre-show match page: "Pre-show Watch the pre-show Twitch · English" | play button: yes | stream buttons: ["BUTTON English"]
+  saved around-match-pre.png
+  post-show match page: "Post-show Watch the post-show Twitch · English" | play button: yes | stream buttons: ["BUTTON English"]
+  saved around-match-post.png
+  a tap on the pre-show card: the match page opened and started https://player.twitch.tv/?channel=scrimcheck_pre
+=== 30. The maps of a big finished CS2 match, from Cito (2026-12-11) ===
+  NOT TESTED: no finished top-tier CS2 match of the last three days has maps from Cito.
+=== 25. Requests the page made to our own server ===
+  {"/api/live":60,"/api/events":57,"/api/matches":52,"/api/search":8,"/api/match/:id":16,"/api/match/:id/more":16,"/api/event/:id":7,"/api/event/:id/stage/:id":9,"/api/team/:id":11,"/api/player/:id":5,"/api/match/:id/details":4} over 480 s
+=== Test browser ===
+  extensions synced into the throwaway profile: 0
+=== Browser console ===
+  clean: no errors, no warnings, no failed requests
+  caused on purpose by asking for things that do not exist:
+    network error: Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:3210/api/match/999999999
+    network error: Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:3210/api/match/999999999/more
+    network error: Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:3210/api/team/999999999
+    network error: Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:3210/api/player/999999999
+    network error: Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:3210/api/event/999999999
+=== PandaScore calls made by the server ===
+  115 calls | 551 of 1000 used this hour
+=== Cito calls made by the server ===
+  0 calls
+=== Result ===
+  passed what it could try, but 3 part(s) could not be tried: see the lines marked "NOT TESTED"
+exit 2

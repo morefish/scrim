@@ -11,45 +11,70 @@ import { formatLabel, gameCode, gameLabel, hostName, languageName, liveGame, liv
 import { aroundMatch, playsHere } from '../lib/match-page';
 import type { Competitor, Match } from '../lib/types';
 import { Star, StarButton, toggleSide } from './Follow';
-import { DownIcon, OutIcon, PlayIcon } from './icons';
+import { DownIcon, PlayIcon, SiteIcon, hasSiteIcon } from './icons';
 import { GameMark } from './GameMark';
 import { Logo, useWash } from './Logo';
 import { MatchLink } from './MatchLink';
 import { Score } from './Motion';
+import { Card } from './ui/card';
+import { GAME_BADGE, LIVE_BADGE } from '../lib/utils';
 
 /** The star beside a name on the featured card. One tap follows that team, or that player in a one-on-one game. */
 function FollowSide({ c, game, following }: { c: Competitor; game: string; following: Following }) {
   return <StarButton on={starred(following, c)} name={c.name} onToggle={() => toggleSide(c, game)} />;
 }
 
-const LiveTag = ({ text = 'Live' }: { text?: string }) => (
-  <span className="livetag"><i className="pulse" />{text}</span>
+/** The red tag with its pulsing dot: "Live", or around a match "Pre-show" / "Post-show". `className` gives it the featured card's look. */
+const LiveTag = ({ text = 'Live', className }: { text?: string; className?: string }) => (
+  <span className={className ? `livetag ${className}` : 'livetag'}><i className={className ? 'pulse s' : 'pulse'} />{text}</span>
 );
 
+/** The games of a series. On a phone a game's length is left out, and a long series scrolls sideways: above the card's link, so a swipe moves it. */
 function Pills({ m }: { m: Match }) {
   const count = seriesLength(m);
+  const pill = 'gm flex shrink-0 items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs';
   return (
-    <ol className="gms" aria-label="Games in this series">
+    <ol className="gms relative z-[2] flex justify-center gap-2 [scrollbar-width:none] max-md:mx-auto max-md:w-max max-md:max-w-full max-md:justify-start max-md:overflow-x-auto [&::-webkit-scrollbar]:hidden" aria-label="Games in this series">
       {Array.from({ length: count }, (_, i) => {
         const g = m.games[i];
         if (g?.status === 'finished') {
           const winner = g.winner === null ? null : m.sides[g.winner]?.competitor;
           return (
-            <li className="gm" key={i}>
-              <span className="gn">Game {i + 1}</span>
-              {winner ? <b>{shortName(winner)}</b> : null}
-              <span>{g.minutes ? `${g.minutes} min` : 'Played'}</span>
+            <li className={`${pill} border-border bg-background/40`} key={i}>
+              <span className="gn text-muted-foreground">Game {i + 1}</span>
+              {winner ? <b className="font-semibold">{shortName(winner)}</b> : null}
+              <span className="text-muted-foreground max-md:hidden">{g.minutes ? `${g.minutes} min` : 'Played'}</span>
             </li>
           );
         }
-        if (g?.status === 'live') return <li className="gm on" key={i}><span>Game {i + 1}</span><i className="pulse s" /><span>Live</span></li>;
-        return <li className="gm no" key={i}>Game {i + 1}</li>;
+        if (g?.status === 'live') return <li className={`${pill} on border-live/40 bg-live/10 font-medium`} key={i}><span>Game {i + 1}</span><i className="pulse s" /><span className="text-live">Live</span></li>;
+        return <li className={`${pill} no border-dashed border-border text-muted-foreground`} key={i}>Game {i + 1}</li>;
       })}
     </ol>
   );
 }
 
 const OUT = { target: '_blank', rel: 'noopener noreferrer' } as const;
+
+/**
+ * One icon for each site a stream is on, in the site's colour, no box (Collin, 2026-12-17: "Just the icon should suffice").
+ * Each keeps an invisible tap area. A site with no icon is written out. Above the card's link.
+ */
+function WatchIcons({ links, className = '', small = false }: { links: { url: string; host: string }[]; className?: string; small?: boolean }) {
+  return (
+    <span className={`acts relative z-[2] flex gap-1 ${className}`}>
+      {links.map((s) => {
+        const name = `Watch on ${hostName(s.host)}`;
+        // The key goes before the spread: after it, React asks for keys on the link's own children (see MatchView's stream bar).
+        return (
+          <a key={s.url} className={`watch grid ${small ? 'h-7 min-w-7' : 'h-9 min-w-9'} place-items-center rounded-md px-1 opacity-85 transition-opacity hover:opacity-100`} href={s.url} {...OUT} aria-label={name} title={name}>
+            {hasSiteIcon(s.host) ? <SiteIcon host={s.host} className={small ? 'size-4' : 'size-5'} /> : <span className="text-xs font-medium">{hostName(s.host)}</span>}
+          </a>
+        );
+      })}
+    </span>
+  );
+}
 
 /** What a card says in place of "Live" around a match (Collin, 2026-12-09): the stream is on, the match is not being played. */
 const AROUND = { pre: 'Pre-show', post: 'Post-show' } as const;
@@ -60,6 +85,8 @@ const AROUND = { pre: 'Pre-show', post: 'Post-show' } as const;
  * the score would be, a quieter glow, and no links to stream sites.
  * It can also hold a match whose stream is on around it (`aroundMatch`): a pre-show has the red,
  * with its start time where the score would be; a post-show keeps the final score.
+ * Phase 11: drawn as the approved drawing. The team light, weave and lit rim are `.wash`'s CSS layers, the halos `.duel .side .lg`'s.
+ * Each logo and the score share one row (`--lh`, the logo's size), so both names start level.
  */
 function Hero({ m, following, up = null, now = null }: { m: Match; following: Following; up?: Date | null; now?: Date | null }) {
   const [a, b] = m.sides;
@@ -76,21 +103,31 @@ function Hero({ m, following, up = null, now = null }: { m: Match; following: Fo
   // A tap on the card opens the match page. When the stream can play there, the press is noted, so the page starts it
   // as it opens (Collin, 2026-12-11: the card replaced the "Watch live" button). Opened in a new tab, it waits for a press on play.
   const here = !up && !!main && playsHere(m, main, now);
-  // Every site the stream is on, main first. A coming match has none: the card opens its page.
+  // Every site the stream is on, main first, each a link out. A coming match has none: the card opens its page.
   const out = up || !main ? [] : [main, ...more];
+  const live = !up && !on && !hide;
+  // The line under the score: which game, then the format. On a phone a live match leaves out which game: the games row says it.
+  const first = up ? dayOrDate(at, up) : on === 'pre' ? startsText : hide ? 'Score hidden' : on === 'post' ? 'Final' : `Game ${liveGame(m)}`;
+  const format = formatLabel(m);
+  const side = (c: Competitor) => (
+    <div className="side gap-3 max-md:gap-2.5">
+      <Logo of={c} full />
+      <h3 className="mx-0 block font-display text-[30px] font-bold leading-none tracking-normal max-md:text-[21px] max-md:leading-[.95] max-md:[overflow-wrap:anywhere]">{c.name}<FollowSide c={c} game={m.game.name} following={following} /></h3>
+    </div>
+  );
   return (
-    <article className={`hero wash${up ? ' up' : ''}`} style={style} data-match={m.id} data-on={on ?? undefined}>
+    <article className={`hero wash relative flex min-h-[312px] flex-col rounded-2xl shadow-sm max-md:min-h-[254px] ${up ? 'up' : ''}`} style={style} data-match={m.id} data-on={on ?? undefined}>
       <MatchLink m={m} note={here ? 'the stream starts' : undefined} onClick={here ? () => { view.watch.current = m.id; } : undefined} />
-      <header className="hero-top">
-        <span className="ev">
-          <span className="tag"><GameMark game={m.game.name} />{gameLabel(m.game.name)}</span>
-          <span className="ev-n">{m.event.name}</span>
-          <span className="dim">{m.stage.name}</span>
+      <header className="hero-top flex items-center justify-between gap-3 px-6 pt-5 max-md:px-4 max-md:pt-4">
+        <span className="ev gap-2.5 text-sm max-md:gap-2">
+          <span className={`tag ${GAME_BADGE}`}><GameMark game={m.game.name} /><span className="max-md:hidden">{gameLabel(m.game.name)}</span><span className="md:hidden">{gameCode(m.game.name)}</span></span>
+          <span className="ev-n truncate font-semibold">{m.event.name}</span>
+          <span className="dim text-muted-foreground max-md:hidden">{m.stage.name}</span>
         </span>
-        {up ? <span className="uptag num">{startsText}</span> : <LiveTag text={on ? AROUND[on] : 'Live'} />}
+        {up ? <span className="uptag num whitespace-nowrap text-sm font-medium text-muted-foreground [&_b]:font-semibold [&_b]:text-foreground">{startsText}</span> : <LiveTag text={on ? AROUND[on] : 'Live'} className={LIVE_BADGE} />}
       </header>
       <div
-        className="duel"
+        className="duel grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] gap-6 px-6 pb-4 pt-6 [--lh:96px] max-md:gap-1.5 max-md:px-3 max-md:pt-5 max-md:[--lh:64px]"
         role="group"
         aria-label={
           clock ? `${a.competitor.name} against ${b.competitor.name}, ${dayOrDate(at, clock)} at ${fmtTime(at)}`
@@ -98,94 +135,102 @@ function Hero({ m, following, up = null, now = null }: { m: Match; following: Fo
             : `${a.competitor.name} ${a.score}, ${b.competitor.name} ${b.score}${on === 'post' ? ', final' : ''}`
         }
       >
-        <div className="side"><Logo of={a.competitor} full /><h3>{a.competitor.name}<FollowSide c={a.competitor} game={m.game.name} following={following} /></h3></div>
-        <div className="mid">
-          {clock ? <div className="big time num">{fmtTime(at)}</div>
+        {side(a.competitor)}
+        <div className="mid gap-2 max-md:gap-1.5">
+          {/* One line of text, not three boxes: so the score, drawn at once, stays the biggest thing on the page, ahead of a logo
+              that arrives later (Lighthouse times it; CLAUDE.md, "Lighthouse times the biggest thing drawn"). */}
+          {clock ? <div className="big time num block whitespace-nowrap text-center text-[72px] font-extrabold leading-[.85] max-md:text-[42px]">{fmtTime(at)}</div>
             : hide ? <div className="big vs">vs</div>
-            : <div className="big"><b><Score value={a.score} of={`${m.id}-0`} /></b><span>–</span><b><Score value={b.score} of={`${m.id}-1`} /></b></div>}
+            : <div className="big block whitespace-nowrap text-center text-[104px] font-extrabold leading-[.85] max-md:text-[76px]"><b><Score value={a.score} of={`${m.id}-0`} /></b><span className="mx-4 text-[length:1em] font-thin text-muted-foreground/40 max-md:mx-1.5">–</span><b><Score value={b.score} of={`${m.id}-1`} /></b></div>}
           {/* Which game a series is in gives the score away too. */}
-          <p>
-            {up ? <span>{dayOrDate(at, up)}</span> : on === 'pre' ? <span>{startsText}</span> : hide ? <span>Score hidden</span> : on === 'post' ? <span>Final</span> : <span>Game {liveGame(m)}</span>}
-            <span>{formatLabel(m)}</span>
+          <p className="flex-wrap gap-x-1.5 text-sm font-normal leading-5 text-muted-foreground max-md:text-xs max-md:leading-4 [&>span+span]:before:hidden">
+            <span className={live ? 'max-md:hidden' : undefined}>{first}</span>
+            {format ? <><span className="max-md:hidden" aria-hidden="true">·</span><span>{format}</span></> : null}
           </p>
+          {/* On a phone the stream sites sit under the score; on a wider screen, at the end of the games row. */}
+          {out.length ? <WatchIcons links={out} className="-my-1 md:hidden" /> : null}
         </div>
-        <div className="side"><Logo of={b.competitor} full /><h3>{b.competitor.name}<FollowSide c={b.competitor} game={m.game.name} following={following} /></h3></div>
+        {side(b.competitor)}
       </div>
-      {clock || hide ? null : <Pills m={m} />}
-      {/* The card itself plays a stream that can play inside our page (see above). A stream that cannot gets the white button, and every site it is on a link out. */}
-      {out.length ? (
-        <footer className="hero-bot">
-          <span className="acts">
-            {main && !here ? <a className="btn pri" href={main.url} {...OUT}><PlayIcon />Watch on {hostName(main.host)}<OutIcon /></a> : null}
-            {(here ? out : out.slice(1)).map((s) => (
-              // The key goes before the spread: after it, React asks for keys on the link's own children (see MatchView's stream bar).
-              <a key={s.url} className="btn" href={s.url} {...OUT} aria-label={`Watch on ${hostName(s.host)}`}>{hostName(s.host)}<OutIcon /></a>
-            ))}
-          </span>
-        </footer>
-      ) : null}
+      {clock || hide ? null : (
+        <div className="mt-auto grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4 px-6 pb-6 max-md:block max-md:px-4 max-md:pb-4">
+          <span className="max-md:hidden" />
+          <Pills m={m} />
+          {out.length ? <WatchIcons links={out} className="-mr-2 justify-end max-md:hidden" /> : <span className="max-md:hidden" />}
+        </div>
+      )}
+      {(clock || hide) && out.length ? <div className="mt-auto flex justify-end px-6 pb-5 max-md:hidden"><WatchIcons links={out} className="-mr-2" /></div> : null}
     </article>
   );
 }
 
-/** A card for another live match. Around a match (`aroundMatch`) it says "Pre-show", with no score yet, or "Post-show", with the final score. */
+/**
+ * A card for another live match. Around a match (`aroundMatch`) it says "Pre-show", with no score yet, or "Post-show", with the final score.
+ * Phase 11: the drawing's live card. Its team light and lit rim run top to bottom (`.wash.v`); the weave is the featured card's only.
+ */
 function LiveCard({ m, following, now }: { m: Match; following: Following; now: Date | null }) {
   const { main, more } = watchLinks(m);
   const style = useWash(m.sides[0]?.competitor, m.sides[1]?.competitor);
   const hide = useHideScores();
   const on = aroundMatch(m, now);
   return (
-    <article className="lc wash v" style={style} data-match={m.id} data-on={on ?? undefined}>
+    <article className="lc wash v relative block rounded-xl p-4 shadow-sm after:hidden" style={style} data-match={m.id} data-on={on ?? undefined}>
       <MatchLink m={m} />
-      <span className="lc-h">
-        <span className="ev"><span className="tag"><GameMark game={m.game.name} />{gameLabel(m.game.name)}</span><span className="dim">{m.event.name}</span></span>
-        <LiveTag text={on ? AROUND[on] : hide ? 'Live' : `Game ${liveGame(m)}`} />
+      <span className="lc-h mb-3 flex items-center justify-between gap-2 text-xs">
+        <span className="ev gap-2 text-xs"><span className={`tag ${GAME_BADGE}`}><GameMark game={m.game.name} />{gameLabel(m.game.name)}</span><span className="dim truncate text-muted-foreground">{m.event.name}</span></span>
+        <LiveTag text={on ? AROUND[on] : hide ? 'Live' : `Game ${liveGame(m)}`} className={LIVE_BADGE} />
       </span>
       {m.sides.map((s) => (
-        <span className="lc-t" key={s.competitor.id}>
+        <span className="lc-t flex items-center gap-3 py-1.5 [&_.lg]:[--s:28px]" key={s.competitor.id}>
           <Logo of={s.competitor} />
-          <span className="nm"><span>{s.competitor.name}</span>{starred(following, s.competitor) ? <Star /> : null}</span>
-          {hide || on === 'pre' ? null : <b className="s"><Score value={s.score} of={`${m.id}-${s.competitor.id}`} /></b>}
+          <span className="nm flex min-w-0 flex-1 items-center gap-1.5 text-sm font-medium"><span className="truncate">{s.competitor.name}</span>{starred(following, s.competitor) ? <Star /> : null}</span>
+          {hide || on === 'pre' ? null : <b className="s font-display text-[26px] font-bold leading-none tabular-nums"><Score value={s.score} of={`${m.id}-${s.competitor.id}`} /></b>}
         </span>
       ))}
-      <span className="lc-f">
-        {main ? (
-          <span className="lc-w">
-            <PlayIcon />
-            {[main, ...more].map((s) => <a key={s.url} href={s.url} {...OUT} aria-label={`Watch on ${hostName(s.host)}`}>{hostName(s.host)}</a>)}
-            <span>{languageName(main.language)}</span>
-          </span>
-        ) : (
-          <span>No stream listed</span>
-        )}
-        <span>{on === 'pre' && m.startsAt ? `Starts ${fmtTime(m.startsAt)}` : on === 'post' && !hide ? 'Final' : formatLabel(m)}</span>
+      <span className="lc-f mt-3 flex items-center justify-between gap-2 border-t border-border pt-3 text-xs text-muted-foreground">
+        {main ? <WatchIcons links={[main, ...more]} small className="-ml-1.5 gap-0.5" /> : <span>No stream listed</span>}
+        <span className="whitespace-nowrap">{on === 'pre' && m.startsAt ? `Starts ${fmtTime(m.startsAt)}` : on === 'post' && !hide ? 'Final' : formatLabel(m)}</span>
       </span>
     </article>
   );
 }
 
 /**
+ * One row of the smaller live matches: the game, each team with its logo, and the score. On a live row each team's colour comes in
+ * from its own end (`.edge` in app/globals.css; Collin, 2026-12-16: "Live only for sure", and no colour behind the logos in rows).
+ */
+function AlsoRow({ m }: { m: Match }) {
+  const [a, b] = [m.sides[0], m.sides[1]];
+  const hide = useHideScores();
+  const style = useWash(a?.competitor, b?.competitor);
+  return (
+    <div
+      className="mini edge grid min-h-0 grid-cols-[88px_minmax(0,1fr)_64px_minmax(0,1fr)] items-center gap-3 border-t border-border/60 px-5 py-2.5 text-sm font-medium first-of-type:border-t-0 max-md:grid-cols-[16px_minmax(0,1fr)_52px_minmax(0,1fr)] max-md:gap-2 max-md:px-4"
+      style={style}
+      data-match={m.id}
+      data-live={m.status === 'live' ? '' : undefined}
+    >
+      <MatchLink m={m} />
+      {/* On a phone the tile alone: the names need the room. */}
+      <span className="mlead gap-2 text-xs font-normal text-muted-foreground [&_.gi]:[--g:16px]"><GameMark game={m.game.name} /><span className="max-md:hidden">{gameCode(m.game.name)}</span></span>
+      <span className="mt m0 gap-2.5 [&_.lg]:[--s:24px]"><span>{shortName(a?.competitor)}</span><Logo of={a?.competitor} /></span>
+      <span className="msc font-display text-xl font-bold">{hide ? <i>vs</i> : <><Score value={a?.score ?? 0} of={`${m.id}-0`} /><span className="mx-1 text-muted-foreground/50">–</span><Score value={b?.score ?? 0} of={`${m.id}-1`} /></>}</span>
+      <span className="mt m1 gap-2.5 [&_.lg]:[--s:24px]"><Logo of={b?.competitor} /><span>{shortName(b?.competitor)}</span></span>
+    </div>
+  );
+}
+
+/**
  * The smaller live matches, as a list. "Also live" under a live card. Under an "Up next" card they are all that is live.
  * `cont`: the rest of a list whose first rows show above the "more live" line. It has no heading of its own.
+ * Alone on the last line of the two-column grid, it takes the whole width.
  */
 function AlsoLive({ matches, alone, cont = false }: { matches: Match[]; alone: boolean; cont?: boolean }) {
-  const hide = useHideScores();
   return (
-    <div className={`card low${cont ? ' cont' : ''}`}>
-      {cont ? null : <header className="card-h"><h3>{alone ? <><i className="pulse s" />Live now</> : 'Also live'}</h3></header>}
-      {matches.map((m) => {
-        const [a, b] = [m.sides[0], m.sides[1]];
-        return (
-          <div className="mini" key={m.id} data-match={m.id}>
-            <MatchLink m={m} />
-            <span className="mlead"><GameMark game={m.game.name} />{gameCode(m.game.name)}</span>
-            <span className="mt m0"><span>{shortName(a?.competitor)}</span><Logo of={a?.competitor} /></span>
-            <span className="msc">{hide ? <i>vs</i> : <><Score value={a?.score ?? 0} of={`${m.id}-0`} /> – <Score value={b?.score ?? 0} of={`${m.id}-1`} /></>}</span>
-            <span className="mt m1"><Logo of={b?.competitor} /><span>{shortName(b?.competitor)}</span></span>
-          </div>
-        );
-      })}
-    </div>
+    <Card className={`low gap-0 py-0 shadow-sm ring-border last:odd:col-span-full ${cont ? 'cont pt-2' : ''}`}>
+      {cont ? null : <h3 className="flex items-center gap-2 px-5 pb-2 pt-4 font-display text-xl font-bold max-md:px-4">{alone ? <><i className="pulse s" />Live now</> : 'Also live'}</h3>}
+      {matches.map((m) => <AlsoRow m={m} key={m.id} />)}
+    </Card>
   );
 }
 
@@ -209,7 +254,8 @@ function MoreLive({ n, byGame, after, open, onToggle }: { n: number; byGame: { n
   const games = byGame.length > 1 ? byGame : [];
   return (
     <button
-      className="livemore"
+      // 48px whatever it says: Live now's room counts on it (LIVE_ROOM in lib/home.ts; step 27 measures it).
+      className="livemore mt-4 flex h-12 w-full items-center gap-3 rounded-xl border border-border bg-card px-5 text-left text-sm shadow-sm transition-colors hover:bg-accent/40 max-md:px-4 [&_svg]:transition-transform aria-expanded:[&_svg]:rotate-180"
       type="button"
       aria-expanded={open}
       aria-controls={open ? 'live-rest' : undefined}
@@ -217,9 +263,9 @@ function MoreLive({ n, byGame, after, open, onToggle }: { n: number; byGame: { n
       aria-label={`${after ? `${n} more live ${word}` : said}${games.length ? `: ${games.map((g) => `${gameLabel(g.name)} ${g.count}`).join(', ')}` : ''}. ${open ? 'Hide' : 'Show'}`}
       onClick={onToggle}
     >
-      <b>{said}</b>
-      {games.length ? <span className="lm-g">{games.map((g) => <span key={g.name}>{gameLabel(g.name)} {g.count}</span>)}</span> : null}
-      <span className="lm-a">{open ? 'Hide' : 'Show'}<DownIcon /></span>
+      <b className="shrink-0 font-display text-lg font-bold">{said}</b>
+      {games.length ? <span className="lm-g min-w-0 truncate text-muted-foreground">{games.map((g) => `${gameLabel(g.name)} ${g.count}`).join(' · ')}</span> : null}
+      <span className="lm-a ml-auto flex shrink-0 items-center gap-1 font-medium text-muted-foreground">{open ? 'Hide' : 'Show'}<DownIcon /></span>
     </button>
   );
 }
@@ -243,7 +289,8 @@ export function LiveSection({ live, failed, updatedAt, game, next, now, followin
   const waiting = (
     <section className="s-live" aria-busy="true">
       <div className="sec-h"><h2>Live now</h2></div>
-      <div className="skel" />
+      {/* As tall as the featured card: `.s-live > .skel` in app/globals.css (@layer components). */}
+      <div className="skel rounded-2xl" />
     </section>
   );
   if (!live) {
@@ -270,8 +317,8 @@ export function LiveSection({ live, failed, updatedAt, game, next, now, followin
   const stale = failed || (!!now && now.getTime() - updatedAt > 90_000);
   return (
     <section className="s-live">
-      <div className="sec-h">
-        <h2>{up ? 'Up next' : <>{count || top.length ? <i className="pulse" /> : null}Live now</>}</h2>
+      <div className="sec-h mb-4 max-md:mb-3">
+        <h2 className="text-[32px] font-extrabold tracking-wide max-md:text-[28px]">{up ? 'Up next' : <>{count || top.length ? <i className="pulse" /> : null}Live now</>}</h2>
         {/* When a refresh fails, the last scores stay on screen, and only then is there a note: they are no longer being updated.
             The count and "updated" time that stood here went (Collin, 2026-12-16: too wordy). */}
         {stale ? <span className="note stale">No update since {fmtTime(updatedAt)}, still trying</span> : null}
@@ -288,7 +335,7 @@ export function LiveSection({ live, failed, updatedAt, game, next, now, followin
         </div>
       )}
       {cards.length || rows.length ? (
-        <div className="live-more">
+        <div className="live-more mt-4 grid grid-cols-2 gap-4 max-[720px]:grid-cols-1">
           {cards.map((m) => <LiveCard m={m} following={following} now={now} key={m.id} />)}
           {rows.length ? <AlsoLive matches={rows} alone={!top.length} /> : null}
         </div>
@@ -296,7 +343,7 @@ export function LiveSection({ live, failed, updatedAt, game, next, now, followin
       {/* "More" when a live match shows above the line: a featured card, or "Also live" rows under an "Up next" card. */}
       {behind ? <MoreLive n={behind} byGame={byGame} after={top.length > 0 || rows.length > 0} open={open} onToggle={() => setOpen(!open)} /> : null}
       {behind && open ? (
-        <div className="live-more" id="live-rest">
+        <div className="live-more mt-4 grid grid-cols-2 gap-4 max-[720px]:grid-cols-1" id="live-rest">
           {moreCards.map((m) => <LiveCard m={m} following={following} now={now} key={m.id} />)}
           {moreRows.length ? <AlsoLive matches={moreRows} alone={!top.length} cont={rows.length > 0} /> : null}
         </div>

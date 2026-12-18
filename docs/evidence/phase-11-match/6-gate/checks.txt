@@ -1,0 +1,12 @@
+== npx tsc --noEmit
+clean
+== npx vitest run
+ Test Files  18 passed (18)
+      Tests  339 passed (339)
+== npm run build
+✓ Compiled successfully in 404ms
+== check-bundle
+Whole build (.next): 2349 files searched
+  files containing the key value: 0
+  files containing the Cito key value: 0
+PASS: neither key is in the build output.

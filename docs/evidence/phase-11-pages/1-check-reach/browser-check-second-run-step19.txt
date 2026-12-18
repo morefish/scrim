@@ -1,0 +1,143 @@
+=== 0. The data route refuses ranges the page never asks for ===
+  a day last January: HTTP 400
+  a ten-day range: HTTP 400
+  nonsense: HTTP 400
+  an events list that does not exist: HTTP 400
+  the Finished events list, gone since Phase 11: HTTP 400
+  a one-letter search: HTTP 400
+  a 41-letter search: HTTP 400
+  team numbers that are not numbers: HTTP 400
+  31 teams at once: HTTP 400
+  PandaScore calls caused: 0
+=== 17. Event, team, and player pages, for two events that are on now in two different games ===
+  bigger events on now: 1 | smaller: 23 | looked at: Call of Duty League Major 1 Qualifiers 2027 (Call of Duty); CIS Battle Season 5 2026 (Dota 2); EPL Masters Season 4 2026 (Dota 2); ESL Challenger League Europe Finals season 52 2026 (Counter-Strike); DraculaN Season 8 2026 (Counter-Strike); Roman Imperium Cup Season 10 2026 (Counter-Strike); ESL Challenger League South America Finals season 52 2026 (Counter-Strike)
+  too few bigger events have their teams listed, so 2 smaller one(s) are used
+  --- CIS Battle Season 5 2026 (Dota 2), a smaller event ---
+    the event page moved while it loaded: layout shift 0.005 (good is 0.1 or less)
+    event page: "CIS Battle Season 5 2026" | Dec 14 – 29 Online, Eastern Europe $20,000 prize pool 10 teams | tab title: CIS Battle Season 5 2026 · Scrim
+    stages: Group Stage (open) | Playoffs | Liquipedia link: https://liquipedia.net/dota2/index.php?search=CIS%20Battle%20Season%205%202026
+    Group Stage: standings table with 10 rows | the data has 10 | same as the data: yes
+      1 | MODUS | 6 – 0 | 12 – 2
+      2 | 4Pirates | 3 – 1 | 6 – 3
+      3 | Legends Gaming | 2 – 0 | 4 – 1
+    matches listed: 8 (8 of 45, nearest to now) | the data has 45 | teams listed: 8 (10, with the lineup each entered)
+  no "tier" on the event page of CIS Battle Season 5 2026
+  saved event-dota-2-standings.png
+  saved event-dota-2-standings-full.png
+    at 360px, the standings of CIS Battle Season 5 2026: page width 360px on a 360px screen | sideways scrolling: none
+  saved event-dota-2-standings-phone-360.png
+    a click on the first name in the table (MODUS) opens the team page of: MODUS
+    Playoffs: bracket with 14 matches | the data has 14 | teams placed: 0, the data has 0
+      Upper bracket: Quarterfinals x4, Semifinals x2 (lines: pair), Final x1 (lines: pair)
+      Lower bracket: Round 1 x2, Quarterfinals x2 (lines: line), Semifinal x1 (lines: pair), Final x1 (lines: line)
+      Grand final: the final x1
+      empty slots read: To be decided | Winner of Quarterfinal 2 | Winner of Quarterfinal 1 | Winner of Quarterfinal 3 | Winner of Quarterfinal 4
+      first matches: Quarterfinal 1 Dec 26 12:00 AM To be decided To be decided || Quarterfinal 2 Dec 26 3:00 AM To be decided To be decided
+      every match fits inside the card at 1440px: yes
+  saved event-dota-2-bracket.png
+  saved event-dota-2-bracket-full.png
+    at 360px, the bracket of CIS Battle Season 5 2026: page width 360px on a 360px screen | sideways scrolling: none
+  saved event-dota-2-bracket-phone-360.png
+    Group Stage: the first card under the stage tabs: teams | teams open before any tap: 0 | under the names: 5 players | 9 players | 5 players
+    a tap on Yellow Submarine opens its players: Rincyq · Rain · Vazya · mrls · aik | the data has Vazya · aik · Rain · Rincyq · mrls | each opens its player page: yes | inside the card at 1440px: yes
+  saved event-dota-2-teams.png
+    the same players at 360px: inside the card: yes
+    at 360px, the Teams card with Yellow Submarine open: page width 360px on a 360px screen | sideways scrolling: none
+  saved event-dota-2-teams-phone-360.png
+    team page, opened from the event's Teams list: "Yellow Submarine" | Dota 2 Russia | tab title: Yellow Submarine · Scrim
+      Last 5 results, latest first: won, lost, won, won, lost
+      next: Next match vs Zero Tenacity CIS Battle Season 5 2026 · Group Stage · Best of 3 6:00 AM Tomorrow · in 9h 33m | 4 more after that
+      results shown: 10 ("Show all 28") | the data has 28 | latest: W | PuckChamp | 2 – 0 | Group B | Dec 17
+      roster (2): Shigetsu Maxim Popadinec Position 1 | Rain Aleksandr Nekrasov Position 2
+      events: CIS Battle Season 5 2026 | EPL Masters Season 4 2026 | DreamLeague Season 30 2026 | 1win Essence Season 3 2026 | Liquipedia link: https://liquipedia.net/dota2/index.php?search=Yellow%20Submarine
+      flags: 2 of 2 players whose country has one (Ukraine, Russia) | photos: 0 | blank pictures: 2
+      latest result reads as the data says ("W | PuckChamp | 2 – 0"): yes
+  saved team-dota-2.png
+  saved team-dota-2-full.png
+    at 360px, the team page of Yellow Submarine: page width 360px on a 360px screen | sideways scrolling: none
+  saved team-dota-2-phone-360.png
+      a click on the first event in its Events card (CIS Battle Season 5 2026) opens the event page of: CIS Battle Season 5 2026
+    player page, opened from the roster: "Shigetsu" | Maxim Popadinec Position 1 Dota 2 | team: Yellow Submarine | tab title: Shigetsu · Scrim
+      no form | next: Next match vs Zero Tenacity CIS Battle Season 5 2026 · Group Stage · Best of 3 6:00 AM Tomorrow · in 9h 32m
+      matches shown: 10 (0 for the current team, with a win or loss) | the data has 40 | latest: Dec 17 KALMY 2 – 0 ICxI
+      teammates (1): Rain
+      country: the flag of Ukraine | picture: the blank picture
+  saved player-dota-2.png
+  saved player-dota-2-full.png
+    at 360px, the player page of Shigetsu: page width 360px on a 360px screen | sideways scrolling: none
+  saved player-dota-2-phone-360.png
+      the team button on the player page leads back to: Yellow Submarine
+      the team card on the player page opens: Yellow Submarine
+  --- DraculaN Season 8 2026 (Counter-Strike), a smaller event ---
+    the event page moved while it loaded: layout shift 0.009 (good is 0.1 or less)
+    event page: "DraculaN Season 8 2026" | Dec 15 – 20 LAN, Romania 39,000 United States Dollar prize pool 18 teams | tab title: DraculaN Season 8 2026 · Scrim
+    stages: Group D | Group H | Group E | Group G | Group A | Group B | Group C | Group F | Playoffs (open) | Liquipedia link: https://liquipedia.net/counterstrike/index.php?search=DraculaN%20Season%208%202026
+    Group D: standings table with 3 rows | the data has 3 | same as the data: yes
+      1 | BBL | 2 – 0 | 2 – 0
+      2 | WBT | 2 – 1 | 3 – 1
+      3 | Aimclub Academy | 0 – 3 | 0 – 4
+    matches listed: 4 (4 matches) | the data has 4 | teams listed: 3 (3, with the lineup each entered)
+  no "tier" on the event page of DraculaN Season 8 2026
+  saved event-cs-go-standings.png
+  saved event-cs-go-standings-full.png
+    at 360px, the standings of DraculaN Season 8 2026: page width 360px on a 360px screen | sideways scrolling: none
+  saved event-cs-go-standings-phone-360.png
+    a click on the first name in the table (BBL) opens the team page of: BBL
+    Playoffs: bracket with 30 matches | the data has 30 | teams placed: 44, the data has 44
+      Upper bracket: Round 1 x8, Quarterfinals x4 (lines: pair), Semifinals x2 (lines: pair), Final x1 (lines: pair)
+      Lower bracket: Round 1 x4, Round 2 x4 (lines: line), Round 3 x2 (lines: pair), Quarterfinals x2 (lines: line), Semifinals x1 (lines: pair), Final x1 (lines: line)
+      Grand final: the final x1
+      empty slots read: Winner of Semifinal 2 | Winner of Semifinal 1 | Winner of Round 2 match 1 | Winner of Round 2 match 2 | Winner of Round 2 match 3
+      first matches: Round 1 match 1 Final Inner Circle Esports 2 PURE 1 || Round 1 match 2 Final HOTU 0 WBT 2
+      every match fits inside the card at 1440px: no, the rounds scroll sideways
+  saved event-cs-go-bracket.png
+  saved event-cs-go-bracket-full.png
+    at 360px, the bracket of DraculaN Season 8 2026: page width 360px on a 360px screen | sideways scrolling: none
+  saved event-cs-go-bracket-phone-360.png
+    a click on a bracket match (Lower Bracket Round 2 match 1) opens the match page of: Luminosity vs HOTU
+    Group D: the first card under the stage tabs: teams | teams open before any tap: 0 | under the names: 5 players | 5 players | 5 players
+    a tap on WBT opens its players: DemQQ · Psycho · s4ltovsk1yy · Smash · tyr1k- | the data has Psycho · s4ltovsk1yy · DemQQ · Smash · tyr1k- | each opens its player page: yes | inside the card at 1440px: yes
+  saved event-cs-go-teams.png
+    the same players at 360px: inside the card: yes
+    at 360px, the Teams card with WBT open: page width 360px on a 360px screen | sideways scrolling: none
+  saved event-cs-go-teams-phone-360.png
+    team page, opened from the event's Teams list: "WBT" | CS2 Ukraine | tab title: WBT · Scrim
+      Last 5 results, latest first: lost, won, won, lost, won
+      next: Next match vs Hype Tech DraculaN Season 8 2026 · Playoffs · Best of 3 4:00 AM Tomorrow · in 7h 31m
+      results shown: 10 ("Show all 39") | the data has 39 | latest: L | Inner Circle Esports | 0 – 2 | Playoffs | Dec 17
+      roster (5): DemQQ Sergiy Demchenko | Psycho Alexandr Zlobin | s4ltovsk1yy Kyrylo Lytvynov | Smash Aleksandr Turchin | tyr1k- Maksym Tur
+      events: DraculaN Season 8 2026 | CCT Europe Series #15 2026 | European Pro League Season 10 2026 | NODWIN Clutch Series Season 14 2026 | Liquipedia link: https://liquipedia.net/counterstrike/index.php?search=WBT
+      flags: 5 of 5 players whose country has one (Ukraine, Ukraine, Ukraine, Ukraine, Ukraine) | photos: 1 | blank pictures: 4
+      latest result reads as the data says ("L | Inner Circle Esports | 0 – 2"): yes
+  saved team-cs-go.png
+  saved team-cs-go-full.png
+    at 360px, the team page of WBT: page width 360px on a 360px screen | sideways scrolling: none
+  saved team-cs-go-phone-360.png
+      a click on the first event in its Events card (DraculaN Season 8 2026) opens the event page of: DraculaN Season 8 2026
+    player page, opened from the roster: "DemQQ" | Sergiy Demchenko CS2 | team: WBT | tab title: DemQQ · Scrim
+      Last 5 results, latest first: lost, won, won, lost, won | next: Next match vs Hype Tech DraculaN Season 8 2026 · Playoffs · Best of 3 4:00 AM Tomorrow · in 7h 31m
+      matches shown: 10 (10 for the current team, with a win or loss) | the data has 40 | latest: L vs Inner Circle Esports 0 – 2 Playoffs Dec 17
+      teammates (4): Psycho, s4ltovsk1yy, Smash, tyr1k-
+      country: the flag of Ukraine | picture: the blank picture
+  saved player-cs-go.png
+  saved player-cs-go-full.png
+    at 360px, the player page of DemQQ: page width 360px on a 360px screen | sideways scrolling: none
+  saved player-cs-go-phone-360.png
+      the team button on the player page leads back to: WBT
+      the team card on the player page opens: WBT
+  in two games (Dota 2 and Counter-Strike): event pages 2, team pages 2, player pages 2 | standings tables shown: 2 | brackets shown: 2
+=== 18. Following from a team page ===
+  off: following is switched off (Phase 11), so there is no Follow button to press
+=== 19. The ways into the new pages: a match page, Events, the schedule, and search ===
+CHECK FAILED: nothing on the page matches [data-part=results] [data-match="1879510"] .mlink
+=== Test browser ===
+  extensions synced into the throwaway profile: 0
+=== Browser console ===
+  clean: no errors, no warnings, no failed requests
+=== PandaScore calls made by the server ===
+  34 calls | 120 of 1000 used this hour
+=== Cito calls made by the server ===
+  0 calls
+=== Result ===
+  FAILED
+exit 1

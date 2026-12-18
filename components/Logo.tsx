@@ -64,10 +64,14 @@ export function Face({ photo }: { photo: string | null }) {
 /** The logo used to pick a team's color. The light-page logo has the most color in it. */
 export const colorSource = (t: LogoSource | null | undefined): string | null => (t ? t.logo ?? t.logoDark ?? null : null);
 
-/** Sets the two team colors that the glow on live cards is drawn with. */
-export function useWash(a: LogoSource | null | undefined, b: LogoSource | null | undefined): CSSProperties {
-  const one = useTone(colorSource(a));
-  const two = useTone(colorSource(b));
+/**
+ * Sets the two team colors that the glow on live cards is drawn with. Working a color out downloads the logo again (to read it).
+ * With `fetch` off, only colors already known are used (worked out for Live now): the schedule's live rows ask for none of their own,
+ * which doubled the images the home page downloads (Phase 11, 2026-12-17).
+ */
+export function useWash(a: LogoSource | null | undefined, b: LogoSource | null | undefined, fetch = true): CSSProperties {
+  const one = useTone(colorSource(a), fetch);
+  const two = useTone(colorSource(b), fetch);
   const style: Record<string, string> = {};
   if (one?.color) style['--c1'] = one.color;
   if (two?.color) style['--c2'] = two.color;

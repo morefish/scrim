@@ -13,7 +13,7 @@ import { starred, type Following } from '../lib/following';
 import { dayOrDate, fmtTime, shortDate, until } from '../lib/format';
 import { useHideScores } from '../lib/hide-scores';
 import { formatLabel, gameLabel, hostName, languageName, liveGame, lost, overlay, shortName } from '../lib/home';
-import { afterLabel, aroundMatch, detailsRefreshMs, gameRows, isCs2Detailed, mayHaveDetails, playerAddress, playsHere, refreshMs, streamNames, tally } from '../lib/match-page';
+import { aroundMatch, detailsRefreshMs, gameRows, isCs2Detailed, mayHaveDetails, playerAddress, playsHere, refreshMs, streamLanguages, streamNames } from '../lib/match-page';
 import { countryName, flagOf, pageOf } from '../lib/page-rules';
 import type { Lineup, Match, MatchDetails, MatchMore, Side, Stream } from '../lib/types';
 import { keepIfOver, useEnded } from '../lib/use-ended';
@@ -25,11 +25,14 @@ import { GameTabs } from './GameTabs';
 import { GameDetail } from './GameDetail';
 import { GameMark } from './GameMark';
 import { MapDetail } from './MapDetail';
-import { BackIcon, BigPlayIcon, DownIcon, OutIcon } from './icons';
+import { BigPlayIcon, DownIcon, OutIcon, SiteIcon, hasSiteIcon } from './icons';
 import { Flag } from './Flag';
 import { Face, Logo, useWash } from './Logo';
 import { Main, Score, goingBack } from './Motion';
 import { Mini, leadOf } from './Mini';
+import { Back, CARD, CHIP, COL, CRUMBS, CardHead, EMPTY, GRID, PAGE, Quiet } from './PageParts';
+import { Card } from './ui/card';
+import { GAME_BADGE, LIVE_BADGE, cn } from '../lib/utils';
 
 const OUT = { target: '_blank', rel: 'noopener noreferrer' } as const;
 const missing = (err: unknown): boolean => err instanceof LoadError && (err.status === 404 || err.status === 400);
@@ -52,48 +55,52 @@ function dayInSentence(t: string, now: Date): string {
   return ['Today', 'Tomorrow', 'Yesterday'].includes(day) ? day.toLowerCase() : day;
 }
 
+/** The red tag with its pulsing dot, in the home page's look (Phase 11). */
 const LiveTag = ({ text = 'Live' }: { text?: string }) => (
-  <span className="livetag"><i className="pulse" />{text}</span>
+  <span className={`livetag ${LIVE_BADGE}`}><i className="pulse s" />{text}</span>
 );
-
-const Back = () => <Link className="back" href="/" onClick={goingBack}><BackIcon />Scores</Link>;
 
 /* ---------- the header: two sides and the score ---------- */
 
 function HeadSide({ s, game, following }: { s: Side | undefined; game: string; following: Following }) {
   const c = s?.competitor;
   return (
-    <div className="side">
+    <div className="side gap-3 max-md:gap-2.5">
       <Logo of={c} full />
-      <h2>{c ? <Link href={pageOf(c)} prefetch={false}>{c.name}</Link> : sideName(s)}</h2>
+      <h2 className="font-display text-[30px] font-bold leading-none tracking-normal max-md:text-[21px] max-md:leading-[.95] max-md:[overflow-wrap:anywhere] [&_a:hover]:underline [&_a]:decoration-1 [&_a]:underline-offset-4">{c ? <Link href={pageOf(c)} prefetch={false}>{c.name}</Link> : sideName(s)}</h2>
       {c ? <FollowChip on={starred(following, c)} name={c.name} onToggle={() => toggleSide(c, game)} /> : null}
     </div>
   );
 }
+
+/** The line under the score or the time. Its parts are parted by the old rule's "·" (`.mid p span + span`), and on a phone stacked. */
+const LINE = 'text-sm font-normal leading-6 text-muted-foreground max-md:gap-0.5 max-md:text-xs max-md:leading-4';
 
 function Middle({ m, now }: { m: Match; now: Date }) {
   // With "Hide scores" on: "vs" where the score would be and the words "Score hidden", nobody dimmed, and not which game a live series is in.
   const hide = useHideScores();
   if (m.status === 'live' || m.status === 'finished') {
     const at = m.endedAt ?? m.startsAt;
-    const side = (i: 0 | 1) => <b className={lost(m, i) ? 'lose' : undefined}><Score value={m.sides[i]?.score ?? 0} of={`${m.id}-${i}`} /></b>;
+    const side = (i: 0 | 1) => <b className={lost(m, i) ? 'lose text-muted-foreground' : undefined}><Score value={m.sides[i]?.score ?? 0} of={`${m.id}-${i}`} /></b>;
     const hidden = hide ? <span>Score hidden</span> : null;
     return (
-      <div className="mid">
-        {hide ? <div className="big vs">vs</div> : <div className="big num">{side(0)}<span>–</span>{side(1)}</div>}
+      <div className="mid gap-2 max-md:gap-1.5">
+        {hide ? <div className="big vs">vs</div>
+          : <div className="big num block whitespace-nowrap text-center text-[104px] font-extrabold leading-[.85] max-md:text-[76px]">{side(0)}<span className="mx-4 text-[length:1em] font-thin text-muted-foreground/40 max-md:mx-1.5">–</span>{side(1)}</div>}
         {m.status === 'live' ? (
-          <p><LiveTag text={hide ? 'Live' : `Game ${liveGame(m)}`} />{hidden}<span>{formatLabel(m)}</span></p>
+          <p className={LINE}><LiveTag text={hide ? 'Live' : `Game ${liveGame(m)}`} />{hidden}<span>{formatLabel(m)}</span></p>
         ) : (
-          <p>{hidden}<span>{m.forfeit && !hide ? 'Forfeit' : 'Final'}</span><span>{formatLabel(m)}</span>{at ? <span>{dayOrDate(at, now)}</span> : null}</p>
+          <p className={LINE}>{hidden}<span>{m.forfeit && !hide ? 'Forfeit' : 'Final'}</span><span>{formatLabel(m)}</span>{at ? <span>{dayOrDate(at, now)}</span> : null}</p>
         )}
       </div>
     );
   }
   const off = m.status === 'canceled' ? 'Canceled' : m.status === 'postponed' ? 'Postponed' : null;
   return (
-    <div className="mid">
-      {!off && m.startsAt ? <div className="big time num">{fmtTime(m.startsAt)}</div> : <div className="big word">{off ?? 'Time to be set'}</div>}
-      <p>
+    <div className="mid gap-2 max-md:gap-1.5">
+      {!off && m.startsAt ? <div className="big time num block whitespace-nowrap text-center text-[72px] font-extrabold leading-[.85] max-md:text-[42px]">{fmtTime(m.startsAt)}</div>
+        : <div className="big word block text-center text-[40px] font-bold leading-none max-md:text-[22px]">{off ?? 'Time to be set'}</div>}
+      <p className={LINE}>
         {!off && m.startsAt ? <><span>{dayOrDate(m.startsAt, now)}</span><span>{until(m.startsAt, now)}</span></> : null}
         <span>{formatLabel(m)}</span>
       </p>
@@ -105,9 +112,11 @@ function Head({ m, now, following }: { m: Match; now: Date; following: Following
   const [a, b] = [m.sides[0], m.sides[1]];
   const style = useWash(a?.competitor, b?.competitor);
   return (
-    <article className="mhead wash" style={style}>
+    // Phase 11: the home page's featured card (its team light, weave, lit rim and halos, its sizes), with no tags or games row:
+    // the line above and the cards below say those. Its height holds names on two lines (three on a phone), as its placeholder.
+    <article className="mhead wash relative flex min-h-[232px] flex-col justify-center rounded-2xl p-0 shadow-sm max-md:min-h-[174px]" style={style}>
       <h1 className="vh">{sideName(a)} vs {sideName(b)}</h1>
-      <div className="duel">
+      <div className="duel grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] gap-6 px-6 py-8 [--lh:96px] max-md:gap-1.5 max-md:px-3 max-md:py-5 max-md:[--lh:64px]">
         <HeadSide s={a} game={m.game.name} following={following} />
         <Middle m={m} now={now} />
         <HeadSide s={b} game={m.game.name} following={following} />
@@ -117,6 +126,9 @@ function Head({ m, now, following }: { m: Match; now: Date; following: Following
 }
 
 /* ---------- the stream ---------- */
+
+/** The play button on the stream (Phase 11: a little smaller than before). */
+const PLAY = 'playbtn mx-auto mb-4 grid size-[72px] place-items-center rounded-full bg-[#F3F4F7] text-[#0B0C10] transition-transform hover:scale-105 focus-visible:outline-[#9DC1FF] max-md:mb-3 max-md:size-16';
 
 function Watch({ m, now }: { m: Match; now: Date }) {
   // The stream being played. It keeps playing when the match ends, until the visitor leaves the page.
@@ -132,6 +144,7 @@ function Watch({ m, now }: { m: Match; now: Date }) {
   // The stream is on around the match (Collin, 2026-12-09): from 15 minutes before the start, and for 10 minutes after the end.
   const on = aroundMatch(m, now);
   const names = streamNames(m.streams);
+  const languages = streamLanguages(m.streams);
   const name = (s: Stream) => names[m.streams.findIndex((x) => x.url === s.url)] ?? `${hostName(s.host)} · ${languageName(s.language)}`;
 
   // "Watch live" on the home page leaves a note of the match it was pressed for. The visitor has already asked to watch,
@@ -153,6 +166,7 @@ function Watch({ m, now }: { m: Match; now: Date }) {
   if (playing && src) {
     screen = (
       <iframe
+        className="absolute inset-0 size-full border-0"
         ref={frame}
         key={src}
         src={src}
@@ -169,7 +183,7 @@ function Watch({ m, now }: { m: Match; now: Date }) {
     screen = best ? (
       <div>
         {tag}
-        <button className="playbtn" type="button" aria-label={`Play the stream: ${name(best)}`} onClick={() => setPlaying(best)}><BigPlayIcon /></button>
+        <button className={PLAY} type="button" aria-label={`Play the stream: ${name(best)}`} onClick={() => setPlaying(best)}><BigPlayIcon /></button>
         <b>{on === 'pre' ? 'Watch the pre-show' : on === 'post' ? 'Watch the post-show' : `Watch the ${best.official ? 'official ' : ''}stream`}</b>
         <p>{name(best)}</p>
       </div>
@@ -179,7 +193,7 @@ function Watch({ m, now }: { m: Match; now: Date }) {
   } else if (over) {
     screen = best ? (
       <div>
-        <button className="playbtn" type="button" aria-label={`Play the replay: ${name(best)}`} onClick={() => setPlaying(best)}><BigPlayIcon /></button>
+        <button className={PLAY} type="button" aria-label={`Play the replay: ${name(best)}`} onClick={() => setPlaying(best)}><BigPlayIcon /></button>
         <b>Watch the replay</b>
         <p>The {hostName(best.host)} recording of the broadcast. It can start before this match does.</p>
       </div>
@@ -199,28 +213,59 @@ function Watch({ m, now }: { m: Match; now: Date }) {
     );
   }
 
+  // Phase 11: the team light without the weave (the featured card's only), the home page's corners, and its type.
+  const idle = !src && !((m.status === 'live' || on) && best);
   return (
     <div>
-      <section className={`player wash${src ? ' on' : (m.status === 'live' || on) && best ? '' : ' idle'}`} style={style} aria-label="Stream">{screen}</section>
+      <section
+        className={cn(
+          // A dark ground for the video, the team light over it, no lit rim. While a stream plays, only the video.
+          'player wash relative grid aspect-video place-items-center rounded-2xl border-white/[.08] text-center text-[#F3F4F7] shadow-sm [--wash:30%] [background:#07080B] after:hidden',
+          '[&_b]:block [&_b]:font-display [&_b]:text-2xl [&_b]:font-bold [&_b]:leading-tight max-md:[&_b]:text-xl [&_p]:mt-1.5 [&_p]:text-sm [&_p]:text-muted-foreground',
+          '[&_.livetag]:absolute [&_.livetag]:left-5 [&_.livetag]:top-4 max-md:[&_.livetag]:left-4',
+          src && 'on before:hidden',
+          idle && 'idle aspect-auto min-h-[230px] px-6 py-9 max-md:min-h-[190px] max-md:px-4 max-md:py-7',
+        )}
+        style={style}
+        aria-label="Stream"
+      >
+        {screen}
+      </section>
       {m.streams.length ? (
-        <div className="pl-bar">
+        <div className="pl-bar mt-3 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
           {m.streams.map((s, i) => {
-            const text = over && on !== 'post' ? `${afterLabel(s)} · ${name(s)}` : name(s);
+            // The language beside the site's icon (Collin, 2026-12-17); a site with no icon is named. The spoken name and the
+            // tooltip keep the site.
+            const text = hasSiteIcon(s.host) ? languages[i] : name(s);
             return playsHere(m, s, now) ? (
-              <button className={`chip${playing?.url === s.url ? ' on' : ''}`} type="button" aria-pressed={playing?.url === s.url} onClick={() => setPlaying(s)} key={`${s.url} ${i}`}><span className="ct">{text}</span></button>
+              <button className={cn(CHIP, playing?.url === s.url && 'on bg-accent text-foreground hover:bg-accent')} type="button" aria-pressed={playing?.url === s.url} aria-label={name(s)} title={name(s)} onClick={() => setPlaying(s)} key={`${s.url} ${i}`}>
+                <SiteIcon host={s.host} className="size-4 shrink-0" /><span className="ct truncate">{text}</span>
+              </button>
             ) : (
               // The key goes before the spread. After it, the compiler falls back to createElement, and React then asks for keys on the link's own children.
-              <a key={`${s.url} ${i}`} className="chip" href={s.url} {...OUT}><span className="ct">{text}</span><OutIcon /></a>
+              <a key={`${s.url} ${i}`} className={CHIP} href={s.url} aria-label={name(s)} title={name(s)} {...OUT}>
+                <SiteIcon host={s.host} className="size-4 shrink-0" /><span className="ct truncate">{text}</span><OutIcon />
+              </a>
             );
           })}
-          {m.status === 'live' ? <span className="sp">Scores can run a few minutes behind the stream.</span> : null}
+          {m.status === 'live' ? <span className="sp ml-auto text-xs max-md:ml-0 max-md:w-full">Scores can run a few minutes behind the stream.</span> : null}
         </div>
       ) : null}
     </div>
   );
 }
 
+/* ---------- the cards ---------- */
+
+
 /* ---------- the games of the series ---------- */
+
+// The Games table's cells. A big CS2 match's second line in a row (`.gmap`) is there from the start, empty, so the table does not grow
+// when Cito's maps arrive (step 30).
+const TH = 'px-5 pb-2 pt-1 text-left text-xs font-medium text-muted-foreground max-md:px-4';
+const TD = 'border-t border-border/60 px-5 py-3 max-md:px-4';
+const R = 'whitespace-nowrap text-right text-muted-foreground';
+const GMAP = 'gmap mt-0.5 block text-xs font-normal leading-tight text-muted-foreground';
 
 /**
  * `details`: the in-game details of a Dota 2 match or the maps of a big CS2 match, once loaded. A game that has them opens under its row.
@@ -236,17 +281,22 @@ function Games({ m, details, room }: { m: Match; details: MatchDetails | undefin
   const mapOf = (n: number) => details?.maps?.find((g) => g.number === n);
   const lines = room && isCs2Detailed(m);
   return (
-    <section className="card" data-part="games">
-      <header className="card-h"><h2>Games</h2><span>{formatLabel(m)}</span></header>
+    <Card className={CARD} data-part="games">
+      <CardHead title="Games" note={formatLabel(m)} />
       {hide ? (
         // Even a list of games with no winners says how long the series ran.
-        <p className="quiet">The result of each game is hidden while Hide scores is on.</p>
+        <Quiet>The result of each game is hidden while Hide scores is on.</Quiet>
       ) : rows.length ? (
-        <table className="gtab">
-          <thead><tr><th scope="col">Game</th><th scope="col">Winner</th><th scope="col" className="r">Length</th><th scope="col" className="r opt">Started</th></tr></thead>
+        <table className="gtab w-full border-collapse text-sm">
+          <thead>
+            <tr>
+              <th scope="col" className={TH}>Game</th><th scope="col" className={TH}>Winner</th>
+              <th scope="col" className={`r ${TH} text-right`}>Length</th><th scope="col" className={`r opt ${TH} text-right max-md:hidden`}>Started</th>
+            </tr>
+          </thead>
           <tbody>
             {rows.map((r) => {
-              const started = <td className="r num opt">{r.startedAt ? fmtTime(r.startedAt) : ''}</td>;
+              const started = <td className={`r num opt ${TD} ${R} max-md:hidden`}>{r.startedAt ? fmtTime(r.startedAt) : ''}</td>;
               if (r.state === 'finished') {
                 const winner = r.winner === null ? undefined : m.sides[r.winner]?.competitor;
                 const d = detailOf(r.number);
@@ -257,43 +307,45 @@ function Games({ m, details, room }: { m: Match; details: MatchDetails | undefin
                 const rounds = md && r.winner !== null ? `${md.rounds[r.winner]}–${md.rounds[r.winner === 0 ? 1 : 0]}` : null;
                 return (
                   <Fragment key={r.number}>
-                    <tr className={isOpen ? 'on' : undefined}>
-                      <td>
+                    <tr className={isOpen ? 'on [&>td]:bg-muted/30' : undefined}>
+                      <td className={`${TD} whitespace-nowrap font-semibold`}>
                         {d || md ? (
-                          <button type="button" className="gopen" aria-expanded={isOpen} aria-controls={isOpen ? id : undefined}
+                          <button type="button" className="gopen -mx-2 -my-1 inline-flex items-center gap-1.5 rounded-md px-2 py-1 font-semibold transition-colors hover:bg-accent/40 [&_svg]:text-muted-foreground [&_svg]:transition-transform aria-expanded:[&_svg]:rotate-180" aria-expanded={isOpen} aria-controls={isOpen ? id : undefined}
                             aria-label={md ? `Game ${r.number}, ${md.name}: rounds and players` : `Game ${r.number}: draft and heroes`}
                             onClick={() => setOpen((o) => (o.includes(r.number) ? o.filter((n) => n !== r.number) : [...o, r.number]))}>
                             Game {r.number}<DownIcon />
                           </button>
-                        ) : <>Game {r.number}{room ? <span className="chev" aria-hidden="true" /> : null}</>}
-                        {lines ? <span className="gmap">{md ? md.name : ' '}</span> : null}
+                        ) : <>Game {r.number}{room ? <span className="chev inline-block w-5" aria-hidden="true" /> : null}</>}
+                        {lines ? <span className={GMAP}>{md ? md.name : ' '}</span> : null}
                       </td>
-                      <td>
-                        {winner ? <span className="w"><Logo of={winner} />{winner.name}</span> : <span className="dim">Played</span>}
-                        {lines ? <span className="gmap num">{rounds ?? ' '}</span> : null}
+                      <td className={TD}>
+                        {winner ? <span className="w flex items-center gap-2.5 font-medium [&_.lg]:[--s:24px]"><Logo of={winner} />{winner.name}</span> : <span className="dim text-muted-foreground">Played</span>}
+                        {/* The round score sits under the winner's name, past the logo. */}
+                        {lines ? <span className={cn(GMAP, 'num', winner && 'pl-[34px]')}>{rounds ?? ' '}</span> : null}
                       </td>
-                      <td className="r num">{r.minutes ? `${r.minutes} min` : ''}</td>
+                      <td className={`r num ${TD} ${R}`}>{r.minutes ? `${r.minutes} min` : ''}</td>
                       {started}
                     </tr>
                     {isOpen ? (
+                      // The panel's cell is the row's first cell, so it undoes what the first column has: no wrapping, and bold.
                       <tr className="gdrow">
-                        <td colSpan={4}>{md ? <MapDetail m={m} d={md} veto={details?.veto ?? []} id={id} /> : d ? <GameDetail m={m} d={d} id={id} /> : null}</td>
+                        <td className="whitespace-normal bg-muted/30 px-5 pb-5 pt-1 font-normal max-md:px-3 max-md:pb-3.5" colSpan={4}>{md ? <MapDetail m={m} d={md} veto={details?.veto ?? []} id={id} /> : d ? <GameDetail m={m} d={d} id={id} /> : null}</td>
                       </tr>
                     ) : null}
                   </Fragment>
                 );
               }
               if (r.state === 'live') {
-                return <tr key={r.number}><td>Game {r.number}</td><td><span className="lv"><i className="pulse s" />Live now</span></td><td className="r" />{started}</tr>;
+                return <tr key={r.number}><td className={`${TD} whitespace-nowrap font-semibold`}>Game {r.number}</td><td className={TD}><span className="lv gap-1.5 font-semibold"><i className="pulse s" />Live now</span></td><td className={`r ${TD}`} />{started}</tr>;
               }
-              return <tr className="idle" key={r.number}><td>Game {r.number}</td><td>{r.state === 'next' ? 'Still to play' : 'If needed'}</td><td /><td className="opt" /></tr>;
+              return <tr className="idle text-muted-foreground" key={r.number}><td className={`${TD} whitespace-nowrap`}>Game {r.number}</td><td className={TD}>{r.state === 'next' ? 'Still to play' : 'If needed'}</td><td className={TD} /><td className={`opt ${TD} max-md:hidden`} /></tr>;
             })}
           </tbody>
         </table>
       ) : (
-        <p className="quiet">{m.forfeit ? 'This match was decided by forfeit. No games were played.' : 'The result of each game is not listed for this match.'}</p>
+        <Quiet>{m.forfeit ? 'This match was decided by forfeit. No games were played.' : 'The result of each game is not listed for this match.'}</Quiet>
       )}
-    </section>
+    </Card>
   );
 }
 
@@ -309,21 +361,23 @@ interface PartProps {
 
 function LineupList({ side, lineup }: { side: Side; lineup: Lineup | null }) {
   return (
-    <div className="lu">
-      <h3><Link href={pageOf(side.competitor)} prefetch={false}><Logo of={side.competitor} />{shortName(side.competitor)}</Link></h3>
+    <div className="lu min-w-0">
+      <h3 className="px-3 pb-2 pt-1 text-sm font-semibold [&_.lg]:[--s:22px]">
+        <Link className="inline-flex items-center gap-2 decoration-1 underline-offset-4 hover:underline" href={pageOf(side.competitor)} prefetch={false}><Logo of={side.competitor} />{shortName(side.competitor)}</Link>
+      </h3>
       {lineup ? (
         <ul>
           {lineup.players.map((p) => (
             <li key={p.id}>
-              <Link href={`/player/${p.id}`} prefetch={false}>
+              <Link className="flex items-center gap-3 rounded-lg px-3 py-2 transition-colors hover:bg-accent/40 focus-visible:-outline-offset-2 [&_.lg]:[--s:36px]" href={`/player/${p.id}`} prefetch={false}>
                 <Face photo={p.photo} />
-                <span className="pn"><b>{p.handle}</b><span><Flag code={p.country} />{[[p.firstName, p.lastName].filter(Boolean).join(' '), flagOf(p.country) ? null : countryName(p.country)].filter(Boolean).join(' · ')}</span></span>
+                <span className="pn min-w-0 [&>b]:block [&>b]:truncate [&>b]:font-semibold [&>span]:block [&>span]:truncate [&>span]:text-xs [&>span]:text-muted-foreground"><b>{p.handle}</b><span><Flag code={p.country} />{[[p.firstName, p.lastName].filter(Boolean).join(' '), flagOf(p.country) ? null : countryName(p.country)].filter(Boolean).join(' · ')}</span></span>
               </Link>
             </li>
           ))}
         </ul>
       ) : (
-        <p className="quiet">Not listed.</p>
+        <p className="quiet px-3 pb-3 pt-0.5 text-sm text-muted-foreground">Not listed.</p>
       )}
     </div>
   );
@@ -334,13 +388,13 @@ function Lineups({ m, more, failed }: PartProps) {
   if (m.sides.length > 0 && m.sides.every((s) => s.competitor.kind === 'player')) return null;
   const lineups = more?.lineups;
   return (
-    <section className="card" data-part="lineups" aria-busy={!more && !failed}>
-      <header className="card-h"><h2>Lineups</h2><span>For this event</span></header>
+    <Card className={CARD} data-part="lineups" aria-busy={!more && !failed}>
+      <CardHead title="Lineups" />
       {!more && !failed ? <div style={{ height: 150 }} />
-        : !lineups ? <p className="quiet">Lineups are unavailable right now.</p>
-        : lineups.some(Boolean) ? <div className="lus">{m.sides.map((s, i) => <LineupList side={s} lineup={lineups[i] ?? null} key={s.competitor.id} />)}</div>
-        : <p className="quiet">This event has not listed its lineups yet.</p>}
-    </section>
+        : !lineups ? <Quiet>Lineups are unavailable right now.</Quiet>
+        : lineups.some(Boolean) ? <div className="lus grid grid-cols-2 px-2 pb-2 max-md:grid-cols-1">{m.sides.map((s, i) => <LineupList side={s} lineup={lineups[i] ?? null} key={s.competitor.id} />)}</div>
+        : <Quiet>This event has not listed its lineups yet.</Quiet>}
+    </Card>
   );
 }
 
@@ -348,35 +402,29 @@ function Lineups({ m, more, failed }: PartProps) {
 function StageMatches({ m, more, failed, now, fresh }: PartProps & { fresh: Match[] }) {
   const stage = more?.stage;
   if (stage && !stage.total) return null;
-  const count = stage ? (stage.matches.length < stage.total ? `${stage.matches.length} of ${stage.total} matches` : `${stage.total} ${stage.total === 1 ? 'match' : 'matches'}`) : '';
   return (
-    <section className="card" data-part="stage" aria-busy={!more && !failed}>
-      <header className="card-h"><h2>More from {m.stage.name}</h2><span>{count}</span></header>
+    <Card className={`${CARD} pb-1.5`} data-part="stage" aria-busy={!more && !failed}>
+      <CardHead title={`More from ${m.stage.name}`} />
       {!more && !failed ? <div style={{ height: 134 }} />
-        : !stage ? <p className="quiet">The other matches are unavailable right now.</p>
+        : !stage ? <Quiet>The other matches are unavailable right now.</Quiet>
         : overlay(stage.matches, fresh).map((x) => <Mini x={x} lead={leadOf(x, now)} key={x.id} />)}
-    </section>
+    </Card>
   );
 }
 
 function Meetings({ m, more, failed, now }: PartProps) {
-  const hide = useHideScores();
   const [a, b] = [m.sides[0], m.sides[1]];
   // Earlier meetings are looked up by the two sides' numbers, so there is no list while a side is undecided.
   if (!a || !b || a.competitor.kind !== b.competitor.kind) return null;
   const list = more?.meetings;
-  const [wonA, wonB] = tally(list ?? []);
   return (
-    <section className="card" data-part="meetings" aria-busy={!more && !failed}>
-      <header className="card-h">
-        <h2>Recent meetings</h2>
-        <span>{list?.length && !hide ? `${shortName(a.competitor)} ${wonA} – ${wonB} ${shortName(b.competitor)}` : ''}</span>
-      </header>
+    <Card className={`${CARD} pb-1.5`} data-part="meetings" aria-busy={!more && !failed}>
+      <CardHead title="Recent meetings" />
       {!more && !failed ? <div style={{ height: 50 }} />
-        : !list ? <p className="quiet">Earlier meetings are unavailable right now.</p>
+        : !list ? <Quiet>Earlier meetings are unavailable right now.</Quiet>
         : list.length ? list.map((x) => <Mini x={x} lead={shortDate(x.endedAt ?? x.startsAt ?? now, now)} key={x.id} />)
-        : <p className="quiet">These two have not played each other recently.</p>}
-    </section>
+        : <Quiet>These two have not played each other recently.</Quiet>}
+    </Card>
   );
 }
 
@@ -453,16 +501,17 @@ export function MatchView({ id }: { id: number }) {
       <>
         {tabs}
         <Main>
-          <div className="wrap mp">
-            <nav className="crumbs" aria-label="Breadcrumb"><Back /></nav>
+          <div className={PAGE}>
+            <nav className={CRUMBS} aria-label="Breadcrumb"><Back /></nav>
             {matchQ.isError ? (
               missing(matchQ.error)
-                ? <div className="empty"><b>There is no match with that number</b>It may have been taken off the schedule. The scores page has what is on now.</div>
-                : <div className="empty"><b>This match is unavailable right now</b>{paused ? 'Match pages are paused for up to an hour. Live scores are not affected.' : 'The page tries again every minute.'}</div>
+                ? <div className={EMPTY}><b>There is no match with that number</b>It may have been taken off the schedule. The scores page has what is on now.</div>
+                : <div className={EMPTY}><b>This match is unavailable right now</b>{paused ? 'Match pages are paused for up to an hour. Live scores are not affected.' : 'The page tries again every minute.'}</div>
             ) : (
               <div aria-busy="true">
-                <div className="skel" style={{ height: 291, borderRadius: 28 }} />
-                <div className="mgrid"><div className="skel" style={{ height: 420 }} /><div className="skel" style={{ height: 420 }} /></div>
+                {/* As tall as the header (its min-height), so it does not move the page when it arrives. */}
+                <div className="skel h-[232px] rounded-2xl max-md:h-[174px]" />
+                <div className={GRID}><div className="skel h-[420px] rounded-xl" /><div className="skel h-[420px] rounded-xl" /></div>
               </div>
             )}
           </div>
@@ -478,24 +527,24 @@ export function MatchView({ id }: { id: number }) {
     <>
       {tabs}
       <Main>
-        <div className="wrap mp" data-match={m.id} data-status={m.status}>
-          <nav className="crumbs" aria-label="Breadcrumb">
+        <div className={PAGE} data-match={m.id} data-status={m.status}>
+          <nav className={CRUMBS} aria-label="Breadcrumb">
             <Back />
-            <span className="ev">
-              <span className="tag"><GameMark game={m.game.name} />{gameLabel(m.game.name)}</span>
-              <Link className="ev-n" href={`/event/${m.event.id}`} prefetch={false}>{m.event.name}</Link>
-              <span className="dim">{m.stage.name}</span>
+            <span className="ev min-w-0 gap-2.5 overflow-hidden max-md:gap-2">
+              <span className={`tag ${GAME_BADGE}`}><GameMark game={m.game.name} />{gameLabel(m.game.name)}</span>
+              <Link className="ev-n truncate font-semibold text-foreground decoration-1 underline-offset-4 hover:underline" href={`/event/${m.event.id}`} prefetch={false}>{m.event.name}</Link>
+              <span className="dim whitespace-nowrap text-muted-foreground max-md:hidden">{m.stage.name}</span>
             </span>
           </nav>
           <Head m={m} now={now} following={following} />
-          <div className="mgrid">
-            <div className="mcol">
+          <div className={GRID}>
+            <div className={`mcol ${COL}`}>
               <Watch m={m} now={now} key={m.id} />
               <Games m={m} details={detailsQ.data} room={mayHaveDetails(m)} />
               {/* Who is playing is read in the main column, where every name has room. */}
               <Lineups {...part} />
             </div>
-            <aside className="mrail">
+            <aside className={`mrail ${COL}`}>
               <StageMatches {...part} fresh={[...ended, ...(live ?? [])]} />
               <Meetings {...part} />
             </aside>

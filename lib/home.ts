@@ -283,15 +283,6 @@ export function scheduleGroups(matches: Match[], opts: { game: string | null; fo
   );
 }
 
-/** A long event shows its unfinished matches and the last few results until it is opened. */
-export function visibleRows(matches: Match[], open: boolean): Match[] {
-  if (open || matches.length <= 7) return matches;
-  const done = matches.filter((m) => m.status === 'finished');
-  const rest = matches.length - done.length;
-  const keep = new Set(done.slice(-Math.max(6 - rest, 2)));
-  return matches.filter((m) => m.status !== 'finished' || keep.has(m));
-}
-
 /** Where an event is right now: "4 groups", "Group Stage", or "Playoffs from Thu, Dec 10" when it is between stages. */
 export function eventStage(e: EventSummary, now: Date): string {
   const t = now.getTime();
@@ -342,12 +333,8 @@ export function eventRows(events: EventSummary[], live: Match[], game: string | 
     .sort((a, b) => rank(a) - rank(b) || b.mine - a.mine || tierRank(a.tier) - tierRank(b.tier) || b.live - a.live || (a.startsAt ?? '9').localeCompare(b.startsAt ?? '9') || a.id - b.id);
 }
 
-/** The Events card's tabs (Collin, 2026-12-16). Ongoing is `eventRows`. */
-export type EventsTab = 'ongoing' | 'upcoming' | 'finished';
-
-/** How far ahead Upcoming looks, and how long Finished keeps an event (Collin, 2026-12-16: "a week or two out", "a couple few days"). */
+/** How far ahead Events' Upcoming section looks (Collin, 2026-12-16: "a week or two out"). Its Ongoing section is `eventRows`. */
 export const UPCOMING_DAYS = 14;
-export const FINISHED_DAYS = 3;
 const DAY = 86_400_000;
 
 /** Upcoming: only the biggest events (tier s), starting within `UPCOMING_DAYS`, soonest first. */
@@ -356,15 +343,6 @@ export function upcomingEvents(events: EventSummary[], now: Date): EventSummary[
   return events
     .filter((e) => e.tier === 's' && !!e.startsAt && Date.parse(e.startsAt) - t <= UPCOMING_DAYS * DAY)
     .sort((a, b) => (a.startsAt ?? '').localeCompare(b.startsAt ?? '') || a.id - b.id);
-}
-
-/** Finished: the bigger events Ongoing shows (tiers s, a, b), for `FINISHED_DAYS` after they end, the most recently ended first. */
-export function finishedEvents(events: EventSummary[], now: Date): EventSummary[] {
-  const t = now.getTime();
-  const ended = (e: EventSummary) => (e.endsAt ? Date.parse(e.endsAt) : NaN);
-  return events
-    .filter((e) => isTop(e) && ended(e) <= t && t - ended(e) <= FINISHED_DAYS * DAY)
-    .sort((a, b) => (b.endsAt ?? '').localeCompare(a.endsAt ?? '') || a.id - b.id);
 }
 
 /** One line of "Your teams": a followed team or player, and the one match worth showing for it. */

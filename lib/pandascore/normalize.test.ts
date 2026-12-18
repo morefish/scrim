@@ -3,7 +3,7 @@
 
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { isStale, leagueLogo, pastSeriesToEvents, seriesToEvents, toBracket, toEvents, toMatch, toPlayerProfile, toStandings, toTeam } from './normalize';
+import { isStale, leagueLogo, seriesToEvents, toBracket, toEvents, toMatch, toPlayerProfile, toStandings, toTeam } from './normalize';
 import type { RawBracketMatch, RawMatch, RawPlayer, RawSerieFull, RawStanding, RawTeam, RawTournament } from './raw';
 
 describe('leagueLogo', () => {
@@ -238,28 +238,6 @@ describe('seriesToEvents', () => {
       expect(e.stages.length).toBeGreaterThan(0);
       expect(e.stages.map((s) => s.startsAt ?? '')).toEqual([...e.stages.map((s) => s.startsAt ?? '')].sort());
     }
-  });
-});
-
-describe('pastSeriesToEvents', () => {
-  const series = load<RawSerieFull[]>('series-past.json');
-  const events = pastSeriesToEvents(series);
-
-  it('keeps every ended event that has a stage, in the order PandaScore gives, with its end date', () => {
-    expect(events.map((e) => e.id)).toEqual(series.filter((s) => s.tournaments.length).map((s) => s.id));
-    const major = events.find((e) => e.name === 'PGL Major Singapore 2026');
-    expect(major).toMatchObject({ tier: 's', endsAt: '2026-12-13T14:48:00Z' });
-    expect(major?.game.name).toBe('Counter-Strike');
-  });
-
-  it('takes region and setting from the last stage', () => {
-    const s = series.find((x) => x.league.name === 'DreamLeague' && x.tournaments.length > 1) as RawSerieFull;
-    const last = [...s.tournaments].sort((a, b) => (a.begin_at ?? '').localeCompare(b.begin_at ?? '')).at(-1);
-    expect(events.find((e) => e.id === s.id)?.region).toBe(last?.region ?? null);
-  });
-
-  it('leaves out an event with no stage', () => {
-    expect(pastSeriesToEvents([{ ...series[0], tournaments: [] }])).toEqual([]);
   });
 });
 

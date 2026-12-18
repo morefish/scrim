@@ -4,7 +4,7 @@
 
 import { useQuery } from '@tanstack/react-query';
 import Link from 'next/link';
-import { Fragment, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { LIVE, getJson } from '../lib/fetch-json';
 import { followsTeam, teamCard, toggleTeam } from '../lib/following';
 import { dayOrDate, fmtTime, until } from '../lib/format';
@@ -13,6 +13,7 @@ import { formatLabel, gameLabel, liveGame } from '../lib/home';
 import { countryName, eventsOf, facing, flagOf, form, roleName, splitMatches, type Who } from '../lib/page-rules';
 import type { Competitor, Match, Player, TeamPage } from '../lib/types';
 import { useEnded } from '../lib/use-ended';
+import { useGrow } from '../lib/use-grow';
 import { changeFollowing, useFollowing } from '../lib/use-following';
 import { useNow } from '../lib/use-now';
 import { useTitle } from '../lib/use-title';
@@ -21,7 +22,9 @@ import { Flag } from './Flag';
 import { GameMark } from './GameMark';
 import { Face, Logo, useWash } from './Logo';
 import { MatchLink } from './MatchLink';
-import { Back, Liquipedia, PAGE_QUERY, PageFrame, SideRow, Waiting } from './PageParts';
+import { Back, CARD, CRUMBS, CardHead, DIM, EV, GRID, COL, Liquipedia, PAGE, PAGE_QUERY, PHEAD, PH_ACTS, PH_FACTS, PH_MAIN, PH_TITLE, PageFrame, Quiet, SideRow, WL, Waiting } from './PageParts';
+import { Card } from './ui/card';
+import { LIVE_BADGE, cn } from '../lib/utils';
 
 /** The last few results as small squares, latest first. */
 export function Form({ results, who, now }: { results: Match[]; who: Who; now: Date }) {
@@ -30,12 +33,16 @@ export function Form({ results, who, now }: { results: Match[]; who: Who; now: D
   if (hide || !marks.length) return null;
   const said = marks.map((x) => (x === 'W' ? 'won' : 'lost')).join(', ');
   return (
-    <div className="form" role="img" aria-label={`Last ${marks.length} results, latest first: ${said}`}>
-      <span>Last {marks.length}</span>
-      {marks.map((x, i) => <i className={x === 'W' ? 'w' : 'l'} key={i}>{x}</i>)}
+    <div className="form flex flex-none items-center gap-1.5" role="img" aria-label={`Last ${marks.length} results, latest first: ${said}`}>
+      <span className="mr-1.5 text-xs text-muted-foreground">Last {marks.length}</span>
+      {marks.map((x, i) => <i className={WL(x === 'W')} key={i}>{x}</i>)}
     </div>
   );
 }
+
+// The next match card's big time or score, as the featured card's, and the word in its place.
+const BIG = 'nx-big num whitespace-nowrap font-display text-[64px] font-extrabold leading-[.8] max-md:text-5xl';
+const WORD = 'nx-word font-display text-[28px] font-bold leading-tight';
 
 /** The match that matters now: the live one, or the next one. `mine` is the side the page is about. */
 export function NextCard({ m, mine, now }: { m: Match; mine: Competitor; now: Date }) {
@@ -45,53 +52,45 @@ export function NextCard({ m, mine, now }: { m: Match; mine: Competitor; now: Da
   if (!f) return null;
   const live = m.status === 'live';
   return (
-    <section className="next wash" style={style} data-part="next" data-match={m.id}>
+    <section className="next wash flex items-center justify-between gap-6 rounded-2xl px-6 py-5 shadow-sm [--wash:22%] max-md:flex-col max-md:items-start max-md:gap-4 max-md:p-4" style={style} data-part="next" data-match={m.id}>
       <MatchLink m={m} />
-      <div className="nx-l">
-        <h2>{live ? <span className="livetag"><i className="pulse" />Live now</span> : 'Next match'}</h2>
-        <div className="nx-opp"><i>vs</i><Logo of={f.opponent} full /><b>{f.opponent?.name ?? 'To be decided'}</b></div>
-        <p>{m.event.name} · {m.stage.name} · {formatLabel(m)}</p>
+      <div className="nx-l min-w-0">
+        <h2 className="mb-3.5 font-display text-2xl font-bold leading-none">{live ? <span className={`livetag ${LIVE_BADGE}`}><i className="pulse s" />Live now</span> : 'Next match'}</h2>
+        <div className="nx-opp flex min-w-0 items-center gap-3.5 [&>i]:text-sm [&>i]:font-normal [&>i]:not-italic [&>i]:text-muted-foreground [&_.lg]:[--s:52px] max-md:[&_.lg]:[--s:40px]">
+          <i>vs</i><Logo of={f.opponent} full /><b className="font-display text-[32px] font-bold leading-[.95] [overflow-wrap:anywhere] max-md:text-[26px]">{f.opponent?.name ?? 'To be decided'}</b>
+        </div>
+        <p className="mt-3.5 text-sm text-muted-foreground">{m.event.name} · {m.stage.name} · {formatLabel(m)}</p>
       </div>
-      <div className="nx-r">
+      <div className="nx-r flex-none text-right max-md:text-left [&_p]:mt-2.5 [&_p]:text-sm [&_p]:font-medium [&_p]:text-muted-foreground">
         {live ? (
-          hide ? <div className="nx-word">Playing now</div> : <><div className="nx-big num">{f.own} – {f.their}</div><p>Game {liveGame(m)}</p></>
+          hide ? <div className={WORD}>Playing now</div> : <><div className={BIG}>{f.own} – {f.their}</div><p>Game {liveGame(m)}</p></>
         ) : m.startsAt ? (
-          <><div className="nx-big num">{fmtTime(m.startsAt)}</div><p>{dayOrDate(m.startsAt, now)} · {until(m.startsAt, now)}</p></>
+          <><div className={BIG}>{fmtTime(m.startsAt)}</div><p>{dayOrDate(m.startsAt, now)} · {until(m.startsAt, now)}</p></>
         ) : (
-          <div className="nx-word">Time to be set</div>
+          <div className={WORD}>Time to be set</div>
         )}
       </div>
     </section>
   );
 }
 
-/** A list of coming matches or results, cut to `limit` rows until asked for more. Null means it could not be loaded. */
-export function MatchList({ title, note, matches, who, now, limit, part, none }: {
-  title: string; note?: string; matches: Match[] | null; who: Who | null; now: Date; limit: number; part: string; none: string;
+/**
+ * A list of coming matches or results. A long one starts with `limit` rows, and more join as its end scrolls near:
+ * no "Show all" button (Collin, 2026-12-17). Null means it could not be loaded.
+ */
+export function MatchList({ title, matches, who, now, limit = Infinity, part, none }: {
+  title: string; matches: Match[] | null; who: Who | null; now: Date; limit?: number; part: string; none: string;
 }) {
-  const [all, setAll] = useState(false);
-  const shown = matches && !all && matches.length > limit + 1 ? matches.slice(0, limit) : matches ?? [];
+  const [count, end] = useGrow(matches?.length ?? 0, limit);
+  const shown = matches ? matches.slice(0, count) : [];
   return (
-    <section className="card" data-part={part}>
-      <header className="card-h"><h2>{title}</h2><span>{note}</span></header>
-      {!matches ? <p className="quiet">These matches are unavailable right now.</p>
-        : !matches.length ? <p className="quiet">{none}</p>
-        : shown.map((m, i) => (
-          <Fragment key={m.id}>
-            {/* The event is named once, above its run of matches. The order of the list is not changed for it. */}
-            {i === 0 || shown[i - 1].event.id !== m.event.id ? (
-              <h3 className="sgrp">
-                <Logo of={{ name: m.event.league, logo: m.event.logo }} />
-                <Link className="nlink" href={`/event/${m.event.id}`} prefetch={false}>{m.event.name}</Link>
-              </h3>
-            ) : null}
-            <SideRow m={m} who={who} now={now} />
-          </Fragment>
-        ))}
-      {matches && shown.length < matches.length ? (
-        <button className="more" type="button" onClick={() => setAll(true)}>Show all {matches.length}</button>
-      ) : null}
-    </section>
+    <Card className={cn(CARD, 'pb-1.5')} data-part={part}>
+      <CardHead title={title} />
+      {!matches ? <Quiet>These matches are unavailable right now.</Quiet>
+        : !matches.length ? <Quiet>{none}</Quiet>
+        : shown.map((m) => <SideRow m={m} who={who} now={now} key={m.id} />)}
+      {matches && count < matches.length ? <div className="grow-end" ref={end} aria-hidden="true" /> : null}
+    </Card>
   );
 }
 
@@ -103,13 +102,13 @@ export function Roster({ players, all = false }: { players: Player[]; all?: bool
   const order = (p: Player) => (p.role && /^\d$/.test(p.role) ? Number(p.role) : 9);
   const list = [...players].filter((p) => all || p.active).sort((a, b) => order(a) - order(b) || a.handle.localeCompare(b.handle));
   return (
-    <ul className="roster">
+    <ul className="roster px-2 pb-2 max-md:px-1">
       {list.map((p) => (
         <li key={p.id}>
-          <Link href={`/player/${p.id}`} prefetch={false}>
+          <Link className="flex items-center gap-3 rounded-lg px-3 py-2 transition-colors hover:bg-accent/40 focus-visible:-outline-offset-2 [&_.lg]:[--s:40px]" href={`/player/${p.id}`} prefetch={false}>
             <Face photo={p.photo} />
-            <span className="pn"><b>{p.handle}</b><span><Flag code={p.country} />{[[p.firstName, p.lastName].filter(Boolean).join(' '), flagOf(p.country) ? null : countryName(p.country)].filter(Boolean).join(' · ')}</span></span>
-            {p.role ? <span className="prole">{roleName(p.role)}</span> : null}
+            <span className="pn min-w-0 flex-1 [&>b]:block [&>b]:truncate [&>b]:font-semibold [&>span]:block [&>span]:truncate [&>span]:text-xs [&>span]:text-muted-foreground"><b>{p.handle}</b><span><Flag code={p.country} />{[[p.firstName, p.lastName].filter(Boolean).join(' '), flagOf(p.country) ? null : countryName(p.country)].filter(Boolean).join(' · ')}</span></span>
+            {p.role ? <span className="prole flex-none whitespace-nowrap text-xs text-muted-foreground">{roleName(p.role)}</span> : null}
           </Link>
         </li>
       ))}
@@ -117,22 +116,26 @@ export function Roster({ players, all = false }: { players: Player[]; all?: bool
   );
 }
 
+// A row that opens a page, with a big tile or logo and two lines: the home page's Events row.
+export const EROW = 'erow relative flex items-center gap-3 px-5 py-2.5 max-md:px-4 [&>.gi]:[--g:36px] [&>.lg]:[--s:36px]';
+export const EINFO = 'einfo min-w-0 flex-1 [&>b]:flex [&>b]:items-start [&>b]:gap-2 [&>b]:text-sm [&>b]:font-semibold [&>b]:leading-tight [&_.org]:mr-0 [&_.org]:mt-px [&>span]:mt-0.5 [&>span]:block [&>span]:truncate [&>span]:text-xs [&>span]:text-muted-foreground';
+
 /** The events a list of matches belongs to, each opening its page. */
 export function EventList({ matches }: { matches: Match[] }) {
   const events = eventsOf(matches);
   if (!events.length) return null;
   return (
-    <section className="card" data-part="events">
-      <header className="card-h"><h2>Events</h2></header>
+    <Card className={cn(CARD, 'pb-1.5')} data-part="events">
+      <CardHead title="Events" />
       {events.map((e) => (
-        <div className="erow" key={e.event.id} data-event={e.event.id}>
+        <div className={EROW} key={e.event.id} data-event={e.event.id}>
           <Link className="mlink" href={`/event/${e.event.id}`} prefetch={false} aria-label={`Open ${e.event.name}`} />
           {/* The game's tile big, the organiser's logo small before the name (Collin, 2026-12-09). */}
           <GameMark game={e.game} />
-          <span className="einfo"><b><Logo of={{ name: e.event.league, logo: e.event.logo }} mini />{e.event.name}</b><span>{e.stage}</span></span>
+          <span className={EINFO}><b><Logo of={{ name: e.event.league, logo: e.event.logo }} mini />{e.event.name}</b><span>{e.stage}</span></span>
         </div>
       ))}
-    </section>
+    </Card>
   );
 }
 
@@ -164,14 +167,14 @@ export function TeamView({ id }: { id: number }) {
 
   return (
     <PageFrame>
-      <div className="wrap mp" data-team={team.id}>
-        <nav className="crumbs" aria-label="Breadcrumb"><Back /><span className="ev"><span className="dim kind">Team</span></span></nav>
-        <article className="phead wash" style={wash}>
+      <div className={PAGE} data-team={team.id}>
+        <nav className={CRUMBS} aria-label="Breadcrumb"><Back /><span className={EV}><span className={cn(DIM, 'kind')}>Team</span></span></nav>
+        <article className={PHEAD} style={wash}>
           <Logo of={team} full />
-          <div className="ph-main">
-            <h1>{team.name}</h1>
-            <p className="ph-facts">{facts.map((x) => <span key={x}>{x}</span>)}</p>
-            <div className="ph-acts">
+          <div className={PH_MAIN}>
+            <h1 className={PH_TITLE}>{team.name}</h1>
+            <p className={PH_FACTS}>{facts.map((x) => <span key={x}>{x}</span>)}</p>
+            <div className={PH_ACTS}>
               <FollowChip
                 on={followsTeam(following, team.id)}
                 name={[team.name, game ? gameLabel(game) : ''].filter(Boolean).join(', ')}
@@ -183,13 +186,13 @@ export function TeamView({ id }: { id: number }) {
           {lists ? <Form results={lists.results} who={team} now={now} /> : null}
         </article>
 
-        <div className="mgrid">
-          <div className="mcol">
+        <div className={GRID}>
+          <div className={`mcol ${COL}`}>
             {next ? <NextCard m={next} mine={team} now={now} /> : null}
-            {later.length ? <MatchList title="After that" matches={later} who={team} now={now} limit={4} part="upcoming" none="" /> : null}
+            {/* All of them: a list that grew as it scrolled would keep the results below out of reach. */}
+            {later.length ? <MatchList title="After that" matches={later} who={team} now={now} part="upcoming" none="" /> : null}
             <MatchList
               title="Results"
-              note="Latest first"
               matches={lists ? lists.results : null}
               who={team}
               now={now}
@@ -198,11 +201,11 @@ export function TeamView({ id }: { id: number }) {
               none={lists && !next ? 'No matches are listed for this team.' : 'No results are listed yet.'}
             />
           </div>
-          <aside className="mrail">
-            <section className="card" data-part="roster">
-              <header className="card-h"><h2>Roster</h2><span>{team.players.filter((p) => p.active).length || ''}</span></header>
-              {team.players.some((p) => p.active) ? <Roster players={team.players} /> : <p className="quiet">No players are listed for this team.</p>}
-            </section>
+          <aside className={`mrail ${COL}`}>
+            <Card className={CARD} data-part="roster">
+              <CardHead title="Roster" />
+              {team.players.some((p) => p.active) ? <Roster players={team.players} /> : <Quiet>No players are listed for this team.</Quiet>}
+            </Card>
             {lists ? <EventList matches={[...lists.upcoming, ...lists.results]} /> : null}
           </aside>
         </div>

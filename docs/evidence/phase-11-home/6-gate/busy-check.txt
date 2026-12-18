@@ -1,0 +1,64 @@
+=== 0. The data route refuses ranges the page never asks for ===
+  a day last January: HTTP 400
+  a ten-day range: HTTP 400
+  nonsense: HTTP 400
+  an events list that does not exist: HTTP 400
+  the Finished events list, gone since Phase 11: HTTP 400
+  a one-letter search: HTTP 400
+  a 41-letter search: HTTP 400
+  team numbers that are not numbers: HTTP 400
+  31 teams at once: HTTP 400
+  PandaScore calls caused: 0
+=== 24. The home page as it loads: how much moves, when the biggest thing is drawn, and what it weighs ===
+  A SAVED BUSY HOUR: 19 live matches are given to this test browser in place of what is live now (fixtures/live-busy.json).
+  on a desktop, 1440 wide: layout shift 0.000 (good is 0.1 or less) | biggest thing drawn at 208 ms (big block whitespace-nowrap text-center text-[104px] font-extrabold leading-[.85] max-md:text-[76px]: "1–0") | time the page was too busy to respond: 0 ms
+    weight as sent: 1348 KB in all | scripts 183 KB | styles 17 KB | fonts 87 KB | images 980 KB | data 66 KB | page 14 KB
+    heights once loaded: the schedule's header 40px | Live now 823px under its title
+    the Events card: 242px once loaded (1 events, ongoing and upcoming) | while its lists loaded: ?px
+    in turn the biggest thing drawn: 208 ms: big block whitespace-nowrap text-center text-[104px] font-extrabold leading-[.85] max-md:text-[76px], 17856 px2 (mid gap-2 max-md:gap-1.5 > DIV, 144x88)
+    the big slot of Live now: 312px, holding a live match | its placeholder holds 312px
+  on a phone, 360 wide, on a slow connection: layout shift 0.030 (good is 0.1 or less) | biggest thing drawn at 2328 ms (big block whitespace-nowrap text-center text-[104px] font-extrabold leading-[.85] max-md:text-[76px]: "1–0") | time the page was too busy to respond: 125 ms
+    weight as sent: 1122 KB in all | scripts 183 KB | styles 17 KB | fonts 87 KB | images 754 KB | data 66 KB | page 14 KB
+    heights once loaded: the schedule's header 80px | Live now 330px under its title
+    the Events card: 242px once loaded (1 events, ongoing and upcoming) | while its lists loaded: 405px
+    in turn the biggest thing drawn: 732 ms: H2, 5976 px2 (sec-h > H2, 165x30) | 2328 ms: big block whitespace-nowrap text-center text-[104px] font-extrabold leading-[.85] max-md:text-[76px], 8554 px2 (mid gap-2 max-md:gap-1.5 > DIV, 94x65)
+    the big slot of Live now: 254px, holding a live match | its placeholder holds 254px
+    moved 0.028 at 2301 ms: s-sched sched 58px down
+  on a desktop, with two teams followed: layout shift 0.077 (good is 0.1 or less) | biggest thing drawn at 108 ms (big block whitespace-nowrap text-center text-[104px] font-extrabold leading-[.85] max-md:text-[76px]: "1–0") | time the page was too busy to respond: 0 ms
+    weight as sent: 1348 KB in all | scripts 183 KB | styles 17 KB | fonts 87 KB | images 980 KB | data 66 KB | page 14 KB
+    heights once loaded: the schedule's header 40px | Live now 823px under its title
+    the Events card: 242px once loaded (1 events, ongoing and upcoming) | while its lists loaded: 405px
+    in turn the biggest thing drawn: 40 ms: H2, 6536 px2 (sec-h > H2, 152x36) | 108 ms: big block whitespace-nowrap text-center text-[104px] font-extrabold leading-[.85] max-md:text-[76px], 17856 px2 (mid gap-2 max-md:gap-1.5 > DIV, 144x88)
+    the big slot of Live now: 312px, holding a live match | its placeholder holds 312px
+    moved 0.076 at 93 ms: s-sched sched pushed off the screen
+=== 27. Live now at a busy hour: a fixed room, and one line for the rest (Phase 7c) ===
+  A SAVED BUSY HOUR: 19 live matches are given to this test browser in place of what is live now (fixtures/live-busy.json).
+  on a desktop, 1440 wide: the featured card, 2 more card(s), 3 "Also live" row(s) | the line reads "13 more live CS2 9 · Dota 2 3 · Valorant 1 Show", 48px tall | a screen reader hears "13 more live matches: CS2 9, Dota 2 3, Valorant 1. Show", collapsed
+    the counts by game it gives: 9 3 1 | of the matches not shown: 9 3 1
+  saved busy-desktop.png
+    tapped: 19 of 19 live matches shown | the line moved 0px | it reads "13 more live CS2 9 · Dota 2 3 · Valorant 1 Hide" | sideways scrolling: none
+  no "tier" on Live now at a busy hour, opened, on a desktop, 1440 wide
+  saved busy-desktop-open.png
+    by keyboard: Enter closed it, Space opened it | focus stayed on the line: yes
+    left open, then a game with nothing live, then All games again: the line comes back closed
+  on a phone, 360 wide: the featured card, 0 more card(s), 0 "Also live" row(s) | the line reads "18 more live CS2 11 · Dota 2 5 · Valorant 2 Show", 48px tall, its game counts cut short to fit | a screen reader hears "18 more live matches: CS2 11, Dota 2 5, Valorant 2. Show", collapsed
+    the counts by game it gives: 11 5 2 | of the matches not shown: 11 5 2
+  saved busy-phone-360.png
+    tapped: 19 of 19 live matches shown | the line moved 0px | it reads "18 more live CS2 11 · Dota 2 5 · Valorant 2 Hide" | sideways scrolling: none
+  no "tier" on Live now at a busy hour, opened, on a phone, 360 wide
+  saved busy-phone-360-open.png
+    by keyboard: Enter closed it, Space opened it | focus stayed on the line: yes
+    left open, then a game with nothing live, then All games again: the line comes back closed
+=== 25. Requests the page made to our own server ===
+  {"/api/live":8,"/api/events":16,"/api/matches":17,"/api/match/:id":60} over 27 s
+=== Test browser ===
+  extensions synced into the throwaway profile: 0
+=== Browser console ===
+  clean: no errors, no warnings, no failed requests
+=== PandaScore calls made by the server ===
+  6 calls | 312 of 1000 used this hour
+=== Cito calls made by the server ===
+  0 calls
+=== Result ===
+  passed, and every part was tried
+exit 0

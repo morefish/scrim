@@ -134,17 +134,6 @@ export function seriesToEvents(series: RawSerieFull[], now: Date): EventSummary[
   return events;
 }
 
-/**
- * Whole events from PandaScore's "past series" list (2026-12-16, for the Finished tab), every one of them: the page picks by end date.
- * Region and setting come from the last stage. A series with no stage is left out.
- */
-export function pastSeriesToEvents(series: RawSerieFull[]): EventSummary[] {
-  return series.flatMap((s) => {
-    const stages = stagesOf(s);
-    return stages.length ? [serieToEvent(s, stages, stages[stages.length - 1])] : [];
-  });
-}
-
 /** A series' stages in the order they are played. */
 const stagesOf = (s: RawSerieFull) => [...s.tournaments].sort((a, b) => (a.begin_at ?? '').localeCompare(b.begin_at ?? '') || a.name.localeCompare(b.name));
 

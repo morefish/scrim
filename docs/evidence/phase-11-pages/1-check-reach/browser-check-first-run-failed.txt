@@ -1,0 +1,28 @@
+=== 0. The data route refuses ranges the page never asks for ===
+  a day last January: HTTP 400
+  a ten-day range: HTTP 400
+  nonsense: HTTP 400
+  an events list that does not exist: HTTP 400
+  the Finished events list, gone since Phase 11: HTTP 400
+  a one-letter search: HTTP 400
+  a 41-letter search: HTTP 400
+  team numbers that are not numbers: HTTP 400
+  31 teams at once: HTTP 400
+  PandaScore calls caused: 0
+=== 17. Event, team, and player pages, for two events that are on now in two different games ===
+  bigger events on now: 1 | smaller: 23 | looked at: Call of Duty League Major 1 Qualifiers 2027 (Call of Duty); CIS Battle Season 5 2026 (Dota 2); EPL Masters Season 4 2026 (Dota 2); ESL Challenger League Europe Finals season 52 2026 (Counter-Strike); DraculaN Season 8 2026 (Counter-Strike); Roman Imperium Cup Season 10 2026 (Counter-Strike); ESL Challenger League South America Finals season 52 2026 (Counter-Strike)
+  too few bigger events have their teams listed, so 2 smaller one(s) are used
+  --- CIS Battle Season 5 2026 (Dota 2), a smaller event ---
+    the event page moved while it loaded: layout shift 0.304 (good is 0.1 or less)
+CHECK FAILED: the event page of CIS Battle Season 5 2026 moves too much while it loads: 0.304
+=== Test browser ===
+  extensions synced into the throwaway profile: 0
+=== Browser console ===
+  clean: no errors, no warnings, no failed requests
+=== PandaScore calls made by the server ===
+  11 calls | 57 of 1000 used this hour
+=== Cito calls made by the server ===
+  0 calls
+=== Result ===
+  FAILED
+exit 1

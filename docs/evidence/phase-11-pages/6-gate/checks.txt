@@ -1,0 +1,39 @@
+== npx tsc --noEmit
+exit 0 (clean)
+
+== npx vitest run
+ Test Files  18 passed (18)
+      Tests  339 passed (339)
+   Start at  20:51:12
+   Duration  506ms (tests 54%, import 30%, transform 10%, worker 5%)
+
+
+== npm run build
+├ ƒ /api/event/[id]/stage/[stageId]
+├ ƒ /api/events
+├ ƒ /api/following
+├ ƒ /api/live
+├ ƒ /api/match/[id]
+├ ƒ /api/match/[id]/details
+├ ƒ /api/match/[id]/more
+├ ƒ /api/matches
+├ ƒ /api/player/[id]
+├ ƒ /api/search
+├ ƒ /api/team/[id]
+├ ƒ /event/[id]
+├ ○ /icon.svg
+├ ƒ /match/[id]
+├ ƒ /player/[id]
+├ ○ /robots.txt
+└ ƒ /team/[id]
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+
+== check-bundle
+Whole build (.next): 2448 files searched
+  files containing the key value: 0
+  files containing the Cito key value: 0
+PASS: neither key is in the build output.

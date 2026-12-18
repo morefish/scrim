@@ -44,7 +44,7 @@ async function browser(w) {
     '--headless=new', `--remote-debugging-port=${DEBUG_PORT}`, `--user-data-dir=${profile}`,
     '--inprivate', '--disable-sync', '--disable-extensions', '--disable-features=msImplicitSignin,msEdgeSyncFre',
     '--disable-background-networking', '--disable-component-update', '--disable-default-apps',
-    '--no-first-run', '--no-default-browser-check', '--hide-scrollbars', 'about:blank',
+    '--no-first-run', '--no-default-browser-check', '--hide-scrollbars', '--mute-audio', 'about:blank',
   ], { stdio: 'ignore' });
   edgePid = edge.pid;
   let tab;
