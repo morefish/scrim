@@ -1,0 +1,47 @@
+CHECKING A DEPLOYED COPY: https://scrim-gules.vercel.app
+=== 0. The data route refuses ranges the page never asks for ===
+  a day last January: HTTP 400
+  a ten-day range: HTTP 400
+  nonsense: HTTP 400
+  an events list that does not exist: HTTP 400
+  the Finished events list, gone since Phase 11: HTTP 400
+  a one-letter search: HTTP 400
+  a 41-letter search: HTTP 400
+  team numbers that are not numbers: HTTP 400
+  31 teams at once: HTTP 400
+  PandaScore calls caused: not visible from here (they are in the host's log)
+=== 24. The home page as it loads: how much moves, when the biggest thing is drawn, and what it weighs ===
+  on a desktop, 1440 wide: layout shift 0.044 (good is 0.1 or less) | biggest thing drawn at 848 ms (big block whitespace-nowrap text-center text-[104px] font-extrabold leading-[.85] max-md:text-[76px]: "0–1") | time the page was too busy to respond: 0 ms
+    weight as sent: 1045 KB in all | scripts 186 KB | styles 20 KB | fonts 87 KB | images 716 KB | data 23 KB | page 14 KB
+    heights once loaded: the schedule's header 40px | Live now 606px under its title
+    the Events card: 242px once loaded (1 events, ongoing and upcoming) | while its lists loaded: 405px
+    in turn the biggest thing drawn: 256 ms: H2, 6536 px2 (sec-h > H2, 152x36) | 612 ms: line-clamp-2 font-semibold, 8712 px2 (flex items-start gap-2 text-sm leading-tight [&>.org]:mr-0 [&>.org]:mt-px > B, 248x35) | 848 ms: big block whitespace-nowrap text-center text-[104px] font-extrabold leading-[.85] max-md:text-[76px], 17856 px2 (mid gap-2 max-md:gap-1.5 > DIV, 144x88)
+    the big slot of Live now: 312px, holding a live match | its placeholder holds 312px
+    moved 0.042 at 839 ms: s-sched sched 274px down
+  on a phone, 360 wide, on a slow connection: layout shift 0.030 (good is 0.1 or less) | biggest thing drawn at 2840 ms (big block whitespace-nowrap text-center text-[104px] font-extrabold leading-[.85] max-md:text-[76px]: "0–1") | time the page was too busy to respond: 81 ms
+    weight as sent: 1128 KB in all | scripts 186 KB | styles 20 KB | fonts 87 KB | images 657 KB | data 23 KB | page 14 KB
+    heights once loaded: the schedule's header 80px | Live now 330px under its title
+    the Events card: 242px once loaded (1 events, ongoing and upcoming) | while its lists loaded: 405px
+    in turn the biggest thing drawn: 824 ms: H2, 6068 px2 (sec-h > H2, 163x30) | 2840 ms: big block whitespace-nowrap text-center text-[104px] font-extrabold leading-[.85] max-md:text-[76px], 8554 px2 (mid gap-2 max-md:gap-1.5 > DIV, 94x65)
+    the big slot of Live now: 254px, holding a live match | its placeholder holds 254px
+    moved 0.028 at 2815 ms: s-sched sched 58px down
+  on a desktop, with two teams followed: layout shift 0.044 (good is 0.1 or less) | biggest thing drawn at 252 ms (big block whitespace-nowrap text-center text-[104px] font-extrabold leading-[.85] max-md:text-[76px]: "0–1") | time the page was too busy to respond: 0 ms
+    weight as sent: 1045 KB in all | scripts 186 KB | styles 20 KB | fonts 87 KB | images 716 KB | data 23 KB | page 14 KB
+    heights once loaded: the schedule's header 40px | Live now 606px under its title
+    the Events card: 242px once loaded (1 events, ongoing and upcoming) | while its lists loaded: 405px
+    in turn the biggest thing drawn: 76 ms: H2, 6536 px2 (sec-h > H2, 152x36) | 216 ms: line-clamp-2 font-semibold, 8712 px2 (flex items-start gap-2 text-sm leading-tight [&>.org]:mr-0 [&>.org]:mt-px > B, 248x35) | 252 ms: big block whitespace-nowrap text-center text-[104px] font-extrabold leading-[.85] max-md:text-[76px], 17856 px2 (mid gap-2 max-md:gap-1.5 > DIV, 144x88)
+    the big slot of Live now: 312px, holding a live match | its placeholder holds 312px
+    moved 0.042 at 237 ms: s-sched sched 274px down
+=== 25. Requests the page made to our own server ===
+  {"/api/live":6,"/api/events":12,"/api/matches":7} over 18 s
+=== Test browser ===
+  extensions synced into the throwaway profile: 0
+=== Browser console ===
+  clean: no errors, no warnings, no failed requests
+=== PandaScore calls made by the server ===
+  not visible from here (they are in the host's log)
+=== Cito calls made by the server ===
+  not seen: the site is remote
+=== Result ===
+  passed, and every part was tried
+exit 0

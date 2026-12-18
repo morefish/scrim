@@ -1,0 +1,14 @@
+SCORING A DEPLOYED COPY: https://scrim-gules.vercel.app/
+=== Lighthouse 13.7.0, a slowed phone (Lighthouse's default) ===
+  performance: 79 of 100 (the bar is 90)
+  first thing drawn 0.9 s | biggest thing drawn 2.7 s | time too busy to respond 680 ms | movement while loading 0.03 | speed index 2.9 s
+  report: docs\evidence\phase-11-live\lighthouse-mobile.report.html
+=== Lighthouse 13.7.0, a desktop ===
+  performance: 99 of 100 (the bar is 90)
+  first thing drawn 0.3 s | biggest thing drawn 0.6 s | time too busy to respond 60 ms | movement while loading 0.056 | speed index 1.1 s
+  report: docs\evidence\phase-11-live\lighthouse-desktop.report.html
+=== The page's own data requests, in both reports ===
+  8 requests (/api/live, /api/events, /api/matches), 0 failed
+=== Result ===
+  FAILED
+exit 1

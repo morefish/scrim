@@ -1,0 +1,13 @@
+css-same: the pages of the step 6 build drawn with its CSS (A) and with the CSS of the pulse fix (B).
+  event-desktop    1440x1574  same (the files differ, no pixel does)
+  event-phone      360x2567  same (the files differ, no pixel does)
+  home-desktop     1440x6285  DIFFERENT: 48 pixels, rows 975 to 1253
+  home-phone       360x7834  DIFFERENT: 12 pixels, rows 712 to 1082
+  match-desktop    1440x1843  same (the files differ, no pixel does)
+  match-phone      360x2468  same, pixel for pixel
+  player-desktop   1440x3035  same, pixel for pixel
+  player-phone     360x3091  same (the files differ, no pixel does)
+  team-desktop     1440x3253  same (the files differ, no pixel does)
+  team-phone       360x3873  same (the files differ, no pixel does)
+2 page(s) differ: their pictures are in C:/Users/Collin/AppData/Local/Temp/claude/s/432570816821/scratchpad/cmp-de
+exit 1
