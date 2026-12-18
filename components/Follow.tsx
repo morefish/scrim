@@ -30,7 +30,7 @@ interface ToggleProps {
  * so a star that is already on when the page loads, or turned on in another tab, stays still.
  */
 const PoppingStar = ({ on, pops }: { on: boolean; pops: number }) => (
-  <span className={`sic${pops ? ' burst' : ''}`} key={pops}><StarIcon on={on} />{pops ? <i className="ring" aria-hidden="true" /> : null}</span>
+  <span className={`sic${pops ? ' burst' : ''}`} key={pops}><StarIcon on={on} />{pops ? <i className="star-ring" aria-hidden="true" /> : null}</span>
 );
 
 /** A star button. One tap follows, the next tap stops. Nothing while following is switched off (FOLLOWING). */

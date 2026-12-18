@@ -2480,7 +2480,7 @@ try {
   if (ev) {
     await js(`document.querySelector('.s-events [data-event="${ev}"] .starbtn').click()`);
     await wait(80);
-    const star = await js(`({ burst: !!document.querySelector('.s-events [data-event="${ev}"] .sic.burst'), ring: !!document.querySelector('.s-events [data-event="${ev}"] .ring') })`);
+    const star = await js(`({ burst: !!document.querySelector('.s-events [data-event="${ev}"] .sic.burst'), ring: !!document.querySelector('.s-events [data-event="${ev}"] .star-ring') })`);
     await wait(800);
     await js(`document.querySelector('.s-events [data-event="${ev}"] .starbtn').click()`);
     await wait(400);

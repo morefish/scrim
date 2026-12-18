@@ -77,7 +77,7 @@ export const MORE = 'more block w-full border-t border-border/60 px-5 py-3.5 tex
 // The header of a team, player or event page: the featured card's light, lit rim and weave, its big logo in a halo
 // (the halo is the old rule `.phead > .lg::before`, a layer of its own: never a shadow of the image).
 export const PHEAD = 'phead wash flex items-center gap-7 rounded-2xl px-8 py-7 shadow-sm [--wash:24%] [&>.lg]:[--s:96px] max-md:flex-col max-md:items-start max-md:gap-3.5 max-md:px-4 max-md:py-5 max-md:[&>.lg]:[--s:64px]';
-export const PH_MAIN = 'ph-main grid min-w-0 flex-1 gap-2.5';
+export const PH_MAIN = 'grid min-w-0 flex-1 gap-2.5';
 export const PH_TITLE = 'font-display text-5xl font-bold leading-[.95] [overflow-wrap:anywhere] max-md:text-[34px]';
 // A dot follows a fact, so a wrapped line never starts with one. The flag, when there is one, comes first.
 export const PH_FACTS = "ph-facts flex flex-wrap items-center text-sm text-muted-foreground [&_.flag]:mr-2 [&>span:not(:last-child)]:after:mx-[.5em] [&>span:not(:last-child)]:after:text-muted-foreground/60 [&>span:not(:last-child)]:after:content-['·']";

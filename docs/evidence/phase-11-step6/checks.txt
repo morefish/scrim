@@ -1,0 +1,15 @@
+== npx tsc --noEmit
+clean
+== npx vitest run
+ Test Files  18 passed (18)
+      Tests  339 passed (339)
+== npm run build
+✓ Running next.config.ts took 35ms
+✓ Compiled successfully in 1022ms
+✓ Generating static pages using 15 workers (10/10) in 335ms
+build exit 0
+== check-bundle
+Whole build (.next): 2494 files searched
+  files containing the key value: 0
+  files containing the Cito key value: 0
+PASS: neither key is in the build output.

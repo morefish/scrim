@@ -32,7 +32,7 @@ const LiveTag = ({ text = 'Live', className }: { text?: string; className?: stri
 /** The games of a series. On a phone a game's length is left out, and a long series scrolls sideways: above the card's link, so a swipe moves it. */
 function Pills({ m }: { m: Match }) {
   const count = seriesLength(m);
-  const pill = 'gm flex shrink-0 items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs';
+  const pill = 'flex shrink-0 items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs';
   return (
     <ol className="gms relative z-[2] flex justify-center gap-2 [scrollbar-width:none] max-md:mx-auto max-md:w-max max-md:max-w-full max-md:justify-start max-md:overflow-x-auto [&::-webkit-scrollbar]:hidden" aria-label="Games in this series">
       {Array.from({ length: count }, (_, i) => {
@@ -41,7 +41,7 @@ function Pills({ m }: { m: Match }) {
           const winner = g.winner === null ? null : m.sides[g.winner]?.competitor;
           return (
             <li className={`${pill} border-border bg-background/40`} key={i}>
-              <span className="gn text-muted-foreground">Game {i + 1}</span>
+              <span className="text-muted-foreground">Game {i + 1}</span>
               {winner ? <b className="font-semibold">{shortName(winner)}</b> : null}
               <span className="text-muted-foreground max-md:hidden">{g.minutes ? `${g.minutes} min` : 'Played'}</span>
             </li>
@@ -118,7 +118,7 @@ function Hero({ m, following, up = null, now = null }: { m: Match; following: Fo
   return (
     <article className={`hero wash relative flex min-h-[312px] flex-col rounded-2xl shadow-sm max-md:min-h-[254px] ${up ? 'up' : ''}`} style={style} data-match={m.id} data-on={on ?? undefined}>
       <MatchLink m={m} note={here ? 'the stream starts' : undefined} onClick={here ? () => { view.watch.current = m.id; } : undefined} />
-      <header className="hero-top flex items-center justify-between gap-3 px-6 pt-5 max-md:px-4 max-md:pt-4">
+      <header className="flex items-center justify-between gap-3 px-6 pt-5 max-md:px-4 max-md:pt-4">
         <span className="ev gap-2.5 text-sm max-md:gap-2">
           <span className={`tag ${GAME_BADGE}`}><GameMark game={m.game.name} /><span className="max-md:hidden">{gameLabel(m.game.name)}</span><span className="md:hidden">{gameCode(m.game.name)}</span></span>
           <span className="ev-n truncate font-semibold">{m.event.name}</span>
@@ -265,7 +265,7 @@ function MoreLive({ n, byGame, after, open, onToggle }: { n: number; byGame: { n
     >
       <b className="shrink-0 font-display text-lg font-bold">{said}</b>
       {games.length ? <span className="lm-g min-w-0 truncate text-muted-foreground">{games.map((g) => `${gameLabel(g.name)} ${g.count}`).join(' · ')}</span> : null}
-      <span className="lm-a ml-auto flex shrink-0 items-center gap-1 font-medium text-muted-foreground">{open ? 'Hide' : 'Show'}<DownIcon /></span>
+      <span className="ml-auto flex shrink-0 items-center gap-1 font-medium text-muted-foreground">{open ? 'Hide' : 'Show'}<DownIcon /></span>
     </button>
   );
 }
@@ -335,7 +335,7 @@ export function LiveSection({ live, failed, updatedAt, game, next, now, followin
         </div>
       )}
       {cards.length || rows.length ? (
-        <div className="live-more mt-4 grid grid-cols-2 gap-4 max-[720px]:grid-cols-1">
+        <div className="mt-4 grid grid-cols-2 gap-4 max-[720px]:grid-cols-1">
           {cards.map((m) => <LiveCard m={m} following={following} now={now} key={m.id} />)}
           {rows.length ? <AlsoLive matches={rows} alone={!top.length} /> : null}
         </div>
@@ -343,7 +343,7 @@ export function LiveSection({ live, failed, updatedAt, game, next, now, followin
       {/* "More" when a live match shows above the line: a featured card, or "Also live" rows under an "Up next" card. */}
       {behind ? <MoreLive n={behind} byGame={byGame} after={top.length > 0 || rows.length > 0} open={open} onToggle={() => setOpen(!open)} /> : null}
       {behind && open ? (
-        <div className="live-more mt-4 grid grid-cols-2 gap-4 max-[720px]:grid-cols-1" id="live-rest">
+        <div className="mt-4 grid grid-cols-2 gap-4 max-[720px]:grid-cols-1" id="live-rest">
           {moreCards.map((m) => <LiveCard m={m} following={following} now={now} key={m.id} />)}
           {moreRows.length ? <AlsoLive matches={moreRows} alone={!top.length} cont={rows.length > 0} /> : null}
         </div>

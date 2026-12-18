@@ -178,7 +178,7 @@ function DayRow({ x, now }: { x: Match; now: Date }) {
           const side = x.sides[i];
           const quiet = !hide && lost(x, i);
           return (
-            <span className={cn('mside flex min-w-0 items-center gap-2.5 font-semibold [&_.lg]:[--s:20px]', quiet && 'lose font-normal text-muted-foreground')} key={i}>
+            <span className={cn('flex min-w-0 items-center gap-2.5 font-semibold [&_.lg]:[--s:20px]', quiet && 'lose font-normal text-muted-foreground')} key={i}>
               <Logo of={side?.competitor} />
               <span className="nm min-w-0 flex-1 truncate">{side?.competitor.name ?? 'To be decided'}</span>
               {played ? <span className="num font-display text-base font-bold leading-none">{side?.score ?? 0}</span> : null}
@@ -224,11 +224,11 @@ function Teams({ lineups, following }: { lineups: Lineup[]; following: Following
   return (
     <Card className={cn(CARD, 'pb-2')} data-part="teams">
       <CardHead title="Teams" />
-      <div className="tgrid grid grid-cols-[repeat(auto-fill,minmax(270px,1fr))] max-md:grid-cols-1">
+      <div className="grid grid-cols-[repeat(auto-fill,minmax(270px,1fr))] max-md:grid-cols-1">
         {lineups.map((l) => {
           const n = l.players.length;
           return (
-            <div className="tteam" key={l.team.id} data-team={l.team.id}>
+            <div key={l.team.id} data-team={l.team.id}>
               <Popover>
                 <div className="trow relative flex items-center gap-3.5 px-5 py-2.5 max-md:px-4 [&>.lg]:[--s:36px] [&:has(>.mlink[data-popup-open])]:bg-accent/40 [&:has(>.mlink[data-popup-open])_.tchev_svg]:rotate-180">
                   {n ? <PopoverTrigger className="mlink" aria-label={`The players of ${l.team.name}`} /> : null}

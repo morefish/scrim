@@ -84,13 +84,13 @@ describe('a team page', () => {
 });
 
 describe('a player page', () => {
-  it('gives a player on a team their teammates, their own results, and the team\'s next match', async () => {
+  it('gives a player on a team their own results and the team\'s next match, without loading the team', async () => {
     const played = teamMatches.filter((m) => m.status === 'finished').slice(0, 6);
     vi.mocked(fetchMatchesOf).mockImplementation(async (kind) => (kind === 'players' ? played : teamMatches));
     const page = await getPlayerPage(30258, NOW);
     expect(page.player).toMatchObject({ handle: 'Yatoro', role: '1', team: { id: 1669 }, game: { name: 'Dota 2' } });
-    expect(page.teammates).toHaveLength(6);
-    expect(page.teammates?.some((p) => p.id === 30258)).toBe(false);
+    expect(page).not.toHaveProperty('teammates');
+    expect(fetchTeam).not.toHaveBeenCalled();
     expect(page.results).toHaveLength(6);
     expect(page.upcoming?.map((m) => m.id)).toEqual([1847931]);
     expect(fetchMatchesOf).toHaveBeenCalledWith('players', 30258);
@@ -103,7 +103,6 @@ describe('a player page', () => {
     vi.mocked(fetchMatchesOf).mockResolvedValue([coming, ...solo]);
     const page = await getPlayerPage(43052, NOW);
     expect(page.player).toMatchObject({ handle: 'SHIN', team: null });
-    expect(page.teammates).toEqual([]);
     expect(page.upcoming?.map((m) => m.id)).toEqual([99]);
     expect(page.results?.length).toBeGreaterThan(0);
     expect(page.results?.[0].sides[0].competitor.kind).toBe('player');
@@ -112,10 +111,9 @@ describe('a player page', () => {
   });
 
   it('still shows the player when a part cannot be loaded', async () => {
-    vi.mocked(fetchTeam).mockRejectedValue(new Error('down'));
     vi.mocked(fetchMatchesOf).mockRejectedValue(new Error('down'));
     const page = await getPlayerPage(30258, NOW);
-    expect(page).toMatchObject({ player: { handle: 'Yatoro' }, teammates: null, upcoming: null, results: null });
+    expect(page).toMatchObject({ player: { handle: 'Yatoro' }, upcoming: null, results: null });
   });
 
   it('fails when there is no such player', async () => {

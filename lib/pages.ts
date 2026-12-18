@@ -2,7 +2,7 @@
 
 import { splitMatches } from './page-rules';
 import { fetchBracket, fetchEventStages, fetchMatchesOf, fetchPlayer, fetchRunning, fetchStageMatches, fetchStandings, fetchTeam, PandaScoreError } from './pandascore/client';
-import { isStale, toBracket, toEvents, toMatch, toPlayer, toPlayerProfile, toStandings, toTeam } from './pandascore/normalize';
+import { isStale, toBracket, toEvents, toMatch, toPlayerProfile, toStandings, toTeam } from './pandascore/normalize';
 import type { RawMatch } from './pandascore/raw';
 import type { Event, Match, PlayerPage, StagePage, TeamPage } from './types';
 
@@ -32,24 +32,23 @@ export async function getTeamPage(id: number, now: Date = new Date()): Promise<T
 }
 
 /**
- * A player, their teammates, the matches they played in, and what comes next.
+ * A player, the matches they played in, and what comes next. Their team is not loaded: the page names it from the
+ * player's own record, and the teammates it once listed went with the Team card (Collin, 2026-12-17).
  * For a player on a team, "next" is the team's next match: the data source lists a player's matches only once they are played.
  * A player with no team (one-on-one games) has their own coming matches.
  */
 export async function getPlayerPage(id: number, now: Date = new Date()): Promise<PlayerPage> {
   const raw = await fetchPlayer(id);
   const teamId = raw.current_team?.id ?? null;
-  const [live, own, team, theirs] = await Promise.all([
+  const [live, own, theirs] = await Promise.all([
     running(),
     part(`matches of player ${id}`, fetchMatchesOf('players', id)),
-    teamId ? part(`team of player ${id}`, fetchTeam(teamId)) : Promise.resolve(null),
     teamId ? part(`matches of the team of player ${id}`, fetchMatchesOf('teams', teamId)) : Promise.resolve(null),
   ]);
   const mine = own && splitMatches(withLive([...live.filter((m) => plays(m, 'Player', id)), ...own], live), now);
   const teams = teamId && theirs ? splitMatches(withLive([...live.filter((m) => plays(m, 'Team', teamId)), ...theirs], live), now) : null;
   return {
     player: toPlayerProfile(raw),
-    teammates: teamId ? (team ? (team.players ?? []).filter((p) => p.id !== id).map(toPlayer) : null) : [],
     upcoming: teamId ? teams?.upcoming ?? null : mine?.upcoming ?? null,
     results: mine?.results ?? null,
   };

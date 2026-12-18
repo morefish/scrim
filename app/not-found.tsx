@@ -6,7 +6,7 @@ export default function NotFound() {
       <div className="wrap mp">
         <div className="empty">
           <b>This page does not exist</b>
-          The address may be mistyped. <Link className="inline" href="/">Go to the scores</Link>
+          The address may be mistyped. <Link className="textlink" href="/">Go to the scores</Link>
         </div>
       </div>
     </main>

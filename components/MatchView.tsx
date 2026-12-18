@@ -248,7 +248,7 @@ function Watch({ m, now }: { m: Match; now: Date }) {
               </a>
             );
           })}
-          {m.status === 'live' ? <span className="sp ml-auto text-xs max-md:ml-0 max-md:w-full">Scores can run a few minutes behind the stream.</span> : null}
+          {m.status === 'live' ? <span className="ml-auto text-xs max-md:ml-0 max-md:w-full">Scores can run a few minutes behind the stream.</span> : null}
         </div>
       ) : null}
     </div>
@@ -291,12 +291,12 @@ function Games({ m, details, room }: { m: Match; details: MatchDetails | undefin
           <thead>
             <tr>
               <th scope="col" className={TH}>Game</th><th scope="col" className={TH}>Winner</th>
-              <th scope="col" className={`r ${TH} text-right`}>Length</th><th scope="col" className={`r opt ${TH} text-right max-md:hidden`}>Started</th>
+              <th scope="col" className={`r ${TH} text-right`}>Length</th><th scope="col" className={`r ${TH} text-right max-md:hidden`}>Started</th>
             </tr>
           </thead>
           <tbody>
             {rows.map((r) => {
-              const started = <td className={`r num opt ${TD} ${R} max-md:hidden`}>{r.startedAt ? fmtTime(r.startedAt) : ''}</td>;
+              const started = <td className={`r num ${TD} ${R} max-md:hidden`}>{r.startedAt ? fmtTime(r.startedAt) : ''}</td>;
               if (r.state === 'finished') {
                 const winner = r.winner === null ? undefined : m.sides[r.winner]?.competitor;
                 const d = detailOf(r.number);
@@ -338,7 +338,7 @@ function Games({ m, details, room }: { m: Match; details: MatchDetails | undefin
               if (r.state === 'live') {
                 return <tr key={r.number}><td className={`${TD} whitespace-nowrap font-semibold`}>Game {r.number}</td><td className={TD}><span className="lv gap-1.5 font-semibold"><i className="pulse s" />Live now</span></td><td className={`r ${TD}`} />{started}</tr>;
               }
-              return <tr className="idle text-muted-foreground" key={r.number}><td className={`${TD} whitespace-nowrap`}>Game {r.number}</td><td className={TD}>{r.state === 'next' ? 'Still to play' : 'If needed'}</td><td className={TD} /><td className={`opt ${TD} max-md:hidden`} /></tr>;
+              return <tr className="idle text-muted-foreground" key={r.number}><td className={`${TD} whitespace-nowrap`}>Game {r.number}</td><td className={TD}>{r.state === 'next' ? 'Still to play' : 'If needed'}</td><td className={TD} /><td className={`${TD} max-md:hidden`} /></tr>;
             })}
           </tbody>
         </table>

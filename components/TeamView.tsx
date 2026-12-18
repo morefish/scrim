@@ -41,7 +41,7 @@ export function Form({ results, who, now }: { results: Match[]; who: Who; now: D
 }
 
 // The next match card's big time or score, as the featured card's, and the word in its place.
-const BIG = 'nx-big num whitespace-nowrap font-display text-[64px] font-extrabold leading-[.8] max-md:text-5xl';
+const BIG = 'num whitespace-nowrap font-display text-[64px] font-extrabold leading-[.8] max-md:text-5xl';
 const WORD = 'nx-word font-display text-[28px] font-bold leading-tight';
 
 /** The match that matters now: the live one, or the next one. `mine` is the side the page is about. */
@@ -54,14 +54,14 @@ export function NextCard({ m, mine, now }: { m: Match; mine: Competitor; now: Da
   return (
     <section className="next wash flex items-center justify-between gap-6 rounded-2xl px-6 py-5 shadow-sm [--wash:22%] max-md:flex-col max-md:items-start max-md:gap-4 max-md:p-4" style={style} data-part="next" data-match={m.id}>
       <MatchLink m={m} />
-      <div className="nx-l min-w-0">
+      <div className="min-w-0">
         <h2 className="mb-3.5 font-display text-2xl font-bold leading-none">{live ? <span className={`livetag ${LIVE_BADGE}`}><i className="pulse s" />Live now</span> : 'Next match'}</h2>
-        <div className="nx-opp flex min-w-0 items-center gap-3.5 [&>i]:text-sm [&>i]:font-normal [&>i]:not-italic [&>i]:text-muted-foreground [&_.lg]:[--s:52px] max-md:[&_.lg]:[--s:40px]">
+        <div className="flex min-w-0 items-center gap-3.5 [&>i]:text-sm [&>i]:font-normal [&>i]:not-italic [&>i]:text-muted-foreground [&_.lg]:[--s:52px] max-md:[&_.lg]:[--s:40px]">
           <i>vs</i><Logo of={f.opponent} full /><b className="font-display text-[32px] font-bold leading-[.95] [overflow-wrap:anywhere] max-md:text-[26px]">{f.opponent?.name ?? 'To be decided'}</b>
         </div>
         <p className="mt-3.5 text-sm text-muted-foreground">{m.event.name} · {m.stage.name} · {formatLabel(m)}</p>
       </div>
-      <div className="nx-r flex-none text-right max-md:text-left [&_p]:mt-2.5 [&_p]:text-sm [&_p]:font-medium [&_p]:text-muted-foreground">
+      <div className="flex-none text-right max-md:text-left [&_p]:mt-2.5 [&_p]:text-sm [&_p]:font-medium [&_p]:text-muted-foreground">
         {live ? (
           hide ? <div className={WORD}>Playing now</div> : <><div className={BIG}>{f.own} – {f.their}</div><p>Game {liveGame(m)}</p></>
         ) : m.startsAt ? (
@@ -118,7 +118,7 @@ export function Roster({ players, all = false }: { players: Player[]; all?: bool
 
 // A row that opens a page, with a big tile or logo and two lines: the home page's Events row.
 export const EROW = 'erow relative flex items-center gap-3 px-5 py-2.5 max-md:px-4 [&>.gi]:[--g:36px] [&>.lg]:[--s:36px]';
-export const EINFO = 'einfo min-w-0 flex-1 [&>b]:flex [&>b]:items-start [&>b]:gap-2 [&>b]:text-sm [&>b]:font-semibold [&>b]:leading-tight [&_.org]:mr-0 [&_.org]:mt-px [&>span]:mt-0.5 [&>span]:block [&>span]:truncate [&>span]:text-xs [&>span]:text-muted-foreground';
+export const EINFO = 'min-w-0 flex-1 [&>b]:flex [&>b]:items-start [&>b]:gap-2 [&>b]:text-sm [&>b]:font-semibold [&>b]:leading-tight [&_.org]:mr-0 [&_.org]:mt-px [&>span]:mt-0.5 [&>span]:block [&>span]:truncate [&>span]:text-xs [&>span]:text-muted-foreground';
 
 /** The events a list of matches belongs to, each opening its page. */
 export function EventList({ matches }: { matches: Match[] }) {

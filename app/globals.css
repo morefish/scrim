@@ -2,15 +2,16 @@
    a cool ink page, live cards lit by their teams' colours through a fine weave, and a tile in each game's colour.
    Two typefaces, set by next/font in app/layout.tsx: Big Shoulders Display (--font-d) for the name, titles and every score,
    Instrument Sans (--font) for everything you read. The contrast ratios are in docs/design-review/phase-9/notes.md. */
-/* ---------- Tailwind CSS v4 and shadcn/ui (Phase 11, set up 2026-12-17) ----------
-   The old styles below are kept whole, inside the layer "legacy", while the pages are rebuilt one by one (step 3 on).
-   Layers decide before weight does, and CSS outside any layer beats every layer, so without this the old
-   button{background:none;border:0} would quietly beat each Tailwind background on a button. In this order Tailwind's
-   classes win over the old rules; among themselves the old rules keep their order and weight.
-   Not yet: Tailwind's reset (preflight) and shadcn's base rules (a border and outline colour on every element). Either
-   would change today's pages; they come with step 6, when the old styles go. */
-@layer theme, base, legacy, components, utilities;
+/* ---------- Tailwind CSS v4 and shadcn/ui (Phase 11) ----------
+   The pages are drawn with Tailwind's classes. The site's own rules that a class cannot carry (the team light and weave,
+   logos, game tiles, the pulse, placeholders, the bracket's tree, the motion) are in the layer "components", below the
+   classes: a class on an element always wins over them. Layers decide before weight does, and CSS outside any layer beats
+   every layer, so every rule here sits in a layer. (Until step 6, 2026-12-18, the rules from before Phase 11 had a layer of
+   their own, "legacy", while the pages were rebuilt.) */
+@layer theme, base, components, utilities;
 @import "tailwindcss/theme.css" layer(theme);
+/* Tailwind's reset, since step 6 (2026-12-18). The site's own rules (layer "components") come after it and win. */
+@import "tailwindcss/preflight.css" layer(base);
 @import "tailwindcss/utilities.css" layer(utilities) source(none);
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
@@ -18,11 +19,9 @@
 @source "../app";
 @source "../components";
 @source "../lib";
-/* Two old class names are also Tailwind classes, and Tailwind's would win: "ring" (the gold ring when a star is tapped,
-   components/Follow.tsx) and "inline" (a link on the not-found page). Tailwind does not make these two exact classes until
-   the old styles go (step 6); "ring-2" or "inline-flex" still work. Checked 2026-12-17: the 11 other classes Tailwind made
-   from today's code (hidden, table, fixed ...) are words in text, on no element. */
-@source not inline("ring inline");
+/* A class name of the site's own must not be a Tailwind class, or Tailwind's would win: the gold ring of a tapped star is
+   "star-ring" and the not-found page's link "textlink" for that reason (2026-12-18; they were "ring" and "inline").
+   Tailwind also makes classes from words in text (hidden, table, fixed ...): they sit on no element. */
 
 /* Dark only (Collin, 2026-12-16): shadcn's "dark:" classes always apply. */
 @custom-variant dark {
@@ -87,13 +86,21 @@
     --brand-red: #e0283c;
     --fav-gold: oklch(0.85 0.15 84);
   }
+  /* shadcn's base rules, since step 6 (2026-12-18): a border and outline colour for every element, the page's colours. */
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
 }
 
 
 /* ---------- the old styles (Phase 9 onwards) ---------- */
 @property --c1{syntax:'<color>';inherits:true;initial-value:#7f8799}
 @property --c2{syntax:'<color>';inherits:true;initial-value:#7f8799}
-@layer legacy {
+@layer components {
+/* ---------- the site's own rules, from before Phase 11 and still in use ---------- */
 :root{
   --bg:oklch(.17 .014 240);--sf:oklch(.212 .016 240);--sf2:oklch(.243 .017 240);--sf3:oklch(.305 .018 240);
   --ln:oklch(1 0 0 / .08);--ln2:oklch(1 0 0 / .17);
@@ -332,8 +339,8 @@ button.more:hover{color:var(--tx);background:color-mix(in oklab,var(--tx) 3.5%,t
 .wash > .mlink:hover{background:none}
 .wash:has(> .mlink:hover){--rim:62%}
 .lc:has(> .mlink:hover){transform:translateY(-2px);box-shadow:inset 0 1px 0 var(--hi),var(--sh),0 14px 30px -18px color-mix(in oklab,var(--c1) 45%,transparent)}
-.hero .starbtn,.hero .acts,.lc-w,.trow .starbtn,.trow .chip,.erow .starbtn{position:relative;z-index:2}
-a.inline{font-weight:600;color:var(--tx);text-decoration:underline;text-underline-offset:3px}
+.hero .starbtn,.hero .acts,.trow .starbtn,.trow .chip,.erow .starbtn{position:relative;z-index:2}
+a.textlink{font-weight:600;color:var(--tx);text-decoration:underline;text-underline-offset:3px}
 /* A name that opens a page of its own: a team, a player, an event. Inside a row it sits above the link that covers the row. */
 .nlink{position:relative;z-index:2}
 .nlink:hover,.st-t a:hover .nm{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
@@ -389,10 +396,7 @@ a.inline{font-weight:600;color:var(--tx);text-decoration:underline;text-underlin
   .mid p{font-size:13px;line-height:18px;flex-direction:column}
   .mid p span + span::before{display:none}
   /* Raised above the link that covers the card, or a swipe along the games would land on the link and scroll nothing. */
-  /* The main Watch button takes a full row. Other sites share the row under it. */
   .acts{flex-wrap:wrap}
-  .acts .btn{flex:1 1 auto}
-  .acts .btn.pri{flex-basis:100%}
   .mhead .chip{height:28px;padding:0 10px;gap:5px;font-size:13px}
   /* With several stream sites the line under a live card can run out of room. It wraps instead of squeezing. */
   .days{overflow-x:auto;scrollbar-width:none;max-width:100%}
@@ -412,7 +416,7 @@ a.inline{font-weight:600;color:var(--tx);text-decoration:underline;text-underlin
 .sic{position:relative;display:inline-grid;place-items:center}
 .sic.burst svg{animation:star-pop .5s cubic-bezier(.3,1.5,.5,1)}
 @keyframes star-pop{0%{transform:scale(.5)}55%{transform:scale(1.32)}}
-.ring{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;box-shadow:0 0 0 2px var(--fav);pointer-events:none;opacity:0;animation:ring .6s ease-out}
+.star-ring{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;box-shadow:0 0 0 2px var(--fav);pointer-events:none;opacity:0;animation:ring .6s ease-out}
 @keyframes ring{0%{opacity:.85;transform:scale(.35)}100%{opacity:0;transform:scale(1.25)}}
 /* The featured card lifts like the live cards; a row's logo grows a little; day buttons and chips press in. */
 .hero:has(> .mlink:hover){transform:translateY(-2px);box-shadow:inset 0 1px 0 var(--hi),var(--sh),0 18px 40px -24px color-mix(in oklab,var(--c1) 45%,transparent)}
@@ -439,9 +443,9 @@ main.in-back{--in-x:-24px}
 
 @media (prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
 
-} /* end of @layer legacy */
+} /* end of the site's own rules */
 
-/* ---------- Phase 11: rules for the rebuilt parts that a Tailwind class cannot carry ---------- */
+/* ---------- Phase 11: rules for the rebuilt parts that a Tailwind class cannot carry. After the rules above, so they win where both apply. ---------- */
 @layer components {
   /* The featured card's slot (components/LiveSection.tsx). The card holds at least this much (Hero's min-h-[312px],
      max-md:min-h-[254px]: two lines of team name on a wider screen, three on a phone), and its placeholder and the words shown

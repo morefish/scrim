@@ -1,5 +1,5 @@
 // GET /api/player/<number>
-// One player for their page: who they are, their teammates, the matches they played in, and what comes next.
+// One player for their page: who they are, the matches they played in, and what comes next.
 
 import { parseId } from '../../../../lib/page-rules';
 import { getPlayerPage, pageFailure } from '../../../../lib/pages';

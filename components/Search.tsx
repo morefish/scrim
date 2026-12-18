@@ -99,7 +99,7 @@ export function Search() {
         <SearchIcon />
         <input
           ref={input}
-          className={cn('min-w-0 flex-1 border-0 bg-transparent text-foreground outline-none [font:inherit] placeholder:text-muted-foreground max-md:text-base [&::-webkit-search-cancel-button]:hidden', !open && 'max-md:w-0 max-md:flex-none max-md:opacity-0')}
+          className={cn('min-w-0 flex-1 border-0 bg-transparent px-0.5 py-px text-foreground outline-none [font:inherit] placeholder:text-muted-foreground max-md:text-base [&::-webkit-search-cancel-button]:hidden', !open && 'max-md:w-0 max-md:flex-none max-md:opacity-0')}
           type="search"
           value={text}
           maxLength={40}

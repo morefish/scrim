@@ -278,8 +278,6 @@ export interface TeamPage {
 
 export interface PlayerPage {
   player: PlayerProfile;
-  /** The rest of the player's team. Empty for a player with no team. */
-  teammates: Player[] | null;
   /** The team's coming matches, or the player's own in a one-on-one game. */
   upcoming: Match[] | null;
   /** The matches this player played in, latest first. */

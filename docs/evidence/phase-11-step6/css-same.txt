@@ -1,0 +1,13 @@
+css-same: the pages of the step 6 build (their HTML) drawn with the CSS of the build before step 6 (A) and with the step 6 CSS (B): the old styles moved out of the layer legacy, Tailwind's reset and shadcn's base rules on, the search box's 2px back.
+  event-desktop    1440x1574  same, pixel for pixel
+  event-phone      360x2567  same (the files differ, no pixel does)
+  home-desktop     1440x6285  same (the files differ, no pixel does)
+  home-phone       360x7834  same, pixel for pixel
+  match-desktop    1440x1843  same (the files differ, no pixel does)
+  match-phone      360x2468  same, pixel for pixel
+  player-desktop   1440x3035  same, pixel for pixel
+  player-phone     360x3091  same (the files differ, no pixel does)
+  team-desktop     1440x3253  same (the files differ, no pixel does)
+  team-phone       360x3873  same, pixel for pixel
+every page is the same
+exit 0
