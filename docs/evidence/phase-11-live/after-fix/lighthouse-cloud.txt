@@ -1,0 +1,11 @@
+Lighthouse 13.7.0 in the cloud container, 2026-12-26 (Chromium; a machine measuring about 2,900 on Lighthouse's own
+speed test, against 4,550 to 4,700 on 2026-12-18). Team logos were blocked by the container's network. No match was live.
+One run each. "without/with the key": the same build but for key="wait" on the Live now placeholder, run locally
+with the live site's own /api answers, 150 ms late.
+
+the live site, before the fix, mobile: 76 | biggest thing drawn 4.0 s | too busy 130 ms | movement 0.19 | speed index 3.0 s | machine 2876
+the live site, before the fix, desktop: 98 | biggest thing drawn 0.6 s | too busy 0 ms | movement 0.092 | speed index 0.9 s | machine 2947
+local, without the key, mobile: 75 | biggest thing drawn 4.4 s | too busy 100 ms | movement 0.19 | speed index 1.9 s | machine 2968
+local, without the key, desktop: 97 | biggest thing drawn 0.8 s | too busy 0 ms | movement 0.092 | speed index 0.5 s | machine 2951
+local, with the key, mobile: 83 | biggest thing drawn 4.6 s | too busy 70 ms | movement 0.003 | speed index 2.0 s | machine 2965
+local, with the key, desktop: 99 | biggest thing drawn 0.8 s | too busy 0 ms | movement 0.001 | speed index 0.5 s | machine 2906

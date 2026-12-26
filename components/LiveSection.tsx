@@ -290,7 +290,8 @@ export function LiveSection({ live, failed, updatedAt, game, next, now, followin
     <section className="s-live" aria-busy="true">
       <div className="sec-h"><h2>Live now</h2></div>
       {/* As tall as the featured card: `.s-live > .skel` in app/globals.css (@layer components). */}
-      <div className="skel rounded-2xl" />
+      {/* Its own key, so React makes a new box for what replaces it. Reused, "Nothing big is live" counted as moving (0.19 layout shift, 2026-12-26). */}
+      <div className="skel rounded-2xl" key="wait" />
     </section>
   );
   if (!live) {
