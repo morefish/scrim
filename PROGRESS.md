@@ -22,7 +22,7 @@ Read `docs/BRIEF.md` first. Work one phase at a time. Stop at every gate.
 
 **Phase 11 is CLOSED (2026-12-27, with Collin's OK of the Phase 12 plan).** Its last open item, a phone score of 90 on the live address, moved into Phase 12.
 
-**Phase 12 (the refined look): the home page is BUILT and waits at its gate (2026-12-27).** Collin OK'd the plan ("Start the build"), then: "Start the build now and we can address the other issues like speed later". So step 1 (speed) moves to just before going live. All on the branch `claude/vigilant-euler-e802qd`; `main` and the live site keep the Phase 11 look. The match, event, team and player pages still have their old layout, in the new colours and type, until steps 4 and 5. The record is under "Steps 2 and 3, as built" in the plan below.
+**Phase 12 (the refined look): the match page is BUILT and waits at its gate (2026-12-27).** The home page's gate is passed (Collin, 2026-12-27: "Build the match page"). Speed (step 1) moves to just before going live (Collin: "Start the build now and we can address the other issues like speed later"). All on the branch `claude/vigilant-euler-e802qd`; `main` and the live site keep the Phase 11 look. The event, team and player pages still have their old layout, in the new colours and type, until step 5. The records are under "Steps 2 and 3, as built" and "Step 4, as built" in the plan below.
 
 ## Phase 12 plan (2026-12-26): the refined look (OK'd by Collin, 2026-12-26: "Start the build")
 
@@ -96,6 +96,16 @@ Collin, 2026-12-26: "I want to redesign this site, but with a better design sens
 - **Different from the drawing:** the stream links are icons, not words (Collin, 2025-12-17: "Just the icon should suffice"); no "best of 3" in the schedule (called too wordy before). Put back, as said when it was drawn: the organisers' logos, Upcoming events, live matches inside the schedule.
 - **Checks:** type-check, 344 tests, build; the browser check's new `--home` (steps 1 to 7 and 28), `--load`, `--busy`, `--around`, all passed. Page movement 0.002 or less at 320, 360, 390, 800 and 1440px. Pictures: `docs/evidence/phase-12/3-home/`.
 - **Not measured yet:** Lighthouse, and what the opening costs. The check's step 24 weighed the page at 1,096 KB, against 327 KB when Phase 11 was measured: 765 KB of it is that day's team logos, none asked for twice. One big-card logo is 206 KB. For the speed step.
+
+### Step 4, as built (2026-12-27)
+
+- **The page** (`components/MatchView.tsx`): the header is the home page's big card at the page's full width; the games are blocks under it; then the stream and the facing lineups, with the stage's other matches and earlier meetings at the side. `components/Mini.tsx` is the narrow row there, and only there.
+- **A finished match opens with its first game's details showing**, at full width under the blocks (`GameDetail.tsx` for Dota 2, `MapDetail.tsx` for CS2, their shared top in `Versus.tsx`). Until it is known whether there are any, what is below waits unseen, for 4 seconds at most, so nothing moves when they arrive.
+- **The page move** (`components/grow.ts`): the pressed row or card grows into the header, "All matches" shrinks a copy of the header back into it, and the scores return to where they were scrolled to. The page's own elements move, no pictures of the page. The browser's own Back is instant. On a phone, where a row has a team a line, the teams fade over instead of crossing.
+- **Without a drawing:** a match that has not started, a pre-show, called off, forfeit, no stream, a replay (one line with a play button), the CS2 maps, four to seven games (on a phone the winner is their logo, six or more take two lines), loading, not found, unavailable.
+- **Different from before:** no start time for each game (as planned); a player with no photo has their initial on the team's colour, as drawn (a blank picture since 2026-12-08).
+- **Checks:** the results are in `docs/evidence/phase-12/4-match/checks.txt`. New: `--match` (steps 12 to 16), and step 28 checks the page move both ways. Not tried: a real live match from start to end (none with a stream was on), a stream playing (this machine may not open Twitch), and real CS2 maps from Cito (no key here; the pictures use made-up numbers).
+- **Not measured yet:** Lighthouse. For the speed step.
 
 ### Built without a drawing, and shown at the gates
 

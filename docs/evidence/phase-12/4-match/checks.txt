@@ -1,0 +1,79 @@
+Phase 12 step 4, the match page and the page moves. 2026-12-27, in the cloud session, on the build that was committed.
+Type-check clean, 345 tests pass, build passes.
+
+== browser check --load
+=== 24. The home page as it loads: how much moves, when the biggest thing is drawn, and what it weighs ===
+  on a desktop, 1440 wide: layout shift 0.000 (good is 0.1 or less) | biggest thing drawn at 156 ms (B: "Nothing big is live right now") | time the page was too busy to respond: 0 ms
+  on a phone, 360 wide, on a slow connection: layout shift 0.000 (good is 0.1 or less) | biggest thing drawn at 2436 ms (B: "Nothing big is live right now") | time the page was too busy to respond: 46 ms
+  on a desktop, with two teams followed: layout shift 0.000 (good is 0.1 or less) | biggest thing drawn at 156 ms (B: "Nothing big is live right now") | time the page was too busy to respond: 0 ms
+=== 25. Requests the page made to our own server ===
+  passed, and every part was tried
+
+== browser check --match
+=== 12. A live match page, opened from the home page, plays its stream ===
+  NOT TESTED: no live match with a Twitch, YouTube, or Kick stream is on the home page right now, other than the featured card with no schedule row (0 live).
+=== 13. A finished match page shows the result of each game ===
+  the match page moved while it loaded: layout shift 0.000 (good is 0.1 or less)
+=== 14. A match that has not started, and the way back keeps the game and the day ===
+=== 15. A match that ends turns to Final at once ===
+  NOT TESTED: no live match is in today's schedule right now.
+=== 16. Addresses that lead nowhere ===
+=== 25. Requests the page made to our own server ===
+  passed what it could try, but 2 part(s) could not be tried: see the lines marked "NOT TESTED"
+
+== browser check --home
+=== 28. A little motion (Phase 9d) ===
+  a pressed row: its page's header grew out of it: yes, 9 parts | the page starts at its top: yes | "All matches" shrank it back: yes, 9 parts | the scores were at 499px, and are at 499px | copies left behind: 0, rows left unseen: 0
+  the browser's own Back: at once, nothing moved
+  with reduce motion on, a pressed row: its page simply opens
+=== 25. Requests the page made to our own server ===
+  passed, and every part was tried
+
+== browser check --details
+=== 26. The draft, heroes, and kills of a finished Dota 2 game (Phase 7b) ===
+  the games before the details arrived: 0 buttons, what is below them hidden | after: 3 buttons, what is below visible | the games moved: no
+  at 1440px: the panel is 1232px in a column 1232px wide | things cut off: 0 | lines of bans: 1 | item rows that spill or wrap: 0
+  at 360px: page width 360px | the panel is 328px in a column 328px wide | things cut off: 0 | lines of bans: 1 | item rows that spill or wrap: 0 | names cut short with "…": none
+=== 25. Requests the page made to our own server ===
+  passed, and every part was tried
+
+== browser check --around
+=== 29. The stream before and after a match: on 15 minutes before the start, and 10 minutes after the end (2026-12-09) ===
+=== 25. Requests the page made to our own server ===
+  passed, and every part was tried
+
+== browser check --pages
+=== 17. Event, team, and player pages, for two events that are on now in two different games ===
+    the event page moved while it loaded: layout shift 0.000 (good is 0.1 or less)
+    the event page moved while it loaded: layout shift 0.000 (good is 0.1 or less)
+=== 18. Following from a team page ===
+=== 19. The ways into the new pages: a match page, Events, the schedule, and search ===
+=== 20. A player with no team (a one-on-one game) ===
+=== 21. Addresses of the new pages that lead nowhere ===
+=== 22. Hide scores: no score, winner, standings, or game result on any page ===
+=== 23. What each page shows while loading, when nothing is on, and when the data cannot be had ===
+=== 24. The home page as it loads: how much moves, when the biggest thing is drawn, and what it weighs ===
+  on a desktop, 1440 wide: layout shift 0.000 (good is 0.1 or less) | biggest thing drawn at 164 ms (B: "Nothing big is live right now") | time the page was too busy to respond: 0 ms
+  on a phone, 360 wide, on a slow connection: layout shift 0.000 (good is 0.1 or less) | biggest thing drawn at 2488 ms (B: "Nothing big is live right now") | time the page was too busy to respond: 61 ms
+  on a desktop, with two teams followed: layout shift 0.000 (good is 0.1 or less) | biggest thing drawn at 152 ms (B: "Nothing big is live right now") | time the page was too busy to respond: 0 ms
+=== 26. The draft, heroes, and kills of a finished Dota 2 game (Phase 7b) ===
+  the games before the details arrived: 0 buttons, what is below them hidden | after: 3 buttons, what is below visible | the games moved: no
+  at 1440px: the panel is 1232px in a column 1232px wide | things cut off: 0 | lines of bans: 1 | item rows that spill or wrap: 0
+  at 360px: page width 360px | the panel is 328px in a column 328px wide | things cut off: 0 | lines of bans: 1 | item rows that spill or wrap: 0 | names cut short with "…": none
+=== 27. Live now at a busy hour: a fixed room, and one line for the rest (Phase 7c) ===
+=== 29. The stream before and after a match: on 15 minutes before the start, and 10 minutes after the end (2026-12-09) ===
+=== 30. The maps of a big finished CS2 match, from Cito (2026-12-11) ===
+  NOT TESTED: no finished top-tier CS2 match of the last three days has maps from Cito.
+=== 25. Requests the page made to our own server ===
+  passed what it could try, but 1 part(s) could not be tried: see the lines marked "NOT TESTED"
+
+== browser check --cs2
+=== 30. The maps of a big finished CS2 match, from Cito (2026-12-11) ===
+  NOT TESTED: no finished top-tier CS2 match of the last three days has maps from Cito.
+=== 25. Requests the page made to our own server ===
+  passed what it could try, but 1 part(s) could not be tried: see the lines marked "NOT TESTED"
+
+== by hand, saved live matches in a real browser
+score, dash and game times under the mouse: still (a game's block lifts 3px, its time with it)
+play button starts the stream in the player's place; no stream before the press (Twitch answered by a stand-in)
+a row at the side opens its match; All matches goes back; no copies left; no page errors

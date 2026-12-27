@@ -485,7 +485,7 @@ main.in-back{--in-x:-24px}
   .gm svg{width:20px;height:20px;fill:currentColor}
   .gm b{display:block;font-size:13px;line-height:20px;font-weight:800;font-stretch:88%;letter-spacing:-.02em;text-align:center;white-space:nowrap}
   /* A logo in one flat colour goes white where it stands on a team's colour. */
-  .hero .lg.flat img{filter:brightness(0) invert(1)}
+  :is(.hero,.gp) .lg.flat img{filter:brightness(0) invert(1)}
   .skel{border:0;border-radius:20px;background:var(--lift)}
 
   /* ----- header and tabs ----- */
@@ -744,7 +744,7 @@ main.in-back{--in-x:-24px}
     .hero .big.vs{padding:12px 10px 0;font-size:36px}
     .who{gap:10px;font-size:15px}
     .who h3{overflow-wrap:anywhere}
-    /* A long single word ("Morningstar") is set smaller and may run a little past its column, and is broken only past that. */
+    /* A long single word ("Morningstar", "BetBoom") is set smaller and may run a little past its column, and is broken only past that. */
     .who h3[data-long]{max-width:none;width:calc(100% + 16px);font-size:13px;font-stretch:100%}
     .who .lg{--s:58px}
     .who .lg.ini{border-radius:14px}
@@ -797,4 +797,357 @@ main.in-back{--in-x:-24px}
     .who h3,.who h3[data-long]{width:auto;font-size:13px;font-stretch:100%}
   }
   @media (prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
+}
+
+/* ---------- Phase 12: the match page (docs/design-review/phase-12/shots/match-*.jpg). ---------- */
+@layer components {
+  .back{display:inline-flex;align-items:center;gap:8px;height:44px;margin-left:-4px;font-weight:600;color:var(--soft);transition:color .15s}
+  .back svg{width:20px;height:20px;transition:translate .3s var(--out)}
+  .back:active{transform:scale(.97)}
+  /* Tall enough that the foot of the page is off the screen while the match loads, so nothing in sight moves when it is in. */
+  .match{min-height:100vh;padding-top:12px;padding-bottom:72px}
+  .match .empty{padding:28px 32px;border:0;border-radius:20px;background:var(--lift);color:var(--soft)}
+  .match .empty b{font-size:21px;font-weight:700;font-stretch:112%;line-height:1.2}
+  .match .quiet{padding:16px 0;font-size:15px;color:var(--soft)}
+  .match [data-part=games] > .quiet{text-align:center}
+
+  /* ----- the header: the home page's featured card, at the page's full width ----- */
+  /* It and its placeholder are as tall as each other: 288px, 232px on phones. */
+  .hero.mhead{min-height:288px;margin-top:0}
+  .mskel{position:relative;height:288px;animation:none}
+  .mskel::before{content:"";position:absolute;left:50%;top:138px;width:52px;height:30px;margin-left:-26px;background:#fff;animation:dash-wait 1.2s ease-in-out infinite}
+  /* A match that is over keeps its winner's colour only. */
+  .mhead[data-lost=a] .halves i:first-child,.mhead[data-lost=b] .halves i:last-child{background:#2a2a2a}
+  .hero.mhead .lose{opacity:1}
+  .mhead .ev{flex:1}
+  .mhead .ev-s{margin-left:10px;font-weight:500}
+  .mhead .h-end{max-width:none;overflow:visible}
+  .mhead .lv-dot{margin-right:9px;background:#fff}
+  .mhead .score{margin:auto 0;padding-bottom:8px}
+  .mhead .big{grid-template-columns:130px 100px 130px}
+  .mhead .who{font-size:26px}
+  .who h2{max-width:100%;font-stretch:112%;text-wrap:balance;overflow-wrap:break-word;transition:transform .4s cubic-bezier(.3,1.35,.5,1)}
+  .mhead a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+  .hero .big.word{display:block;padding:0 28px;font:800 44px/1 var(--font),sans-serif;font-stretch:125%;white-space:nowrap}
+  .mhead .h-foot{margin-top:0;font-size:15px;line-height:20px}
+  .mhead[data-lean] .wa h2{transform:translateX(-5px)}
+  .mhead[data-lean] .wb h2{transform:translateX(5px)}
+  /* The copy that shrinks back into the scores. Under the game tabs, over the page. */
+  .ghost{position:fixed!important;z-index:19;margin:0!important;min-height:0!important;pointer-events:none}
+
+  /* ----- the games ----- */
+  .strip{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px;margin-top:8px}
+  .gp-at{display:grid;grid-template-columns:minmax(0,1fr);min-width:0}
+  .gp{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;height:72px;padding:0 20px;border-radius:12px;text-align:left;font-size:17px;font-weight:700;line-height:22px;background:var(--lift);transition:transform .16s var(--out)}
+  .gp .g-t{min-width:0}
+  .gp .g-t b{display:block;font-weight:inherit;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .gp .g-t > small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:500;line-height:18px}
+  .gp em{font-style:normal}
+  .gp .lg{display:none}
+  .gp .len{flex:none;font-size:28px;white-space:nowrap}
+  .gp .len small{margin-left:5px;font-size:13px;color:inherit}
+  .gp .rounds{display:flex;align-items:center;gap:7px}
+  .gp .rounds .dash{width:12px;height:7px}
+  .gp.now small{color:var(--soft)}
+  .gp .lv-dot{width:12px;height:12px;margin-right:4px}
+  .gp.idle{background:none;box-shadow:inset 0 0 0 1px var(--line);font-size:15px;font-weight:500;color:var(--soft)}
+  .strip.many .gp{padding:0 14px}
+  .strip.many .len{font-size:22px}
+  /* The time holds still under the mouse (Collin, 2026-12-26): the block itself lifts, when it opens something. */
+  button.gp:active{transform:scale(.98)}
+
+  /* ----- one game's details, under the blocks ----- */
+  .gd,.gd-wait{margin-top:32px}
+  .gd-wait{display:grid;place-items:center;min-height:430px}
+  .gd-wait .dash{width:52px;height:30px;background:var(--line);animation:dash-wait 1.2s ease-in-out infinite}
+  .mgrid[data-wait]{visibility:hidden}
+  .gd-vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:28px;align-items:center}
+  .gd-n{font-size:21px;font-weight:700;font-stretch:112%;line-height:26px}
+  .gd-n:last-child{text-align:right}
+  .gd-n small,.gd-k small{display:block;min-height:18px;font-size:13px;font-weight:500;font-stretch:100%;line-height:18px;color:var(--soft)}
+  .gd-k{text-align:center}
+  .gd-k .fig{display:grid;grid-template-columns:84px 44px 84px;align-items:center;font-size:48px}
+  .gd-k .fig .dash{justify-self:center;width:22px;height:12px}
+  /* A number too wide for its place grows outwards, never into the dash. */
+  .gd-k .fig :first-child{justify-self:end}
+  .gd-k .fig :last-child{justify-self:start}
+  .gd-k small{margin-top:2px}
+  .gd-sides{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 44px;margin-top:10px}
+  .gd-side{min-width:0}
+  .gd-pl li,.gd-h{display:grid;align-items:center;gap:0 14px}
+  .gd-pl > li{min-height:52px;grid-template-columns:48px minmax(0,1fr) auto 114px;grid-template-areas:"pic name items kda"}
+  .gd-side:last-child .gd-pl > li{grid-template-columns:114px auto minmax(0,1fr) 48px;grid-template-areas:"kda items name pic"}
+  .gd-h{min-height:20px;grid-template-columns:minmax(0,1fr) 114px}
+  .gd-h b{visibility:hidden}
+  .gd-side:last-child .gd-h{grid-template-columns:114px minmax(0,1fr)}
+  .gd-side:last-child .gd-h b{order:2}
+  .hp{grid-area:pic;display:block;flex:none;border-radius:5px;background:var(--lift);object-fit:cover}
+  .gd-who{grid-area:name;min-width:0;line-height:19px}
+  .gd-who b,.gd-who span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .gd-who b{font-weight:700}
+  .gd-who span{font-size:13px;font-weight:500;line-height:17px;color:var(--soft)}
+  .gd-side:last-child .gd-who{text-align:right}
+  .gd-kda{grid-area:kda;display:grid;grid-template-columns:repeat(3,38px);text-align:center}
+  .gd-kda.fig{font-size:19px;font-weight:500}
+  .gd-kda.fig :first-child{font-weight:800}
+  .gd-h .gd-kda{grid-area:auto;font-size:13px;font-weight:500;color:var(--soft)}
+  .gd-it{grid-area:items;display:flex;gap:3px}
+  .gd-it li{flex:none;width:22px;height:16px;border-radius:3px;overflow:hidden;background:var(--lift)}
+  .gd-it li:nth-child(7){margin-left:6px}
+  .it{display:block;width:22px;height:16px;object-fit:cover}
+  .gd-bans{display:flex;align-items:center;gap:12px;margin-top:14px;font-size:13px;color:var(--soft)}
+  .gd-bans ul{display:flex;flex-wrap:wrap;gap:4px}
+  .gd-side:last-child .gd-bans,.gd-side:last-child .gd-bans ul{flex-direction:row-reverse}
+  .gd-bans .hp{border-radius:4px}
+  .gd-src,.md-veto{margin-top:18px;font-size:13px;line-height:19px;text-align:center;color:var(--soft)}
+  .gd-src{margin-top:18px}
+  .md-veto{max-width:820px;margin-inline:auto;text-wrap:balance}
+  .md-veto b{margin-right:4px;font-weight:600;color:#fff}
+  .md-veto + .gd-src{margin-top:8px}
+  /* A map's players: the numbers of the two teams meet in the middle. */
+  .md-pl{display:block;width:100%}
+  .md-pl :is(thead,tbody){display:block}
+  .md-pl tr{display:grid;grid-template-columns:minmax(0,1fr) 44px 44px 52px 62px;align-items:center;min-height:44px;text-align:center}
+  .md-pl thead tr{min-height:24px}
+  .gd-side:last-child .md-pl tr{grid-template-columns:44px 44px 52px 62px minmax(0,1fr)}
+  .gd-side:last-child .md-pl th:first-child{order:2;text-align:right}
+  .md-pl th{font-size:13px;font-weight:500;color:var(--soft)}
+  .md-pl th b{visibility:hidden}
+  .md-pl abbr{text-decoration:none}
+  .md-pl th:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+  .md-pl tbody th{font-size:15px;font-weight:700;color:#fff}
+  .md-pl td{font-size:19px;font-weight:500}
+  .md-pl td:nth-child(2){font-weight:800}
+
+  /* ----- the two columns ----- */
+  .match .mgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start;margin-top:32px}
+  .match [data-part=games]:has(.gd,.gd-wait) + .mgrid{margin-top:56px}
+  .match .mcol{grid-column:1/span 8;min-width:0}
+  .match .mrail{grid-column:9/span 4;min-width:0}
+  .mrail section + section{margin-top:48px}
+  .match [data-part=meetings][aria-busy=true]{visibility:hidden}
+
+  /* ----- the stream ----- */
+  .player{position:relative;overflow:hidden;aspect-ratio:16/9;border-radius:20px;background:var(--lift)}
+  .player.on{background:#000}
+  .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .player .playbtn{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;font-size:21px;font-weight:700;font-stretch:112%;line-height:26px;text-align:center}
+  .player .playbtn:focus-visible{outline-offset:-4px;border-radius:20px}
+  .player b{font-weight:inherit}
+  .player small{display:block;margin-top:4px;font-size:15px;font-weight:500;font-stretch:100%;line-height:20px;color:var(--soft)}
+  .play{display:grid;place-items:center;flex:none;width:76px;height:76px;margin-bottom:20px;border-radius:21px;background:#fff;color:var(--bg);transform:translate(var(--px,0px),var(--py,0px));transition:transform .22s var(--out)}
+  .play svg{width:44px;height:44px}
+  .playbtn:active .play{transform:scale(.92)}
+  .pl-bar{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:8px 0 0 -10px}
+  .pl-bar .note{margin-left:auto;font-size:13px;font-weight:500;color:var(--soft)}
+  .chan{position:relative;display:inline-flex;align-items:center;gap:8px;max-width:100%;height:40px;padding:0 10px;border-radius:10px;font-weight:600;color:var(--soft);transition:color .15s,background-color .15s}
+  .chan svg{width:18px;height:18px}
+  .chan svg:last-child:not(:first-child){width:14px;height:14px}
+  .chan .ct{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .chan[aria-pressed=true]{color:#fff}
+  .chan[aria-pressed=true]::after{content:"";position:absolute;left:10px;right:10px;bottom:2px;height:3px;background:#fff}
+  .chan:active{transform:scale(.97)}
+  /* Nothing to watch here now: one line, not an empty screen. */
+  .watchbox.slim{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding:16px 24px;border-radius:16px;background:var(--lift)}
+  .slim .player{aspect-ratio:auto;border-radius:0;background:none;overflow:visible;font-weight:600}
+  .slim .player small{margin-top:2px;font-size:13px;line-height:18px}
+  .slim .player .playbtn{position:static;flex-direction:row;gap:16px;width:auto;font-size:inherit;font-weight:inherit;font-stretch:100%;line-height:20px;text-align:left}
+  .slim .play{width:44px;height:44px;margin:0;border-radius:12px}
+  .slim .play svg{width:26px;height:26px}
+  .slim .pl-bar{margin:0 -10px}
+
+  /* ----- lineups: the two teams face each other across the middle of the column ----- */
+  .lineups{margin-top:56px}
+  .lu-wait{height:392px}
+  .lus{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:20px}
+  .lu{min-width:0}
+  .lu ul{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+  .pn{display:flex;align-items:center;gap:16px;border-radius:14px;font-size:17px;font-weight:700;line-height:22px}
+  .lu:first-child .pn{flex-direction:row-reverse;text-align:right}
+  .lu:first-child .quiet{text-align:right}
+  .pt{min-width:0;transition:transform .3s var(--out)}
+  .pt b{display:block;font-weight:inherit;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pt small{display:flex;align-items:center;font-size:13px;font-weight:500;line-height:18px;color:var(--soft)}
+  .pt small span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .lu:first-child .pt small{justify-content:flex-end}
+  .pt .flag{margin-right:7px;font-size:12px}
+  .face{display:grid;place-items:center;flex:none;width:64px;height:64px;border-radius:14px;overflow:hidden;background:var(--team);transition:transform .3s var(--out)}
+  .face img{width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:transform .4s var(--out)}
+  .face i{font-style:normal;font-size:28px;font-weight:800;font-stretch:125%;color:oklch(1 0 0 / .85)}
+
+  /* ----- the other matches: the home page's row, for a narrow column ----- */
+  .mns{margin-top:8px}
+  .mn{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:50px minmax(0,1fr) 28px 60px 28px minmax(0,1fr);align-items:center;gap:10px;height:48px;margin:0 -12px;padding:0 12px;border-radius:10px;font-weight:600;transition:transform .14s var(--out)}
+  .mn > .mlink:hover{background:none}
+  .mn .mlead{gap:6px;font-size:13px;font-weight:500;color:var(--soft)}
+  .mn .lv-dot{width:7px;height:7px}
+  .mn :is(.na,.nb){display:flex;min-width:0;transition:transform .32s var(--out)}
+  .mn .na{justify-content:flex-end}
+  .mn :is(.na,.nb) > span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .mn :is(.la,.lb){transition:transform .32s var(--out)}
+  .mn .lose{opacity:.62}
+  .mn .msc{display:flex;align-items:center;justify-content:center;gap:6px;font-size:21px;font-weight:800}
+  .mn .msc .dash{width:10px;height:6px;color:#8a8a8a}
+  .mn .msc.time{font-size:13px;font-weight:500;color:var(--soft)}
+
+  /* ----- the page opens, or a row grows into its header ----- */
+  /* What stands under the header slides out from beneath it. --w: how long after the header begins. */
+  .moves{--w:.24s}
+  .moves .gp-at{animation:from-under .52s var(--out) calc(var(--w) + var(--i) * 60ms) backwards}
+  @keyframes from-under{from{transform:translateY(-84px);opacity:0}20%{opacity:1}}
+  .strip{clip-path:inset(-8px -8px -16px)}
+  .moves .watchbox:not(.slim) .player:not(.on){animation:screen-open .62s var(--open) calc(var(--w) + .12s) backwards}
+  @keyframes screen-open{from{clip-path:inset(0 50% round 20px)}to{clip-path:inset(0 0 round 20px)}}
+  .moves .watchbox.slim{animation:show .34s linear calc(var(--w) + .2s) backwards}
+  .part > .ttl{animation:widen .56s var(--out) backwards}
+  .moves .part{--d:calc(.12s + min(var(--i,0),8) * 45ms)}
+  .part .pn .face{animation:face-in .42s var(--out) calc(.1s + var(--i) * 55ms) backwards}
+  @keyframes face-in{from{transform:scale(.5);opacity:0}}
+  .part .pn .pt{--from:-28px;animation:slide-out .44s var(--out) calc(.15s + var(--i) * 55ms) backwards}
+  .part .lu:first-child .pt{--from:28px}
+  .part .mn :is(.la,.na){--from:30px;animation:slide-out .44s var(--out) calc(.16s + min(var(--i),8) * 45ms) backwards}
+  .part .mn :is(.lb,.nb){--from:-30px;animation:slide-out .44s var(--out) calc(.16s + min(var(--i),8) * 45ms) backwards}
+  .part .mn .msc{animation:from-dash .32s var(--out) calc(.1s + min(var(--i),8) * 45ms) backwards}
+  .part .mn .mlead{animation:show .3s linear calc(.3s + min(var(--i),8) * 45ms) backwards}
+  .hold :is(.ttl,.face,.pt,.mn > *){animation-play-state:paused!important}
+  /* A game's details open from the middle too. */
+  .gd .gd-k{animation:from-dash .34s var(--out) backwards}
+  .gd-n{--from:60px;animation:slide-out .46s var(--out) 50ms backwards}
+  .gd-n:last-child{--from:-60px}
+  .gd :is(.gd-pl > li,tbody tr){--from:36px;animation:slide-out .44s var(--out) calc(90ms + var(--i) * 40ms) backwards}
+  .gd-side:last-child :is(.gd-pl > li,tbody tr){--from:-36px}
+  .gd :is(.gd-bans,.md-veto,.gd-src){animation:show .3s linear .36s backwards}
+
+  @media (hover:hover) and (pointer:fine){
+    .back:hover{color:#fff}
+    .back:hover svg{translate:-4px 0}
+    button.gp:hover{transform:translateY(-3px)}
+    .playbtn:hover .play{transform:translate(var(--px,0px),var(--py,0px)) scale(1.1)}
+    .playbtn:active .play{transform:scale(.92)!important}
+    .chan:hover{color:#fff;background:var(--lift)}
+    .slim .chan:hover{background:#2a2a2a}
+    .pn:hover .face img{transform:scale(1.1)}
+    .lu .pn:hover .pt{transform:translateX(6px)}
+    .lu:first-child .pn:hover .pt{transform:translateX(-6px)}
+    .mn:hover .ro b{transform:none;transition:transform .36s var(--out)}
+    .mn:hover :is(.mlead,.time,.dash){color:#fff}
+    .mn:hover .lose{opacity:.85}
+    .mn:hover .la{transform:translateX(-4px) scale(1.1)}
+    .mn:hover .na{transform:translateX(-4px)}
+    .mn:hover .lb{transform:translateX(4px) scale(1.1)}
+    .mn:hover .nb{transform:translateX(4px)}
+    .mn:hover .lv-dot{background:#fff}
+    .mn:hover .lg.flat img{filter:brightness(0) invert(1)}
+  }
+  .mn:has(> .mlink:focus-visible) .ro b{transform:none}
+  .mn:has(> .mlink:focus-visible) :is(.mlead,.time){color:#fff}
+  .mn:has(> .mlink:active){transform:scaleY(.94)}
+
+  @media (max-width:1120px){
+    .match .mgrid{display:block}
+    .match .mrail{margin-top:56px}
+    .mn{grid-template-columns:64px minmax(0,1fr) 28px 72px 28px minmax(0,1fr)}
+    /* The items take a line of their own under each player. */
+    .gd-pl > li{min-height:60px;grid-template-columns:48px minmax(0,1fr) 114px;grid-template-areas:"pic name kda" "pic items kda";padding:6px 0;row-gap:4px}
+    .gd-side:last-child .gd-pl > li{grid-template-columns:114px minmax(0,1fr) 48px;grid-template-areas:"kda name pic" "kda items pic"}
+    .gd-side:last-child .gd-it{justify-content:flex-end}
+  }
+  @media (max-width:767px){
+    .match{padding-top:4px;padding-bottom:56px}
+    .match .empty{padding:24px 20px;border-radius:16px}
+    .hero.mhead{min-height:232px}
+    .mskel{height:232px;border-radius:16px}
+    .mskel::before{top:110px;width:28px;height:19px;margin-left:-14px}
+    .mhead .h-top{min-height:52px;gap:12px;font-size:14px;line-height:18px}
+    .mhead .h-top .ev-n{-webkit-line-clamp:2}
+    .mhead .ev-s{display:none}
+    .mhead .lv-dot{margin-right:7px}
+    .mhead .score{margin:auto 0}
+    .mhead .big{grid-template-columns:78px 42px 78px}
+    .mhead .who{font-size:15px}
+    .hero .big.word{padding:18px 6px 0;font-size:22px;white-space:normal;text-align:center}
+    .who h2{overflow-wrap:anywhere}
+    .who h2[data-long]{max-width:none;width:calc(100% + 16px);font-size:13px;font-stretch:100%}
+    .mhead .h-foot{margin:auto auto 16px;font-size:13px;line-height:16px}
+    .strip{gap:6px;margin-top:6px}
+    .gp,.strip.many .gp{position:relative;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;height:84px;padding:0 10px;font-size:15px;line-height:20px}
+    .gp .g-t{width:100%}
+    .gp .len,.strip.many .len{font:500 13px/18px var(--font),sans-serif;font-variant-numeric:tabular-nums}
+    .gp .len small{margin-left:3px;font-size:13px;line-height:18px}
+    .gp .rounds{gap:4px;font-weight:600}
+    .gp .rounds .dash{width:7px;height:2px}
+    .gp .lv-dot{margin:7px 0 0}
+    .gp.idle{font-size:13px;line-height:17px}
+    .gp small:has(em) > span{display:none}
+    /* Four games or more: the winner is their logo. Six or more take two lines. */
+    .strip.many{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:14px}
+    .tight .gp,.strip.many .gp{padding:0 8px;font-size:13px;line-height:16px}
+    .tight .gp .lg{--s:26px;display:grid;margin:3px 0 2px}
+    .tight .gp b:not(.none){position:absolute;width:1px;height:1px;clip-path:inset(50%)}
+    .tight .gp em{display:none}
+    .gd,.gd-wait{margin-top:28px}
+    .gd-vs{gap:8px;align-items:start}
+    .gd-n{font-size:15px;line-height:19px}
+    .gd-n small,.gd-k small{line-height:16px}
+    .gd-n small{margin-top:2px}
+    .gd-k .fig{grid-template-columns:58px 30px 58px;font-size:34px}
+    .gd-k .fig .dash{width:14px;height:8px}
+    .gd-sides{grid-template-columns:minmax(0,1fr);gap:28px;margin-top:20px}
+    .gd-h b,.md-pl th b{visibility:visible;font-size:15px;font-weight:700;color:#fff}
+    .gd-side .gd-h,.gd-side:last-child .gd-h{grid-template-columns:minmax(0,1fr) 102px}
+    .gd-side:last-child .gd-h b{order:0}
+    .gd-kda{grid-template-columns:repeat(3,34px)}
+    .gd-kda.fig,.md-pl td{font-size:17px}
+    .gd-pl > li,.gd-side:last-child .gd-pl > li{grid-template-columns:48px minmax(0,1fr) 102px;grid-template-areas:"pic name kda" "pic items items";gap:5px 12px;padding:8px 0}
+    .gd-side:last-child .gd-who{text-align:left}
+    .gd-side:last-child .gd-it{justify-content:flex-start}
+    .hp{align-self:start}
+    .gd-pl .hp{margin-top:4px}
+    .gd-side:last-child .gd-bans,.gd-side:last-child .gd-bans ul{flex-direction:row}
+    .gd-src,.md-veto{text-align:left;text-wrap:pretty}
+    .md-pl tr,.gd-side:last-child .md-pl tr{grid-template-columns:minmax(0,1fr) 36px 36px 44px 54px}
+    .gd-side:last-child .md-pl th:first-child{order:0;text-align:left}
+    .gd :is(.gd-pl > li,tbody tr),.gd-side:last-child :is(.gd-pl > li,tbody tr){--from:-18px}
+    .gd-n{--from:24px}.gd-n:last-child{--from:-24px}
+    .match .mgrid{margin-top:24px}
+    .match [data-part=games]:has(.gd,.gd-wait) + .mgrid{margin-top:40px}
+    .player{border-radius:16px}
+    .player .playbtn{font-size:17px;line-height:22px}
+    .player small{font-size:13px;line-height:18px}
+    .play{width:60px;height:60px;margin-bottom:12px;border-radius:17px}
+    .play svg{width:34px;height:34px}
+    .pl-bar .note{width:100%;margin:2px 10px 0}
+    .watchbox.slim{padding:14px 16px;border-radius:14px}
+    .lineups,.match .mrail{margin-top:44px}
+    .lu-wait{height:312px}
+    .lus{gap:16px;margin-top:16px}
+    .pn,.lu:first-child .pn{flex-direction:row;gap:10px;text-align:left;font-size:15px;line-height:19px}
+    .lu:first-child .quiet{text-align:left}
+    .lu:first-child .pt small{justify-content:flex-start}
+    .pt small{line-height:17px}
+    .face{width:48px;height:48px;border-radius:11px}
+    .face i{font-size:21px}
+    .part .lu .pt,.part .lu:first-child .pt{--from:-18px}
+    .mn{grid-template-columns:44px minmax(0,1fr) 26px 58px 26px minmax(0,1fr);gap:8px;margin:0 -16px;padding:0 16px;border-radius:0}
+    .mn .lg{--s:26px}
+    /* In a list whose rows are one line, the colours open from the middle on a phone too. */
+    .mn .ro b{top:0!important;bottom:0!important;width:50.2%;height:auto;transform:scaleX(0)}
+    .mn .ro b:first-child{right:auto;transform-origin:100% 50%}
+    .mn .ro b:last-child{left:auto!important;transform-origin:0 50%}
+    .mn:has(> .mlink:active){transform:none}
+    .mn:has(> .mlink:active) .ro b{transform:none;transition-duration:.12s}
+  }
+  @media (max-width:379px){
+    .hero.mhead .big:not(.time,.word,.vs){grid-template-columns:62px 32px 62px}
+    .tight .gp small > span{display:none}
+    .pt .flag{margin-right:5px}
+  }
+  @media (max-width:350px){
+    .hero.mhead .big:not(.time,.word,.vs){grid-template-columns:52px 28px 52px}
+    .who h2,.who h2[data-long]{width:auto;font-size:13px;font-stretch:100%}
+    .hero .big.word{font-size:18px}
+    .gd-k .fig{grid-template-columns:48px 26px 48px;font-size:28px}
+    .mn{grid-template-columns:40px minmax(0,1fr) 22px 54px 22px minmax(0,1fr);gap:6px;font-size:14px}
+    .mn .lg{--s:22px}
+  }
 }

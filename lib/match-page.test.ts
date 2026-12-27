@@ -3,7 +3,7 @@
 
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { aroundMatch, byDay, gameRows, lineupsFor, meetingsOf, nearNow, parseMatchId, playerAddress, playsHere, refreshMs, streamLanguages, streamNames } from './match-page';
+import { aroundMatch, byDay, gameRows, gamesNotNeeded, lineupsFor, meetingsOf, nearNow, parseMatchId, playerAddress, playsHere, refreshMs, streamLanguages, streamNames } from './match-page';
 import { toLineups, toMatch } from './pandascore/normalize';
 import type { RawMatch, RawTournament } from './pandascore/raw';
 import type { Match, Stream } from './types';
@@ -160,6 +160,16 @@ describe('the Games table', () => {
   it('lists only the games that were played once the match is over', () => {
     expect(states(series('best_of', 5, ['a', 'a', 'b', 'a', '-'], 'finished'))).toEqual(['finished', 'finished', 'finished', 'finished']);
     expect(states(series('best_of', 3, ['-', '-', '-'], 'finished'))).toEqual([]); // a forfeit
+  });
+
+  it('names the games a finished series did not need', () => {
+    expect(gamesNotNeeded(series('best_of', 3, ['a', 'a', '-'], 'finished'))).toEqual([3]);
+    expect(gamesNotNeeded(series('best_of', 5, ['b', 'b', 'b'], 'finished'))).toEqual([4, 5]);
+    expect(gamesNotNeeded(series('first_to', 3, ['a', 'a', 'a', '-', '-', '-', '-'], 'finished'))).toEqual([4, 5]);
+    expect(gamesNotNeeded(series('best_of', 3, ['a', 'b', 'a'], 'finished'))).toEqual([]);
+    expect(gamesNotNeeded(series('best_of', 3, ['a', 'a', '-']))).toEqual([]); // still live
+    expect(gamesNotNeeded(series('best_of', 3, ['-', '-', '-'], 'finished'))).toEqual([]); // no games listed
+    expect(gamesNotNeeded({ ...series('best_of', 3, ['a', '-', '-'], 'finished'), forfeit: true })).toEqual([]);
   });
 
   it('has no rows before the match starts, or when it is called off', () => {

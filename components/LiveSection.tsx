@@ -101,7 +101,7 @@ function Hero({ m, following, up = null, now = null, open = false }: { m: Match;
     return (
       <div className={`who ${i ? 'wb' : 'wa'}${!hide && lost(m, i) ? ' lose' : ''}`}>
         <Logo of={c} full />
-        <h3 data-long={c.name.split(/\s+/).some((w) => w.length > 9) ? '' : undefined}>{c.name}<FollowSide c={c} game={m.game.name} following={following} /></h3>
+        <h3 data-long={c.name.split(/\s+/).some((w) => w.length > 6) ? '' : undefined}>{c.name}<FollowSide c={c} game={m.game.name} following={following} /></h3>
       </div>
     );
   };

@@ -83,10 +83,10 @@ export const PH_TITLE = 'font-display text-5xl font-bold leading-[.95] [overflow
 export const PH_FACTS = "ph-facts flex flex-wrap items-center text-sm text-muted-foreground [&_.flag]:mr-2 [&>span:not(:last-child)]:after:mx-[.5em] [&>span:not(:last-child)]:after:text-muted-foreground/60 [&>span:not(:last-child)]:after:content-['·']";
 export const PH_ACTS = 'ph-acts mt-1 flex flex-wrap gap-2';
 
-/** The way back: an outline button, as the home page's. */
-export const Back = () => (
-  <Link className="back inline-flex h-9 items-center gap-1 rounded-lg border border-border bg-card/60 pl-2 pr-3 text-sm font-medium shadow-sm transition-colors hover:bg-accent/40 [&_svg]:size-4" href="/" onClick={goingBack}>
-    <BackIcon />Scores
+/** The way back to the scores. `onLeave` is the match page's: its header shrinks back into the match's row (./grow.ts). */
+export const Back = ({ onLeave }: { onLeave?: () => void }) => (
+  <Link className="back" href="/" scroll={!onLeave} onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; goingBack(); onLeave?.(); }}>
+    <BackIcon />All matches
   </Link>
 );
 

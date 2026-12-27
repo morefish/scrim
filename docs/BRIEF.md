@@ -802,7 +802,7 @@ Deploy, set the key on the host, share the URL. Run the security review first.
 - **Done when:** a friend opens the URL in their own browser and stars a team; the server log shows requests under budget.
 - **STOP.** Project done-when checklist (section 2) gets walked end to end.
 
-### Phase 12 — The refined look (OK'd by Collin, 2026-12-26; the home page built 2026-12-27; speed moved to before going live, as Collin asked)
+### Phase 12 — The refined look (OK'd by Collin, 2026-12-26; the home page and the match page built 2026-12-27; speed moved to before going live, as Collin asked)
 Today's layout with its own identity: a neutral near-black ground, team colours as whole areas, Mona Sans with numerals cut from the logo's S, a 12-column grid, and motion that opens from the line between the two teams. The drawings, the steps and what changes are in `PROGRESS.md`, "Phase 12 plan". Until all its pages are built, "Look and feel" above and the Phase 11 notes describe the site.
 - **Done when:** every page matches its drawing at 1440px and 360px; Lighthouse on the live address is 90 or more on a slowed phone; page movement is 0.1 or less; nothing the site does today is lost.
 - **STOP** after the speed step, the home page, the match page, the other pages, and before going live.

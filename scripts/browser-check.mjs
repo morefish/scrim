@@ -1,10 +1,11 @@
 // Opens the built site in a headless browser and checks the home page the way a visitor would see it.
 // Run from the project root, after "npm run build":
-//   node scripts/browser-check.mjs [output-folder] [--pages | --load | --details | --busy | --around | --cs2]
+//   node scripts/browser-check.mjs [output-folder] [--pages | --load | --details | --busy | --around | --cs2 | --match]
 // It starts the site on port 3210, drives Microsoft Edge through its debugging port, and then stops both.
 // "--site=https://..." checks a deployed copy instead, with no server started here (Phase 8).
 // "--pages" runs only the steps for the team, player, and event pages (17 on).
 // "--load" runs only the step that measures the home page as it loads (24).
+// "--match" runs only the steps for the match page and the way there and back (12 to 16).
 // "--details" runs only the step for the draft, heroes, and kills of a finished Dota 2 game (26). It also asks OpenDota itself.
 // "--busy" runs the load step (24) and the Live now step (27) with a saved busy hour, 19 live (fixtures/live-busy.json),
 //   given to the test browser in place of what is live now. Step 27 always uses it; step 24 only with this switch.
@@ -34,6 +35,8 @@ const DETAILS_ONLY = process.argv.includes('--details');
 const BUSY = process.argv.includes('--busy');
 const AROUND_ONLY = process.argv.includes('--around');
 const CS2_ONLY = process.argv.includes('--cs2');
+// Only steps 12 to 16, the match page and the way there and back (Phase 12, 2026-12-27).
+const MATCH_ONLY = process.argv.includes('--match');
 // The home page only (steps 1 to 7, and 28), with no stream opened (Phase 12).
 const HOME_ONLY = process.argv.includes('--home');
 const PAGES_ONLY = process.argv.includes('--pages') || LOAD_ONLY || DETAILS_ONLY || BUSY || AROUND_ONLY || CS2_ONLY;
@@ -251,6 +254,7 @@ try {
 
   // "--pages" runs only the team, player, and event page steps (17 on). For working on those pages.
   if (!PAGES_ONLY) {
+  if (!MATCH_ONLY) { // Steps 1 to 11.
   console.log('=== 1. Desktop, 1440 wide ===');
   await size(1440, 900);
   await send('Page.navigate', { url: SITE });
@@ -507,7 +511,7 @@ try {
   await key('Escape', 'Escape', 27);
 
   await guard('step 7');
-  if (!HOME_ONLY) { // Steps 8 to 16. (Not indented, as `if (!PAGES_ONLY)` above.)
+  if (!HOME_ONLY) { // Steps 8 to 11. (Not indented, as `if (!PAGES_ONLY)` above.)
   console.log(FOLLOWING ? '=== 8. Your games come first: follow a Dota 2 team and a CS2 team ===' : '=== 8. Following is switched off: no star or Follow button, and a list saved earlier changes nothing ===');
   // Games are not followed directly since Phase 9b: a followed team brings its game first. Team Spirit plays Dota 2, NAVI (3216) CS2.
   const MINE = [{ name: 'Dota 2', label: 'Dota 2', team: 1669, search: 'team spirit' }, { name: 'Counter-Strike', label: 'CS2', team: 3216, search: 'natus vincere' }];
@@ -774,6 +778,9 @@ try {
   }
 
   await guard('step 11');
+  } // the end of steps 8 to 11
+  } // the end of steps 1 to 11
+  if (!HOME_ONLY) { // Steps 12 to 16.
   console.log('=== 12. A live match page, opened from the home page, plays its stream ===');
   const PLAYER = /^https:\/\/(player\.twitch\.tv|www\.youtube\.com\/embed|player\.kick\.com)\//;
   const playable = (m) => m.streams.find((s) => PLAYER.test(s.embedUrl ?? ''));
@@ -783,16 +790,17 @@ try {
     const text = (s) => document.querySelector(s)?.innerText.replace(/\\s+/g, ' ').trim() ?? null;
     const page = document.querySelector('.mp');
     return {
-      id: Number(page?.dataset.match ?? 0), status: page?.dataset.status ?? null, title: document.title, crumbs: text('.crumbs .ev'),
-      names: [...document.querySelectorAll('.mhead .side h2')].map((h) => h.innerText.trim()), score: [...document.querySelectorAll('.mhead .big b')].map((b) => Number(b.innerText)),
-      dimmed: [...document.querySelectorAll('.mhead .big b')].map((b) => b.classList.contains('lose')), middle: text('.mhead .mid'),
+      id: Number(page?.dataset.match ?? 0), status: page?.dataset.status ?? null, title: document.title, crumbs: text('.mhead .ev'),
+      names: [...document.querySelectorAll('.mhead .who h2')].map((h) => h.innerText.trim()), score: [...document.querySelectorAll('.mhead .big b')].map((b) => Number(b.innerText)),
+      // A finished match keeps the winner's colour only: the side that lost is grey (Phase 12).
+      dimmed: ['a', 'b'].map((x) => document.querySelector('.mhead')?.dataset.lost === x), middle: text('.mhead .h-end'),
       screen: text('.player'), frames: document.querySelectorAll('iframe').length,
-      chips: [...document.querySelectorAll('.pl-bar .chip')].map((c) => c.innerText.trim() + (c.tagName === 'A' ? ' (link out)' : ' (plays here)')),
-      // A cell's own text. A big CS2 match's second line (the map and its rounds, from Cito, since 2026-12-11) is left out: step 30 checks it.
-      games: [...document.querySelectorAll('.gtab tbody tr')].map((tr) => [...tr.cells].map((c) => { const t = c.innerText; const extra = c.querySelector('.gmap')?.innerText ?? ''; return (extra ? t.slice(0, t.lastIndexOf(extra)) : t).trim(); })),
+      chips: [...document.querySelectorAll('.pl-bar .chan')].map((c) => c.innerText.trim() + (c.tagName === 'A' ? ' (link out)' : ' (plays here)')),
+      // One block a game (Phase 12): its number, who won it (or what it waits for), and how long it took. A map's name (from Cito) is left out: step 30 checks it.
+      games: [...document.querySelectorAll('.strip .gp')].map((g) => [(g.querySelector('small').textContent.match(/Game \\d+/) ?? [''])[0], g.querySelector('.g-t b')?.textContent ?? g.querySelector('.g-t').lastChild.textContent, g.querySelector('.len')?.innerText.replace(/\\s+/g, ' ') ?? '', g.classList.contains('won') ? 'over' : g.classList.contains('now') ? 'on' : 'not played']),
       lineups: [...document.querySelectorAll('.lu')].map((l) => l.querySelector('h3').innerText.trim() + ': ' + ([...l.querySelectorAll('.pn b')].map((b) => b.innerText).join(', ') || 'not listed')),
       lineupsSay: text('[data-part=lineups] > .quiet'),
-      stage: text('[data-part=stage] .card-h'), stageRows: [...document.querySelectorAll('[data-part=stage] .mini')].map((r) => r.innerText.replace(/\\s+/g, ' ').trim()),
+      stage: text('[data-part=stage] .ttl'), stageRows: [...document.querySelectorAll('[data-part=stage] .mn')].map((r) => r.innerText.replace(/\\s+/g, ' ').trim()),
       meetings: text('[data-part=meetings]'),
     };
   })()`);
@@ -823,15 +831,15 @@ try {
     console.log(`  the stream is playing inside our page: ${running ? 'yes' : 'NOT CONFIRMED'}`);
     return running;
   };
-  const matchReady = (id) => until(`document.querySelector('.mp')?.dataset.match === '${id}' && !document.querySelector('.mgrid [aria-busy=true]')`, `the page of match ${id}`, 30_000);
+  const matchReady = (id) => until(`document.querySelector('.mp')?.dataset.match === '${id}' && !document.querySelector('.mp [aria-busy=true]')`, `the page of match ${id}`, 30_000);
   const show = (p) => {
     console.log(`  page title: ${JSON.stringify(p.title)} | ${p.crumbs}`);
     console.log(`  header: ${p.names.join(' vs ')} | ${p.middle}`);
     console.log(`  stream panel: ${JSON.stringify(p.screen)} | players loaded before any click: ${p.frames}`);
     console.log(`  streams offered: ${p.chips.join(' | ') || 'none'}`);
     console.log(`  lineups: ${p.lineups.join(' | ') || p.lineupsSay || 'not shown (one-on-one game)'}`);
-    console.log(`  ${p.stage ?? 'More from the stage: none'}${p.stageRows.length ? `: ${p.stageRows.slice(0, 3).join(' | ')}${p.stageRows.length > 3 ? ' | …' : ''}` : ''}`);
-    console.log(`  ${p.meetings ?? 'Recent meetings: not shown'}`);
+    console.log(`  ${p.stage ?? 'Also in the stage: none'}${p.stageRows.length ? `: ${p.stageRows.slice(0, 3).join(' | ')}${p.stageRows.length > 3 ? ' | …' : ''}` : ''}`);
+    console.log(`  ${p.meetings ?? 'Earlier meetings: not shown'}`);
   };
 
   await send('Page.navigate', { url: SITE });
@@ -883,7 +891,7 @@ try {
       played = await lookInside(frame.src);
       await wait(1500);
       await shot('match-live-playing-desktop');
-      const other = await js(`(() => { const b = [...document.querySelectorAll('.pl-bar button.chip')].find((c) => c.getAttribute('aria-pressed') !== 'true'); if (!b) return null; b.click(); return b.innerText.trim(); })()`);
+      const other = await js(`(() => { const b = [...document.querySelectorAll('.pl-bar button.chan')].find((c) => c.getAttribute('aria-pressed') !== 'true'); if (!b) return null; b.click(); return b.innerText.trim(); })()`);
       if (other) {
         await until(`document.querySelector('.player iframe')?.src !== ${JSON.stringify(frame.src)}`, 'the player to switch streams');
         console.log(`  picked another stream (${other}) | player address now: ${await js(`document.querySelector('.player iframe').src`)}`);
@@ -897,8 +905,8 @@ try {
     await settle();
     const small = await js(`(() => {
       const head = document.querySelector('.mhead').getBoundingClientRect();
-      const out = [...document.querySelectorAll('.mhead h2, .mhead .chip, .mhead .big, .crumbs > *, .pl-bar > *, .gtab, .lus, .mini')].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && (r.right > innerWidth + 1 || r.left < -1); });
-      const tops = [...document.querySelectorAll('.mhead .side h2')].map((h) => Math.round(h.getBoundingClientRect().top));
+      const out = [...document.querySelectorAll('.mhead h2, .mhead .big, .mhead .ev-n, .mhead .h-end, .pl-bar > *, .strip .gp, .lus, .pn, .mn .na, .mn .nb')].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && (r.right > innerWidth + 1 || r.left < -1); });
+      const tops = [...document.querySelectorAll('.mhead .who h2')].map((h) => Math.round(h.getBoundingClientRect().top));
       const player = document.querySelector('.player').getBoundingClientRect();
       return { pageWidth: document.documentElement.scrollWidth, screenWidth: innerWidth, out: out.map((e) => e.className || e.tagName), namesLevel: tops[0] === tops[1], header: Math.round(head.width), player: Math.round(player.width) + ' x ' + Math.round(player.height), order: [...document.querySelectorAll('.player, [data-part]')].map((e) => e.dataset.part ?? 'stream').join(', ') };
     })()`);
@@ -910,11 +918,11 @@ try {
     // An event can run several channels in one language, and then each stream button carries its channel name.
     // Give one button a very long name and see that it is cut short instead of widening the page.
     const long = await js(`(() => {
-      const text = document.querySelector('.pl-bar .chip .ct')?.firstChild;
+      const text = document.querySelector('.pl-bar .chan .ct')?.firstChild;
       if (!text) return null;
       const was = text.nodeValue;
       text.nodeValue = 'Channel · Twitch · English · a_very_long_channel_name_for_a_small_phone';
-      const chip = text.parentElement.closest('.chip').getBoundingClientRect();
+      const chip = text.parentElement.closest('.chan').getBoundingClientRect();
       const seen = { pageWidth: document.documentElement.scrollWidth, screenWidth: innerWidth, chip: Math.round(chip.width), inside: chip.right <= innerWidth + 1 };
       text.nodeValue = was;
       return seen;
@@ -1003,13 +1011,13 @@ try {
     if (shift.total > 0.1) throw new Error(`the match page moves too much while it loads: ${shift.total.toFixed(3)}`);
     const p = await readMatch();
     show(p);
-    const expected = finished.games.filter((g) => g.status === 'finished').map((g) => `Game ${g.number}: ${g.winner === null ? 'Played' : finished.sides[g.winner].competitor.name}`);
-    const shown = p.games.map((g) => `${g[0]}: ${g[1]}`);
-    console.log(`  final score on the page: ${p.names[0]} ${p.score[0]} – ${p.score[1]} ${p.names[1]} | loser dimmed: ${p.dimmed.map((d) => (d ? 'yes' : 'no')).join(' / ')}`);
+    const expected = finished.games.filter((g) => g.status === 'finished').map((g) => `Game ${g.number}: ${g.winner === null ? 'Played' : finished.sides[g.winner].competitor.short ?? finished.sides[g.winner].competitor.name}`);
+    const shown = p.games.filter((g) => g[3] === 'over').map((g) => `${g[0]}: ${g[1]}`);
+    console.log(`  final score on the page: ${p.names[0]} ${p.score[0]} – ${p.score[1]} ${p.names[1]} | loser's colour gone: ${p.dimmed.map((d) => (d ? 'yes' : 'no')).join(' / ')}`);
     for (const g of p.games) console.log(`    ${g.filter(Boolean).join(' | ')}`);
     console.log(`  per-game results match the data (${expected.length} games): ${shown.join() === expected.join() ? 'yes' : `NO, expected ${expected.join('; ')}`}`);
-    if (shown.join() !== expected.join()) throw new Error('the Games table does not match the data');
-    if (p.score.join() !== finished.sides.map((s) => s.score).join() || p.dimmed[finished.winner] || !p.dimmed[1 - finished.winner]) throw new Error('the final score is wrong, or the wrong side is dimmed');
+    if (shown.join() !== expected.join()) throw new Error('the games under the score do not match the data');
+    if (p.score.join() !== finished.sides.map((s) => s.score).join() || p.dimmed[finished.winner] || !p.dimmed[1 - finished.winner]) throw new Error('the final score is wrong, or the wrong side has lost its colour');
     if (!/Final/.test(p.middle)) throw new Error('a finished match does not say Final');
     await shot('match-finished-desktop');
     await shot('match-finished-desktop-full', true);
@@ -1034,7 +1042,7 @@ try {
   await wait(800);
   playerOn = false;
   const homeTitle = await js('document.title');
-  console.log(`  "Scores" leads back to: ${await js('location.pathname')} | page title: ${JSON.stringify(homeTitle)}`);
+  console.log(`  "All matches" leads back to: ${await js('location.pathname')} | page title: ${JSON.stringify(homeTitle)}`);
   if (!homeTitle.includes('live esports scores')) throw new Error('the home page kept the match page\'s title');
   await js(`document.querySelectorAll('.day')[2].click()`);
   await until(`!!document.querySelector('.sched .row.up')`, 'tomorrow to show a match that has not started');
@@ -1059,7 +1067,7 @@ try {
     const p = await readMatch();
     console.log(`  opened match ${nextId} by clicking its schedule row | status: ${p.status}`);
     show(p);
-    console.log(`  Games card shown: ${await js(`!!document.querySelector('[data-part=games]')`)} (a match that has not started has none)`);
+    console.log(`  Games shown: ${await js(`!!document.querySelector('[data-part=games]')`)} (a match that has not started has none)`);
     console.log(`  pressed tab on the match page: ${(await choices()).tab}`);
     if (p.status === 'upcoming' && (p.frames !== 0 || p.games.length)) throw new Error('a match that has not started shows a player or game results');
     await shot('match-upcoming-desktop');
@@ -1160,18 +1168,18 @@ try {
     })()`);
     console.log(`  match page ${host.id} (${host.status}) | row of match ${sibling.id} in its stage list, before: ${before}`);
     let t0 = Date.now();
-    await until(`/^Live .*1 – 0/.test(${rowText})`, 'the stage row to show the live score', 50_000);
+    await until(`/^Live\\b.*\\b1 0\\b/.test(${rowText})`, 'the stage row to show the live score', 50_000);
     console.log(`  after it joined the live list (${((Date.now() - t0) / 1000).toFixed(0)} s): ${await js(rowText)}`);
     await js(`window.__phase = 'over'`);
     t0 = Date.now();
     await until(`!/^Live/.test(${rowText})`, 'the stage row to stop saying Live', 50_000);
     const gone = Date.now();
     // The answer for that one match can take a few seconds when the server has to ask PandaScore. Up to 15 s, then judged.
-    if (sibling.status === 'upcoming') await until(`/^Final/.test(${rowText})`, 'the stage row to say Final', 15_000).catch(() => {});
+    if (sibling.status === 'upcoming') await until(`/\\b2 0\\b/.test(${rowText})`, 'the stage row to show the final score', 15_000).catch(() => {});
     else await wait(1500);
     const after = await js(`({ row: ${rowText}, asked: window.__asked })`);
     console.log(`  after it left the live list (${((gone - t0) / 1000).toFixed(0)} s, then ${((Date.now() - gone) / 1000).toFixed(1)} s for the answer): ${after.row} | times the page asked for that one match: ${after.asked}`);
-    if (sibling.status === 'upcoming' && (!/^Final .*2 – 0/.test(after.row) || after.asked < 1 || after.asked > 2)) throw new Error('a match that ended was not turned to Final in the stage list of a match page');
+    if (sibling.status === 'upcoming' && (!/\b2 0\b/.test(after.row) || after.asked < 1 || after.asked > 2)) throw new Error('a match that ended was not turned to Final in the stage list of a match page');
     if (sibling.status === 'finished' && after.row !== before) throw new Error('the stage list of a match page did not go back to the finished result');
     await js(`if (window.__realFetch) window.fetch = window.__realFetch`);
   }
@@ -1198,7 +1206,7 @@ try {
   await guard('step 16');
   } // the end of steps 1 to 16
 
-  if (!HOME_ONLY && !LOAD_ONLY && !DETAILS_ONLY && !BUSY && !AROUND_ONLY && !CS2_ONLY) {
+  if (!HOME_ONLY && !MATCH_ONLY && !LOAD_ONLY && !DETAILS_ONLY && !BUSY && !AROUND_ONLY && !CS2_ONLY) {
   console.log('=== 17. Event, team, and player pages, for two events that are on now in two different games ===');
   // No number here is fixed. The events are found through the site's own routes, so the check keeps working
   // once today's events are over. Dota 2 and CS2 are tried first.
@@ -1586,12 +1594,12 @@ try {
     await tap(`[data-part=results] [data-match="${known.match.id}"] .mlink`);
     await until(`document.querySelector('.mp')?.dataset.match === '${known.match.id}'`, 'the match page of the latest result', 30_000);
     console.log(`  a result row on the team page opens its match: ${await text('.mhead h1')}`);
-    await tap('.crumbs a.ev-n');
+    await tap('.mhead .ev a');
     await eventReady(known.match.event.id);
     console.log(`  the event name on the match page opens: ${await text('.phead h1')}`);
     await js('history.back()');
     await until(`document.querySelector('.mp')?.dataset.match === '${known.match.id}' && !!document.querySelector('.lu li a, [data-part=lineups] .quiet')`, 'the match page again, with its lineups', 30_000);
-    const names = await js(`[...document.querySelectorAll('.mhead .side h2 a')].map((a) => a.innerText.trim() + ' -> ' + a.getAttribute('href'))`);
+    const names = await js(`[...document.querySelectorAll('.mhead .who h2 a')].map((a) => a.innerText.trim() + ' -> ' + a.getAttribute('href'))`);
     console.log(`  team names in the match header are links: ${names.join(' | ')}`);
     if (await js(`!!document.querySelector('.lu li a')`)) {
       const who = await text('.lu li a b');
@@ -1603,7 +1611,7 @@ try {
     } else {
       console.log('  this match lists no lineups, so a lineup link was not tested');
     }
-    await tap('.mhead .side h2 a');
+    await tap('.mhead .who h2 a');
     await until(`!!document.querySelector('.mp')?.dataset.team`, 'a team page from the match header', 30_000);
     console.log(`  the first team name in the match header opens the team page of: ${await text('.phead h1')}`);
 
@@ -1705,13 +1713,13 @@ try {
       const flat = (s) => (s ?? '').replace(/\\s+/g, ' ').trim();
       const found = [];
       // 1. Text that reads like a score, or says which game a series is in, in any card, row, or header.
-      for (const e of document.querySelectorAll('main :is(.hero:not(.up), .lc, .mini, .row, .trow, .srow, .mhead, .next, .bk-m, .card-h, .stab tr, .gtab tr, .gms)')) {
+      for (const e of document.querySelectorAll('main :is(.hero:not(.up), .lc, .mn, .row, .trow, .srow, .mhead, .next, .bk-m, .card-h, .stab tr, .gp, .gms)')) {
         const t = flat(e.innerText);
         if (${SCORE}.test(t)) found.push('a score: ' + t.slice(0, 70));
         else if (/\\bGame \\d/.test(t)) found.push('a game number: ' + t.slice(0, 70));
       }
       // 2. Marks that give a result away without a number: a dimmed loser, a W or L, the form squares, a standings or games table.
-      for (const e of document.querySelectorAll('main :is(.lose, .srow.lost, .smark.wl, .form, .stab, .gtab, .gms, .gd)')) found.push('a result mark (' + e.className + '): ' + flat(e.innerText).slice(0, 50));
+      for (const e of document.querySelectorAll('main :is(.lose, .srow.lost, .smark.wl, .form, .stab, .gp, .mhead[data-lost], .gms, .gd)')) found.push('a result mark (' + e.className + '): ' + flat(e.innerText).slice(0, 50));
       // 3. Words read out by a screen reader.
       for (const e of document.querySelectorAll('main [aria-label]')) if (${SCORE}.test(e.getAttribute('aria-label'))) found.push('a spoken score: ' + e.getAttribute('aria-label').slice(0, 70));
       return [...new Set(found)];
@@ -1739,16 +1747,16 @@ try {
     } else {
       await send('Page.navigate', { url: `${SITE}/match/${done.id}` });
       await matchOpen(done.id);
-      await until(`!!document.querySelector('[data-part=games] .gtab, [data-part=games] .quiet')`, 'the Games card');
+      await until(`!!document.querySelector('[data-part=games] .strip, [data-part=games] .quiet')`, 'the Games card');
       await flip(false);
       const before = await leaks();
       console.log(`  ${done.sides.map((s) => s.competitor.name).join(' vs ')}, finished, switch off: the search finds ${before.length} things that give the result away, such as "${before[0] ?? ''}"`);
       if (before.length < 2) throw new Error('the search for leaks does not see the scores of a finished match, so it proves nothing');
       await flip(true);
-      console.log(`  one click on the switch: on | saved in the browser: ${await js(`localStorage.getItem('noscores')`)} | header reads: ${await text('.mhead .mid')} | Games card: ${await text('[data-part=games] .quiet')}`);
-      await until(`!!document.querySelector('[data-part=stage] .mini, [data-part=stage] .quiet, [data-part=meetings] .mini, [data-part=meetings] .quiet') || !document.querySelector('[aria-busy=true]')`, 'the side column', 30_000);
+      console.log(`  one click on the switch: on | saved in the browser: ${await js(`localStorage.getItem('noscores')`)} | header reads: ${await text('.mhead .h-end')} | Games card: ${await text('[data-part=games] .quiet')}`);
+      await until(`!!document.querySelector('[data-part=stage] .mn, [data-part=stage] .quiet, [data-part=meetings] .mn, [data-part=meetings] .quiet') || !document.querySelector('[aria-busy=true]')`, 'the side column', 30_000);
       await settle();
-      await clean('the finished match page', `${await js(`document.querySelectorAll('.mrail .mini').length`)} other matches listed beside it`);
+      await clean('the finished match page', `${await js(`document.querySelectorAll('.mrail .mn').length`)} other matches listed beside it`);
       await js('scrollTo(0, 0)');
       await shot('hide-match-finished');
 
@@ -1794,7 +1802,7 @@ try {
         await until(`${SCORE}.test(document.querySelector('.mhead .big')?.innerText.replace(/\\s+/g, ' ') ?? '')`, 'the live score to show with the switch off');
         const shown = await leaks();
         await flip(true);
-        console.log(`  a live match page (${liveOne.sides.map((s) => s.competitor.name).join(' vs ')}): with the switch off the search finds ${shown.length} things, such as "${(shown[0] ?? '').slice(0, 80)}" | with it on the header reads: ${await text('.mhead .mid')}`);
+        console.log(`  a live match page (${liveOne.sides.map((s) => s.competitor.name).join(' vs ')}): with the switch off the search finds ${shown.length} things, such as "${(shown[0] ?? '').slice(0, 80)}" | with it on the header reads: ${await text('.mhead .h-end')}`);
         if (!shown.length) throw new Error('the search for results found nothing on a live match page with scores showing');
         await clean('the live match page');
         await js('scrollTo(0, 0)');
@@ -2044,7 +2052,7 @@ try {
 
   await guard('step 23');
   } // the end of steps 17 to 23
-  if (!HOME_ONLY && !DETAILS_ONLY && !AROUND_ONLY && !CS2_ONLY) {
+  if (!HOME_ONLY && !MATCH_ONLY && !DETAILS_ONLY && !AROUND_ONLY && !CS2_ONLY) {
   console.log('=== 24. The home page as it loads: how much moves, when the biggest thing is drawn, and what it weighs ===');
   {
     // Measured by the browser itself, on this machine, with nothing slowed down. Lighthouse slows things down and scores them; this does not.
@@ -2178,8 +2186,9 @@ try {
   await guard('step 24');
   } // the end of step 24
 
-  if (!HOME_ONLY && !LOAD_ONLY && !BUSY && !AROUND_ONLY && !CS2_ONLY) {
+  if (!HOME_ONLY && !MATCH_ONLY && !LOAD_ONLY && !BUSY && !AROUND_ONLY && !CS2_ONLY) {
   console.log('=== 26. The draft, heroes, and kills of a finished Dota 2 game (Phase 7b) ===');
+  await size(1440, 900); // alone, these steps would start in whatever window the browser opens
   {
     const dayOf = async (offset) => { const from = new Date(); from.setHours(0, 0, 0, 0); from.setDate(from.getDate() + offset); const to = new Date(from); to.setDate(to.getDate() + 1); return (await api(`/api/matches?from=${from.toISOString()}&to=${to.toISOString()}`)).matches ?? []; };
     const rank = (m) => ['s', 'a', 'b', 'c', 'd'].indexOf(m.tier ?? 'd');
@@ -2239,43 +2248,49 @@ try {
         await writeFile(path.join(OUT, `${name}.png`), Buffer.from(data, 'base64'));
         console.log(`  saved ${name}.png`);
       };
-      // Whether the Games table fits inside its card. A card cuts off what sticks out, so the page itself does not scroll sideways.
-      const fits = () => js(`(() => { const t = document.querySelector('.gtab'); const c = document.querySelector('[data-part=games]'); const edge = c.getBoundingClientRect().right; return { table: Math.round(t.getBoundingClientRect().width), card: c.clientWidth, cut: [...c.querySelectorAll('.gd-kda, .gd-k, .gd-src, .gd-bans li, .gd-it li')].filter((e) => e.getBoundingClientRect().right > edge).length, itemsOut: [...c.querySelectorAll('.gd-it')].filter((u) => u.lastElementChild.getBoundingClientRect().right > u.closest('.gd-side').getBoundingClientRect().right - 8 || new Set([...u.children].map((li) => Math.round(li.getBoundingClientRect().top))).size > 1).length, banLines: Math.max(...[...c.querySelectorAll('.gd-bans ul')].map((u) => new Set([...u.children].map((li) => Math.round(li.getBoundingClientRect().top))).size)) }; })()`);
+      // Whether everything in the panel is inside the page's column (Phase 12: the panel is as wide as the header), and no row of items spills or wraps.
+      const fits = () => js(`(() => { const c = document.querySelector('[data-part=games]'); const b = c.getBoundingClientRect(); return { panel: Math.round(c.querySelector('.gd').scrollWidth), card: Math.round(b.width), cut: [...c.querySelectorAll('.gd-kda, .gd-k, .gd-n, .gd-src, .gd-bans li, .gd-it li')].filter((e) => { const r = e.getBoundingClientRect(); return r.width && (r.right > b.right + 1 || r.left < b.left - 1); }).length, itemsOut: [...c.querySelectorAll('.gd-it')].filter((u) => { const r = u.getBoundingClientRect(), k = u.closest('li').querySelector('.gd-kda').getBoundingClientRect(); return new Set([...u.children].map((li) => Math.round(li.getBoundingClientRect().top))).size > 1 || (r.top < k.bottom && r.bottom > k.top && r.left < k.right && r.right > k.left && u.lastElementChild.getBoundingClientRect().right > k.left && u.firstElementChild.getBoundingClientRect().left < k.right); }).length, banLines: Math.max(...[...c.querySelectorAll('.gd-bans ul')].map((u) => new Set([...u.children].map((li) => Math.round(li.getBoundingClientRect().top))).size)) }; })()`);
 
       // 2. On the page. The details are held back at first, to see that the Games table does not move when they arrive.
       held.length = 0;
       await send('Fetch.enable', { patterns: [{ urlPattern: `${SITE}/api/match/${pick.id}/details*` }] });
       await send('Page.navigate', { url: `${SITE}/match/${pick.id}` });
-      await until(`document.querySelector('.mp')?.dataset.match === '${pick.id}' && !!document.querySelector('.gtab')`, 'the Games table', 30_000);
+      await until(`document.querySelector('.mp')?.dataset.match === '${pick.id}' && !!document.querySelector('.strip')`, 'the games', 30_000);
       for (let i = 0; i < 50 && !held.length; i++) await wait(200);
-      const where = () => js(`(() => { const t = document.querySelector('.gtab'); return { height: Math.round(t.getBoundingClientRect().height), cells: [...t.querySelectorAll('tbody tr td:nth-child(2)')].map((c) => Math.round(c.getBoundingClientRect().left)).join(), open: t.querySelectorAll('.gopen').length, room: t.querySelectorAll('.chev').length }; })()`);
+      const where = () => js(`(() => { const s = document.querySelector('.strip'); return { height: Math.round(s.getBoundingClientRect().height), cells: [...s.querySelectorAll('.gp')].map((c) => Math.round(c.getBoundingClientRect().left)).join(), open: s.querySelectorAll('button.gp').length, below: getComputedStyle(document.querySelector('.mgrid')).visibility, maps: [...s.querySelectorAll('small em')].map((e) => e.textContent.replace(/^, /, '')).join(), rounds: [...s.querySelectorAll('.rounds')].map((e) => e.innerText.replace(/\\s+/g, ' ').trim()).join() }; })()`);
       const before = await where();
       const wasHeld = held.length > 0;
       for (const requestId of held.splice(0)) await send('Fetch.continueRequest', { requestId }).catch(() => {});
       await send('Fetch.disable');
-      await until(`document.querySelectorAll('.gtab .gopen').length === ${details.games.length}`, 'an open button on each game with details');
+      await until(`document.querySelectorAll('.strip button.gp').length === ${details.games.length}`, 'a button on each game with details');
       const after = await where();
       const moved = before.cells !== after.cells || before.height !== after.height;
-      if (!wasHeld || before.open) console.log('  NOT TESTED: the details were not held back, so the table could not be seen before they arrived.');
-      else console.log(`  the Games table before the details arrived: ${before.room} rows keeping room for the button | after: ${after.open} open buttons | the table moved: ${moved ? `YES (${before.cells} / ${before.height}px, then ${after.cells} / ${after.height}px)` : 'no'}`);
-      if (wasHeld && moved) throw new Error('the Games table moved when the details arrived');
+      if (!wasHeld || before.open) console.log('  NOT TESTED: the details were not held back, so the games could not be seen before they arrived.');
+      else console.log(`  the games before the details arrived: ${before.open} buttons, what is below them ${before.below} | after: ${after.open} buttons, what is below ${after.below} | the games moved: ${moved ? `YES (${before.cells} / ${before.height}px, then ${after.cells} / ${after.height}px)` : 'no'}`);
+      if (wasHeld && moved) throw new Error('the games moved when the details arrived');
+      if (wasHeld && (before.below !== 'hidden' || after.below !== 'visible')) throw new Error('what is below the games did not wait for the details, or never showed');
 
-      // 3. Open the first game with a real click, as a visitor would, and read what the panel says.
+      // 3. A finished match opens with its first game's details (Phase 12). Closed and opened again with real clicks, as a visitor would.
       const first = details.games[0];
-      await tap('.gtab .gopen');
-      await until(`!!document.querySelector('.gtab .gd')`, 'the details of the first game');
-      await js(`document.querySelector('.gtab').scrollIntoView({ block: 'start' }); scrollBy(0, -90)`);
+      await until(`!!document.querySelector('.gd')`, 'the details of the first game' + ', open from the start');
+      await wait(1200); // the games have slid into place
+      await tap('.strip button.gp');
+      await until(`!document.querySelector('.gd')`, 'a second press to close it');
+      await tap('.strip button.gp');
+      await until(`!!document.querySelector('.gd')`, 'the details of the first game');
+      await js(`document.querySelector('.strip').scrollIntoView({ block: 'start' }); scrollBy(0, -90)`);
       await until(`[...document.querySelectorAll('.gd img')].every((i) => i.complete && i.naturalWidth > 0)`, 'the hero pictures', 20_000);
       const panel = await js(`(() => {
         const flat = (s) => s.replace(/\\s+/g, ' ').trim();
         const gd = document.querySelector('.gd');
-        const sides = [...gd.querySelectorAll('.gd-side')].map((s) => ({ head: flat(s.querySelector('h3').innerText), players: [...s.querySelectorAll('.gd-pl > li')].map((li) => flat(li.querySelector('.gd-who b').innerText + ' ' + li.querySelector('.gd-who span').innerText + ' ' + li.querySelector('.gd-kda').innerText)), bans: s.querySelectorAll('.gd-bans li').length }));
+        const kills = gd.querySelectorAll('.gd-k .fig > span:not(.dash), .gd-k .fig > b');
+        const sides = [...gd.querySelectorAll('.gd-side')].map((s, i) => ({ head: flat(gd.querySelectorAll('.gd-n')[i].innerText) + ', ' + flat(kills[i]?.innerText ?? '?') + ' kills', players: [...s.querySelectorAll('.gd-pl > li')].map((li) => flat(li.querySelector('.gd-who b').innerText + ' ' + li.querySelector('.gd-who span').innerText + ' ' + [...li.querySelectorAll('.gd-kda span')].map((x) => x.innerText.trim()).join('/'))), bans: s.querySelectorAll('.gd-bans li').length }));
         // Hero pictures only: the two team logos in the panel's headings are loaded as they are, like every logo on the site.
         const imgs = [...gd.querySelectorAll('img.hp')];
         const items = [...gd.querySelectorAll('img.it')];
         const sent = performance.getEntriesByType('resource').filter((r) => r.name.includes('/_next/image'));
         const resized = (list) => list.filter((i) => (i.currentSrc || i.src).includes('/_next/image')).length;
-        return { sides, expanded: document.querySelector('.gtab .gopen').getAttribute('aria-expanded'), pictures: imgs.length, resized: resized(imgs), widest: Math.max(...imgs.map((i) => i.naturalWidth)), items: items.length, itemsResized: resized(items), itemWidest: Math.max(0, ...items.map((i) => i.naturalWidth)), slots: gd.querySelectorAll('.gd-it li').length, kb: Math.round(sent.reduce((s, r) => s + (r.encodedBodySize || r.transferSize || 0), 0) / 1024), files: sent.length };
+        return { sides, expanded: document.querySelector('.strip button.gp').getAttribute('aria-expanded'), pictures: imgs.length, resized: resized(imgs), widest: Math.max(...imgs.map((i) => i.naturalWidth)), items: items.length, itemsResized: resized(items), itemWidest: Math.max(0, ...items.map((i) => i.naturalWidth)), slots: gd.querySelectorAll('.gd-it li').length, kb: Math.round(sent.reduce((s, r) => s + (r.encodedBodySize || r.transferSize || 0), 0) / 1024), files: sent.length };
       })()`);
       for (const s of panel.sides) console.log(`    ${s.head} | ${s.players.join(' · ')} | ${s.bans} bans`);
       console.log(`  ${panel.pictures} hero pictures, ${panel.resized} resized by our server, the widest ${panel.widest}px | ${panel.items} item pictures in ${panel.slots} slots, ${panel.itemsResized} resized, the widest ${panel.itemWidest}px | ${panel.files} picture files, ${panel.kb} KB | the open button says expanded: ${panel.expanded}`);
@@ -2283,11 +2298,11 @@ try {
       if (panel.items !== wantItems || panel.itemsResized !== panel.items || !panel.items) throw new Error(`the panel shows ${panel.items} item pictures (${panel.itemsResized} resized); the site's answer has ${wantItems}`);
       const want = [0, 1].map((s) => first.players[s].map((p) => `${p.name ?? 'Player not named'} ${p.hero.name} ${p.kills}/${p.deaths}/${p.assists}`).join(' · '));
       if (want.join(' | ') !== panel.sides.map((s) => s.players.join(' · ')).join(' | ')) throw new Error(`the panel does not show the site's answer: expected ${want.join(' | ')}`);
-      if (!panel.sides.every((s, i) => s.head.includes(`${first.kills[i]} ${first.kills[i] === 1 ? 'kill' : 'kills'}`) && s.head.includes(first.radiant === i ? 'Radiant' : 'Dire'))) throw new Error('the panel shows the wrong kills or the wrong side');
+      if (!panel.sides.every((s, i) => s.head.endsWith(`, ${first.kills[i]} kills`) && s.head.includes(first.radiant === i ? 'Radiant' : 'Dire'))) throw new Error('the panel shows the wrong kills or the wrong side');
       if (panel.resized !== panel.pictures || panel.expanded !== 'true') throw new Error('a hero picture was not resized by our server, or the open button does not say it is open');
       const desk = await fits();
-      console.log(`  at 1440px: the Games table is ${desk.table}px in a card ${desk.card}px wide | things cut off: ${desk.cut} | lines of bans: ${desk.banLines} | item rows that spill or wrap: ${desk.itemsOut}`);
-      if (desk.table > desk.card || desk.cut || desk.itemsOut) throw new Error('with a game opened, the Games table is wider than its card, or a row of items spills past its side or wraps');
+      console.log(`  at 1440px: the panel is ${desk.panel}px in a column ${desk.card}px wide | things cut off: ${desk.cut} | lines of bans: ${desk.banLines} | item rows that spill or wrap: ${desk.itemsOut}`);
+      if (desk.panel > desk.card + 1 || desk.cut || desk.itemsOut) throw new Error('with a game opened, the panel is wider than its column, or a row of items spills past its side or wraps');
       await wait(400);
       await shot('details-desktop-page', true);
       await shotCard('details-desktop');
@@ -2295,16 +2310,15 @@ try {
       // 4. A phone, 360 wide.
       await size(360, 800, true);
       await send('Page.reload');
-      await until(`document.querySelector('.mp')?.dataset.match === '${pick.id}' && document.querySelectorAll('.gtab .gopen').length === ${details.games.length}`, 'the match page on a phone', 30_000);
-      await tap('.gtab .gopen');
-      await until(`!!document.querySelector('.gtab .gd')`, 'the details on a phone');
-      await js(`document.querySelector('.gtab').scrollIntoView({ block: 'start' }); scrollBy(0, -70)`);
+      await until(`document.querySelector('.mp')?.dataset.match === '${pick.id}' && document.querySelectorAll('.strip button.gp').length === ${details.games.length}`, 'the match page on a phone', 30_000);
+      await until(`!!document.querySelector('.gd')`, 'the details on a phone');
+      await js(`document.querySelector('.strip').scrollIntoView({ block: 'start' }); scrollBy(0, -70)`);
       await until(`[...document.querySelectorAll('.gd img')].filter((i) => i.getBoundingClientRect().top < innerHeight).every((i) => i.complete && i.naturalWidth > 0)`, 'the hero pictures on a phone', 20_000);
       const phone = await js(`({ page: document.documentElement.scrollWidth, cut: [...document.querySelectorAll('.gd-who b, .gd-who span, .gd-n')].filter((b) => b.scrollWidth > b.clientWidth + 1).map((b) => b.innerText) })`);
       const narrow = await fits();
-      console.log(`  at 360px: page width ${phone.page}px | the Games table is ${narrow.table}px in a card ${narrow.card}px wide | things cut off: ${narrow.cut} | lines of bans: ${narrow.banLines} | item rows that spill or wrap: ${narrow.itemsOut} | names cut short with "…": ${phone.cut.length ? phone.cut.join(', ') : 'none'}`);
+      console.log(`  at 360px: page width ${phone.page}px | the panel is ${narrow.panel}px in a column ${narrow.card}px wide | things cut off: ${narrow.cut} | lines of bans: ${narrow.banLines} | item rows that spill or wrap: ${narrow.itemsOut} | names cut short with "…": ${phone.cut.length ? phone.cut.join(', ') : 'none'}`);
       if (phone.page > 360) throw new Error('the match page scrolls sideways at 360px with a game opened');
-      if (narrow.table > narrow.card || narrow.cut || narrow.itemsOut) throw new Error('at 360px, with a game opened, the Games table is wider than its card, or a row of items spills past its side or wraps');
+      if (narrow.panel > narrow.card + 1 || narrow.cut || narrow.itemsOut) throw new Error('at 360px, with a game opened, the panel is wider than its column, or a row of items spills past its side or wraps');
       await wait(400);
       await shotCard('details-phone-360');
       await size(1440, 900);
@@ -2315,9 +2329,9 @@ try {
       await until(`document.documentElement.hasAttribute('data-noscores')`, 'Hide scores to turn on');
       const from = apiCalls.length;
       await send('Page.reload');
-      await until(`document.querySelector('.mp')?.dataset.match === '${pick.id}' && !document.querySelector('.mgrid [aria-busy=true]')`, 'the match page with Hide scores on', 30_000);
+      await until(`document.querySelector('.mp')?.dataset.match === '${pick.id}' && !document.querySelector('.mp [aria-busy=true]')`, 'the match page with Hide scores on', 30_000);
       await wait(2000);
-      const hidden = await js(`({ shown: document.querySelectorAll('.gd, .gopen').length, games: (document.querySelector('[data-part=games]')?.innerText ?? '').replace(/\\s+/g, ' ').trim() })`);
+      const hidden = await js(`({ shown: document.querySelectorAll('.gd, button.gp').length, games: (document.querySelector('[data-part=games]')?.innerText ?? '').replace(/\\s+/g, ' ').trim() })`);
       const asked = apiCalls.slice(from).filter((c) => c.url.endsWith('/details')).length;
       console.log(`  with Hide scores on: details on the page ${hidden.shown} | details asked for ${asked} times | the Games card reads "${hidden.games}"`);
       if (hidden.shown || asked) throw new Error('with Hide scores on, game details are shown or asked for');
@@ -2329,7 +2343,7 @@ try {
   await guard('step 26');
   }
 
-  if (!HOME_ONLY && !LOAD_ONLY && !DETAILS_ONLY && !AROUND_ONLY && !CS2_ONLY) {
+  if (!HOME_ONLY && !MATCH_ONLY && !LOAD_ONLY && !DETAILS_ONLY && !AROUND_ONLY && !CS2_ONLY) {
   console.log('=== 27. Live now at a busy hour: a fixed room, and one line for the rest (Phase 7c) ===');
   {
     // Run at any hour: the saved busy hour is given to this test browser in place of what is live now, and nothing else joins it.
@@ -2443,7 +2457,7 @@ try {
   await guard('step 27');
   }
 
-  if (!PAGES_ONLY) {
+  if (!PAGES_ONLY && !MATCH_ONLY) {
   console.log('=== 28. A little motion (Phase 9d) ===');
   // How the animations look is judged by eye. This checks that each starts when it should, never on the first load,
   // and not at all for someone who asks for less motion. (The score pop is checked in step 6, where a score changes.)
@@ -2499,17 +2513,31 @@ try {
     if (!star.burst || !star.ring) throw new Error('the star did not bounce on the tap that follows');
     if (stopped !== 'false') throw new Error('the second tap did not stop following');
   } else console.log(FOLLOWING ? '  NOT TESTED: no Big event to follow' : '  off: following is switched off (Phase 11), so there is no star to bounce');
-  // A page change: forward to a match, the page drifting in from the right; then back with "Scores", from the left.
-  await js(`scrollTo(0, 0); document.querySelector('.s-live .mlink, .sched .row .mlink').click()`);
-  await until(`location.pathname.startsWith('/match/') && !!document.querySelector('main')`, 'a match page');
-  const forward = await js(`document.querySelector('main').className`);
-  await wait(700);
+  // A page change (Phase 12): the pressed row grows into the match page's header, and "All matches" shrinks the header back into it,
+  // to the place the scores were scrolled to. The browser's own Back moves nothing. Every script-made animation is noted.
+  await js(`(() => { const a = Element.prototype.animate; window.__grown = []; Element.prototype.animate = function (...x) { window.__grown.push(this.className || this.tagName); return a.apply(this, x); }; const r = [...document.querySelectorAll('.sched .row, .s-live .row')].at(-1) ?? document.querySelector('.s-live [data-match]'); r.scrollIntoView({ block: 'center' }); })()`);
+  await wait(400);
+  const from = await js(`(() => { const r = [...document.querySelectorAll('.sched .row, .s-live .row')].at(-1) ?? document.querySelector('.s-live [data-match]'); const y = Math.round(scrollY); r.querySelector('.mlink').click(); return { y, id: r.dataset.match }; })()`);
+  await until(`location.pathname === '/match/${from.id}' && !!document.querySelector('.mhead')`, 'a match page');
+  await wait(800);
+  const forward = await js(`({ grown: window.__grown.splice(0), drift: document.querySelector('main').className, y: Math.round(scrollY), left: document.querySelector('.mhead').style.transform + document.querySelector('.mhead').style.clipPath, still: document.querySelector('.mhead').getAnimations().length })`);
   await js(`document.querySelector('.back').click()`);
   await until(`location.pathname === '/' && !!document.querySelector('main .s-live')`, 'the home page');
-  const backward = await js(`document.querySelector('main').className`);
-  await wait(700);
-  console.log(`  page changes: the match page arrived as "${forward}", the scores after "Scores" as "${backward}"`);
-  if (forward !== 'in-fwd' || backward !== 'in-back') throw new Error('the page changes did not run forward and then back');
+  await wait(900);
+  const backward = await js(`({ grown: window.__grown.splice(0), drift: document.querySelector('main').className, y: Math.round(scrollY), copies: document.querySelectorAll('.ghost').length, unseen: [...document.querySelectorAll('[data-match]')].filter((e) => e.style.visibility === 'hidden').length })`);
+  console.log(`  a pressed row: its page's header grew out of it: ${forward.grown.length ? `yes, ${forward.grown.length} parts` : 'NO'} | the page starts at its top: ${forward.y === 0 ? 'yes' : 'NO'} | "All matches" shrank it back: ${backward.grown.length ? `yes, ${backward.grown.length} parts` : 'NO'} | the scores were at ${from.y}px, and are at ${backward.y}px | copies left behind: ${backward.copies}, rows left unseen: ${backward.unseen}`);
+  if (!forward.grown.length || !backward.grown.length) throw new Error('a match page did not grow out of its row, or did not shrink back into it');
+  if (forward.drift || backward.drift) throw new Error('the page drifted sideways as well as growing');
+  if (forward.y || forward.left || forward.still || Math.abs(backward.y - from.y) > 2 || backward.copies || backward.unseen) throw new Error('the move between the pages left something out of place');
+  await js(`document.querySelector('.sched .row .mlink, .s-live .mlink').click()`);
+  await until(`location.pathname.startsWith('/match/') && !!document.querySelector('.mhead')`, 'a match page');
+  await wait(800);
+  await js(`window.__grown.length = 0; history.back()`);
+  await until(`location.pathname === '/' && !!document.querySelector('main .s-live')`, 'the home page');
+  await wait(300);
+  const instant = await js(`window.__grown.length`);
+  console.log(`  the browser's own Back: ${instant ? `${instant} things moved (bad)` : 'at once, nothing moved'}`);
+  if (instant) throw new Error("the browser's own Back button played the page move");
   // With reduce motion on, nothing moves: the new day's cards do not animate, and the highlight jumps.
   await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
   await until(`!!document.querySelector('.days .glide')`, 'the day buttons');
@@ -2519,12 +2547,20 @@ try {
   const calm = await js(`({ moving: [...document.querySelectorAll('.sched .grp.enter, .sched .grp.enter *')].filter((c) => getComputedStyle(c).animationName !== 'none').length, glide: getComputedStyle(document.querySelector('.days .glide')).transitionDuration })`);
   console.log(`  with reduce motion on: event cards animating ${calm.moving} | the highlight's glide ${calm.glide}`);
   if (calm.moving || calm.glide !== '0s') throw new Error('something still moved with reduce motion on');
+  await js(`window.__grown.length = 0; document.querySelector('.sched .row .mlink, .s-live .mlink').click()`);
+  await until(`location.pathname.startsWith('/match/') && !!document.querySelector('.mhead')`, 'a match page');
+  await wait(300);
+  const quiet = await js(`window.__grown.length`);
+  console.log(`  with reduce motion on, a pressed row: ${quiet ? 'grew (bad)' : 'its page simply opens'}`);
+  if (quiet) throw new Error('a match page still grew out of its row with reduce motion on');
+  await js(`history.back()`);
+  await until(`location.pathname === '/' && !!document.querySelector('main .s-live')`, 'the home page');
   await send('Emulation.setEmulatedMedia', { features: [] });
   await shot('motion-home');
   await guard('step 28');
   }
 
-  if (!HOME_ONLY && !LOAD_ONLY && !DETAILS_ONLY && !BUSY && !CS2_ONLY) {
+  if (!HOME_ONLY && !MATCH_ONLY && !LOAD_ONLY && !DETAILS_ONLY && !BUSY && !CS2_ONLY) {
   console.log('=== 29. The stream before and after a match: on 15 minutes before the start, and 10 minutes after the end (2026-12-09) ===');
   {
     // Run at any hour: five of today's real matches, with made-up times and streams, are given to this test browser
@@ -2601,15 +2637,15 @@ try {
       await send('Page.navigate', { url: `${SITE}/match/${m.id}` });
       await until(`!!document.querySelector('.player .playbtn, .player b')`, `match page ${m.id}`);
       await settle();
-      return js(`(() => { const p = document.querySelector('.player'); return { text: p.innerText.replace(/\\s+/g, ' ').trim(), button: !!p.querySelector('.playbtn'), idle: p.classList.contains('idle'), chips: [...document.querySelectorAll('.pl-bar .chip')].map((c) => c.tagName + ' ' + c.innerText.trim()) }; })()`);
+      return js(`(() => { const p = document.querySelector('.player'); return { text: p.innerText.replace(/\\s+/g, ' ').trim(), button: !!p.querySelector('.playbtn'), idle: p.classList.contains('idle'), chips: [...document.querySelectorAll('.pl-bar .chan')].map((c) => c.tagName + ' ' + c.innerText.trim()) }; })()`);
     };
     const before = await player(pre);
     console.log(`  pre-show match page: "${before.text}" | play button: ${before.button ? 'yes' : 'NO'} | stream buttons: ${JSON.stringify(before.chips)}`);
-    if (!before.button || !/^Pre-show\b/i.test(before.text) || !/Watch the pre-show/i.test(before.text) || before.idle) throw new Error('the pre-show match page does not offer the stream');
+    if (!before.button || !/^Watch the pre-show/i.test(before.text) || before.idle) throw new Error('the pre-show match page does not offer the stream');
     await shot('around-match-pre');
     const after = await player(post);
     console.log(`  post-show match page: "${after.text}" | play button: ${after.button ? 'yes' : 'NO'} | stream buttons: ${JSON.stringify(after.chips)}`);
-    if (!after.button || !/^Post-show\b/i.test(after.text) || !/Watch the post-show/i.test(after.text) || after.chips.some((c) => c.includes('Channel'))) throw new Error('the post-show match page does not offer the stream');
+    if (!after.button || !/^Watch the post-show/i.test(after.text) || after.chips.some((c) => c.includes('Channel'))) throw new Error('the post-show match page does not offer the stream');
     await shot('around-match-post');
     await home();
     await tap(`.s-live .hero a[data-watch]`);
@@ -2624,8 +2660,9 @@ try {
   await guard('step 29');
   }
 
-  if (!HOME_ONLY && !LOAD_ONLY && !DETAILS_ONLY && !BUSY && !AROUND_ONLY) {
+  if (!HOME_ONLY && !MATCH_ONLY && !LOAD_ONLY && !DETAILS_ONLY && !BUSY && !AROUND_ONLY) {
   console.log('=== 30. The maps of a big finished CS2 match, from Cito (2026-12-11) ===');
+  await size(1440, 900); // alone, these steps would start in whatever window the browser opens
   {
     const dayOf = async (offset) => { const from = new Date(); from.setHours(0, 0, 0, 0); from.setDate(from.getDate() + offset); const to = new Date(from); to.setDate(to.getDate() + 1); return (await api(`/api/matches?from=${from.toISOString()}&to=${to.toISOString()}`)).matches ?? []; };
     const big = (m) => m.game.slug === 'cs-go' && m.tier === 's' && m.status === 'finished' && !m.forfeit && m.sides.length === 2;
@@ -2667,57 +2704,62 @@ try {
         await writeFile(path.join(OUT, `${name}.png`), Buffer.from(data, 'base64'));
         console.log(`  saved ${name}.png`);
       };
-      // Whether the Games table fits inside its card, and nothing in it sticks out past the card's edge.
-      const fits = () => js(`(() => { const t = document.querySelector('.gtab'); const c = document.querySelector('[data-part=games]'); const edge = c.getBoundingClientRect().right; return { table: Math.round(t.getBoundingClientRect().width), card: c.clientWidth, cut: [...c.querySelectorAll('.gmap, .gd-k, .gd-src, .md-veto, .md-h, .md-pl td')].filter((e) => e.getBoundingClientRect().right > edge + 0.5).length }; })()`);
+      // Whether everything in the panel is inside the page's column (Phase 12: the panel is as wide as the header).
+      const fits = () => js(`(() => { const c = document.querySelector('[data-part=games]'); const b = c.getBoundingClientRect(); return { panel: Math.round(c.querySelector('.gd').scrollWidth), card: Math.round(b.width), cut: [...c.querySelectorAll('.gd-k, .gd-n, .gd-src, .md-veto, .md-pl td')].filter((e) => { const r = e.getBoundingClientRect(); return r.width && (r.right > b.right + 1 || r.left < b.left - 1); }).length }; })()`);
 
       // 2. On the page. The maps are held back at first, to see that the Games table does not move when they arrive.
       held.length = 0;
       await send('Fetch.enable', { patterns: [{ urlPattern: `${SITE}/api/match/${pick.id}/details*` }] });
       await send('Page.navigate', { url: `${SITE}/match/${pick.id}` });
-      await until(`document.querySelector('.mp')?.dataset.match === '${pick.id}' && !!document.querySelector('.gtab')`, 'the Games table', 30_000);
+      await until(`document.querySelector('.mp')?.dataset.match === '${pick.id}' && !!document.querySelector('.strip')`, 'the games', 30_000);
       for (let i = 0; i < 50 && !held.length; i++) await wait(200);
-      const where = () => js(`(() => { const t = document.querySelector('.gtab'); const text = (sel) => [...t.querySelectorAll(sel)].map((e) => e.innerText.trim()).filter(Boolean).join(); return { height: Math.round(t.getBoundingClientRect().height), cells: [...t.querySelectorAll('tbody tr td:nth-child(2)')].map((c) => Math.round(c.getBoundingClientRect().left)).join(), open: t.querySelectorAll('.gopen').length, lines: t.querySelectorAll('.gmap').length, maps: text('td:first-child .gmap'), rounds: text('td:nth-child(2) .gmap') }; })()`);
+      const where = () => js(`(() => { const s = document.querySelector('.strip'); return { height: Math.round(s.getBoundingClientRect().height), cells: [...s.querySelectorAll('.gp')].map((c) => Math.round(c.getBoundingClientRect().left)).join(), open: s.querySelectorAll('button.gp').length, below: getComputedStyle(document.querySelector('.mgrid')).visibility, maps: [...s.querySelectorAll('small em')].map((e) => e.textContent.replace(/^, /, '')).join(), rounds: [...s.querySelectorAll('.rounds')].map((e) => e.innerText.replace(/\\s+/g, ' ').trim()).join() }; })()`);
       const before = await where();
       const wasHeld = held.length > 0;
       for (const requestId of held.splice(0)) await send('Fetch.continueRequest', { requestId }).catch(() => {});
       await send('Fetch.disable');
-      await until(`document.querySelectorAll('.gtab .gopen').length === ${details.maps.length}`, 'an open button on each map');
+      await until(`document.querySelectorAll('.strip button.gp').length === ${details.maps.length}`, 'a button on each map');
       const after = await where();
       const moved = before.cells !== after.cells || before.height !== after.height;
-      if (!wasHeld || before.open) console.log('  NOT TESTED: the maps were not held back, so the table could not be seen before they arrived.');
-      else console.log(`  the Games table before the maps arrived: ${before.lines} empty lines kept for them | after: ${after.open} open buttons, maps "${after.maps}", rounds "${after.rounds}" | the table moved: ${moved ? `YES (${before.cells} / ${before.height}px, then ${after.cells} / ${after.height}px)` : 'no'}`);
-      if (wasHeld && moved) throw new Error('the Games table moved when the maps arrived');
+      if (!wasHeld || before.open) console.log('  NOT TESTED: the maps were not held back, so the games could not be seen before they arrived.');
+      else console.log(`  the games before the maps arrived: ${before.open} buttons, what is below them ${before.below} | after: ${after.open} buttons, maps "${after.maps}", rounds "${after.rounds}", what is below ${after.below} | the games moved: ${moved ? `YES (${before.cells} / ${before.height}px, then ${after.cells} / ${after.height}px)` : 'no'}`);
+      if (wasHeld && moved) throw new Error('the games moved when the maps arrived');
+      if (wasHeld && (before.below !== 'hidden' || after.below !== 'visible')) throw new Error('what is below the games did not wait for the maps, or never showed');
       const wantMaps = details.maps.map((x) => x.name).join();
-      const wantRounds = details.maps.map((x) => { const w = x.rounds[0] > x.rounds[1] ? 0 : 1; return `${x.rounds[w]}–${x.rounds[1 - w]}`; }).join();
+      const wantRounds = details.maps.map((x) => { const w = x.rounds[0] > x.rounds[1] ? 0 : 1; return `${x.rounds[w]} ${x.rounds[1 - w]}`; }).join();
       if (after.maps !== wantMaps || after.rounds !== wantRounds) throw new Error(`the rows show "${after.maps}" and "${after.rounds}"; the site's answer has "${wantMaps}" and "${wantRounds}"`);
 
-      // 3. Open the first map with a real click, as a visitor would, and read what the panel says.
+      // 3. A finished match opens with its first map's details (Phase 12). Closed and opened again with real clicks, as a visitor would.
       const first = details.maps[0];
-      await tap('.gtab .gopen');
-      await until(`!!document.querySelector('.gtab .gd')`, 'the first map opened');
-      await js(`document.querySelector('.gtab').scrollIntoView({ block: 'start' }); scrollBy(0, -90)`);
+      await until(`!!document.querySelector('.gd')`, 'the first map opened' + ', open from the start');
+      await wait(1200); // the games have slid into place
+      await tap('.strip button.gp');
+      await until(`!document.querySelector('.gd')`, 'a second press to close it');
+      await tap('.strip button.gp');
+      await until(`!!document.querySelector('.gd')`, 'the first map opened');
+      await js(`document.querySelector('.strip').scrollIntoView({ block: 'start' }); scrollBy(0, -90)`);
       const panel = await js(`(() => {
         const flat = (s) => (s ?? '').replace(/\\s+/g, ' ').trim();
-        const gd = document.querySelector('.gtab .gd');
+        const gd = document.querySelector('.gd');
         const cell = (td) => flat((td.querySelector('[aria-hidden=true]') ?? td).innerText);
         return {
-          sides: [...gd.querySelectorAll('.gd-side')].map((s) => ({ head: flat(s.querySelector('h3').innerText), halves: flat(s.querySelector('.md-h')?.innerText), players: [...s.querySelectorAll('.md-pl tbody tr')].map((tr) => flat([...tr.children].map(cell).join(' '))) })),
+          sides: [...gd.querySelectorAll('.gd-side')].map((s, i) => ({ head: flat(gd.querySelectorAll('.gd-n')[i].innerText) + ', ' + flat(gd.querySelectorAll('.gd-k .fig > span:not(.dash), .gd-k .fig > b')[i]?.innerText ?? '?') + ' rounds', players: [...s.querySelectorAll('.md-pl tbody tr')].map((tr) => flat([...tr.children].map(cell).join(' '))) })),
           veto: flat(gd.querySelector('.md-veto')?.innerText),
           src: flat(gd.querySelector('.gd-src')?.innerText),
-          expanded: document.querySelector('.gtab .gopen').getAttribute('aria-expanded'),
+          expanded: document.querySelector('.strip button.gp').getAttribute('aria-expanded'),
         };
       })()`);
-      for (const s of panel.sides) console.log(`    ${s.head} | ${s.halves} | ${s.players.join(' · ')}`);
+      for (const s of panel.sides) console.log(`    ${s.head} | ${s.players.join(' · ')}`);
       console.log(`    ${panel.veto} | ${panel.src} | the open button says expanded: ${panel.expanded}`);
       const flat = (s) => s.replace(/\s+/g, ' ').trim();
-      const want = [0, 1].map((s) => first.players[s].map((p) => flat(`${p.name} ${p.kills}–${p.deaths} ${p.adr === null ? '' : Math.round(p.adr)} ${p.rating === null ? '' : p.rating.toFixed(2)}`)).join(' · '));
+      const want = [0, 1].map((s) => first.players[s].map((p) => flat(`${p.name} ${p.kills} ${p.deaths} ${p.adr === null ? '' : Math.round(p.adr)} ${p.rating === null ? '' : p.rating.toFixed(2)}`)).join(' · '));
       if (want.join(' | ') !== panel.sides.map((s) => s.players.join(' · ')).join(' | ')) throw new Error(`the panel does not show the site's answer: expected ${want.join(' | ')}`);
-      if (!panel.sides.every((s, i) => s.head.includes(`${first.rounds[i]} ${first.rounds[i] === 1 ? 'round' : 'rounds'}`))) throw new Error('the panel shows the wrong rounds');
+      if (!panel.sides.every((s, i) => s.head.endsWith(`, ${first.rounds[i]} rounds`))) throw new Error('the panel shows the wrong rounds');
       if (details.veto.length && !(panel.veto.startsWith('Veto') && details.veto.every((v) => panel.veto.includes(v.map)))) throw new Error('the panel does not show the veto');
       if (!panel.src.includes('Cito') || panel.expanded !== 'true') throw new Error('the panel does not name Cito, or the open button does not say it is open');
       const desk = await fits();
-      console.log(`  at 1440px: the Games table is ${desk.table}px in a card ${desk.card}px wide | things cut off: ${desk.cut}`);
-      if (desk.table > desk.card || desk.cut) throw new Error('with a map opened, the Games table is wider than its card, or something in it sticks out');
+      console.log(`  at 1440px: the panel is ${desk.panel}px in a column ${desk.card}px wide | things cut off: ${desk.cut}`);
+      if (desk.panel > desk.card + 1 || desk.cut) throw new Error('with a map opened, the panel is wider than its column, or something in it sticks out');
       await wait(400);
       await shot('cs2-maps-desktop-page', true);
       await shotCard('cs2-maps-desktop');
@@ -2725,15 +2767,14 @@ try {
       // 4. A phone, 360 wide.
       await size(360, 800, true);
       await send('Page.reload');
-      await until(`document.querySelector('.mp')?.dataset.match === '${pick.id}' && document.querySelectorAll('.gtab .gopen').length === ${details.maps.length}`, 'the match page on a phone', 30_000);
-      await tap('.gtab .gopen');
-      await until(`!!document.querySelector('.gtab .gd')`, 'the first map opened on a phone');
-      await js(`document.querySelector('.gtab').scrollIntoView({ block: 'start' }); scrollBy(0, -70)`);
-      const phone = await js(`({ page: document.documentElement.scrollWidth, cut: [...document.querySelectorAll('.md-pl td:first-child, .gd-n')].filter((b) => b.scrollWidth > b.clientWidth + 1).map((b) => b.innerText) })`);
+      await until(`document.querySelector('.mp')?.dataset.match === '${pick.id}' && document.querySelectorAll('.strip button.gp').length === ${details.maps.length}`, 'the match page on a phone', 30_000);
+      await until(`!!document.querySelector('.gd')`, 'the first map opened on a phone');
+      await js(`document.querySelector('.strip').scrollIntoView({ block: 'start' }); scrollBy(0, -70)`);
+      const phone = await js(`({ page: document.documentElement.scrollWidth, cut: [...document.querySelectorAll('.md-pl tbody th, .gd-n')].filter((b) => b.scrollWidth > b.clientWidth + 1).map((b) => b.innerText) })`);
       const narrow = await fits();
-      console.log(`  at 360px: page width ${phone.page}px | the Games table is ${narrow.table}px in a card ${narrow.card}px wide | things cut off: ${narrow.cut} | names cut short with "…": ${phone.cut.length ? phone.cut.join(', ') : 'none'}`);
+      console.log(`  at 360px: page width ${phone.page}px | the panel is ${narrow.panel}px in a column ${narrow.card}px wide | things cut off: ${narrow.cut} | names cut short with "…": ${phone.cut.length ? phone.cut.join(', ') : 'none'}`);
       if (phone.page > 360) throw new Error('the match page scrolls sideways at 360px with a map opened');
-      if (narrow.table > narrow.card || narrow.cut) throw new Error('at 360px, with a map opened, the Games table is wider than its card, or something in it sticks out');
+      if (narrow.panel > narrow.card + 1 || narrow.cut) throw new Error('at 360px, with a map opened, the panel is wider than its column, or something in it sticks out');
       await wait(400);
       await shotCard('cs2-maps-phone-360');
       await size(1440, 900);
@@ -2744,9 +2785,9 @@ try {
       await until(`document.documentElement.hasAttribute('data-noscores')`, 'Hide scores to turn on');
       const from = apiCalls.length;
       await send('Page.reload');
-      await until(`document.querySelector('.mp')?.dataset.match === '${pick.id}' && !document.querySelector('.mgrid [aria-busy=true]')`, 'the match page with Hide scores on', 30_000);
+      await until(`document.querySelector('.mp')?.dataset.match === '${pick.id}' && !document.querySelector('.mp [aria-busy=true]')`, 'the match page with Hide scores on', 30_000);
       await wait(2000);
-      const hidden = await js(`document.querySelectorAll('.gd, .gopen, .gmap').length`);
+      const hidden = await js(`document.querySelectorAll('.gd, button.gp, .gp em').length`);
       const asked = apiCalls.slice(from).filter((c) => c.url.endsWith('/details')).length;
       console.log(`  with Hide scores on: maps on the page ${hidden} | details asked for ${asked} times`);
       if (hidden || asked) throw new Error('with Hide scores on, CS2 maps are shown or asked for');
@@ -2761,7 +2802,7 @@ try {
   console.log('=== 25. Requests the page made to our own server ===');
   const tally = {};
   for (const c of apiCalls) tally[c.url] = (tally[c.url] ?? 0) + 1;
-  console.log(`  ${JSON.stringify(tally)} over ${((apiCalls.at(-1).t - apiCalls[0].t) / 1000).toFixed(0)} s`);
+  console.log(`  ${JSON.stringify(tally)} over ${apiCalls.length ? ((apiCalls.at(-1).t - apiCalls[0].t) / 1000).toFixed(0) : 0} s`);
   await send('Browser.close').catch(() => {});
 } catch (e) {
   failed = true;

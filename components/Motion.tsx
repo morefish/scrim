@@ -5,6 +5,7 @@
 // and all of them stop for people who ask for less motion.
 
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode, type RefObject } from 'react';
+import { grows, returns } from './grow';
 
 // Page changes. At first these were view transitions, which animate pictures of the old and new pages. On Collin's
 // screen the new page showed squashed for a moment ("a squished version of the page before it loads normally"), never in
@@ -25,10 +26,17 @@ export const goingBack = (): void => { back = true; };
  */
 export function Main({ children }: { children: ReactNode }) {
   // Read once, when this page arrives. (No changes here: React may call this twice while it is being developed.)
-  const [arrive] = useState(() => (shown && !fromHistory ? (back ? 'in-back' : 'in-fwd') : undefined));
+  // Not when a pressed match grows into the new page's header, or shrinks back into its row (Phase 12, ./grow.ts): that is the move.
+  const [arrive] = useState(() => (shown && !fromHistory ? (back ? (returns() ? undefined : 'in-back') : grows() ? undefined : 'in-fwd') : undefined));
   useEffect(() => { shown = true; back = false; fromHistory = false; }, []);
   return <main className={arrive}>{children}</main>;
 }
+
+/**
+ * How a match page arrives, read as it is first drawn: `grow`, from the row or card that was pressed; `open`, from its centre line;
+ * or not at all, after the browser's own Back or Forward.
+ */
+export const arrivalOf = (id: number): 'grow' | 'open' | null => (fromHistory ? null : grows(id) ? 'grow' : 'open');
 
 /**
  * True while the page opens after a full load: until 2.5 seconds after `ready`, when its matches are in. Not after a page change,
@@ -112,13 +120,13 @@ export interface GlideBox { x: number; y: number; w: number; h: number; go: bool
  * Null until it is measured, so the button keeps its own highlight until then. `go` turns the glide on from the second
  * placing, so the first one does not slide in from nowhere. `watch` changes whenever the pressed button or the row may have.
  */
-export function useGlide(box: RefObject<HTMLElement | null>, watch: string): GlideBox | null {
+export function useGlide(box: RefObject<HTMLElement | null>, watch: string, pressed = '[aria-pressed="true"]'): GlideBox | null {
   const [at, setAt] = useState<GlideBox | null>(null);
   useLayoutEffect(() => {
     const el = box.current;
     if (!el) return;
     const place = () => {
-      const on = el.querySelector<HTMLElement>(':scope > [aria-pressed="true"]');
+      const on = el.querySelector<HTMLElement>(`:scope > ${pressed}`);
       setAt((was) => (on ? { x: on.offsetLeft, y: on.offsetTop, w: on.offsetWidth, h: on.offsetHeight, go: was !== null } : null));
     };
     place();
@@ -127,19 +135,19 @@ export function useGlide(box: RefObject<HTMLElement | null>, watch: string): Gli
     sizes.observe(el);
     for (const child of Array.from(el.children)) sizes.observe(child);
     return () => sizes.disconnect();
-  }, [box, watch]);
+  }, [box, watch, pressed]);
   return at;
 }
 
 /**
  * The marker itself: the dash of the site's mark, under the chosen tab. On its way to another tab it first stretches across to
  * it (its two ends move at different speeds, `data-dir`). The row is marked `glided` while it shows, so the pressed button
- * drops its own.
+ * drops its own. `below`: how far under the button's lower edge it sits.
  */
-export function Glide({ at }: { at: GlideBox | null }) {
+export function Glide({ at, below = -9 }: { at: GlideBox | null; below?: number }) {
   const from = useRef(0);
   const [dir, setDir] = useState<'on' | 'back'>('on');
   const x = at?.x ?? 0;
   useLayoutEffect(() => { if (x !== from.current) { setDir(x > from.current ? 'on' : 'back'); from.current = x; } }, [x]);
-  return at ? <span className={`glide${at.go ? ' go' : ''}`} data-dir={dir} aria-hidden="true" style={{ left: at.x, right: `calc(100% - ${at.x + at.w}px)`, top: at.y + at.h - 9 }} /> : null;
+  return at ? <span className={`glide${at.go ? ' go' : ''}`} data-dir={dir} aria-hidden="true" style={{ left: at.x, right: `calc(100% - ${at.x + at.w}px)`, top: at.y + at.h + below }} /> : null;
 }

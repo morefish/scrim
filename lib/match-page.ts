@@ -122,6 +122,18 @@ export function gameRows(m: Match): GameRow[] {
 }
 
 /**
+ * The games a finished series did not need: 3 for a best of three that ended 2-0. The match page shows them as empty blocks (Phase 12).
+ * None for a forfeit, whose games stopped for another reason, or for a match with no games listed.
+ */
+export function gamesNotNeeded(m: Match): number[] {
+  if (m.status !== 'finished' || m.forfeit) return [];
+  const last = gameRows(m).at(-1)?.number;
+  if (!last) return [];
+  const length = m.format.type === 'first_to' ? m.format.games * 2 - 1 : m.format.games;
+  return Array.from({ length: Math.max(0, length - last) }, (_, i) => last + 1 + i);
+}
+
+/**
  * How long to wait before asking for the match again, in milliseconds. False when it will not change any more.
  * Live: 30 seconds. That costs nothing extra, because live matches come from the list every visitor shares.
  * Not played yet: 10 minutes, which is enough to catch a new start time or a team being decided.

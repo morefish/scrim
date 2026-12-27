@@ -25,19 +25,22 @@ function initials(t: LogoSource): string {
  * `full` asks for the full-size image. Lists use the small copy.
  * `mini` is the organiser's small mark before an event's name, where lists show the game's tile big (Collin, 2026-12-09):
  * with no logo it shows nothing, not initials.
+ * `under` shows the small copy, which the page before this one had, until the full-size image is here: a logo that travels from a
+ * pressed row into the match page's header (grow.ts) is seen from its first step.
  */
-export function Logo({ of: t, full = false, mini = false }: { of: LogoSource | null | undefined; full?: boolean; mini?: boolean }) {
+export function Logo({ of: t, full = false, mini = false, under = false }: { of: LogoSource | null | undefined; full?: boolean; mini?: boolean; under?: boolean }) {
   if (!t) return mini ? null : <span className="lg tbd" aria-hidden="true" />;
   // The page is always dark (2026-12-16): a logo made for a dark background comes first.
   const url = t.logoDark ?? t.logo;
   if (!url) return mini ? null : <span className="lg ini" aria-hidden="true">{initials(t)}</span>;
-  return <Picture key={url} url={url} full={full} mini={mini} fallback={initials(t)} />;
+  return <Picture key={url} url={url} full={full} mini={mini} under={under} fallback={initials(t)} />;
 }
 
-function Picture({ url, full, mini, fallback }: { url: string; full: boolean; mini: boolean; fallback: string }) {
+function Picture({ url, full, mini, under, fallback }: { url: string; full: boolean; mini: boolean; under: boolean; fallback: string }) {
   const tone = useTone(url, false);
   // 0: the small copy. 1: the full-size image. 2: no image could be loaded.
   const [step, setStep] = useState(full ? 1 : 0);
+  const [waits, setWaits] = useState(under);
   if (step > 1) return mini ? null : <span className="lg ini" aria-hidden="true">{fallback}</span>;
   return (
     <span className={`lg${mini ? ' org' : ''}${tone?.flat ? ' flat' : ''} ${fit(tone)}`}>
@@ -46,7 +49,8 @@ function Picture({ url, full, mini, fallback }: { url: string; full: boolean; mi
         crossOrigin="anonymous"
         alt=""
         loading={full ? 'eager' : 'lazy'}
-        onLoad={(e) => record(url, e.currentTarget)}
+        style={waits && step === 1 ? { background: `url("${thumb(url)}") center / contain no-repeat` } : undefined}
+        onLoad={(e) => { setWaits(false); record(url, e.currentTarget); }}
         onError={() => setStep((s) => s + 1)}
       />
     </span>

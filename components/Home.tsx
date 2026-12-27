@@ -5,6 +5,7 @@
 // What the visitor follows comes first everywhere.
 
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { useLayoutEffect } from 'react';
 import { useView } from '../app/providers';
 import { LIVE, getJson } from '../lib/fetch-json';
 import { teamIds } from '../lib/following';
@@ -16,6 +17,7 @@ import { useFollowing } from '../lib/use-following';
 import { useNow } from '../lib/use-now';
 import { EventsCard } from './EventsCard';
 import { GameTabs } from './GameTabs';
+import { shrinkBack } from './grow';
 import { LiveSection } from './LiveSection';
 import { Main, useOpening } from './Motion';
 import { Schedule } from './Schedule';
@@ -98,6 +100,9 @@ export function Home() {
 
   // After a full load the page opens from its centre line, once its matches are in (Phase 12).
   const opening = useOpening(!!onNow && !!dayMatches);
+
+  // Coming back from a match page, its header shrinks into its row here.
+  useLayoutEffect(shrinkBack, []);
 
   // "Your teams" is off the home page for now (Collin, 2026-12-16: "put the Your teams thing to the side for now, I might come back to it later").
   // Its card is kept in components/YourTeams.tsx. To bring it back, put it first in the rail again, with what it was given:
