@@ -1,0 +1,85 @@
+Phase 12 step 5, the event, team and player pages. 2026-12-27, in the cloud session.
+Type-check clean, 357 tests pass, build passes.
+--pages ran first and passed. The fix below in components/grow.ts came after it; then --match and --home ran on the final build, and passed.
+
+Found by the check and fixed: after "All matches", a press on the same row within 0.4 s did nothing (the row was hidden while the header shrank into it).
+  pressed 60, 200, 350, 500 and 800 ms after going back: before, 60 and 200 failed; now all five open the page, with no copies left behind.
+
+NOT CONFIRMED: a stream playing. This machine may not open Twitch, so the player opened with its error page, though the check counts the step as tried.
+NOT TESTED: real CS2 maps from Cito (no key here). NOT MEASURED: Lighthouse (the speed step).
+
+== browser check --pages
+=== 0. The data route refuses ranges the page never asks for ===
+=== 17. Event, team, and player pages, for two events that are on now in two different games ===
+    the event page moved while it loaded: layout shift 0.001 (good is 0.1 or less)
+    at 360px, the standings of CIS Battle Season 5 2026: page width 360px on a 360px screen | sideways scrolling: none
+      every match fits inside the card at 1440px: yes
+      the mouse on Legends Gaming: 2 of its 2 places light up, and 0 of other teams
+    at 360px, the bracket of CIS Battle Season 5 2026: page width 360px on a 360px screen | sideways scrolling: none
+    a tap on Yellow Submarine opens its players: Rincyq · Rain · Vazya · mrls · aik | the data has Vazya · aik · Rain · Rincyq · mrls | each opens its player page: yes | on screen at 1440px: yes | the page moved: no
+    the same players at 360px: on screen: yes | the page scrolls sideways: no
+    at 360px, the teams with the players of Yellow Submarine open: page width 360px on a 360px screen | sideways scrolling: none
+    at 360px, the team page of Yellow Submarine: page width 360px on a 360px screen | sideways scrolling: none
+    at 360px, the player page of Shigetsu: page width 360px on a 360px screen | sideways scrolling: none
+    the event page moved while it loaded: layout shift 0.001 (good is 0.1 or less)
+      every match fits inside the card at 1440px: yes
+      the mouse on Invicta: 5 of its 5 places light up, and 0 of other teams
+    at 360px, the bracket of United21 Season 60 2026: page width 360px on a 360px screen | sideways scrolling: none
+    a tap on Esport Academy Copenhagen opens its players: doku · ETYYY · GA1De · LethJ · Z1noz | the data has LethJ · GA1De · ETYYY · doku · Z1noz | each opens its player page: yes | on screen at 1440px: yes | the page moved: no
+    the same players at 360px: on screen: yes | the page scrolls sideways: no
+    at 360px, the teams with the players of Esport Academy Copenhagen open: page width 360px on a 360px screen | sideways scrolling: none
+    at 360px, the team page of Esport Academy Copenhagen: page width 360px on a 360px screen | sideways scrolling: none
+    at 360px, the player page of ETYYY: page width 360px on a 360px screen | sideways scrolling: none
+=== 18. Following from a team page ===
+=== 19. The ways into the new pages: a match page, Events, the schedule, and search ===
+=== 20. A player with no team (a one-on-one game) ===
+=== 21. Addresses of the new pages that lead nowhere ===
+=== 22. Hide scores: no score, winner, standings, or game result on any page ===
+=== 23. What each page shows while loading, when nothing is on, and when the data cannot be had ===
+  the live route fails while 1 live matches are on screen: 1 still shown | the note reads "No update since 6:18 AM, still trying"
+=== 24. The home page as it loads: how much moves, when the biggest thing is drawn, and what it weighs ===
+  on a desktop, 1440 wide: layout shift 0.000 (good is 0.1 or less) | biggest thing drawn at 980 ms (H3: "Wept Xyloid Melancholy") | time the page was too busy to respond: 0 ms
+  on a phone, 360 wide, on a slow connection: layout shift 0.001 (good is 0.1 or less) | biggest thing drawn at 2340 ms (ttl: "Schedule") | time the page was too busy to respond: 57 ms
+  on a desktop, with two teams followed: layout shift 0.000 (good is 0.1 or less) | biggest thing drawn at 976 ms (H3: "Wept Xyloid Melancholy") | time the page was too busy to respond: 0 ms
+=== 26. The draft, heroes, and kills of a finished Dota 2 game (Phase 7b) ===
+=== 27. Live now at a busy hour: a fixed room, and one line for the rest (Phase 7c) ===
+    tapped: 19 of 19 live matches shown | the line moved 0px | it reads "14 more live CS2 11, Valorant 2, Dota 2 1" | sideways scrolling: none
+    tapped: 19 of 19 live matches shown | the line moved 0px | it reads "14 more live CS2 11, Valorant 2, Dota 2 1" | sideways scrolling: none
+=== 29. The stream before and after a match: on 15 minutes before the start, and 10 minutes after the end (2026-12-09) ===
+  360 wide: featured the pre-show | note: none | the line reads "null" | sideways scrolling: no
+=== 30. The maps of a big finished CS2 match, from Cito (2026-12-11) ===
+  NOT TESTED: no finished top-tier CS2 match of the last three days has maps from Cito.
+=== 25. Requests the page made to our own server ===
+  passed what it could try, but 1 part(s) could not be tried: see the lines marked "NOT TESTED"
+
+== browser check --match
+=== 0. The data route refuses ranges the page never asks for ===
+=== 12. A live match page, opened from the home page, plays its stream ===
+  the stream is playing inside our page: NOT CONFIRMED
+  on a 360px phone: page width 360px | sideways scrolling: none | anything past the screen edge: no | both names start level: true
+  the stream is playing inside our page: NOT CONFIRMED
+=== 13. A finished match page shows the result of each game ===
+  the match page moved while it loaded: layout shift 0.001 (good is 0.1 or less) | 0.000 tab + tab + tab + tab + tab | 0.000 #text | 0.000 #text | 0.000 #text
+=== 14. A match that has not started, and the way back keeps the game and the day ===
+=== 15. A match that ends turns to Final at once ===
+=== 16. Addresses that lead nowhere ===
+=== 25. Requests the page made to our own server ===
+  passed, and every part was tried
+
+== browser check --home
+=== 0. The data route refuses ranges the page never asks for ===
+=== 1. Desktop, 1440 wide ===
+=== 2. Dark only, and Events in one pane: Ongoing, then Upcoming (Phase 11) ===
+=== 3. One game ===
+=== 4. Tomorrow, every tier ===
+=== 5. Phone, 360 wide ===
+  page width 360px on a 360px screen | sideways scrolling: none
+=== 6. A live score changes with no reload ===
+  watching match 1865917 (Wept Xyloid Melancholy) | on screen now: 0 0 | schedule row: 0 0
+=== 7. Search finds a known team and a known player ===
+=== 28. A little motion (Phase 9d) ===
+  a pressed row: its page's header grew out of it: yes, 9 parts | the page starts at its top: yes | "All matches" shrank it back: yes, 9 parts | the scores were at 499px, and are at 499px | copies left behind: 0, rows left unseen: 0
+  a pressed event: its header was drawn at once as "Call of Duty League Major 1 Qualifiers 2027" | it grew out of its row: yes, 5 parts | "All matches" shrank it back: yes, 10 parts | the scores were at 160px, and are at 160px | copies left behind: 0, rows left unseen: 0
+=== 25. Requests the page made to our own server ===
+  passed, and every part was tried
+
