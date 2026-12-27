@@ -1533,9 +1533,12 @@ try {
     }
 
     // One of its players, opened with a click on the roster. Then back to the team through the player's team button.
-    if (tp.roster.length) {
-      await tap('[data-part=roster] .roster li a');
-      await playerReady();
+    // The data can have no roster for a team made for one event. Then the player comes from the event's own line-up.
+    if (tp.roster.length || lineup.players.length) {
+      const where = tp.roster.length ? 'the roster' : 'its address (the data has no roster for this team, only the line-up of the event)';
+      if (tp.roster.length) await tap('[data-part=roster] .roster li a');
+      else await send('Page.navigate', { url: `${SITE}/player/${lineup.players[0].id}` });
+      await playerReady(tp.roster.length ? undefined : lineup.players[0].id);
       await settle();
       const playerId = await js(`document.querySelector('.mp').dataset.player`);
       const playerData = await api(`/api/player/${playerId}`);
@@ -1546,7 +1549,7 @@ try {
         sided: document.querySelectorAll('[data-part=results] .srow:not(.both)').length, latest: ${tidy}(document.querySelector('[data-part=results] :is(.srow, .mini)')),
         teamCard: !!document.querySelector('[data-part=team]'), notes: ${notes},
       })`);
-      console.log(`    player page, opened from the roster: "${pp.name}" | ${pp.facts} | team: ${pp.team} | tab title: ${pp.title}`);
+      console.log(`    player page, opened from ${where}: "${pp.name}" | ${pp.facts} | team: ${pp.team} | tab title: ${pp.title}`);
       console.log(`      ${pp.form ?? 'no form'} | next: ${pp.next ?? 'no match scheduled'}`);
       console.log(`      matches shown: ${pp.results} (${pp.sided} for the current team, with a win or loss) | the data has ${playerData.results?.length ?? 'none'} | latest: ${pp.latest ?? 'none'}`);
       console.log(`      a Team card: ${pp.teamCard ? 'YES' : 'none'} | notes in the cards' top right: ${pp.notes.join(' | ') || 'none'}`);
@@ -1566,9 +1569,13 @@ try {
       await shot(`player-${slug}`);
       await shot(`player-${slug}-full`, true);
       await onPhone(`the player page of ${pp.name}`, `player-${slug}`);
-      await tap('.pteam a');
-      await teamReady(lineup.team.id);
-      console.log(`      the team button on the player page leads back to: ${await text('.phead h1')}`);
+      const club = playerData.player.team;
+      if (tp.roster.length && club?.id !== lineup.team.id) throw new Error(`${pp.name} is in the roster of ${tp.name}, but the player page names another team`);
+      if (club) {
+        await tap('.pteam a');
+        await teamReady(club.id);
+        console.log(`      the team button on the player page leads to: ${await text('.phead h1')}`);
+      } else console.log('      the data has no team for this player, so there is no team button to press');
     }
   }
 
