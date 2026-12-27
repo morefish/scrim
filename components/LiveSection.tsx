@@ -110,7 +110,9 @@ function Hero({ m, following, up = null, now = null, open = false }: { m: Match;
     <article className={`hero ${up ? 'up' : ''} ${opens ? 'open' : ''}`} style={style} data-match={m.id} data-on={on ?? undefined} {...lean}>
       <span className="halves" aria-hidden="true"><i /><i /></span>
       <MatchLink m={m} note={here ? 'the stream starts' : undefined} onClick={here ? () => { view.watch.current = m.id; } : undefined} />
-      <header className="h-top late">
+      {/* Drawn with the card, not after it like the rest of the opening: the event's name is the biggest line of text on a phone, so
+          the browser times the whole page by it (Phase 12, speed: 5.8 s on a slowed phone while it faded in). */}
+      <header className="h-top">
         <span className="ev"><GameIcon game={m.game.name} /><span className="ev-n">{m.event.name}</span></span>
         <span className="h-end">{up ? startsText : on ? <span className="livetag">{AROUND[on]}</span> : m.stage.name}</span>
       </header>

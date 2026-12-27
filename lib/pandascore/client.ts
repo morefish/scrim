@@ -82,9 +82,9 @@ const notFound = (err: unknown): boolean => err instanceof PandaScoreError && er
 /** Asks PandaScore at most once per `seconds` for the same path, however many visitors ask. */
 const get = <T>(path: string, seconds: number, optional = false) => remember(path, seconds, () => request<T>(path, optional), notFound);
 
-/** Every match being played right now. Refreshed every 30 seconds. */
+/** Every match being played right now. Refreshed every 20 seconds (30 until Vercel's network began to keep the answer 10 more: ../share.ts). */
 export async function fetchRunning(): Promise<RawMatch[]> {
-  return (await get<RawMatch[]>('/matches/running?per_page=100', 30)).data;
+  return (await get<RawMatch[]>('/matches/running?per_page=100', 20)).data;
 }
 
 /** Every event that is under way, with all of its stages. Refreshed every 15 minutes. */

@@ -5,6 +5,7 @@
 
 import { getEvents, getUpcomingEvents } from '../../../lib/events';
 import { shownGame, upcomingEvents } from '../../../lib/home';
+import { shared } from '../../../lib/share';
 
 export async function GET(request: Request) {
   const when = new URL(request.url).searchParams.get('when');
@@ -15,7 +16,7 @@ export async function GET(request: Request) {
     const now = new Date();
     const all = when === 'upcoming' ? upcomingEvents(await getUpcomingEvents(now), now) : await getEvents(now);
     const events = all.filter((e) => shownGame(e.game.name));
-    return Response.json({ source: 'PandaScore', generatedAt: now.toISOString(), count: events.length, events });
+    return Response.json({ source: 'PandaScore', generatedAt: now.toISOString(), count: events.length, events }, shared(60, 600));
   } catch (err) {
     console.error('[api/events]', err instanceof Error ? err.message : err);
     return Response.json({ error: 'Events are unavailable right now.' }, { status: 502 });

@@ -1,5 +1,6 @@
 // Loads JSON from one of our own /api routes, in the browser.
 
+import { takeEarly } from './early';
 import type { Match } from './types';
 
 /**
@@ -14,7 +15,7 @@ export class LoadError extends Error {
 }
 
 export async function getJson<T>(url: string, signal?: AbortSignal): Promise<T> {
-  const res = await fetch(url, { signal });
+  const res = (await takeEarly(url)) ?? (await fetch(url, { signal }));
   if (!res.ok) {
     const body = (await res.json().catch(() => null)) as { error?: unknown } | null;
     throw new LoadError(`${url} answered ${res.status}`, typeof body?.error === 'string' ? body.error : null, res.status);

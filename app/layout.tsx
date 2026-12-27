@@ -4,6 +4,7 @@ import localFont from 'next/font/local';
 import type { ReactNode } from 'react';
 import { GameSprite } from '../components/GameMark';
 import { Header } from '../components/Header';
+import { ASK_EARLY } from '../lib/early';
 import './globals.css';
 import { Providers } from './providers';
 
@@ -38,7 +39,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={`${text.variable} ${figures.variable}`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: BEFORE_PAINT }} />
+        <script dangerouslySetInnerHTML={{ __html: `${BEFORE_PAINT};${ASK_EARLY}` }} />
         {/* Every page draws team logos from this host. Opening the connection early gets the first logos on screen sooner. */}
         <link rel="preconnect" href="https://cdn-api.pandascore.co" crossOrigin="anonymous" />
       </head>

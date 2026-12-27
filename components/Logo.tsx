@@ -3,10 +3,11 @@
 // A team or event logo. Handles the three cases the data throws at us:
 // a logo that is too dark for a dark page, a team with no logo, and a side that is not decided yet.
 
-import { useState, type CSSProperties } from 'react';
+import { useRef, useState, type CSSProperties } from 'react';
 import { fit, record, thumb, useTone } from '../lib/logo-tone';
 import { css, hueOf, pair, shade } from '../lib/team-color';
 import type { Competitor } from '../lib/types';
+import { useNear } from '../lib/use-near';
 
 export interface LogoSource {
   name: string;
@@ -41,14 +42,15 @@ function Picture({ url, full, mini, under, fallback }: { url: string; full: bool
   // 0: the small copy. 1: the full-size image. 2: no image could be loaded.
   const [step, setStep] = useState(full ? 1 : 0);
   const [waits, setWaits] = useState(under);
+  const box = useRef<HTMLSpanElement>(null);
+  const near = useNear(box, url, full);
   if (step > 1) return mini ? null : <span className="lg ini" aria-hidden="true">{fallback}</span>;
   return (
-    <span className={`lg${mini ? ' org' : ''}${tone?.flat ? ' flat' : ''} ${fit(tone)}`}>
+    <span ref={box} className={`lg${mini ? ' org' : ''}${tone?.flat ? ' flat' : ''} ${fit(tone)}`}>
       <img
-        src={step === 0 ? thumb(url) : url}
+        src={!near ? undefined : step === 0 ? thumb(url) : url}
         crossOrigin="anonymous"
         alt=""
-        loading={full ? 'eager' : 'lazy'}
         style={waits && step === 1 ? { background: `url("${thumb(url)}") center / contain no-repeat` } : undefined}
         onLoad={(e) => { setWaits(false); record(url, e.currentTarget); }}
         onError={() => setStep((s) => s + 1)}

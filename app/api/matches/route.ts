@@ -4,6 +4,7 @@
 
 import { shownGame } from '../../../lib/home';
 import { getMatches, rangeAllowed } from '../../../lib/matches';
+import { shared } from '../../../lib/share';
 
 const DAY = 86_400_000;
 
@@ -20,7 +21,7 @@ export async function GET(request: Request) {
   try {
     // Only the games the site shows (lib/home.ts, GAMES).
     const matches = (await getMatches(from, to, now)).filter((m) => shownGame(m.game.name));
-    return Response.json({ source: 'PandaScore', generatedAt: now.toISOString(), from: from.toISOString(), to: to.toISOString(), count: matches.length, matches });
+    return Response.json({ source: 'PandaScore', generatedAt: now.toISOString(), from: from.toISOString(), to: to.toISOString(), count: matches.length, matches }, shared(10));
   } catch (err) {
     console.error('[api/matches]', err instanceof Error ? err.message : err);
     return Response.json({ error: 'Scores are unavailable right now.' }, { status: 502 });

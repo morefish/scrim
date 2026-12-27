@@ -10,7 +10,7 @@ export function Header() {
   return (
     <header className="wrap top">
       {/* From another page the logo leads back to the scores, so that page arrives from the left. On the scores it changes nothing. */}
-      <Link className="brand" href="/" onClick={() => { if (location.pathname !== '/') goingBack(); }} aria-label="Scrim, home">
+      <Link className="brand" href="/" prefetch={false} onClick={() => { if (location.pathname !== '/') goingBack(); }} aria-label="Scrim, home">
         <svg viewBox="-2 -2 36 36" aria-hidden="true"><rect className="fill-brand" width="32" height="32" rx="9" /><path className="fill-white" d="M25 4.75H13A7 7 0 0 0 13 18.75H19A1.5 1.5 0 0 1 19 21.75H7V27.25H19A7 7 0 0 0 19 13.25H13A1.5 1.5 0 0 1 13 10.25H25z" /></svg>
         <span>scrim</span>
       </Link>
