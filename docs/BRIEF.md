@@ -802,6 +802,11 @@ Deploy, set the key on the host, share the URL. Run the security review first.
 - **Done when:** a friend opens the URL in their own browser and stars a team; the server log shows requests under budget.
 - **STOP.** Project done-when checklist (section 2) gets walked end to end.
 
+### Phase 12 — The refined look (planned 2026-12-26, waiting for Collin's OK)
+Today's layout with its own identity: a neutral near-black ground, team colours as whole areas, Mona Sans with numerals cut from the logo's S, a 12-column grid, and motion that opens from the line between the two teams. The drawings, the steps and what changes are in `PROGRESS.md`, "Phase 12 plan". Until it is OK'd and built, "Look and feel" above and the Phase 11 notes describe the site.
+- **Done when:** every page matches its drawing at 1440px and 360px; Lighthouse on the live address is 90 or more on a slowed phone; page movement is 0.1 or less; nothing the site does today is lost.
+- **STOP** after the speed step, the home page, the match page, the other pages, and before going live.
+
 ### Later (not scheduled, not approved)
 Installable (home-screen) app. Push notifications. Accounts and favorite sync. Fighting games and battle royales via start.gg (Street Fighter 6 and Tekken 8 were built as Phase 10, then shelved before the deploy, maybe for a separate fighting-game site: Collin, 2026-12-08; the work is on the local branch `fighting-games`). Deadlock (Collin, 2026-12-08: "eventually it will be added"). Player photos where PandaScore has none (Collin, 2026-12-08). Both were planned through Liquipedia's data API, which refused us free access on 2026-12-10, so neither has a source now. Dota 2 deep stats via OpenDota. Calendar export. Public launch and licensing review.
 

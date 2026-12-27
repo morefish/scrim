@@ -20,6 +20,103 @@ Read `docs/BRIEF.md` first. Work one phase at a time. Stop at every gate.
 
 **Phase 9 began as a new look for the site, made with Open Design (Collin, 2026-12-08: "Can we move on to the Open Design new look and feel for the site?").** Collin's answers: "New style, same layout"; what bothers Collin: "Too plain", "Just want fresher". Phase 9 plan below. **Collin OK'd it on 2026-12-08 ("The plan looks good")** and reconnected Open Design, with two ideas to try "if they look good": (1) "The game's icon somewhere next to whatever tournament/match is going on so at a glance people know what it's associated with"; (2) "a logo icon for the site name". Both go into the Open Design brief. Assumed: the name "Scrim" stays (the live address uses it). Game logos are their makers' trademarks: fine for friends, on the "before going public" list. Building step 1.
 
+**Phase 12 (the refined look) is PLANNED, waiting for Collin's OK (2026-12-26).** Drawn on a private canvas and gone through with Collin page by page; no site code written. The plan is right below.
+
+## Phase 12 plan (2026-12-26): the refined look (WAITING for Collin's OK)
+
+Collin, 2026-12-26: "I want to redesign this site, but with a better design sense so this doesn't just look like every other AI website. Better color theory, better typography, better UI/UX, utilizing a proper grid system, cool distinct animations." Then, of three bold directions: "a little too extreme. I still like the current layout to an extent and think we should work off of that."
+
+**Goal.** The site built as the drawings Collin went through page by page, with its motion, nothing lost (same data, same rules), and a phone score of 90 or more on Lighthouse, which today's site does not reach.
+
+**The drawings.** A private canvas, "Scrim redesign directions": https://claude.ai/artifact/EBhDb5At6kZQk6njTmkCJh, its two top rows. Collin's words on them: "Use near-black"; the match page, "The layout is looking good"; the event, team and player pages, "Looking good", with two notes, both drawn since: a game's time holds still under the mouse, and live is a circle, never a rectangle.
+
+### The look, as drawn
+
+| Part | What it is |
+|---|---|
+| Ground | Neutral, no tint: page `#0A0A0A`, raised `#1E1E1E`, line `#3A3A3A`, quiet text `#ABABAB`, text white. Of 103 real logos measured, this ground hides the least |
+| Red | `#FF4F5C`: live, and the tab or stage you are on. Nothing else |
+| Team colour | Fills whole areas: the big card's halves, score plates, page headers. Evened, so white text always reads on it |
+| Type | Mona Sans, wide (125%) for headings. Scores and times in Scrim Figures, numerals cut from the logo's S |
+| The dash | The S's middle bar: between scores, under the open tab |
+| Live | A circle with a soft pulse: red on the ground, white on a team's colour; still and small in tight spots |
+| Grid | 12 columns, 24px gutters, 1232px wide: 8 for the main column, 4 for the side |
+| Boxes | Most borders and cards are gone. Space and alignment do their work |
+
+### What has to be true at the end
+
+1. Every page matches its drawing at 1440px and 360px, and holds together between those widths.
+2. Lighthouse on the live address: 90 or more on a slowed phone, desktop no lower than today's 98.
+3. Page movement while loading 0.1 or less on every page. Nothing shifts when details, lineups or more rows arrive.
+4. White text on any team colour has a contrast of 4.5 or more, checked over every logo we have saved.
+5. With reduce motion on, nothing moves. On a touch screen nothing depends on hovering. Whatever hovering shows, keyboard focus shows too.
+6. The switched-off features (Hide scores, following, Your teams) can still be switched back on whole.
+
+### Steps
+
+`main` keeps today's look until step 6. The work is on the branch `claude/vigilant-euler-e802qd`. Each gate stops for Collin's OK.
+
+**0. Ready to build.**
+- The drawings saved in the project (`docs/design-review/phase-12/`: pictures of each page, their source, the two numeral fonts, notes), so they do not depend on the canvas.
+- The checks made to run where the work is done. In a cloud session that needs the PandaScore key, which Collin adds in a secure form (Claude never sees it), and the check pointed at the browser that is there (`EDGE_PATH`).
+- Done when: type-check, tests, build and the check's `--load` pass on today's look, and today's Lighthouse scores are taken on that same machine as the "before".
+
+**1. Speed first, still in today's look.** The phone scored 87 on the live address on 2026-12-26 (4.1 s for the biggest thing drawn). That thing waits in line: the scripts load, only then are the match lists asked for, and Vercel passes every one of those requests through to our server (`x-vercel-cache: MISS`; `/api/live` took 1.2 s once).
+- Ask for the live list and today's list from the small script in the page's head, before the big scripts arrive. It knows the visitor's day, which the server does not.
+- Let Vercel hold the live and day lists for about 10 seconds, so visitors share them. Scores still change on screen within the brief's 60 seconds. It saves PandaScore calls too.
+- Then try the opening motion on the real page, bare, and measure what it costs.
+- Done when: a slowed phone scores 90 or more (the middle of three runs) with the opening on, once with a live match and once with none. If it cannot: the opening gets shorter, then the score shows at once and only the colours open. The layout is not what gives.
+- **GATE: the numbers.**
+
+**2. The parts every page shares.**
+- Colours, Mona Sans, Scrim Figures, the grid, the dash, the live circle, score plates, section headings. Fonts go from 88 KB to about 100 KB: Mona Sans (98 KB, with its widths) and the numerals (2 KB) replace both of today's.
+- **Team colours** (`lib/team-color.ts`, with tests). In the drawings they were set by hand. On the site: a saved list for the logos we know, made by a script, so the big card opens in the right colours at once; a logo not on it is measured in the browser as today, grey until then, and remembered in that browser. Rules for the hard cases: a logo with no colour gets grey; two teams of nearly the same colour are told apart by lightness; a logo that would sink into its own colour gets a darker panel or the light tile.
+- **Motion** (`components/Motion.tsx`): one set of timings, "open from the centre line", "rows fill from the middle", "what you press grows into the page".
+- Done when: the tests pass over every saved logo, and a sheet of 40 real teams looks right by eye.
+
+**3. The home page.** Header, tabs, the big card, live rows, schedule, Events. The dark box with the dash is the placeholder, so waiting for the lists looks like the start of the opening, not a grey shimmer.
+- Done when: it matches the drawing; the check's `--load`, `--busy` and `--around` pass; the phone score is still 90 or more. **GATE.**
+
+**4. The match page, and moving between pages.** The header, the games as blocks, the stream, the facing lineups, Dota 2 and CS2 details under the blocks at full width.
+- The row you press grows into the header; "All matches" shrinks it back. It moves the page's own elements, not pictures of the page: browser view transitions showed a squashed page on Collin's screen in Phase 9d. The browser's own Back stays instant, as now.
+- Done when: it matches the drawing; `--details` and `--cs2` pass; Collin has tried the page changes on his own screen, at a Vercel preview address. **GATE.**
+
+**5. The event, team and player pages.** One shared header, stages as blocks, standings with each team's round marks, lineups opening over the page, the bracket with its lit path, results that grow as you scroll.
+- Done when: they match the drawings; `--pages` passes in two games. **GATE.**
+
+**6. Out with the old, and live.** Old styles and fonts removed; `CLAUDE.md`, the brief and this file made true; the whole browser check, the one run kept for before going live; page weight against today's 327 KB (limit +10%). **GATE**, then merged into `main`. After that: `--load` and Lighthouse on the live address, once while a match is live, so the pulse is measured at last. If the live site breaks, Vercel's previous version goes back up at once.
+
+### Built without a drawing, and shown at the gates
+
+As Phase 11's later pages were, straight from the look:
+- Home: Up next, nothing on, pre-shows and post-shows, "more live" opened, live rows in the schedule, Upcoming events with the organisers' logos, open search.
+- Match: one that has not started, the CS2 maps, a replay.
+- Event: a stage with no table or bracket. Team and player: nothing coming up, one-on-one games.
+- Loading and error states, and widths between phone and desktop.
+
+### Decisions this changes
+
+- **The event page's Teams card goes** (it came first since 2026-12-11). The standings name every team; a row opens its players. A stage with no standings keeps a list of its teams.
+- **The player page gets an Events list** at the side, worked out from the matches it already loads.
+- **The time each game started goes** from the match page. How long it took stays.
+- **Motion on the first paint**, ruled out in Phase 9d for speed, comes back as the opening. That is why step 1 comes first.
+- Big Shoulders, Instrument Sans, the glow and weave on cards, and most card borders go.
+
+### Kept
+
+No new packages. The word "tier" never shows. No "Show all", no "Watch live" button on the big card, dark only. A loop only ever moves or fades. Placeholders are as tall as what replaces them. Each part keeps its old class name, so the browser check still finds it.
+
+### Risks
+
+- **Phone speed**: step 1, before anything is built on it.
+- **Colours for teams nobody chose by hand**: the sheet of 40 in step 2 is there to catch bad ones early.
+- **Round marks and "Round 5 of 6"** need a stage whose matches say their round. Where they do not, the marks show in the order played and the line is left out.
+- **Player photos**: only some are cut-outs. The rest get the framed tile.
+
+### Phase 11
+
+Proposed: this OK also closes Phase 11. Its look is live; its one open point, the phone score, becomes step 1 here, and the pulse is measured in step 6.
+
 ## Phase 11 plan (2026-12-16): Tailwind and shadcn/ui (OK'd by Collin, 2026-12-16: "Yes, this is ok to start")
 
 Collin, 2026-12-16, after the component research (Base UI, shadcn/ui, Aceternity): "Kinda leaning more towards C" (a full move to Tailwind and shadcn/ui).
@@ -1416,3 +1513,5 @@ Re-capturing the samples will break the few tests that pin one known match (1834
 - 2026-12-17 — Phase 11 step 5, **pieces 2 to 4 done** (shared parts, team page, player page). The match page's card parts (`CARD`, `CardHead`, `Quiet`, `Back`, `CHIP`, the page, crumbs and grid classes) moved into `components/PageParts.tsx`; the match page imports them. New there: `MORE` ("Show all"), the page header (`PHEAD`, `PH_MAIN`, `PH_TITLE`, `PH_FACTS`, `PH_ACTS`: the featured card's light, rim and weave, a 96px logo in its halo, a 48px title), `EV` and `DIM`. The result rows (`SideRow`) are the home page's 48px rows (on a phone two lines, the mark beside both); the event headings, the W/L squares, the next match card (the featured card's look, a 64px time), Roster (the match page's lineup rows) and the Events and team rows (the home page's Events row, `EROW`/`EINFO` in `TeamView.tsx`) are on shadcn's Card. The page placeholder is as tall as the new header: 180px, on a phone 270px for a team or player and 170px for an event (measured). 79 old lines left `@layer legacy`. Check (`docs/evidence/phase-11-pages/2-to-4/browser-check.txt`, exit 2): steps 17 to 30 passed, nothing sideways at 360px on any event, team or player page, event pages moved 0.009, console clean; the one NOT TESTED is Cito's maps. Screenshots beside it (`team-*`, `player-*`).
 - 2026-12-17 — Phase 11 step 5, **piece 5 done** (the event page): the stage buttons are the home page's day buttons; Teams, Standings, Matches and Bracket on shadcn's Card; the table has the match page's cells; the bracket's boxes, round headings and sides are Tailwind classes, its tree rules (sections, columns, the lines between rounds, the phone's list) moved unchanged to `@layer components` (on a phone below 768px now, as the rest of the new look, not 720px). Check (`docs/evidence/phase-11-pages/5-event/browser-check.txt`, exit 2): event pages moved 0.003, nothing sideways at 360px (standings, bracket, an open team), console clean; the one NOT TESTED is Cito's maps.
 - 2026-12-17 — Phase 11 step 5, **piece 6 done**: the page frame's old rules (`.mp`, `.crumbs`, `.back`, `.mgrid`, `.mcol`, `.mrail`) left too, their last jobs in the classes (the crumbs' event line hides what spills; on a phone the match page's stage name gives way). 148 old lines removed from `@layer legacy` in step 5, and 26 moved to `@layer components`. Gate evidence in `docs/evidence/phase-11-pages/6-gate/`: `checks.txt` (type-check clean, 339 tests pass, build clean, check-bundle PASS), the whole browser check (`browser-check.txt`, exit 2: every part tried passed; 3 NOT TESTED, none on these pages: no match was live at the time, so no stream to play and no live schedule row, and no Cito maps; console clean; event pages moved 0.003, the match page 0.005, the home page 0.001 to 0.003; event, team and player pages in two games, nothing sideways at 360px), and `beside-desktop.png` / `beside-phone.png` (the team, player and event pages beside the approved home and match pages). `CLAUDE.md` updated. **At the step 5 GATE.** Not committed.
+- 2026-12-26 — The Live now fix went live (`5fd1739`). Lighthouse on the live address after it, from the cloud session, one run each, no match live: a slowed phone 87 (movement 0.003, biggest thing drawn 4.1 s), desktop 99 (0.002). Before it, the same day: 77 and 98. The pulse is still not measured on the live site.
+- 2026-12-26 — The redesign. Three bold directions drawn, turned down ("a little too extreme"); then today's layout refined: near-black ground, Mona Sans, numerals cut from the logo, team colours evened, motion from the centre line. Home, match, event, team and player pages drawn, desktop and phone. **Phase 12 plan written, waiting for the OK.** For it, checked: font sizes from Google Fonts (Mona Sans with widths 98 KB; Big Shoulders 58 and Instrument Sans 30 today), and the live site's own answers (`/api/live`, `/api/matches` and `/api/events` all miss Vercel's cache).
