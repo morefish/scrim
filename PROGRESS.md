@@ -22,7 +22,7 @@ Read `docs/BRIEF.md` first. Work one phase at a time. Stop at every gate.
 
 **Phase 11 is CLOSED (2026-12-27, with Collin's OK of the Phase 12 plan).** Its last open item, a phone score of 90 on the live address, moved into Phase 12.
 
-**Phase 12 (the refined look): the event, team and player pages are BUILT and wait at their gate (2026-12-27).** So every page now has the new look. The match page's gate is passed (Collin, 2026-12-27: "Build the other pages"). Next, after Collin's OK: speed (step 1, moved here: "we can address the other issues like speed later"), then step 6, going live. All on the branch `claude/vigilant-euler-e802qd`; `main` and the live site keep the Phase 11 look. The records are under "Steps 2 and 3, as built", "Step 4, as built" and "Step 5, as built" in the plan below.
+**Phase 12 (the refined look) goes LIVE before the speed work (Collin, 2026-12-27: "Can we push this to live first before we begin on speed").** Every page has the new look. The last gate, the event, team and player pages, is passed with that. The whole browser check ran before the merge into `main` (`docs/evidence/phase-12/6-live/checks.txt`). STILL OPEN: speed (step 1: a phone score of 90 or more, the old look last scored 87; the home page was about 1.1 MB against 327 KB when last looked at, mostly team logos), and the clean-up of old styles from step 6. The records are under "Steps 2 and 3, as built", "Step 4, as built" and "Step 5, as built" in the plan below.
 
 ## Phase 12 plan (2026-12-26): the refined look (OK'd by Collin, 2026-12-26: "Start the build")
 
@@ -56,14 +56,14 @@ Collin, 2026-12-26: "I want to redesign this site, but with a better design sens
 
 ### Steps
 
-`main` keeps today's look until step 6. The work is on the branch `claude/vigilant-euler-e802qd`. Each gate stops for Collin's OK.
+`main` kept the old look until 2026-12-27, when the new one went live ahead of the speed step, as Collin asked. The work is on the branch `claude/vigilant-euler-e802qd`. Each gate stops for Collin's OK.
 
 **0. Ready to build.**
 - The drawings saved in the project (`docs/design-review/phase-12/`: pictures of each page, their source, the two numeral fonts, notes), so they do not depend on the canvas.
 - The checks made to run where the work is done. In a cloud session that needs the PandaScore key, which Collin adds in a secure form (Claude never sees it), and the check pointed at the browser that is there (`EDGE_PATH`).
 - Done when: type-check, tests, build and the check's `--load` pass on today's look, and today's Lighthouse scores are taken on that same machine as the "before".
 
-**1. Speed first, still in today's look. (MOVED, 2026-12-27: Collin wants the look built first and speed later. It is done before step 6, on the new look.)** The phone scored 87 on the live address on 2026-12-26 (4.1 s for the biggest thing drawn). That thing waits in line: the scripts load, only then are the match lists asked for, and Vercel passes every one of those requests through to our server (`x-vercel-cache: MISS`; `/api/live` took 1.2 s once).
+**1. Speed first, still in today's look. (MOVED, 2026-12-27: Collin wants the look built first, then live, and speed after that.)** The phone scored 87 on the live address on 2026-12-26 (4.1 s for the biggest thing drawn). That thing waits in line: the scripts load, only then are the match lists asked for, and Vercel passes every one of those requests through to our server (`x-vercel-cache: MISS`; `/api/live` took 1.2 s once).
 - Ask for the live list and today's list from the small script in the page's head, before the big scripts arrive. It knows the visitor's day, which the server does not.
 - Let Vercel hold the live and day lists for about 10 seconds, so visitors share them. Scores still change on screen within the brief's 60 seconds. It saves PandaScore calls too.
 - Then try the opening motion on the real page, bare, and measure what it costs.
