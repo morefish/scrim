@@ -1,0 +1,35 @@
+Lighthouse 13.7.0, a slowed phone, on the work machine (benchmark about 2,900). 2026-12-27.
+Busy hour: 19 live matches from fixtures/live-busy.json stand in for /api/live. Copies of the site run here unless it says live address.
+
+== BEFORE. The live address (the new look, a488561), nothing live
+m1.json 89 FCP 1246 LCP 3723 SI 2223 TBT 76 CLS 0.000 | observed LCP 1712 FCP 529 | bench 2915.5 | reqs 57 KB 940 img 34 bad 0
+m2.json 94 FCP 1102 LCP 3069 SI 1933 TBT 63 CLS 0.000 | observed LCP 1367 FCP 384 | bench 2863.5 | reqs 57 KB 940 img 34 bad 0
+m3.json 91 FCP 922 LCP 3464 SI 1655 TBT 66 CLS 0.000 | observed LCP 1157 FCP 291 | bench 2951 | reqs 57 KB 940 img 34 bad 0
+
+== BEFORE. Here, nothing live (2 runs)
+m1.json 84 FCP 910 LCP 4540 SI 1110 TBT 68 CLS 0.000 | observed LCP 1049 FCP 71 | bench 2913 | reqs 57 KB 937 img 34 bad 0
+m2.json 92 FCP 905 LCP 3295 SI 1022 TBT 67 CLS 0.000 | observed LCP 319 FCP 109 | bench 2951.5 | reqs 57 KB 937 img 34 bad 0
+
+== BEFORE. Here, busy hour, its list sent uncompressed
+m1.json 77 FCP 911 LCP 5793 SI 2017 TBT 153 CLS 0.002 | observed LCP 1702 FCP 84 | bench 2967.5 | reqs 64 KB 1131 img 41 bad 0
+m2.json 76 FCP 910 LCP 6818 SI 2482 TBT 69 CLS 0.002 | observed LCP 1194 FCP 114 | bench 2957.5 | reqs 64 KB 1131 img 41 bad 0
+m3.json 77 FCP 910 LCP 5790 SI 2265 TBT 153 CLS 0.002 | observed LCP 2017 FCP 72 | bench 2816.5 | reqs 64 KB 1131 img 41 bad 0
+
+== AFTER. Here, nothing live
+m1.json 88 FCP 918 LCP 3815 SI 1304 TBT 113 CLS 0.000 | observed LCP 1311 FCP 120 | bench 2939.5 | reqs 32 KB 575 img 12 bad 0
+m2.json 92 FCP 909 LCP 3237 SI 1100 TBT 65 CLS 0.000 | observed LCP 790 FCP 79 | bench 2952.5 | reqs 33 KB 578 img 13 bad 0
+m3.json 92 FCP 906 LCP 3239 SI 941 TBT 85 CLS 0.000 | observed LCP 309 FCP 94 | bench 2977.5 | reqs 32 KB 575 img 12 bad 0
+
+== AFTER. Here, busy hour, its list sent uncompressed (compare with BEFORE)
+m1.json 90 FCP 910 LCP 3460 SI 1850 TBT 134 CLS 0.002 | observed LCP 295 FCP 111 | bench 2993.5 | reqs 38 KB 730 img 18 bad 0
+m2.json 90 FCP 911 LCP 3464 SI 1730 TBT 136 CLS 0.002 | observed LCP 764 FCP 83 | bench 2950 | reqs 39 KB 733 img 19 bad 0
+m3.json 90 FCP 912 LCP 3476 SI 1949 TBT 147 CLS 0.002 | observed LCP 279 FCP 77 | bench 2866 | reqs 38 KB 730 img 18 bad 0
+
+== AFTER. Here, busy hour, its list sent compressed, as the live address does
+m1.json 92 FCP 921 LCP 3250 SI 1969 TBT 122 CLS 0.002 | observed LCP 1103 FCP 127 | bench 2908.5 | reqs 39 KB 711 img 19 bad 0
+m2.json 92 FCP 912 LCP 3300 SI 1715 TBT 119 CLS 0.002 | observed LCP 748 FCP 77 | bench 2869 | reqs 39 KB 711 img 19 bad 0
+m3.json 92 FCP 911 LCP 3174 SI 1877 TBT 147 CLS 0.002 | observed LCP 330 FCP 130 | bench 2980.5 | reqs 38 KB 707 img 18 bad 0
+
+== AFTER. Desktop, busy hour (1 run)
+m1.json 98 FCP 252 LCP 1112 SI 508 TBT 0 CLS 0.001 | observed LCP 1457 FCP 119 | bench 2929.5 | reqs 52 KB 984 img 32 bad 0
+

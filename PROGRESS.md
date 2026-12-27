@@ -70,6 +70,13 @@ Collin, 2026-12-26: "I want to redesign this site, but with a better design sens
 - Done when: a slowed phone scores 90 or more (the middle of three runs) with the opening on, once with a live match and once with none. If it cannot: the opening gets shorter, then the score shows at once and only the colours open. The layout is not what gives.
 - **GATE: the numbers.**
 
+**Step 1, as built (2026-12-27, on the new look; on the work branch, not live; WAITING at the gate).** Numbers: `docs/evidence/phase-12/1-speed/`. The middle of three runs on a slowed phone:
+- Busy hour (19 live, a saved list): 77 before, 90 after, with the list sent uncompressed both times; 92 with it compressed, as the live address sends it. Nothing live: 92 after; before, 84 and 92 here (two runs) and 91 on the live address.
+- The page weighs 575 KB with nothing live (937 before) and 707 KB in a busy hour (1,131 before; 23 KB of that is the compression). The plan's 327 KB plus 10% is NOT met: scripts are 189 KB, fonts 99 KB, and PandaScore's smallest logos are 200px pictures of up to 44 KB, drawn at 17 to 24px. Making them smaller ourselves would use Vercel's 5,000 pictures a month: Collin's call, not needed for the bar.
+- What changed: the live list and today's are asked for by the script in the head (`lib/early.ts`); Vercel keeps them 10 seconds and the events 60 (`lib/share.ts`), and the server keeps the live list 20 seconds, not 30, so scores stay within 60; logos load only near the screen (`lib/use-near.ts`); the big card's top line shows at once, not faded in; the logo in the header no longer loads the home page a second time.
+- The opening stays whole: nothing in it was shortened but that line.
+- Checked: types, 361 tests, build, `check-bundle`, `--home`, `--busy`, `--pages`, `--match`. NOT TESTED: a live match (none was on), Cito's maps (no key here). NOT MEASURED: the live address with these changes.
+
 **2. The parts every page shares.**
 - Colours, Mona Sans, Scrim Figures, the grid, the dash, the live circle, score plates, section headings. Fonts go from 88 KB to about 100 KB: Mona Sans (98 KB, with its widths) and the numerals (2 KB) replace both of today's.
 - **Team colours** (`lib/team-color.ts`, with tests). In the drawings they were set by hand. On the site: a saved list for the logos we know, made by a script, so the big card opens in the right colours at once; a logo not on it is measured in the browser as today, grey until then, and remembered in that browser. Rules for the hard cases: a logo with no colour gets grey; two teams of nearly the same colour are told apart by lightness; a logo that would sink into its own colour gets a darker panel or the light tile.

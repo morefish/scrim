@@ -1,0 +1,11 @@
+== --home: exit 0
+  passed, and every part was tried
+== --busy: exit 0
+  passed, and every part was tried
+== --pages: exit 2
+  NOT TESTED: no finished top-tier CS2 match of the last three days has maps from Cito.
+  passed what it could try, but 1 part(s) could not be tried: see the lines marked "NOT TESTED"
+== --match: exit 2
+  NOT TESTED: no live match with a Twitch, YouTube, or Kick stream is on the home page right now, other than the featured card with no schedule row (0 live).
+  NOT TESTED: no live match is in today's schedule right now.
+  passed what it could try, but 2 part(s) could not be tried: see the lines marked "NOT TESTED"
