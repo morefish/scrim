@@ -5,6 +5,8 @@
 
 import { useState, type CSSProperties } from 'react';
 import { fit, record, thumb, useTone } from '../lib/logo-tone';
+import { css, hueOf, pair } from '../lib/team-color';
+import type { Competitor } from '../lib/types';
 
 export interface LogoSource {
   name: string;
@@ -38,7 +40,7 @@ function Picture({ url, full, mini, fallback }: { url: string; full: boolean; mi
   const [step, setStep] = useState(full ? 1 : 0);
   if (step > 1) return mini ? null : <span className="lg ini" aria-hidden="true">{fallback}</span>;
   return (
-    <span className={`lg${mini ? ' org' : ''} ${fit(tone)}`}>
+    <span className={`lg${mini ? ' org' : ''}${tone?.flat ? ' flat' : ''} ${fit(tone)}`}>
       <img
         src={step === 0 ? thumb(url) : url}
         crossOrigin="anonymous"
@@ -76,4 +78,24 @@ export function useWash(a: LogoSource | null | undefined, b: LogoSource | null |
   if (one?.color) style['--c1'] = one.color;
   if (two?.color) style['--c2'] = two.color;
   return style as CSSProperties;
+}
+
+/**
+ * The two colours a match is painted in (Phase 12, lib/team-color.ts), as `--c1` and `--c2`. The server sends each known team's
+ * hue with it. For a team not on that list the colour is read from its logo once that has loaded in the page: nothing is
+ * downloaded for it, and it is grey until then.
+ */
+export function useTeamColors(a: Competitor | null | undefined, b: Competitor | null | undefined): CSSProperties {
+  const one = useHue(a);
+  const two = useHue(b);
+  const [c1, c2] = pair(one, two);
+  return { '--c1': css(c1), '--c2': css(c2) } as CSSProperties;
+}
+
+function useHue(c: Competitor | null | undefined): number | null {
+  // The same address the logo on the page has (see Logo).
+  const tone = useTone(c && c.hue === undefined ? c.logoDark ?? c.logo : null, false);
+  if (c?.hue !== undefined) return c.hue;
+  const rgb = tone?.color?.match(/\d+/g)?.map(Number);
+  return rgb && rgb.length === 3 ? hueOf(rgb[0], rgb[1], rgb[2]) : null;
 }

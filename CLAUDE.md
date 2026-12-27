@@ -11,7 +11,7 @@ A website that shows live, recent, and coming esports matches across nine games 
 
 ## Stack
 
-Next.js 16 (App Router), React 19, TypeScript (strict), TanStack Query 5, Vitest. Styles in `app/globals.css`: on the branch `redesign` (Phase 11, since 2026-12-17) Tailwind CSS v4 (its Turbopack loader in `next.config.ts`) and shadcn/ui on Base UI (`components.json`, `lib/utils.ts`, the `@/` alias; packages `cn`, `class-variance-authority`, `lucide-react`, `tw-animate-css`, `@base-ui/react` (for the Popover, since 2026-12-17; `npx shadcn add` wrote `components/ui/popover.tsx` but did not install it), and `shadcn` for adding components), with Tailwind's reset and shadcn's base rules (since step 6, 2026-12-18); on `main`, until the merge, plain CSS. Fonts through `next/font` (Big Shoulders and Instrument Sans, since Phase 9). Country flags from `flag-icons` (MIT, since 2026-12-08; its styles are imported by `components/Flag.tsx` only, so the home page does not load them). No other packages: ask before adding one.
+Next.js 16 (App Router), React 19, TypeScript (strict), TanStack Query 5, Vitest. Styles in `app/globals.css`: on the branch `redesign` (Phase 11, since 2026-12-17) Tailwind CSS v4 (its Turbopack loader in `next.config.ts`) and shadcn/ui on Base UI (`components.json`, `lib/utils.ts`, the `@/` alias; packages `cn`, `class-variance-authority`, `lucide-react`, `tw-animate-css`, `@base-ui/react` (for the Popover, since 2026-12-17; `npx shadcn add` wrote `components/ui/popover.tsx` but did not install it), and `shadcn` for adding components), with Tailwind's reset and shadcn's base rules (since step 6, 2026-12-18); on `main`, until the merge, plain CSS. Fonts through `next/font` (since Phase 12: Mona Sans, and the site's own numerals, `app/fonts/`, as `--font-f`; Big Shoulders and Instrument Sans before). Country flags from `flag-icons` (MIT, since 2026-12-08; its styles are imported by `components/Flag.tsx` only, so the home page does not load them). No other packages: ask before adding one.
 
 ## Commands
 
@@ -22,6 +22,7 @@ Next.js 16 (App Router), React 19, TypeScript (strict), TanStack Query 5, Vitest
 | Build | `npm run build` |
 | Key is in no file sent to browsers | `node --env-file-if-exists=.env.local scripts/check-bundle.mjs` |
 | Whole site in a real browser | `node --env-file-if-exists=.env.local scripts/browser-check.mjs docs/evidence/phase-N` |
+| Only the home page: steps 1 to 7 and 28, no stream opened (about 60 s) | add `--home` |
 | Only the page-load step (about 35 s) | add `--load` |
 | Only steps 17 and later | add `--pages` |
 | Only step 26, Dota 2 game details (about 40 s) | add `--details` |
@@ -29,6 +30,7 @@ Next.js 16 (App Router), React 19, TypeScript (strict), TanStack Query 5, Vitest
 | Only step 29, the stream before and after a match (about 30 s) | add `--around` |
 | Only step 30, the maps of a big finished CS2 match, from Cito (about 30 s) | add `--cs2` |
 | A CSS change leaves every page looking the same (Phase 11): save the pages from one build, then compare after another build | `node --env-file-if-exists=.env.local scripts/css-same.mjs snap <dir>` (after `npm run build`; reuse the first folder's `pages.json` in the second), then `node scripts/css-same.mjs compare <before> <after> <out>` |
+| Team colours read from their logos again (about 16 PandaScore calls; writes `lib/team-hues.json`) | `node --env-file-if-exists=.env.local scripts/team-hues.mjs [folder for a sheet of 40 teams]` |
 | Lighthouse, phone and desktop | `node --env-file-if-exists=.env.local scripts/lighthouse.mjs docs/evidence/phase-N`. **Paused until the site is live** (Collin, 2026-12-07); then run against the real address. |
 
 The browser check exits 0 on a full pass, 2 when it passed but could not try something ("NOT TESTED"), 1 on a failure.
@@ -60,6 +62,17 @@ The browser check exits 0 on a full pass, 2 when it passed but could not try som
 - `mockups/`: the approved look, as static pages.
 
 ## Things that are easy to break
+
+Phase 12 (the refined look, 2026-12-27) has changed the home page only so far. Where a line below disagrees with these for the home page, these are right:
+
+- **Live is always a circle (`LiveDot`, `.lv-dot`), and only live is** (Collin, 2026-12-26). Red (`#FF4F5C`) is for live and the open tab, nothing else.
+- **Live now is the big card and at most four rows** (`LIVE_ROOM`, the same on a phone), then the 48px line. Its rows and the schedule's are one component, `components/MatchRow.tsx`; bigger matches have the class `lc`, smaller ones `low`. The big card is 328px tall, 290px on a phone, and so is its placeholder.
+- **Team colours come from `lib/team-hues.json`, on the server** (`Competitor.hue`). A team not in it is read from its logo already on the page (`useTeamColors`), with no extra download. `lib/team-color.ts` keeps white text at 4.5:1 or more on every colour: change a lightness there and run its tests.
+- **A full load opens from the centre line** (`useOpening`, `.opening`, `.hero.open`, `.row.part`). It plays once, never on a refresh of the data, and nothing keeps moving after it but the live ring. While it waits, the schedule is hidden until Live now is in, or it jumps down the page when live rows arrive.
+- **The score, the dash and the dividing line never move under the mouse** (Collin, 2026-12-26: the dash "starts to crash into the numbers").
+- **A row's two outer columns stay equal in width**, or its centre leaves the page's centre line.
+- **The home page's Events title stands level with Live now's**; the pane has no card.
+
 
 - **What is saved in the browser is applied before the first paint.** Hide scores (while it is on) and the room for the Your teams rows are set on `<html>` by the small script in `app/layout.tsx`. The same sums are in `lib/use-following.ts`. Change both together. The site is dark only since 2026-12-16 (Collin): no theme is stored or applied.
 - **Your teams is off the home page for now (2026-12-16), its code kept.** `components/Home.tsx` says how to bring it back; the browser check has its own `YOUR_TEAMS`. Following itself is switched off too (below).

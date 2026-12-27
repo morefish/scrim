@@ -9,7 +9,7 @@
 // So this one drawing is CC BY-SA 4.0 too, and the site credits it in the footer (app/layout.tsx).
 // The marks stay their makers' trademarks. Each tile points at one drawing in the sprite below, which the layout puts in every page once.
 
-import { gameMark } from '../lib/home';
+import { gameLabel, gameMark } from '../lib/home';
 
 /** The tile for a game, or nothing for a game the site does not know. The name always stands beside it, so it is hidden from screen readers. */
 export function GameMark({ game, inline = false }: { game: string | null | undefined; inline?: boolean }) {
@@ -19,6 +19,21 @@ export function GameMark({ game, inline = false }: { game: string | null | undef
     <i className={`gi ${g.tile}${inline ? ' in' : ''}`} aria-hidden="true">
       {g.logo ? <svg viewBox="0 0 24 24"><use href={`#g-${g.logo}`} /></svg> : <b className={g.code.length > 3 ? 'c4' : undefined}>{g.code}</b>}
     </i>
+  );
+}
+
+/**
+ * The game's mark on its own, in the colour of the text beside it (Phase 12: strong colour belongs to the teams).
+ * Its name is not on screen, so it is said to screen readers. A game with no drawing shows its code.
+ */
+export function GameIcon({ game }: { game: string | null | undefined }) {
+  const g = game ? gameMark(game) : null;
+  if (!g) return null;
+  return (
+    <span className="gm" title={gameLabel(game as string)}>
+      {g.logo ? <svg viewBox="0 0 24 24" aria-hidden="true"><use href={`#g-${g.logo}`} /></svg> : <b aria-hidden="true">{g.code}</b>}
+      <span className="vh">{gameLabel(game as string)}</span>
+    </span>
   );
 }
 

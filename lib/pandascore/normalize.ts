@@ -1,6 +1,7 @@
 // Turns PandaScore responses into our own shapes (lib/types.ts). Pure functions, no network.
 
 import type { BracketMatch, Competitor, Event, EventSummary, Game, Lineup, Match, MatchStatus, Player, PlayerProfile, SeriesGame, Stage, StandingRow, Stream, Team, Tier } from '../types';
+import HUES from '../team-hues.json';
 import type { RawBracketMatch, RawGame, RawLeague, RawMatch, RawOpponent, RawPlayer, RawSerieFull, RawStanding, RawStream, RawTeam, RawTournament } from './raw';
 
 const HOUR = 3_600_000;
@@ -15,8 +16,11 @@ const toGame = (g: RawGame): Game => ({ id: g.id, slug: g.slug, name: g.name });
 const ESL_RUN = /\bESL\b|^(IEM|Intel Extreme Masters|DreamLeague)\b/;
 export const leagueLogo = (l: RawLeague): string | null => l.image_url ?? (ESL_RUN.test(l.name) ? '/logos/esl.svg' : null);
 
+/** Each known team's colour (scripts/team-hues.mjs), sent along with it so the page is painted right at once. */
+const SAVED: Record<string, number | null> = HUES;
+
 function teamAsCompetitor(t: RawTeam): Competitor {
-  return { kind: 'team', id: t.id, name: t.name, short: t.acronym ?? null, logo: t.image_url ?? null, logoDark: t.dark_mode_image_url ?? null, country: t.location ?? null };
+  return { kind: 'team', id: t.id, name: t.name, short: t.acronym ?? null, logo: t.image_url ?? null, logoDark: t.dark_mode_image_url ?? null, country: t.location ?? null, ...(t.id in SAVED ? { hue: SAVED[t.id] } : {}) };
 }
 
 function toCompetitor(o: RawOpponent): Competitor {

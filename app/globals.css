@@ -56,30 +56,31 @@
   --color-brand: var(--brand-red);
   --color-fav: var(--fav-gold);
   --font-sans: var(--font), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-d), var(--font), sans-serif;
+  --font-display: var(--font), sans-serif;
+  --font-figures: var(--font-f), var(--font), sans-serif;
 }
 @layer base {
   :root {
     --radius: 0.625rem;
-    --background: oklch(0.155 0.011 250);
-    --foreground: oklch(0.97 0.004 250);
-    --card: oklch(0.192 0.012 250);
-    --card-foreground: oklch(0.97 0.004 250);
-    --popover: oklch(0.205 0.012 250);
-    --popover-foreground: oklch(0.97 0.004 250);
-    --primary: oklch(0.93 0.006 250);
-    --primary-foreground: oklch(0.2 0.012 250);
-    --secondary: oklch(0.24 0.013 250);
-    --secondary-foreground: oklch(0.97 0.004 250);
-    --muted: oklch(0.24 0.013 250);
-    --muted-foreground: oklch(0.71 0.014 250);
-    --accent: oklch(0.265 0.014 250);
-    --accent-foreground: oklch(0.97 0.004 250);
+    --background: #0a0a0a;
+    --foreground: #fff;
+    --card: #141414;
+    --card-foreground: #fff;
+    --popover: #1e1e1e;
+    --popover-foreground: #fff;
+    --primary: #fff;
+    --primary-foreground: #0a0a0a;
+    --secondary: #1e1e1e;
+    --secondary-foreground: #fff;
+    --muted: #1e1e1e;
+    --muted-foreground: #ababab;
+    --accent: #2a2a2a;
+    --accent-foreground: #fff;
     --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 0.085);
-    --input: oklch(1 0 0 / 0.13);
-    --ring: oklch(0.8 0.1 240);
-    --live-red: oklch(0.68 0.2 20);
+    --border: #2e2e2e;
+    --input: #3a3a3a;
+    --ring: #fff;
+    --live-red: #ff4f5c;
     /* A win and a loss (Collin, 2026-12-17). The red sits pinker than Live's, and Live always has its dot. */
     --win-green: oklch(0.76 0.16 152);
     --loss-red: oklch(0.68 0.16 10);
@@ -102,10 +103,15 @@
 @layer components {
 /* ---------- the site's own rules, from before Phase 11 and still in use ---------- */
 :root{
-  --bg:oklch(.17 .014 240);--sf:oklch(.212 .016 240);--sf2:oklch(.243 .017 240);--sf3:oklch(.305 .018 240);
-  --ln:oklch(1 0 0 / .08);--ln2:oklch(1 0 0 / .17);
-  --tx:oklch(.968 .006 240);--t2:oklch(.815 .016 240);--t3:oklch(.715 .018 240); /* on a card: 16.1, 9.9 and 7.0 to 1 */
-  --live:oklch(.695 .195 19);--fav:oklch(.85 .15 84);--focus:oklch(.8 .1 240);
+  /* A true neutral ground (Collin, 2026-12-26: "something neutral that works with all the different logo colors"): a tint would
+     shift every logo on it. --lift is what is raised, --line a mark or a rule, --soft the quiet text (8.7 to 1 on the ground). */
+  --bg:#0a0a0a;--lift:#1e1e1e;--line:#3a3a3a;--soft:#ababab;
+  --sf:#141414;--sf2:#1e1e1e;--sf3:#3a3a3a;
+  --ln:oklch(1 0 0 / .1);--ln2:oklch(1 0 0 / .19);
+  --tx:#fff;--t2:#cfcfcf;--t3:#ababab;
+  /* Red is only for live and for where you are. --out is how everything comes to rest. */
+  --live:#ff4f5c;--fav:oklch(.85 .15 84);--focus:#fff;
+  --out:cubic-bezier(.16,.84,.24,1);--open:cubic-bezier(.7,0,.15,1);
   --plate:oklch(.93 .008 240);
   /* Team light on live cards, the lit rim, the weave, the top highlight, the light from the top of the page, shadows. */
   --wash:38%;--rim:34%;--weave:oklch(1 0 0 / .05);--hi:oklch(1 0 0 / .055);--sky:oklch(.42 .05 235 / .24);
@@ -117,14 +123,14 @@
 /* The light theme's colours stood here. The site is dark only since 2026-12-16 (Collin). */
 *{box-sizing:border-box}
 html{background:var(--bg)}
-body{margin:0;font:400 15px/1.4 var(--font),system-ui,sans-serif;color:var(--tx);-webkit-font-smoothing:antialiased;background:radial-gradient(1200px 560px at 50% -260px,var(--sky),transparent 72%) no-repeat}
+body{margin:0;font:400 15px/1.35 var(--font),system-ui,sans-serif;color:var(--tx);-webkit-font-smoothing:antialiased;background:var(--bg)}
 h1,h2,h3,p,ol,ul{margin:0;padding:0}
 ol,ul{list-style:none}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 svg{display:block;flex:none}
 :focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:10px}
-.wrap{max-width:1296px;margin:0 auto;padding:0 32px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px}
 .dim{color:var(--t2)}
 .num{font-variant-numeric:tabular-nums}
 
@@ -166,7 +172,7 @@ svg{display:block;flex:none}
    the rest their code. --gc is the tile, --gg the mark. Light tiles (.lite) take a dark mark. */
 .gi{--g:18px;--gc:var(--sf3);--gg:var(--tx);--gr:transparent;flex:none;display:inline-grid;place-items:center;width:var(--g);height:var(--g);border-radius:30%;background:linear-gradient(oklch(1 0 0 / .14),oklch(1 0 0 / 0) 55%),var(--gc);color:var(--gg);fill:currentColor;box-shadow:inset 0 0 0 1px var(--gr),inset 0 -1px 0 oklch(0 0 0 / .2)}
 .gi svg{width:62%;height:62%}
-.gi b{font:900 calc(var(--g) * .52)/1 var(--font-d),var(--font),sans-serif;letter-spacing:.01em;padding-top:.06em}
+.gi b{font:900 calc(var(--g) * .52)/1 var(--font),sans-serif;letter-spacing:.01em;padding-top:.06em}
 .gi b.c4{font-size:calc(var(--g) * .4)}
 .gi.lite{--gg:var(--gk)}
 .gi.cs2{--gc:oklch(.57 .125 78);--gg:var(--gw)}
@@ -188,7 +194,7 @@ svg{display:block;flex:none}
 .lg.inv img{filter:invert(1) hue-rotate(180deg)}
 .lg.plate{background:var(--plate);border-radius:26%;box-shadow:inset 0 0 0 1px var(--ln)}
 .lg.plate img{width:calc(var(--s)*.72);height:calc(var(--s)*.72)}
-.lg.ini{background:var(--sf3);border-radius:30%;box-shadow:inset 0 0 0 1px var(--ln);font-family:var(--font-d),var(--font),sans-serif;font-weight:800;font-size:calc(var(--s)*.44);color:var(--t2);letter-spacing:.03em}
+.lg.ini{background:var(--sf3);border-radius:30%;box-shadow:inset 0 0 0 1px var(--ln);font-family:var(--font),sans-serif;font-weight:800;font-size:calc(var(--s)*.44);color:var(--t2);letter-spacing:.03em}
 .lg.tbd{border:1.5px dashed var(--ln2);border-radius:50%}
 .lg.face img{border-radius:50%;object-fit:cover;background:var(--sf3)}
 /* A player with no photo: a blank profile picture (2026-12-08). Its shoulders are drawn inside the circle, not clipped to it,
@@ -208,13 +214,12 @@ svg{display:block;flex:none}
 .chip.on{box-shadow:none;background:color-mix(in oklab,var(--fav) 16%,transparent);color:var(--fav)}
 .card{background:var(--sf);border:1px solid var(--ln);border-radius:22px;overflow:hidden;box-shadow:inset 0 1px 0 var(--hi),var(--sh)}
 .card-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:20px 20px 10px}
-.card-h h2{font-family:var(--font-d),var(--font),sans-serif;font-weight:850;font-size:24px;letter-spacing:.005em;line-height:1.1}
+.card-h h2{font-family:var(--font),sans-serif;font-weight:850;font-size:24px;letter-spacing:.005em;line-height:1.1}
 .card-h span,.lnk{font-size:14px;color:var(--t3)}
 .lnk{font-weight:600;padding:6px 10px;margin:-6px -10px;border-radius:10px}
 .lnk:hover,.editing .lnk{color:var(--tx)}
 .quiet{padding:4px 20px 14px;font-size:14px;color:var(--t2)}
 /* A placeholder breathes slowly, so it reads as "coming" and not as an empty card. Still for people who ask for less motion (end of file). */
-.skel{border-radius:22px;background:var(--sf);border:1px solid var(--ln);animation:breathe 1.8s ease-in-out infinite}
 @keyframes breathe{50%{opacity:.55}}
 
 /* Team-colored light. --c1 and --c2 are sampled from the two logos. */
@@ -232,7 +237,7 @@ svg{display:block;flex:none}
 
 /* ---------- home layout ---------- */
 .sec-h{display:flex;align-items:center;justify-content:space-between;gap:14px 18px;flex-wrap:wrap;margin:0 2px 16px}
-.sec-h h2{display:flex;align-items:center;gap:12px;font-family:var(--font-d),var(--font),sans-serif;font-weight:900;font-size:36px;letter-spacing:.06em;line-height:1;text-transform:uppercase}
+.sec-h h2{display:flex;align-items:center;gap:12px;font-family:var(--font),sans-serif;font-weight:900;font-size:36px;letter-spacing:.06em;line-height:1;text-transform:uppercase}
 .sec-h .note{font-size:14px;color:var(--t3)}
 /* The scores on screen are no longer being refreshed. */
 .sec-h .note.stale{color:var(--tx)}
@@ -240,10 +245,7 @@ svg{display:block;flex:none}
 /* featured live match */
 /* The card holds one height in every state: live, live with scores hidden, and "Up next". Its placeholder has the same height, so the schedule under it does not move when the data arrives. 413px is a live card with its row of games and a team name
    on two lines (Phase 9's bigger names wrap: "Spirit Academy Green", 2026-12-08). With one line it is 388px, and the extra room goes between its rows. Since 2026-12-11 the bottom line holds only links to stream sites, and is left out without them: the card keeps its height. */
-/* The few words shown when nothing is on, or when the scores cannot be had, fill the same slot, so nothing below moves. */
-.s-live > .empty{display:grid;align-content:center} /* its height: below, in @layer components */
 /* "Up next": the next match to come, in the place of the live one. Quieter light, and a clock time where the score will be. */
-.hero.up{--wash:22%}
 .ev{display:flex;align-items:center;gap:10px;min-width:0;font-size:14px}
 .ev-n{font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ev .dim{white-space:nowrap}
@@ -259,9 +261,9 @@ svg{display:block;flex:none}
 .duel .side:last-child .lg::before,.duel .side:last-child .lg::after{--c:var(--c2)}
 .duel .side .lg::before{inset:-34%;background:radial-gradient(closest-side,color-mix(in oklab,var(--c) 38%,transparent),transparent)}
 .duel .side .lg::after{left:-8%;right:-8%;bottom:-15%;height:20%;background:radial-gradient(closest-side,color-mix(in oklab,var(--c) 60%,transparent),transparent)}
-.side h3{display:flex;align-items:center;justify-content:center;gap:4px;font-family:var(--font-d),var(--font),sans-serif;font-weight:800;font-size:27px;letter-spacing:.01em;line-height:25px}
+.side h3{display:flex;align-items:center;justify-content:center;gap:4px;font-family:var(--font),sans-serif;font-weight:800;font-size:27px;letter-spacing:.01em;line-height:25px}
 .side .starbtn{width:30px;height:30px;margin:-6px -8px -6px 0}
-.big{display:flex;align-items:center;justify-content:center;gap:16px;font-family:var(--font-d),var(--font),sans-serif;font-weight:900;font-size:148px;line-height:.73;letter-spacing:0;font-variant-numeric:tabular-nums}
+.big{display:flex;align-items:center;justify-content:center;gap:16px;font-family:var(--font),sans-serif;font-weight:900;font-size:148px;line-height:.73;letter-spacing:0;font-variant-numeric:tabular-nums}
 .big b{font-weight:inherit;min-width:.58em;text-align:center}
 .big span{font-weight:500;font-size:60px;color:color-mix(in oklab,var(--tx) 38%,transparent)}
 /* "Hide scores" is on: the place of a big score says "vs", in the wide face. Dashes there looked like a page still loading. */
@@ -288,19 +290,13 @@ svg{display:block;flex:none}
 .mt .lg{--s:24px}
 .mt span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .m0{justify-content:flex-end}
-.msc{text-align:center;font-family:var(--font-d),var(--font),sans-serif;font-weight:900;font-size:22px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.msc{text-align:center;font-family:var(--font),sans-serif;font-weight:900;font-size:22px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .empty{padding:34px 28px;border-radius:26px;border:1px dashed var(--ln2);color:var(--t2)}
-.empty b{display:block;margin-bottom:6px;font-family:var(--font-d),var(--font),sans-serif;font-weight:850;font-size:24px;color:var(--tx)}
+.empty b{display:block;margin-bottom:6px;font-family:var(--font),sans-serif;font-weight:850;font-size:24px;color:var(--tx)}
 
 /* schedule */
-.days{display:flex;gap:2px;padding:3px;border-radius:14px;background:var(--sf);border:1px solid var(--ln);box-shadow:inset 0 1px 2px oklch(0 0 0 / .12)}
-.day{height:34px;padding:0 14px;border-radius:10px;font-weight:600;font-size:14px;color:var(--t2);white-space:nowrap;transition:background .2s,color .2s,transform .15s}
-.day:hover{color:var(--tx)}
-.day[aria-pressed=true]{background:var(--sf3);color:var(--tx);box-shadow:inset 0 1px 0 var(--hi),0 1px 3px oklch(0 0 0 / .18)}
 .grp-h .starbtn,.erow .starbtn,.trow .starbtn{margin:-4px -9px -4px 0}
 .t .star{margin-left:-3px}
-.row{display:grid;grid-template-columns:70px minmax(0,1fr) 84px minmax(0,1fr) 138px;align-items:center;gap:10px;min-height:56px;padding:0 20px;border-top:1px solid var(--ln)}
-.fin .when{color:var(--t3)}
 .lv{display:inline-flex;align-items:center;gap:7px;font-weight:700;color:var(--live)}
 .t{display:flex;align-items:center;gap:10px;min-width:0;font-weight:620;font-size:15px}
 .t .lg{--s:28px}
@@ -321,7 +317,7 @@ button.more:hover{color:var(--tx);background:color-mix(in oklab,var(--tx) 3.5%,t
 .tinfo span,.tstat span{display:block;font-size:13px;color:var(--t3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tstat{text-align:right;white-space:nowrap}
 .tstat b{display:block;font-weight:680;font-size:15px}
-.tstat b.s{font-family:var(--font-d),var(--font),sans-serif;font-weight:900;font-size:20px}
+.tstat b.s{font-family:var(--font),sans-serif;font-weight:900;font-size:20px}
 .tstat .lv{display:flex;justify-content:flex-end;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--live)}
 .pickbtn{display:none}
 .quiet.hint{padding-top:12px;font-size:14px;color:var(--t3)}
@@ -342,9 +338,8 @@ button.more:hover{color:var(--tx);background:color-mix(in oklab,var(--tx) 3.5%,t
 .mlink{position:absolute;inset:0;z-index:1;border-radius:inherit;transition:background .15s}
 .mlink:hover{background:color-mix(in oklab,var(--tx) 4.5%,transparent)}
 .mlink:focus-visible{outline-offset:-2px}
-.wash > .mlink:hover{background:none}
+.wash > .mlink:hover,.row > .mlink:hover,.hero > .mlink:hover,.s-events .mlink:hover{background:none}
 .wash:has(> .mlink:hover){--rim:62%}
-.lc:has(> .mlink:hover){transform:translateY(-2px);box-shadow:inset 0 1px 0 var(--hi),var(--sh),0 14px 30px -18px color-mix(in oklab,var(--c1) 45%,transparent)}
 .hero .starbtn,.hero .acts,.trow .starbtn,.trow .chip,.erow .starbtn{position:relative;z-index:2}
 a.textlink{font-weight:600;color:var(--tx);text-decoration:underline;text-underline-offset:3px}
 /* A name that opens a page of its own: a team, a player, an event. Inside a row it sits above the link that covers the row. */
@@ -407,7 +402,6 @@ a.textlink{font-weight:600;color:var(--tx);text-decoration:underline;text-underl
   /* With several stream sites the line under a live card can run out of room. It wraps instead of squeezing. */
   .days{overflow-x:auto;scrollbar-width:none;max-width:100%}
   /* The five days share the full width, so none is cut off. An event's name may take two lines. */
-  .row{grid-template-columns:58px minmax(0,1fr) auto;grid-template-areas:"when t0 s0" "when t1 s1";gap:7px 10px;padding:12px 16px}
   .t .lg{--s:24px}
   .grp-h,.card-h,.trow,.erow,.mini,.more,.res-h,.quiet,.livemore{padding-left:16px;padding-right:16px}
 }
@@ -415,31 +409,17 @@ a.textlink{font-weight:600;color:var(--tx);text-decoration:underline;text-underl
 
 /* ---------- a little motion (Phase 9d). The pieces that start it are in components/Motion.tsx. Nothing here runs on the
    first paint, and all of it stops for people who ask for less motion (the last rule). ---------- */
-/* A live score that has just changed swells and glows red for a moment. */
-.pop{display:inline-block;animation:pop .8s cubic-bezier(.2,.8,.2,1)}
-@keyframes pop{18%{transform:scale(1.22);color:var(--live);text-shadow:0 0 .4em color-mix(in oklab,var(--live) 55%,transparent)}}
 /* The tap that follows: the star bounces and a gold ring spreads out from it. */
 .sic{position:relative;display:inline-grid;place-items:center}
 .sic.burst svg{animation:star-pop .5s cubic-bezier(.3,1.5,.5,1)}
 @keyframes star-pop{0%{transform:scale(.5)}55%{transform:scale(1.32)}}
 .star-ring{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;box-shadow:0 0 0 2px var(--fav);pointer-events:none;opacity:0;animation:ring .6s ease-out}
 @keyframes ring{0%{opacity:.85;transform:scale(.35)}100%{opacity:0;transform:scale(1.25)}}
-/* The featured card lifts like the live cards; a row's logo grows a little; day buttons and chips press in. */
-.hero:has(> .mlink:hover){transform:translateY(-2px);box-shadow:inset 0 1px 0 var(--hi),var(--sh),0 18px 40px -24px color-mix(in oklab,var(--c1) 45%,transparent)}
 .lg{transition:transform .2s ease}
-:is(.trow,.erow,.row,.mini):has(> .mlink:hover) .lg{transform:scale(1.08)}
+:is(.trow,.mini):has(> .mlink:hover) .lg{transform:scale(1.08)}
 .day:active,.chip:active{transform:scale(.96)}
 /* What arrives after a pick fades up, one after another. It is held back only until its turn comes. */
 .enter{animation:rise .36s cubic-bezier(.2,.7,.3,1) backwards;animation-delay:calc(min(var(--i,0),8) * 40ms)}
-/* The highlight behind the chosen game tab or day glides to the next one. Until it is placed the chosen button keeps its
-   own highlight (so the page looks the same before it runs); once it is, the button's gives way to it. */
-.days{position:relative}
-.day{position:relative;z-index:1}
-.glide{position:absolute;left:0;top:0;z-index:0;pointer-events:none;border-radius:11px;background:var(--tx);box-shadow:inset 0 1px 0 oklch(1 0 0 / .45),var(--shb)}
-.glide.go{transition:transform .34s cubic-bezier(.3,.8,.25,1),width .34s cubic-bezier(.3,.8,.25,1),height .34s}
-.days .glide{border-radius:10px;background:var(--sf3);box-shadow:inset 0 1px 0 var(--hi),0 1px 3px oklch(0 0 0 / .18)}
-.days.glided .day[aria-pressed=true]{background:none;box-shadow:none}
-.days.glided .day{transition:color .3s,transform .15s}
 /* After a page change the new page fades and drifts in: from the right going forward, from the left going back to the
    scores. The real page moves, not a picture of it (Motion.tsx, Main, says why). The header and the game tabs stay put. */
 main.in-fwd,main.in-back{animation:page-in .3s cubic-bezier(.2,.7,.3,1) backwards}
@@ -453,36 +433,6 @@ main.in-back{--in-x:-24px}
 
 /* ---------- Phase 11: rules for the rebuilt parts that a Tailwind class cannot carry. After the rules above, so they win where both apply. ---------- */
 @layer components {
-  /* The featured card's slot (components/LiveSection.tsx). The card holds at least this much (Hero's min-h-[312px],
-     max-md:min-h-[254px]: two lines of team name on a wider screen, three on a phone), and its placeholder and the words shown
-     in its place are as tall, so nothing below moves when it arrives. The browser check measures a bare .skel put here (step 24).
-     Change the three together. */
-  .s-live > .skel{height:312px}
-  .s-live > .empty{min-height:312px}
-  @media (max-width:767px){
-    .s-live > .skel{height:254px}
-    .s-live > .empty{min-height:254px}
-  }
-  /* A row of the smaller live matches (and, from step 3's piece 5, the schedule's live rows): each team's colour as a 2px edge at
-     its own end, with a faint light running in from it, on live rows only (Collin, 2026-12-16: "Live only for sure"). From the
-     approved drawing (docs/design-review/phase-11/home.html). A team with no colour in its logo leaves its end plain. The row's
-     old divider (.mini + .mini) is a background: the row has its own border now. */
-  .mini.edge{background:none}
-  /* No colour until the logo gives one (useWash sets --c1 and --c2 on the row itself): the old @property gives them a grey start. */
-  .edge{--c1:transparent;--c2:transparent}
-  .edge::before,.edge::after{content:"";position:absolute;top:0;bottom:0;width:64px;pointer-events:none}
-  .edge::before{left:0;background:linear-gradient(90deg,color-mix(in oklab,var(--c1,transparent) 75%,transparent) 0 2px,color-mix(in oklab,var(--c1,transparent) 13%,transparent) 2px,transparent)}
-  .edge::after{right:0;background:linear-gradient(270deg,color-mix(in oklab,var(--c2,transparent) 75%,transparent) 0 2px,color-mix(in oklab,var(--c2,transparent) 13%,transparent) 2px,transparent)}
-  .edge:not([data-live])::before,.edge:not([data-live])::after{display:none}
-  .edge[data-live]{background-image:radial-gradient(38% 170% at 0% 50%,color-mix(in oklab,var(--c1,transparent) 24%,transparent),transparent 75%),radial-gradient(38% 170% at 100% 50%,color-mix(in oklab,var(--c2,transparent) 24%,transparent),transparent 75%)}
-  /* A schedule row on a phone stacks its two teams, so each team's colour comes in at the start of its own line: team 1 on the
-     top half of the left edge, team 2 on the bottom half (the drawing's phone version). "Also live" rows keep both teams on one line. */
-  @media (max-width:767px){
-    .row.edge::before,.row.edge::after{left:0;right:auto;width:56px}
-    .row.edge::before{top:0;bottom:50%}
-    .row.edge::after{top:50%;bottom:0;background:linear-gradient(90deg,color-mix(in oklab,var(--c2,transparent) 75%,transparent) 0 2px,color-mix(in oklab,var(--c2,transparent) 13%,transparent) 2px,transparent)}
-    .row.edge[data-live]{background-image:radial-gradient(48% 75% at 0% 25%,color-mix(in oklab,var(--c1,transparent) 22%,transparent),transparent 75%),radial-gradient(48% 75% at 0% 75%,color-mix(in oklab,var(--c2,transparent) 22%,transparent),transparent 75%)}
-  }
   /* The bracket's tree (components/EventView.tsx, Phase 11 step 5): its sections, its columns, and the lines between
      rounds. Its boxes and type are Tailwind classes; these rules move unchanged from the old styles. */
   /* A bracket: rounds from left to right. The upper bracket and the grand final share a line, the lower bracket takes the next. */
@@ -513,4 +463,338 @@ main.in-back{--in-x:-24px}
     .bk-below{position:static;margin-top:12px}
     .bk-col[data-join] .bk-cell::before,.bk-col[data-join] .bk-cell::after{display:none}
   }
+}
+
+/* ---------- Phase 12: the refined look (docs/design-review/phase-12). ---------- */
+@layer components {
+  /* ----- shared ----- */
+  /* A section's heading: wide and heavy. */
+  .ttl{font-size:28px;line-height:32px;font-weight:800;font-stretch:125%;letter-spacing:-.01em}
+  /* Scores and times. The numerals are the site's own (--font-f); letters beside them are Mona Sans. */
+  .fig{font-family:var(--font-f),var(--font),sans-serif;font-weight:800;line-height:1}
+  .fig small,.time small{font:500 12px/1 var(--font),sans-serif;color:var(--soft)}
+  /* The middle bar of the mark's S: between two scores, under the chosen tab. */
+  .dash{display:block;flex:none;background:currentColor}
+  /* Live, and only live, is a circle: red on the page, white on a team's colour. Its ring is a disc of its own that grows and fades
+     (transform and opacity only, so nothing is repainted). `still`: no ring, in tight places. */
+  .lv-dot{position:relative;display:inline-block;flex:none;width:9px;height:9px;border-radius:50%;background:var(--live)}
+  .lv-dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:inherit;opacity:0;animation:live-ring 1.9s ease-out infinite}
+  .lv-dot.still::after{content:none}
+  .ttl .lv-dot{width:13px;height:13px;margin-right:14px;vertical-align:.12em}
+  .gm{display:block;flex:none;width:20px;height:20px}
+  .gm svg{width:20px;height:20px;fill:currentColor}
+  .gm b{display:block;font-size:13px;line-height:20px;font-weight:800;font-stretch:88%;letter-spacing:-.02em;text-align:center;white-space:nowrap}
+  /* A logo in one flat colour goes white where it stands on a team's colour. */
+  .hero .lg.flat img{filter:brightness(0) invert(1)}
+  .skel{border:0;border-radius:20px;background:var(--lift)}
+
+  /* ----- header and tabs ----- */
+  .top{position:relative;z-index:30;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:center;height:80px}
+  .brand{grid-column:1/span 8;justify-self:start;display:flex;align-items:center;gap:12px;font-size:26px;font-weight:800;font-stretch:125%;letter-spacing:-.02em;line-height:1;border-radius:9px}
+  .brand svg{width:36px;height:36px;margin:-1px -1px -1px -2px}
+  .brand rect,.brand path{transform-origin:16px 16px;transition:transform .3s var(--out)}
+  .searchbox{grid-column:9/span 4}
+  .search{position:relative;display:flex;align-items:center;gap:10px;height:44px;padding:0 16px;border-radius:10px;overflow:hidden;background:var(--lift);color:var(--soft);cursor:text}
+  .search svg{width:18px;height:18px}
+  .search input::placeholder{text-overflow:ellipsis}
+  /* The bar under the box draws itself in as the box is used. */
+  .search::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:#fff;transform:scaleX(0);transform-origin:0 50%;transition:transform .34s var(--out);pointer-events:none}
+  .search:focus-within::after{transform:none}
+  .games{position:sticky;top:0;z-index:20;background:var(--bg)}
+  .tabs-x{overflow-x:auto;scrollbar-width:none}
+  .tabs-x::-webkit-scrollbar{display:none}
+  .tabs,.days{position:relative;display:flex;gap:28px;width:max-content}
+  .tab,.day{position:relative;display:flex;align-items:center;gap:7px;flex:none;height:48px;white-space:nowrap;font-size:15px;font-weight:600;color:var(--soft);transition:color .15s}
+  .tab:hover,.day:hover,.tab[aria-pressed=true],.day[aria-pressed=true]{color:#fff}
+  .tab .n{color:var(--live);font-weight:700;font-variant-numeric:tabular-nums}
+  .tab::after,.day::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:5px;background:#fff;transform:scaleX(0);transition:transform .24s var(--out)}
+  .tab[aria-pressed=true]::after,.day[aria-pressed=true]::after{background:var(--live);transform:none}
+  .glided .tab[aria-pressed=true]::after,.glided .day[aria-pressed=true]::after{content:none}
+  .glide{position:absolute;height:5px;z-index:1;background:var(--live);pointer-events:none}
+  /* Its front end leaves first and its back end follows, so it stretches across. One short move after a tap: the rule against
+     moving anything but transforms is for what loops. */
+  .glide.go{transition:left .34s cubic-bezier(.3,.7,.2,1),right .2s cubic-bezier(.3,.7,.2,1)}
+  .glide.go[data-dir=back]{transition-duration:.2s,.34s}
+
+  /* ----- the page ----- */
+  .home{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start;padding-top:36px;padding-bottom:72px}
+  .home-main{grid-column:1/span 8;min-width:0}
+  .rail{grid-column:9/span 4;position:sticky;top:64px;max-height:calc(100vh - 64px);min-width:0;margin:0 -12px;padding:0 12px 24px;overflow-y:auto;scrollbar-width:none}
+  .rail::-webkit-scrollbar{display:none}
+  .s-sched{margin-top:56px}
+  .live-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 24px}
+  .live-h .note{font-size:13px;font-weight:500}
+  .sched-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px;margin-bottom:-12px}
+  .days{min-height:48px}
+  .home .empty{margin-top:18px;padding:28px 32px;border:0;border-radius:20px;background:var(--lift);color:var(--soft)}
+  .home .empty b{font-size:21px;font-weight:700;font-stretch:112%;line-height:1.2}
+
+  /* ----- the featured match ----- */
+  /* The card, its placeholder and the words shown in its place hold the same height, so nothing below moves when it arrives:
+     328px (a name on two lines), 290px on phones (three). The browser check measures a bare .skel put here (step 24). */
+  .hero{position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:328px;margin-top:18px;border-radius:20px;overflow:hidden;background:var(--lift);color:#fff;transition:transform .16s var(--out)}
+  .s-live > .skel{position:relative;height:328px;margin-top:18px;animation:none}
+  /* Nothing on: the dash rests, and the words stand under it. */
+  .s-live > .empty{display:grid;align-content:center;justify-items:center;min-height:328px;text-align:center}
+  .s-live > .empty::before{content:"";width:52px;height:30px;margin-bottom:28px;background:var(--line)}
+  /* Before it opens the card is a dark box with only the dash in it. */
+  .s-live > .skel::before{content:"";position:absolute;left:50%;top:146px;width:52px;height:30px;margin-left:-26px;background:#fff;animation:dash-wait 1.2s ease-in-out infinite}
+  @keyframes dash-wait{50%{transform:scaleX(.35)}}
+  .halves{position:absolute;inset:0;z-index:-1;border-radius:inherit;overflow:hidden}
+  .halves i{position:absolute;top:0;bottom:0;transition:background-color .5s}
+  .halves i:first-child{left:0;width:50.05%;background:var(--c1)}
+  .halves i:last-child{right:0;width:50%;background:var(--c2)}
+  /* The next match to come is quieter than a live one. */
+  .hero.up .halves i{filter:none;opacity:.62}
+  .h-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:20px 24px 0;font-weight:600;line-height:20px}
+  .h-top .ev{font-size:inherit;align-items:flex-start}
+  .h-top .ev-n{font-weight:600;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1}
+  .h-end{flex:none;max-width:45%;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .score{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;min-height:154px;margin-top:44px;padding:0 24px;font-size:138px}
+  .hero .big{display:grid;grid-template-columns:116px 88px 116px;align-items:center;gap:0;font:inherit;letter-spacing:0}
+  .hero .big b{min-width:0;text-align:center;font-weight:inherit;overflow:hidden}
+  .hero .big .dash{justify-self:center;width:52px;height:30px}
+  .hero .big.time{display:block;padding:0 28px;font-size:84px;font-weight:800;white-space:nowrap}
+  .hero .big.time small{font-size:21px;font-weight:600;color:#fff}
+  .hero .big.vs{display:block;padding:0 28px;font:800 64px/1 var(--font),sans-serif;font-stretch:125%;color:#fff}
+  .hero .lose{opacity:.55}
+  .who{display:flex;flex-direction:column;align-items:center;gap:14px;min-width:0;text-align:center;font:700 21px/1.15 var(--font),sans-serif}
+  .who h3{max-width:100%;font-stretch:112%;text-wrap:balance;overflow-wrap:break-word}
+  .who .lg{--s:92px}
+  .who .lg.ini{border-radius:20px;background:oklch(0 0 0 / .25);box-shadow:none;color:#fff}
+  .gms{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px;width:min(calc(var(--n) * 120px - 8px),560px);margin:auto auto 24px;padding-top:16px;text-align:center;font-size:13px;font-weight:600;line-height:16px}
+  .gms li{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .gms li::before{content:"";display:block;height:6px;margin-bottom:8px;background:oklch(1 0 0 / .3)}
+  .gms li.won::before{background:#fff}
+  .gms .lv-dot{margin-right:9px;background:#fff}
+  .hero .acts{position:absolute;z-index:2;right:16px;bottom:22px;display:flex;gap:2px}
+  .hero .watch{display:grid;place-items:center;min-width:36px;height:36px;padding:0 6px;border-radius:8px;font-size:13px;font-weight:600;opacity:.85;transition:opacity .15s,transform .2s var(--out)}
+  .hero .watch svg{width:20px;height:20px;fill:#fff}
+  .h-foot{margin:auto auto 24px;padding:0 24px;text-align:center;font-size:13px;font-weight:600;line-height:16px}
+  .hero .livetag{height:auto;padding:0;background:none;color:inherit;font:inherit;letter-spacing:0;text-transform:none}
+  .home .livetag{height:auto;padding:0;background:none;color:inherit;font:inherit;letter-spacing:0;text-transform:none}
+
+  /* ----- a match on one row ----- */
+  .lives{margin-top:14px}
+  .lives-h{display:flex;align-items:center;gap:10px;height:32px;font-size:15px;font-weight:700}
+  .row{position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;display:grid;width:calc(100% + 28px);margin:0 -14px;padding:0 14px;min-height:52px;align-items:center;column-gap:12px;border-radius:10px;font-weight:600;
+    grid-template-columns:148px minmax(0,1fr) 28px 44px 26px 44px 28px minmax(0,1fr) 148px;grid-template-areas:"meta na la sa d sb lb nb end";transition:transform .14s var(--out)}
+  .row .nm{display:flex;align-items:center;gap:4px;min-width:0;overflow:visible;white-space:normal;line-height:1.15;transition:transform .32s var(--out),opacity .15s}
+  .row .nm > span:first-child{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;text-wrap:balance}
+  .row .na{grid-area:na;justify-content:flex-end;text-align:right}.row .nb{grid-area:nb}
+  .row .la{grid-area:la}.row .lb{grid-area:lb}
+  .row .la,.row .lb{transition:transform .32s var(--out)}
+  .row .lose{opacity:.55}
+  .row .none{color:var(--soft);font-weight:500}
+  .pl{display:grid;place-items:center;height:34px;border-radius:7px;font-size:22px;color:#fff;background:transparent;transition:background-color .3s}
+  .row .sa{grid-area:sa;margin-right:-6px}.row .sb{grid-area:sb;margin-left:-6px}
+  .row.live .sa,.lives .sa{background:var(--c1)}.row.live .sb,.lives .sb{background:var(--c2)}
+  .row .d{grid-area:d;justify-self:center;width:14px;height:8px;color:#8a8a8a}
+  .row .time{position:relative;grid-column:4/7;grid-row:1;justify-self:center;font-size:21px;font-weight:500;white-space:nowrap;transition:transform .32s var(--out)}
+  .row .time small{position:absolute;left:calc(100% + 5px);bottom:.1em}
+  .row .time.vs{font-size:15px;color:var(--soft)}
+  .meta{grid-area:meta;display:flex;align-items:center;gap:10px;min-width:0;font-size:13px;font-weight:500;line-height:1.2;color:var(--soft);transition:color .15s}
+  .m-ev{min-width:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  .row .end{grid-area:end;justify-self:end;font-size:13px;font-weight:500;color:var(--soft);white-space:nowrap;transition:color .15s}
+  .marks{display:flex;align-items:center;gap:4px}
+  .marks i{width:16px;height:5px;background:var(--line)}
+  .marks .lv-dot{width:8px;height:8px;margin:0 4px;background:var(--live)}
+  /* The two teams' colours, waiting on the centre line. */
+  .ro{position:absolute;inset:0;z-index:-1}
+  .ro b{position:absolute;top:0;bottom:0;width:50.2%;transform:scaleX(0);transition:transform .2s cubic-bezier(.4,0,.7,.2)}
+  .ro b:first-child{left:0;background:var(--c1);transform-origin:100% 50%}
+  .ro b:last-child{right:0;background:var(--c2);transform-origin:0 50%}
+  .livemore{display:flex;align-items:center;gap:12px;width:calc(100% + 28px);height:48px;margin:0 -14px;padding:0 14px;border-radius:10px;font-weight:600;text-align:left}
+  .livemore svg{width:20px;height:20px;transition:transform .3s var(--out),translate .3s var(--out)}
+  .livemore[aria-expanded=true] svg{transform:rotate(180deg)}
+  .livemore b{flex:none;font-weight:600}
+  .lm-g{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:500;color:var(--soft)}
+  #live-rest{margin-top:0}
+
+  /* ----- the schedule ----- */
+  .home .grp{margin-top:36px}
+  .home .grp-h{display:flex;align-items:flex-start;gap:12px;margin-bottom:6px;padding:0}
+  .home .grp-h .gm{margin-top:2px}
+  .home .grp-n{flex:1;min-width:0;font-size:17px;line-height:24px}
+  .home .grp-n b{margin-right:10px;font-weight:700}
+  .home .grp-n > span{font-size:13px;font-weight:500;color:var(--soft)}
+  .home .more{padding:10px 0;border:0;font-size:13px;font-weight:500;color:var(--soft)}
+  .home .skel.grp{position:relative;height:calc(30px + var(--rows) * 52px);background:none;animation:none}
+  /* Placeholder rows: a dash on the centre line where each time will be. */
+  .home .skel.grp::before{content:"";position:absolute;left:50%;top:30px;bottom:0;width:58px;margin-left:-29px;background:repeating-linear-gradient(transparent 0 20px,var(--lift) 20px 32px,transparent 32px 52px)}
+
+  /* ----- events ----- */
+  .s-events [data-section]{margin-top:16px}
+  .s-events [data-section] + [data-section]{margin-top:24px}
+  .s-events h3{margin-bottom:2px;font-size:13px;line-height:20px;font-weight:500;color:var(--soft)}
+  .s-events .quiet{padding:9px 0;color:var(--soft)}
+  .eskel{height:325px}
+  .s-events .erow{position:relative;isolation:isolate;display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:14px;padding:9px 0;line-height:1.3}
+  .s-events .erow::before{content:"";position:absolute;inset:1px -12px;z-index:-1;border-radius:10px;background:var(--lift);transform:scaleX(0);transform-origin:0 50%;transition:transform .3s var(--out)}
+  .s-events .erow .gm,.et{transition:transform .3s var(--out)}
+  .et{min-width:0}
+  .et b{font-weight:600}
+  .eline{font-size:13px;font-weight:500;color:var(--soft)}
+
+  /* ----- the page opens from its centre line (Phase 12) ----- */
+  /* The opening plays on a full load, on what comes after a pick, and never on a refresh. Every one of these ends where the page
+     already stands ("backwards" holds only the start), so with less motion, or none, everything simply shows. */
+  .opening .ttl{animation:widen .56s var(--out) backwards}
+  @keyframes widen{from{font-stretch:75%}}
+  /* On a full load the schedule waits for Live now, whose height is not known before: shown sooner, it would jump down the page. */
+  .opening:has(.s-live[aria-busy=true]) .s-sched{visibility:hidden}
+  .hero.open .halves{animation:part-open .68s var(--open) backwards}
+  @keyframes part-open{from{clip-path:inset(0 50%)}to{clip-path:inset(0 0)}}
+  .hero.open .wa{--from:120px;animation:step-out .64s var(--out) .18s backwards}
+  .hero.open .wb{--from:-120px;animation:step-out .64s var(--out) .18s backwards}
+  @keyframes step-out{from{transform:translateX(var(--from)) scale(.8);opacity:0}50%{opacity:1}}
+  .hero.open .big b > data{display:block;animation:roll-in .72s var(--out) .15s backwards}
+  .hero.open .big b:last-child > data{animation-delay:.24s}
+  @keyframes roll-in{from{transform:translateY(1.1em)}}
+  .hero.open .big.time{animation:from-dash .42s var(--out) .12s backwards}
+  .hero.open .late{animation:show .34s linear .46s backwards}
+  @keyframes show{from{opacity:0}}
+  @keyframes from-dash{from{transform:scaleX(.3);opacity:0}}
+  .part{--d:calc(min(var(--i,0),8) * 50ms)}
+  .opening .part{--d:calc(.22s + min(var(--i,0),8) * 55ms)}
+  :is(.row.part,.part .row) :is(.pl,.d,.time){animation:from-dash .32s var(--out) var(--d) backwards}
+  :is(.row.part,.part .row) :is(.la,.na){--from:46px;animation:slide-out .46s var(--out) calc(var(--d) + 60ms) backwards}
+  :is(.row.part,.part .row) :is(.lb,.nb){--from:-46px;animation:slide-out .46s var(--out) calc(var(--d) + 60ms) backwards}
+  @keyframes slide-out{from{transform:translateX(var(--from));opacity:0}55%{opacity:1}}
+  :is(.row.part,.part .row) :is(.meta,.end){animation:show .3s linear calc(var(--d) + .22s) backwards}
+  .part .row{--d:calc(60ms + min(var(--i,0),8) * 50ms)}
+  .grp.part .grp-h{animation:show .26s linear backwards}
+  /* Not scrolled to yet. */
+  .hold .row > *,.hold .grp-h{animation-play-state:paused!important}
+  .erow.slide{animation:slide-in .46s var(--out) calc(.16s + min(var(--i,0),8) * 55ms) backwards}
+  @keyframes slide-in{from{transform:translateX(-28px);opacity:0}}
+  .home .grp.enter{animation:none}
+  /* A score changes: the new number rolls up, and pushes the old one out. */
+  .roll{display:inline-block;clip-path:inset(0 -.2em)}
+  .pop{position:relative;display:inline-block;animation:roll .5s cubic-bezier(.2,.8,.2,1)}
+  .pop::before{content:attr(data-was);position:absolute;left:0;right:0;bottom:110%;text-align:center}
+  @keyframes roll{from{transform:translateY(1.1em)}}
+
+  /* ----- under the mouse, the keyboard and the finger ----- */
+  /* The score, the dash and the dividing line hold still; the teams step out from them (Collin, 2026-12-26). */
+  .who .lg,.who h3{transition:transform .4s cubic-bezier(.3,1.35,.5,1)}
+  .hero[data-lean] .wa :is(.lg,h3){transform:translateX(-5px)}
+  .hero[data-lean] .wb :is(.lg,h3){transform:translateX(5px)}
+  .hero[data-lean] .wa .lg{transform:translateX(-5px) scale(1.03)}
+  .hero[data-lean] .wb .lg{transform:translateX(5px) scale(1.03)}
+  .hero[data-lean=a] .wa .lg{transform:translateX(-10px) scale(1.14)}
+  .hero[data-lean=b] .wb .lg{transform:translateX(10px) scale(1.14)}
+  .hero:has(> .mlink:active){transform:scale(.988)}
+  .hero .watch:hover{opacity:1;transform:scale(1.15)}
+  .row:has(> .mlink:focus-visible) .ro b{transform:none;transition:transform .36s var(--out)}
+  .row:has(> .mlink:focus-visible) :is(.meta,.end,.d,small){color:#fff}
+  @media (hover:hover) and (pointer:fine){
+    .row:hover .ro b{transform:none;transition:transform .36s var(--out)}
+    .row:hover :is(.meta,.end,.d,small,.none){color:#fff}
+    .row:hover :is(.la,.na){transform:translateX(-7px)}
+    .row:hover :is(.lb,.nb){transform:translateX(7px)}
+    .row:hover .lg{transform:scale(1.12)}
+    .row:hover .lg.flat img{filter:brightness(0) invert(1)}
+    .row:hover .time{transform:scale(1.14)}
+    .row:hover .lose{opacity:.8}
+    .row:hover .marks .lv-dot{background:#fff}
+    .tab:not([aria-pressed=true]):hover::after,.day:not([aria-pressed=true]):hover::after{transform:scaleX(.42)}
+    .s-events .erow:hover::before{transform:none}
+    .s-events .erow:hover .gm{transform:translateX(6px)}
+    .s-events .erow:hover .et{transform:translateX(12px)}
+    .livemore:hover{background:var(--lift)}
+    .livemore:hover svg{translate:0 3px}
+    .brand:hover rect{transform:scale(1.08)}
+    .brand:hover path{transform:scaleX(1.12)}
+    .search:not(:focus-within):hover::after{transform:scaleX(.06)}
+  }
+  .row:has(> .mlink:active){transform:scaleY(.94)}
+  .livemore:active{transform:scale(.99)}
+
+  @media (max-width:1120px){
+    .home{display:flex;flex-direction:column;align-items:stretch}
+    .home-main,.rail{display:contents}
+    .s-events{margin-top:56px}
+  }
+  @media (min-width:768px) and (max-width:900px){
+    /* The two outer columns stay equal, or the row's centre leaves the page's. */
+    .row{grid-template-columns:132px minmax(0,1fr) 28px 44px 26px 44px 28px minmax(0,1fr) 132px}
+  }
+  @media (max-width:767px){
+    .wrap{padding:0 16px}
+    .ttl{font-size:24px}
+    .ttl .lv-dot{width:11px;height:11px;margin-right:11px}
+    .top{display:flex;justify-content:space-between;height:72px}
+    .searchbox:not(.open) .search svg{width:22px;height:22px;color:#fff}
+    .searchbox:not(.open) .search::after{content:none}
+    .tabs{gap:22px}
+    .days{gap:22px;width:auto;overflow-x:auto;scrollbar-width:none}
+    .home{padding-top:24px;padding-bottom:56px}
+    .hero{min-height:290px;border-radius:16px}
+    .s-live > .skel{height:290px;border-radius:16px}
+    .s-live > .skel::before{top:92px;width:28px;height:19px;margin-left:-14px}
+    .s-live > .empty{min-height:290px}
+    .home .empty{padding:24px 20px;border-radius:16px}
+    .h-top{padding:16px 16px 0}
+    .score{align-items:start;min-height:120px;margin-top:26px;padding:0 8px;font-size:88px}
+    .hero .big{grid-template-columns:78px 42px 78px}
+    .hero .big .dash{width:28px;height:19px}
+    .hero .big.time{padding:10px 10px 0;font-size:44px}
+    .hero .big.time small{display:block;margin-top:6px;text-align:center;font-size:15px}
+    .hero .big.vs{padding:12px 10px 0;font-size:36px}
+    .who{gap:10px;font-size:15px}
+    .who h3{overflow-wrap:anywhere}
+    /* A long single word ("Morningstar") is set smaller and may run a little past its column, and is broken only past that. */
+    .who h3[data-long]{max-width:none;width:calc(100% + 16px);font-size:13px;font-stretch:100%}
+    .who .lg{--s:58px}
+    .who .lg.ini{border-radius:14px}
+    .hero .acts{position:relative;right:auto;bottom:auto;justify-content:center;margin:2px 0 -6px}
+    .gms{width:min(calc(var(--n) * 104px - 8px),calc(100% - 32px));margin-bottom:16px;padding-top:8px}
+    .gms[data-long] .len{display:none}
+    .gms[data-long]{gap:5px}
+    .gms[data-long] .lv-dot{margin-right:5px}
+    .h-foot{margin-bottom:16px}
+    /* A team a line, its score at the right. */
+    .row{width:calc(100% + 32px);margin:0 -16px;padding:9px 16px;min-height:0;gap:5px 12px;border-radius:0;grid-template-columns:24px minmax(0,1fr) auto;grid-template-areas:"la na sa" "lb nb sb"}
+    .lives .row{grid-template-columns:20px 24px minmax(0,1fr) auto;grid-template-areas:"meta la na sa" "meta lb nb sb"}
+    .row .na{justify-content:flex-start;text-align:left}
+    .row .nm > span:first-child{-webkit-line-clamp:1}
+    .row .d,.row .end,.m-ev{display:none}
+    .sched .row .meta{display:none}
+    .row .t .lg,.row .lg{--s:24px}
+    .row .sa,.row .sb{margin:0}
+    .pl{width:42px;height:27px;border-radius:6px;font-size:18px}
+    .row .time{grid-column:-2;grid-row:1/3;justify-self:end;align-self:center;font-size:20px}
+    .row .time small{position:static;margin-left:4px}
+    .ro b{left:0!important;right:0;width:auto;height:50.5%;transform:scaleY(0)}
+    .ro b:first-child{bottom:auto;transform-origin:50% 100%}
+    .ro b:last-child{top:auto;transform-origin:50% 0}
+    .row:has(> .mlink:active){transform:none}
+    .row:has(> .mlink:active) .ro b{transform:none;transition-duration:.12s}
+    .livemore{width:calc(100% + 32px);margin:0 -16px;padding:0 16px;border-radius:0}
+    .home .grp{margin-top:32px}
+    .sched-h{margin-bottom:-14px}
+    .home .skel.grp{height:calc(30px + var(--rows) * 70px)}
+    .home .skel.grp::before{left:auto;right:0;background:repeating-linear-gradient(transparent 0 29px,var(--lift) 29px 41px,transparent 41px 70px)}
+    :is(.row.part,.part .row) :is(.la,.na,.lb,.nb){--from:-18px}
+    .hero.open .wa{--from:40px}
+    .hero.open .wb{--from:-40px}
+  }
+  @media (max-width:379px){
+    .hero .big{grid-template-columns:66px 34px 66px}
+    .score{font-size:78px}
+    .hero .big .dash{width:24px}
+    .hero .big.time{font-size:36px}
+    .gms .len{display:none}
+    .days{gap:16px}
+  }
+  /* The smallest phones: the names get the room, so none breaks inside a word. */
+  @media (max-width:350px){
+    .score{padding:0 4px;font-size:62px}
+    .hero .big{grid-template-columns:52px 28px 52px}
+    .hero .big .dash{width:20px;height:14px}
+    .hero .big.time{padding:12px 4px 0;font-size:32px}
+    .who h3,.who h3[data-long]{width:auto;font-size:13px;font-stretch:100%}
+  }
+  @media (prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
 }

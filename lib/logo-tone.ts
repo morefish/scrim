@@ -13,9 +13,11 @@ export interface Tone {
   lum: number;
   /** Share of the logo that is vividly colored, 0 to 1. */
   vivid: number;
+  /** True for a logo in one flat colour. On a team's colour it is drawn white, or it would sink into it (`.lg.flat`, Phase 12). */
+  flat: boolean;
 }
 
-const FLAT: Tone = { color: null, lum: 0.5, vivid: 0 };
+const FLAT: Tone = { color: null, lum: 0.5, vivid: 0, flat: false };
 const tones = new Map<string, Tone>();
 const pending = new Map<string, Promise<Tone>>();
 const listeners = new Set<() => void>();
@@ -57,12 +59,14 @@ function measure(im: HTMLImageElement): Tone {
   const d = cx.getImageData(0, 0, n, n).data;
   const bins = Array.from({ length: 24 }, () => ({ w: 0, r: 0, g: 0, b: 0 }));
   let lum = 0, count = 0, vivid = 0;
+  const seen: number[] = [];
   for (let i = 0; i < d.length; i += 4) {
     if (d[i + 3] < 140) continue;
     const R = d[i], G = d[i + 1], B = d[i + 2];
     const mx = Math.max(R, G, B), dl = mx - Math.min(R, G, B);
     lum += (0.2126 * R + 0.7152 * G + 0.0722 * B) / 255;
     count++;
+    if (d[i + 3] > 240) seen.push(R, G, B);
     if (!mx || dl / mx < 0.35 || mx < 80) continue;
     vivid++;
     const hue = ((mx === R ? ((G - B) / dl) % 6 : mx === G ? (B - R) / dl + 2 : (R - G) / dl + 4) * 60 + 360) % 360;
@@ -78,7 +82,12 @@ function measure(im: HTMLImageElement): Tone {
     const lift = Math.max(1, 190 / Math.max(...rgb));
     color = `rgb(${rgb.map((v) => Math.min(255, Math.round(v * lift))).join(' ')})`;
   }
-  return { color, lum: lum / count, vivid: vivid / count };
+  // One flat colour: nearly every solid pixel is close to the average one, and the logo is a shape, not a filled square.
+  const px = seen.length / 3;
+  const mid = [0, 1, 2].map((k) => seen.reduce((sum, v, i) => (i % 3 === k ? sum + v : sum), 0) / px);
+  let near = 0;
+  for (let i = 0; i < seen.length; i += 3) if (Math.max(Math.abs(seen[i] - mid[0]), Math.abs(seen[i + 1] - mid[1]), Math.abs(seen[i + 2] - mid[2])) < 34) near++;
+  return { color, lum: lum / count, vivid: vivid / count, flat: px > 40 && near / px > 0.93 && count < n * n * 0.8 };
 }
 
 /** Measures one logo. Tries the small copy first, then the full one. Never rejects. */

@@ -34,6 +34,8 @@ const DETAILS_ONLY = process.argv.includes('--details');
 const BUSY = process.argv.includes('--busy');
 const AROUND_ONLY = process.argv.includes('--around');
 const CS2_ONLY = process.argv.includes('--cs2');
+// The home page only (steps 1 to 7, and 28), with no stream opened (Phase 12).
+const HOME_ONLY = process.argv.includes('--home');
 const PAGES_ONLY = process.argv.includes('--pages') || LOAD_ONLY || DETAILS_ONLY || BUSY || AROUND_ONLY || CS2_ONLY;
 // Hide scores is switched off in the site for now (Phase 9b, HIDE_SCORES in lib/hide-scores.ts). Its parts of this check
 // (step 22, and parts of steps 26 and 27) wait for it. Set this to true when it comes back.
@@ -259,8 +261,8 @@ try {
     const text = (s) => document.querySelector(s)?.innerText.replace(/\\s+/g, ' ').trim() ?? null;
     const brand = getComputedStyle(document.querySelector('.brand'));
     return {
-      liveNote: text('.s-live .note'), featured: text('.hero:not(.up) .duel'), featuredEvent: text('.hero:not(.up) .ev'), watch: document.querySelector('.hero:not(.up) > a.mlink')?.href ?? null,
-      liveCards: q('.lc'), alsoLive: q('.low .mini'), scheduleEvents: q('.sched .grp'), scheduleRows: q('.sched .row'), liveRows: q('.sched .row.live'),
+      liveNote: text('.s-live .note'), featured: text('.hero:not(.up) .score'), featuredEvent: text('.hero:not(.up) .ev'), watch: document.querySelector('.hero:not(.up) > a.mlink')?.href ?? null,
+      liveCards: q('.lc'), alsoLive: q('.s-live .low'), scheduleEvents: q('.sched .grp'), scheduleRows: q('.sched .row'), liveRows: q('.sched .row.live'),
       events: q('.erow'), tabs: q('.tab'), tabsWithLiveCount: q('.tab .n'), logos: q('.lg img'), initialsTiles: q('.lg.ini'), flippedLogos: q('.lg.inv'),
       colorOnFeatured: document.querySelector('.hero:not(.up)')?.getAttribute('style') ?? null,
       fontsLoaded: [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family + ' ' + f.stretch).slice(0, 3), brandStretch: brand.fontStretch,
@@ -308,18 +310,18 @@ try {
         return { title: s.querySelector('h3')?.innerText.trim() ?? '', top: top(s), quiet: s.querySelector('.quiet')?.innerText.trim() ?? null,
           rows: [...s.querySelectorAll('.erow')].map((r) => ({ id: Number(r.dataset.event), name: r.querySelector('b').innerText.trim(), line: r.querySelector('.eline')?.innerText.trim() ?? '' })) };
       };
-      const card = document.querySelector('.s-events'), hero = document.querySelector('.s-live > :is(.hero, .skel, .empty)');
-      return { buttons: [...card.querySelectorAll('button')].map((b) => b.innerText.trim()), ongoing: part('ongoing'), upcoming: part('upcoming'), level: hero ? top(card) - top(hero) : null };
+      const card = document.querySelector('.s-events'), live = document.querySelector('.s-live h2');
+      return { buttons: [...card.querySelectorAll('button')].map((b) => b.innerText.trim()), ongoing: part('ongoing'), upcoming: part('upcoming'), level: live ? top(card.querySelector('h2')) - top(live) : null };
     })()`);
     const { ongoing, upcoming } = pane;
     if (!ongoing || !upcoming) throw new Error('Events does not have both its sections');
     const list = (x) => (x.rows.length ? x.rows.slice(0, 3).map((r) => `${r.name}: ${r.line}`).join(' ; ') : `"${x.quiet}"`);
     console.log(`  tabs or other buttons in Events: ${pane.buttons.length ? pane.buttons.join(', ') + ' (bad)' : 'none'} | sections: ${ongoing.title} then ${upcoming.title}, in that order: ${ongoing.top < upcoming.top ? 'yes' : 'NO'}`);
-    console.log(`  the pane's top against the featured card's: ${pane.level === null ? 'no featured card' : `${pane.level}px`}`);
+    console.log(`  the Events title against Live now's: ${pane.level === null ? 'no Live now' : `${pane.level}px`}`);
     console.log(`  Ongoing: ${ongoing.rows.length} event(s) | ${list(ongoing)}`);
     console.log(`  Upcoming: ${upcoming.rows.length} event(s) | ${list(upcoming)}`);
     if (pane.buttons.length || !/^ongoing$/i.test(ongoing.title) || !/^upcoming$/i.test(upcoming.title) || ongoing.top >= upcoming.top) throw new Error('Events is not one pane with Ongoing above Upcoming');
-    if (pane.level !== null && Math.abs(pane.level) > 1) throw new Error(`Events starts ${pane.level}px from the top of the featured card`);
+    if (pane.level !== null && Math.abs(pane.level) > 1) throw new Error(`the Events title is ${pane.level}px off Live now's (Phase 12: one line)`);
     for (const [name, x] of [['Ongoing', ongoing], ['Upcoming', upcoming]]) if (!x.rows.length && !x.quiet) throw new Error(`the ${name} section is empty and says nothing`);
     // Ongoing: the stage only (Collin, 2026-12-16: "Remove the # live under the event"), also for an event with a match live now.
     const liveIn = new Set(((await api('/api/live')).matches ?? []).filter((m) => m.status === 'live').map((m) => m.event.id));
@@ -392,8 +394,6 @@ try {
   console.log(`  page width ${phone.pageWidth}px on a ${phone.screenWidth}px screen | sideways scrolling: ${phone.pageWidth > phone.screenWidth ? 'YES (bad)' : 'none'}`);
   await shot('home-phone-360');
   await shot('home-phone-360-full', true);
-  // On a phone the featured card's games scroll sideways. A link covers the whole card, so the games must sit above it,
-  // or a swipe along them would land on the link and scroll nothing.
   const swipe = await js(`(() => {
     const g = document.querySelector('.hero:not(.up) .gms');
     if (!g) return null;
@@ -404,8 +404,9 @@ try {
     return { onGames: !!hit?.closest('.gms'), hit: hit?.className || hit?.tagName, wider: g.scrollWidth > g.clientWidth };
   })()`);
   if (!swipe) console.log('  no featured match, so swiping along its games was not tested');
-  else console.log(`  featured card's games: ${swipe.wider ? 'wider than the screen, so they scroll' : 'fit the screen'} | a swipe along them lands on: ${swipe.onGames ? 'the games' : `${swipe.hit} (bad)`}`);
-  if (swipe && !swipe.onGames) throw new Error('on a phone, the link over the featured card covers its games');
+  else console.log(`  featured card's games: ${swipe.wider ? 'WIDER than the card (bad)' : 'fit the screen'} | a tap on them lands on: ${swipe.onGames ? 'the games' : swipe.hit}`);
+  // Since Phase 12 the games share the card's width, however many, so none scroll and a tap on them opens the match like the rest of the card.
+  if (swipe?.wider) throw new Error('on a phone, the games of the featured card are wider than it');
   await size(1440, 900);
 
   await guard('step 5');
@@ -414,9 +415,9 @@ try {
   // the way a real score change would arrive. Then watch the screen. A marker on the page proves it never reloaded.
   const before = await js(`(() => {
     // A live match: the featured card when it is live, a live card, or a row of the smaller live matches. Not the "Up next" card.
-    const el = document.querySelector('.s-live :is(.hero:not(.up), .lc, .mini)[data-match]');
+    const el = document.querySelector('.s-live :is(.hero:not(.up), .lc, .low)[data-match]');
     if (!el) return null;
-    const id = Number(el.dataset.match), read = () => [...document.querySelectorAll('.s-live [data-match="' + id + '"] :is(.big b, .s, .msc)')].map((b) => b.innerText).join(' ');
+    const id = Number(el.dataset.match), read = () => [...document.querySelectorAll('.s-live [data-match="' + id + '"] :is(.big b, .pl)')].map((b) => b.innerText).join(' ');
     window.__marker = 'same page'; window.__read = read; window.__calls = 0;
     const real = window.__realFetch = window.fetch;
     window.fetch = async (...args) => {
@@ -428,7 +429,7 @@ try {
       if (m) m.sides[0].score += 1;
       return new Response(JSON.stringify(body), { status: res.status, headers: { 'content-type': 'application/json' } });
     };
-    return { id, name: el.querySelector('h3, .nm, .mt')?.innerText.trim(), score: read(), row: document.querySelector('.sched [data-match="' + id + '"] .sc')?.innerText.replace(/\\s+/g, ' ') ?? null };
+    return { id, name: el.querySelector('h3, .nm')?.innerText.trim(), score: read(), row: ([...document.querySelectorAll('.sched [data-match="' + id + '"] .pl')].map((b) => b.innerText).join(' ') || null) ?? null };
   })()`);
   if (!before) {
     console.log('  No match is live right now, so this could not be tested.');
@@ -436,7 +437,7 @@ try {
     const started = Date.now();
     console.log(`  watching match ${before.id} (${before.name}) | on screen now: ${before.score}${before.row ? ` | schedule row: ${before.row}` : ''}`);
     await until(`window.__read() !== ${JSON.stringify(before.score)}`, 'the score to change on screen', 45_000);
-    const after = await js(`({ score: window.__read(), row: document.querySelector('.sched [data-match="${before.id}"] .sc')?.innerText.replace(/\\s+/g, ' ') ?? null, marker: window.__marker, navigations: performance.getEntriesByType('navigation').length, calls: window.__calls })`);
+    const after = await js(`({ score: window.__read(), row: ([...document.querySelectorAll('.sched [data-match="${before.id}"] .pl')].map((b) => b.innerText).join(' ') || null) ?? null, marker: window.__marker, navigations: performance.getEntriesByType('navigation').length, calls: window.__calls })`);
     console.log(`  after ${((Date.now() - started) / 1000).toFixed(0)} s: ${after.score}${after.row ? ` | schedule row: ${after.row}` : ''}`);
     console.log(`  page reloaded: ${after.marker === 'same page' && after.navigations === 1 ? 'no' : 'YES (bad)'} | refreshes of live data seen: ${after.calls}`);
     // The number that changed swells and glows for a moment (Phase 9d), in Live now and in its schedule row.
@@ -506,6 +507,7 @@ try {
   await key('Escape', 'Escape', 27);
 
   await guard('step 7');
+  if (!HOME_ONLY) { // Steps 8 to 16. (Not indented, as `if (!PAGES_ONLY)` above.)
   console.log(FOLLOWING ? '=== 8. Your games come first: follow a Dota 2 team and a CS2 team ===' : '=== 8. Following is switched off: no star or Follow button, and a list saved earlier changes nothing ===');
   // Games are not followed directly since Phase 9b: a followed team brings its game first. Team Spirit plays Dota 2, NAVI (3216) CS2.
   const MINE = [{ name: 'Dota 2', label: 'Dota 2', team: 1669, search: 'team spirit' }, { name: 'Counter-Strike', label: 'CS2', team: 3216, search: 'natus vincere' }];
@@ -521,8 +523,8 @@ try {
     const teams = (m) => (m ? m.sides.map((s) => s.competitor.name).join(' vs ') : '?');
     return {
       tabs: [...document.querySelectorAll('.tab')].slice(1).map((t) => ({ id: t.firstChild.textContent.trim(), name: t.firstChild.textContent.trim(), game: t.firstChild.textContent.trim() })),
-      cards: [...document.querySelectorAll('.s-live .hero:not(.up), .s-live .lc')].map((el) => { const m = match.get(Number(el.dataset.match)); return { id: Number(el.dataset.match), game: el.querySelector('.ev .tag').innerText.trim(), name: teams(m), tier: m?.tier ?? null }; }),
-      also: [...document.querySelectorAll('.s-live .mini')].map((el) => { const m = match.get(Number(el.dataset.match)); return { id: Number(el.dataset.match), game: m?.game.name ?? '?', name: teams(m) }; }),
+      cards: [...document.querySelectorAll('.s-live .hero:not(.up), .s-live .lc')].map((el) => { const m = match.get(Number(el.dataset.match)); return { id: Number(el.dataset.match), game: el.querySelector('.gm .vh').innerText.trim(), name: teams(m), tier: m?.tier ?? null }; }),
+      also: [...document.querySelectorAll('.s-live .low')].map((el) => { const m = match.get(Number(el.dataset.match)); return { id: Number(el.dataset.match), game: m?.game.name ?? '?', name: teams(m) }; }),
       schedule: [...document.querySelectorAll('.sched .grp[data-event]')].map((el) => ({ id: Number(el.dataset.event), game: el.dataset.game, name: el.querySelector('.grp-n b').textContent, live: !!el.querySelector('.row.live') })),
       events: [...document.querySelectorAll('.s-events .erow')].map((el) => ({ id: Number(el.dataset.event), game: eventGame.get(Number(el.dataset.event)) ?? '?', name: el.querySelector('b').textContent })),
       suggested: [...document.querySelectorAll('.s-teams [data-suggest]')].map((el) => ({ id: Number(el.dataset.suggest), game: el.querySelector('.tinfo > span').textContent.trim(), name: el.querySelector('.tinfo b').textContent })), // empty while Your teams is off
@@ -643,7 +645,7 @@ try {
   const pick = await js(`(async () => {
     const featured = Number(document.querySelector('.hero:not(.up)')?.dataset.match ?? 0);
     const teams = (m, extra) => m.sides.filter((s) => s.competitor.kind === 'team').map((s) => ({ match: m.id, team: s.competitor.id, name: s.competitor.name, event: m.event.id, eventName: m.event.name, tier: m.tier, ...extra }));
-    const small = new Set([...document.querySelectorAll('.low .mini')].map((e) => Number(e.dataset.match)));
+    const small = new Set([...document.querySelectorAll('.s-live .low')].map((e) => Number(e.dataset.match)));
     const liveAll = (await (await fetch('/api/live')).json()).matches.filter((m) => m.status === 'live' && m.sides.length === 2);
     const live = liveAll.filter((m) => m.id !== featured);
     live.sort((a, b) => Number(small.has(b.id)) - Number(small.has(a.id)));
@@ -722,7 +724,7 @@ try {
     // Only what is drawn: since Phase 11 the stream icons are in the card twice, one copy for a phone and one for a wider screen,
     // and the hidden copy measures as an empty box at the page's left edge.
     const out = [...hero.querySelectorAll('.watch, h3, .starbtn')].filter((e) => { if (!e.getClientRects().length) return false; const r = e.getBoundingClientRect(); return r.right > edge.right - 4 || r.left < edge.left + 4; });
-    const tops = [...hero.querySelectorAll('.side h3')].map((h) => Math.round(h.getBoundingClientRect().top));
+    const tops = [...hero.querySelectorAll('.who h3')].map((h) => Math.round(h.getBoundingClientRect().top));
     return { buttons: [...hero.querySelectorAll('.watch')].filter((e) => e.getClientRects().length).length, cutOff: out.map((e) => e.innerText.trim() || e.getAttribute('aria-label') || e.className), namesLevel: tops[0] === tops[1] };
   })()`);
   if (cut) console.log(`  featured card: ${cut.buttons} stream icon(s) shown | anything cut off at the card edge: ${cut.cutOff.length ? cut.cutOff.join(', ') + ' (bad)' : 'no'} | both team names start level: ${cut.namesLevel}`);
@@ -1183,6 +1185,7 @@ try {
     console.log(`  ${what}: HTTP ${res.status} | ${said}`);
     if (res.status !== want) throw new Error(`${url} answered ${res.status}, not ${want}`);
   }
+  }
   expecting = /999999999/;
   await send('Page.navigate', { url: `${SITE}/match/999999999` });
   await until(`!!document.querySelector('.mp .empty')`, 'the page of a match that does not exist');
@@ -1195,7 +1198,7 @@ try {
   await guard('step 16');
   } // the end of steps 1 to 16
 
-  if (!LOAD_ONLY && !DETAILS_ONLY && !BUSY && !AROUND_ONLY && !CS2_ONLY) {
+  if (!HOME_ONLY && !LOAD_ONLY && !DETAILS_ONLY && !BUSY && !AROUND_ONLY && !CS2_ONLY) {
   console.log('=== 17. Event, team, and player pages, for two events that are on now in two different games ===');
   // No number here is fixed. The events are found through the site's own routes, so the check keeps working
   // once today's events are over. Dota 2 and CS2 are tried first.
@@ -1864,7 +1867,7 @@ try {
     await homeReady();
     await settle();
     const mine = known && YOUR_TEAMS ? await text(`.s-teams [data-follow="team-${known.team.id}"] .tstat`) : null;
-    console.log(`  home, today: ${await js(`document.querySelectorAll('.hero:not(.up), .lc, .s-live .mini').length`)} live matches shown, ${await js(`document.querySelectorAll('.sched .row').length`)} schedule rows${known && YOUR_TEAMS ? ` | Your teams, ${known.team.name}: ${mine ?? 'no match to show'}` : ''}`);
+    console.log(`  home, today: ${await js(`document.querySelectorAll('.hero:not(.up), .lc, .s-live .low').length`)} live matches shown, ${await js(`document.querySelectorAll('.sched .row').length`)} schedule rows${known && YOUR_TEAMS ? ` | Your teams, ${known.team.name}: ${mine ?? 'no match to show'}` : ''}`);
     const featured = await js(`(document.querySelector('.s-live .hero:not(.up)')?.innerText ?? '').replace(/\\s+/g, ' ').trim().slice(0, 110)`);
     if (featured) console.log(`    the featured live card reads: ${featured}`);
     await clean('the home page, today');
@@ -1988,10 +1991,10 @@ try {
     // A refresh fails while scores are on screen: they stay, and the page says they are no longer being updated.
     await send('Page.navigate', { url: SITE });
     await homeReady();
-    const shownBefore = await js(`document.querySelectorAll('.hero:not(.up), .lc, .s-live .mini').length`);
+    const shownBefore = await js(`document.querySelectorAll('.hero:not(.up), .lc, .s-live .low').length`);
     await block('*/api/live*');
     await until(`!!document.querySelector('.s-live .note.stale')`, 'the note that scores are no longer updating', 60_000);
-    const shownAfter = await js(`document.querySelectorAll('.hero:not(.up), .lc, .s-live .mini').length`);
+    const shownAfter = await js(`document.querySelectorAll('.hero:not(.up), .lc, .s-live .low').length`);
     console.log(`  the live route fails while ${shownBefore} live matches are on screen: ${shownAfter} still shown | the note reads "${(await words('.s-live .note'))[0]}"`);
     if (shownAfter !== shownBefore) throw new Error('live matches left the screen when a refresh failed');
     await shot('state-home-stale');
@@ -2041,7 +2044,7 @@ try {
 
   await guard('step 23');
   } // the end of steps 17 to 23
-  if (!DETAILS_ONLY && !AROUND_ONLY && !CS2_ONLY) {
+  if (!HOME_ONLY && !DETAILS_ONLY && !AROUND_ONLY && !CS2_ONLY) {
   console.log('=== 24. The home page as it loads: how much moves, when the biggest thing is drawn, and what it weighs ===');
   {
     // Measured by the browser itself, on this machine, with nothing slowed down. Lighthouse slows things down and scores them; this does not.
@@ -2175,7 +2178,7 @@ try {
   await guard('step 24');
   } // the end of step 24
 
-  if (!LOAD_ONLY && !BUSY && !AROUND_ONLY && !CS2_ONLY) {
+  if (!HOME_ONLY && !LOAD_ONLY && !BUSY && !AROUND_ONLY && !CS2_ONLY) {
   console.log('=== 26. The draft, heroes, and kills of a finished Dota 2 game (Phase 7b) ===');
   {
     const dayOf = async (offset) => { const from = new Date(); from.setHours(0, 0, 0, 0); from.setDate(from.getDate() + offset); const to = new Date(from); to.setDate(to.getDate() + 1); return (await api(`/api/matches?from=${from.toISOString()}&to=${to.toISOString()}`)).matches ?? []; };
@@ -2326,7 +2329,7 @@ try {
   await guard('step 26');
   }
 
-  if (!LOAD_ONLY && !DETAILS_ONLY && !AROUND_ONLY && !CS2_ONLY) {
+  if (!HOME_ONLY && !LOAD_ONLY && !DETAILS_ONLY && !AROUND_ONLY && !CS2_ONLY) {
   console.log('=== 27. Live now at a busy hour: a fixed room, and one line for the rest (Phase 7c) ===');
   {
     // Run at any hour: the saved busy hour is given to this test browser in place of what is live now, and nothing else joins it.
@@ -2343,13 +2346,13 @@ try {
       const s = document.querySelector('.s-live'), rest = document.getElementById('live-rest'), b = s.querySelector('.livemore');
       const count = (sel) => s.querySelectorAll(sel).length - (rest ? rest.querySelectorAll(sel).length : 0);
       const r = b?.getBoundingClientRect(), g = b?.querySelector('.lm-g');
-      const ids = [...s.querySelectorAll(':is(.hero:not(.up), .lc, .mini)[data-match]')].map((e) => Number(e.dataset.match));
+      const ids = [...s.querySelectorAll(':is(.hero:not(.up), .lc, .low)[data-match]')].map((e) => Number(e.dataset.match));
       return {
-        featured: count('.hero:not(.up)'), cards: count('.lc'), rows: count('.mini'), shown: new Set(ids).size, ids, twice: ids.length - new Set(ids).size,
+        featured: count('.hero:not(.up)'), cards: count('.lc'), rows: count('.low'), shown: new Set(ids).size, ids, twice: ids.length - new Set(ids).size,
         gameNumbers: /\\bgame \\d/i.test(s.innerText) || !!s.querySelector('.gms'),
         line: b ? { text: b.innerText.replace(/\\s+/g, ' ').trim(), label: b.getAttribute('aria-label'), expanded: b.getAttribute('aria-expanded'), height: Math.round(r.height), top: Math.round(r.top + scrollY), right: Math.round(r.right), cut: !!g && g.scrollWidth > g.clientWidth } : null,
         rest: !!rest, pageWidth: document.documentElement.scrollWidth, screen: innerWidth,
-        scores: [...s.querySelectorAll('.big b, .lc .s, .msc')].map((e) => e.innerText.trim()).filter((t) => /\\d/.test(t)).length,
+        scores: [...s.querySelectorAll('.big b, .row .pl')].map((e) => e.innerText.trim()).filter((t) => /\\d/.test(t)).length,
         scoreText: ${SCORE}.test(s.innerText.replace(/\\s+/g, ' ')),
       };
     })()`);
@@ -2358,15 +2361,15 @@ try {
       await until(`!!document.querySelector('.s-live .hero, .s-live .empty') && !document.querySelector('.s-live .skel')`, 'the home page with the busy hour');
       await settle();
     };
-    for (const [what, width, height, mobile, room, name] of [['a desktop, 1440 wide', 1440, 900, false, { cards: 2, rows: 3 }, 'busy-desktop'], ['a phone, 360 wide', 360, 780, true, { cards: 0, rows: 0 }, 'busy-phone-360']]) {
+    for (const [what, width, height, mobile, room, name] of [['a desktop, 1440 wide', 1440, 900, false, { cards: 4, rows: 0 }, 'busy-desktop'], ['a phone, 360 wide', 360, 780, true, { cards: 4, rows: 0 }, 'busy-phone-360']]) {
       await size(width, height, mobile);
       await wait(600);
       await home();
       const closed = await look();
       const said = Number(closed.line?.text.match(/^(\d+)/)?.[1]);
-      console.log(`  on ${what}: the featured card, ${closed.cards} more card(s), ${closed.rows} "Also live" row(s) | the line reads "${closed.line?.text}", ${closed.line?.height}px tall${closed.line?.cut ? ', its game counts cut short to fit' : ''} | a screen reader hears "${closed.line?.label}", ${closed.line?.expanded === 'false' ? 'collapsed' : closed.line?.expanded}`);
-      // The saved hour has 7 bigger matches and 12 lower-tier ones, so the room is filled exactly.
-      if (!closed.line || closed.featured !== 1 || closed.cards !== room.cards || closed.rows !== room.rows) throw new Error(`on ${what}, Live now shows ${closed.cards} cards and ${closed.rows} rows, not ${room.cards} and ${room.rows}, or has no line`);
+      console.log(`  on ${what}: the featured card, ${closed.cards} row(s) of bigger matches, ${closed.rows} of smaller | the line reads "${closed.line?.text}", ${closed.line?.height}px tall${closed.line?.cut ? ', its game counts cut short to fit' : ''} | a screen reader hears "${closed.line?.label}", ${closed.line?.expanded === 'false' ? 'collapsed' : closed.line?.expanded}`);
+      // The saved hour has 7 bigger matches and 12 lower-tier ones: the bigger ones take all four rows (LIVE_ROOM, Phase 12).
+      if (!closed.line || closed.featured !== 1 || closed.cards !== room.cards || closed.rows !== room.rows) throw new Error(`on ${what}, Live now shows ${closed.cards} bigger and ${closed.rows} smaller rows, not ${room.cards} and ${room.rows}, or has no line`);
       if (closed.line.height !== 48) throw new Error(`on ${what}, the line is ${closed.line.height}px tall, not 48`);
       if (said !== total - closed.shown || closed.twice) throw new Error(`on ${what}, the line says ${said} more, but ${total - closed.shown} are not shown${closed.twice ? `, and ${closed.twice} shown twice` : ''}`);
       // The counts by game are those of the matches not shown, most first.
@@ -2448,9 +2451,16 @@ try {
   await send('Page.navigate', { url: SITE });
   await until(`!!document.querySelector('.sched .grp:not(.skel), .sched .empty') && !!document.querySelector('.days .day')`, 'the home page');
   await settle();
-  const first = await js(`({ moving: document.querySelectorAll('.enter, .pop, .burst, main.in-fwd, main.in-back').length, tabs: !!document.querySelector('.tabs.glided .glide'), days: !!document.querySelector('.days.glided .glide') })`);
-  console.log(`  first load: ${first.moving} things animating, the page itself included | sliding highlights placed: tabs ${first.tabs ? 'yes' : 'NO'}, days ${first.days ? 'yes' : 'NO'}`);
-  if (first.moving) throw new Error('something animated on the first load');
+  // A full load opens from the centre line (Phase 12): the featured card's halves and its rows part, once, and then all is still.
+  // Only the ring round a live circle may go on.
+  const running = () => js(`document.getAnimations().filter((x) => x.playState === 'running' && x.effect?.getTiming().iterations !== Infinity).length`);
+  const first = await js(`({ card: !!document.querySelector('.s-live .hero'), opened: !!document.querySelector('.s-live .hero.open'), rows: document.querySelectorAll('.s-live .row.part').length, liveRows: document.querySelectorAll('.s-live .row').length, rolled: document.querySelectorAll('.pop[data-was]').length, page: document.querySelectorAll('main.in-fwd, main.in-back').length, tabs: !!document.querySelector('.tabs.glided .glide'), days: !!document.querySelector('.days.glided .glide') })`);
+  await wait(1500);
+  const after1 = await running();
+  console.log(`  first load: the featured card opened from its middle ${first.card ? (first.opened ? 'yes' : 'NO') : '(none on)'}, with ${first.rows} of ${first.liveRows} rows under it | still moving afterwards: ${after1} | scores rolling: ${first.rolled} | sliding highlights placed: tabs ${first.tabs ? 'yes' : 'NO'}, days ${first.days ? 'yes' : 'NO'}`);
+  if (first.card && !first.opened) throw new Error('the featured card did not open on a full load');
+  if (first.rows !== first.liveRows) throw new Error('not every row of Live now opened on a full load');
+  if (after1 || first.rolled || first.page) throw new Error('something else moved on the first load, or did not stop');
   if (!first.tabs || !first.days) throw new Error('a sliding highlight was not placed');
   // How far a highlight is from the button it should sit under, in pixels.
   const off = (row) => js(`(() => { const g = document.querySelector('${row} .glide')?.getBoundingClientRect(), b = document.querySelector('${row} > [aria-pressed=true]')?.getBoundingClientRect(); return g && b ? Math.round(Math.abs(g.left - b.left) + Math.abs(g.width - b.width)) : null; })()`);
@@ -2506,7 +2516,7 @@ try {
   await js(`document.querySelectorAll('.days .day')[1].click()`);
   await until(`!!document.querySelector('.sched .grp.enter, .sched .empty')`, "today's events");
   await wait(300);
-  const calm = await js(`({ moving: [...document.querySelectorAll('.sched .grp.enter')].filter((c) => getComputedStyle(c).animationName !== 'none').length, glide: getComputedStyle(document.querySelector('.days .glide')).transitionDuration })`);
+  const calm = await js(`({ moving: [...document.querySelectorAll('.sched .grp.enter, .sched .grp.enter *')].filter((c) => getComputedStyle(c).animationName !== 'none').length, glide: getComputedStyle(document.querySelector('.days .glide')).transitionDuration })`);
   console.log(`  with reduce motion on: event cards animating ${calm.moving} | the highlight's glide ${calm.glide}`);
   if (calm.moving || calm.glide !== '0s') throw new Error('something still moved with reduce motion on');
   await send('Emulation.setEmulatedMedia', { features: [] });
@@ -2514,7 +2524,7 @@ try {
   await guard('step 28');
   }
 
-  if (!LOAD_ONLY && !DETAILS_ONLY && !BUSY && !CS2_ONLY) {
+  if (!HOME_ONLY && !LOAD_ONLY && !DETAILS_ONLY && !BUSY && !CS2_ONLY) {
   console.log('=== 29. The stream before and after a match: on 15 minutes before the start, and 10 minutes after the end (2026-12-09) ===');
   {
     // Run at any hour: five of today's real matches, with made-up times and streams, are given to this test browser
@@ -2548,7 +2558,7 @@ try {
       const s = document.querySelector('.s-live');
       const about = (id) => {
         const e = s.querySelector('[data-match="' + id + '"]');
-        return e ? { on: e.dataset.on ?? null, featured: e.classList.contains('hero'), tag: e.querySelector('.livetag')?.textContent.trim() ?? null, text: e.innerText.replace(/\\s+/g, ' ').trim(), watch: e.querySelector('a[data-watch]')?.getAttribute('href') ?? null } : null;
+        return e ? { on: e.dataset.on ?? null, featured: e.classList.contains('hero'), tag: e.querySelector('.livetag')?.textContent.trim() ?? null, dot: !!e.querySelector('.lv-dot'), scores: [...e.querySelectorAll(':is(.big b, .pl)')].map((b) => b.textContent.trim()).join('-'), text: e.innerText.replace(/\\s+/g, ' ').trim(), watch: e.querySelector('a[data-watch]')?.getAttribute('href') ?? null } : null;
       };
       return {
         heading: s.querySelector('h2').innerText.trim(), note: s.querySelector('.note')?.innerText.trim() ?? null, line: s.querySelector('.livemore')?.innerText.replace(/\\s+/g, ' ').trim() ?? null,
@@ -2570,8 +2580,8 @@ try {
     for (const k of ['pre', 'live', 'post']) console.log(`    ${k}: ${JSON.stringify(wide[k])}`);
     console.log(`    held back shown: ${wide.held ? 'YES' : 'no'} | ended 12 minutes ago shown: ${wide.gone ? 'YES' : 'no'} | live counts on the game tabs: ${JSON.stringify(wide.tabCounts)}`);
     if (!wide.pre?.featured || wide.pre.on !== 'pre' || wide.pre.tag !== 'Pre-show' || !/Starts in [78]m/.test(wide.pre.text) || wide.pre.watch !== `/match/${pre.id}`) throw new Error('the pre-show is not the featured card, with its tag, its start, and a tap that starts the stream on our match page');
-    if (!wide.live || wide.live.featured || wide.live.on !== null || wide.live.tag !== 'Game 2') throw new Error('the live match is not a card of its own, marked as game 2');
-    if (!wide.post || wide.post.on !== 'post' || wide.post.tag !== 'Post-show' || !/\bFinal\b/.test(wide.post.text) || !/\b2\b[\s\S]*\b0\b/.test(wide.post.text)) throw new Error('the post-show card does not show its tag and its final score');
+    if (!wide.live || wide.live.featured || wide.live.on !== null || wide.live.tag !== null || !wide.live.dot) throw new Error('the live match is not a row of its own, marked with the live circle');
+    if (!wide.post || wide.post.on !== 'post' || wide.post.tag !== 'Post-show' || wide.post.dot || wide.post.scores !== '2-0') throw new Error('the post-show row does not show its tag and its final score, or is marked as live');
     if (wide.held || wide.gone) throw new Error('a match shows that should not: one whose stream is showing another match, or one that ended over 10 minutes ago');
     // The note that counted the matches being played went (Collin, 2026-12-16: too wordy). The game tabs still count only those.
     if (wide.note !== null) throw new Error(`Live now has a note while its scores are fresh: "${wide.note}"`);
@@ -2582,7 +2592,7 @@ try {
     await size(360, 780, true);
     const narrow = await home();
     console.log(`  360 wide: featured ${narrow.pre?.featured ? 'the pre-show' : 'NOT the pre-show'} | note: ${narrow.note === null ? 'none' : `"${narrow.note}"`} | the line reads "${narrow.line}" | sideways scrolling: ${narrow.sideways ? 'YES' : 'no'}`);
-    if (!narrow.pre?.featured || narrow.live || narrow.post || !/^2 more live/.test(narrow.line ?? '') || narrow.sideways || narrow.note !== null) throw new Error('on a phone, the pre-show is not featured with the other two behind the line, Live now has a note, or the page scrolls sideways');
+    if (!narrow.pre?.featured || !narrow.live || !narrow.post || narrow.line !== null || narrow.sideways || narrow.note !== null) throw new Error('on a phone, the pre-show is not featured with the other two in rows under it, Live now has a note, or the page scrolls sideways');
     await shot('around-phone-360');
     await size(1440, 900);
 
@@ -2614,7 +2624,7 @@ try {
   await guard('step 29');
   }
 
-  if (!LOAD_ONLY && !DETAILS_ONLY && !BUSY && !AROUND_ONLY) {
+  if (!HOME_ONLY && !LOAD_ONLY && !DETAILS_ONLY && !BUSY && !AROUND_ONLY) {
   console.log('=== 30. The maps of a big finished CS2 match, from Cito (2026-12-11) ===');
   {
     const dayOf = async (offset) => { const from = new Date(); from.setHours(0, 0, 0, 0); from.setDate(from.getDate() + offset); const to = new Date(from); to.setDate(to.getDate() + 1); return (await api(`/api/matches?from=${from.toISOString()}&to=${to.toISOString()}`)).matches ?? []; };

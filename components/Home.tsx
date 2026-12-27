@@ -17,7 +17,7 @@ import { useNow } from '../lib/use-now';
 import { EventsCard } from './EventsCard';
 import { GameTabs } from './GameTabs';
 import { LiveSection } from './LiveSection';
-import { Main } from './Motion';
+import { Main, useOpening } from './Motion';
 import { Schedule } from './Schedule';
 
 export function Home() {
@@ -96,6 +96,9 @@ export function Home() {
   const around = todayMatches ?? (todayQ.errorUpdateCount ? [] : undefined);
   const onNow = live && around && now ? onAir(live, [...around, ...ended], now, following) : undefined;
 
+  // After a full load the page opens from its centre line, once its matches are in (Phase 12).
+  const opening = useOpening(!!onNow && !!dayMatches);
+
   // "Your teams" is off the home page for now (Collin, 2026-12-16: "put the Your teams thing to the side for now, I might come back to it later").
   // Its card is kept in components/YourTeams.tsx. To bring it back, put it first in the rail again, with what it was given:
   //   following, matches (every match the page knows about: the followed teams' list, the day's, and `fresh`, one copy each),
@@ -107,19 +110,19 @@ export function Home() {
     <>
       <GameTabs game={game} onGame={setGame} live={live ?? []} others={dayMatches} />
       <Main>
-        {/* Phase 11: the drawing's layout, a 360px side column for Events; one column at 1120px and under, as before
+        {/* Twelve columns, 24px between them: eight for the matches, four for Events (Phase 12). One column at 1120px and under
             (the parts then take the order set in app/globals.css: Live now, the schedule, Events). */}
-        <div className="wrap page grid grid-cols-[minmax(0,1fr)_360px] items-start gap-8 pb-16 pt-8 max-[1120px]:grid-cols-[minmax(0,1fr)] max-md:pb-10 max-md:pt-5">
-          <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-10 max-[1120px]:contents">
-            <LiveSection live={onNow} failed={liveQ.isError || liveQ.isPaused} updatedAt={liveQ.dataUpdatedAt} game={game} next={next} now={now} following={following} />
-            <Schedule now={now} day={day} onDay={setDay} game={game} matches={dayMatches} failed={dayQ.isError} following={following} />
+        <div className={`wrap page home${opening ? ' opening' : ''}`}>
+          <div className="home-main">
+            <LiveSection live={onNow} failed={liveQ.isError || liveQ.isPaused} updatedAt={liveQ.dataUpdatedAt} game={game} next={next} now={now} following={following} opening={opening} />
+            <Schedule now={now} day={day} onDay={setDay} game={game} matches={dayMatches} failed={dayQ.isError} following={following} opening={opening} />
           </div>
-          <aside className="rail sticky top-[74px] grid max-h-[calc(100vh-90px)] min-w-0 grid-cols-[minmax(0,1fr)] gap-5 overflow-y-auto pb-5 [scrollbar-width:none] max-[1120px]:contents [&::-webkit-scrollbar]:hidden">
+          <aside className="rail">
             <EventsCard
               upcoming={upcomingQ.data?.events}
               upcomingFailed={upcomingQ.isError}
               events={eventsQ.data?.events}
-              failed={eventsQ.isError} live={live ?? []} known={[...(mineQ.data?.matches ?? []), ...fresh]} game={game} now={now} following={following} />
+              failed={eventsQ.isError} live={live ?? []} known={[...(mineQ.data?.matches ?? []), ...fresh]} game={game} now={now} following={following} opening={opening} />
           </aside>
         </div>
       </Main>

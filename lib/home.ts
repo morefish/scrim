@@ -175,22 +175,21 @@ export function onAir(live: Match[], others: Match[], now: Date, f: Following = 
   return [...live, ...held, ...pre, ...post];
 }
 
-/** How many of the other live matches show before the "more live" line: as cards, and as "Also live" rows. */
-export const LIVE_ROOM = { wide: { cards: 2, rows: 3 }, narrow: { cards: 0, rows: 0 } } as const;
+/** How many of the other live matches show, one row each, before the "more live" line (Phase 12: four, on a phone too). */
+export const LIVE_ROOM = 4;
 
 /**
  * How much of Live now shows at once (Phase 7c). The live matches arrive after the page has loaded, and at a busy hour
- * their cards pushed the rest of the page far down. So only a fixed amount shows. The rest waits behind one line.
- * `top` and `low` are from `splitLive`; `top[0]` is the featured card and always shows. `narrow` is a phone screen.
+ * their rows pushed the rest of the page far down. So only a fixed amount shows. The rest waits behind one line.
+ * `top` and `low` are from `splitLive`; `top[0]` is the featured card and always shows. The bigger matches take the rows first.
  * A match the visitor follows always shows, whatever the room. `byGame` counts what is behind the line, most first.
  */
-export function liveRoom(top: Match[], low: Match[], f: Following, narrow: boolean) {
-  const room = narrow ? LIVE_ROOM.narrow : LIVE_ROOM.wide;
+export function liveRoom(top: Match[], low: Match[], f: Following) {
   // Followed matches are first in both lists (see `splitLive`), so they are never the ones cut.
   const keep = (list: Match[], n: number) => list.filter((m, i) => i < n || followsMatch(f, m));
   const others = top.slice(1);
-  const cards = keep(others, room.cards);
-  const rows = keep(low, room.rows);
+  const cards = keep(others, LIVE_ROOM);
+  const rows = keep(low, Math.max(0, LIVE_ROOM - cards.length));
   const moreCards = others.filter((m) => !cards.includes(m));
   const moreRows = low.filter((m) => !rows.includes(m));
   const counts = new Map<string, number>();

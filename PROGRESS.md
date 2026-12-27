@@ -20,9 +20,11 @@ Read `docs/BRIEF.md` first. Work one phase at a time. Stop at every gate.
 
 **Phase 9 began as a new look for the site, made with Open Design (Collin, 2026-12-08: "Can we move on to the Open Design new look and feel for the site?").** Collin's answers: "New style, same layout"; what bothers Collin: "Too plain", "Just want fresher". Phase 9 plan below. **Collin OK'd it on 2026-12-08 ("The plan looks good")** and reconnected Open Design, with two ideas to try "if they look good": (1) "The game's icon somewhere next to whatever tournament/match is going on so at a glance people know what it's associated with"; (2) "a logo icon for the site name". Both go into the Open Design brief. Assumed: the name "Scrim" stays (the live address uses it). Game logos are their makers' trademarks: fine for friends, on the "before going public" list. Building step 1.
 
-**Phase 12 (the refined look) is PLANNED, waiting for Collin's OK (2026-12-26).** Drawn on a private canvas and gone through with Collin page by page; no site code written. The plan is right below.
+**Phase 11 is CLOSED (2026-12-27, with Collin's OK of the Phase 12 plan).** Its last open item, a phone score of 90 on the live address, moved into Phase 12.
 
-## Phase 12 plan (2026-12-26): the refined look (WAITING for Collin's OK)
+**Phase 12 (the refined look): the home page is BUILT and waits at its gate (2026-12-27).** Collin OK'd the plan ("Start the build"), then: "Start the build now and we can address the other issues like speed later". So step 1 (speed) moves to just before going live. All on the branch `claude/vigilant-euler-e802qd`; `main` and the live site keep the Phase 11 look. The match, event, team and player pages still have their old layout, in the new colours and type, until steps 4 and 5. The record is under "Steps 2 and 3, as built" in the plan below.
+
+## Phase 12 plan (2026-12-26): the refined look (OK'd by Collin, 2026-12-26: "Start the build")
 
 Collin, 2026-12-26: "I want to redesign this site, but with a better design sense so this doesn't just look like every other AI website. Better color theory, better typography, better UI/UX, utilizing a proper grid system, cool distinct animations." Then, of three bold directions: "a little too extreme. I still like the current layout to an extent and think we should work off of that."
 
@@ -61,7 +63,7 @@ Collin, 2026-12-26: "I want to redesign this site, but with a better design sens
 - The checks made to run where the work is done. In a cloud session that needs the PandaScore key, which Collin adds in a secure form (Claude never sees it), and the check pointed at the browser that is there (`EDGE_PATH`).
 - Done when: type-check, tests, build and the check's `--load` pass on today's look, and today's Lighthouse scores are taken on that same machine as the "before".
 
-**1. Speed first, still in today's look.** The phone scored 87 on the live address on 2026-12-26 (4.1 s for the biggest thing drawn). That thing waits in line: the scripts load, only then are the match lists asked for, and Vercel passes every one of those requests through to our server (`x-vercel-cache: MISS`; `/api/live` took 1.2 s once).
+**1. Speed first, still in today's look. (MOVED, 2026-12-27: Collin wants the look built first and speed later. It is done before step 6, on the new look.)** The phone scored 87 on the live address on 2026-12-26 (4.1 s for the biggest thing drawn). That thing waits in line: the scripts load, only then are the match lists asked for, and Vercel passes every one of those requests through to our server (`x-vercel-cache: MISS`; `/api/live` took 1.2 s once).
 - Ask for the live list and today's list from the small script in the page's head, before the big scripts arrive. It knows the visitor's day, which the server does not.
 - Let Vercel hold the live and day lists for about 10 seconds, so visitors share them. Scores still change on screen within the brief's 60 seconds. It saves PandaScore calls too.
 - Then try the opening motion on the real page, bare, and measure what it costs.
@@ -85,6 +87,15 @@ Collin, 2026-12-26: "I want to redesign this site, but with a better design sens
 - Done when: they match the drawings; `--pages` passes in two games. **GATE.**
 
 **6. Out with the old, and live.** Old styles and fonts removed; `CLAUDE.md`, the brief and this file made true; the whole browser check, the one run kept for before going live; page weight against today's 327 KB (limit +10%). **GATE**, then merged into `main`. After that: `--load` and Lighthouse on the live address, once while a match is live, so the pulse is measured at last. If the live site breaks, Vercel's previous version goes back up at once.
+
+### Steps 2 and 3, as built (2026-12-27)
+
+- **Team colours:** `lib/team-color.ts` (the rules), `lib/team-hues.json` (513 teams, 127 of them with no colour), made by `scripts/team-hues.mjs`. A sheet of 40 real teams: `docs/evidence/phase-12/2-parts/team-colours.png`. All yellows are painted one amber: at the lightness white text needs, a true yellow turns olive.
+- **The row** (`components/MatchRow.tsx`) is shared by Live now and the schedule. **Live now** shows the big card and up to four rows, on a phone too (`LIVE_ROOM`), then the 48px line.
+- **The opening** plays on a full load only. The schedule waits for Live now, so it does not jump when live rows arrive (it did: 0.15 on a phone at a busy hour, 0.002 since).
+- **Different from the drawing:** the stream links are icons, not words (Collin, 2025-12-17: "Just the icon should suffice"); no "best of 3" in the schedule (called too wordy before). Put back, as said when it was drawn: the organisers' logos, Upcoming events, live matches inside the schedule.
+- **Checks:** type-check, 344 tests, build; the browser check's new `--home` (steps 1 to 7 and 28), `--load`, `--busy`, `--around`, all passed. Page movement 0.002 or less at 320, 360, 390, 800 and 1440px. Pictures: `docs/evidence/phase-12/3-home/`.
+- **Not measured yet:** Lighthouse, and what the opening costs. The check's step 24 weighed the page at 1,096 KB, against 327 KB when Phase 11 was measured: 765 KB of it is that day's team logos, none asked for twice. One big-card logo is 206 KB. For the speed step.
 
 ### Built without a drawing, and shown at the gates
 

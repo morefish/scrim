@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scrim, with motion</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+@LINK@
+<style>
+@STYLE@
+@STYLEM@
+/* ---- motion: everything opens from the centre line ---- */
+.mo{position:relative;overflow:clip;--k:1;--out:cubic-bezier(.16,.84,.24,1)}
+.at2{display:block;flex:none;width:28px;height:28px;background:url(@ATLAS2@) no-repeat;background-size:384px auto}.face .at2{width:64px;height:64px}.at2.fl{width:16px;height:12px}
+.demo{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:8px 24px;background:#F2F2F2;color:#1a1a1a;font-size:13px;font-weight:500}.demo b{font-weight:700;margin-right:auto}
+.demo button{height:32px;padding:0 14px;border-radius:8px;background:#fff;font-weight:600;transition:transform .12s}.demo button:hover{background:#DEDEDE}.demo button:active{transform:scale(.96)}.demo button[aria-pressed=true]{background:#1a1a1a;color:#fff}.demo button:focus-visible{outline-color:#1a1a1a}
+/* the split card: the dash and the score never move under the mouse; the teams step out, and the one pointed at grows */
+.split{background:var(--lift);cursor:pointer;transition:transform calc(var(--k)*.16s) var(--out)}.split:active{transform:scale(.988)}
+.halves{position:absolute;inset:0;overflow:hidden;border-radius:inherit}
+.halves .half{transition:background-color .5s}.halves .half.l{width:100%}.halves .half.r{left:50%;right:-120px;width:auto;transform-origin:0 50%;transform:translateX(calc(var(--sx,0)*1px))}
+.split .tl,.split .tr{display:flex;flex-direction:column;align-items:center;gap:14px}.split .tl{transform:translateX(calc(var(--lx,0)*1px))}.split [data-f=la]{scale:var(--ls,1)}.split [data-f=lb]{scale:var(--rs,1)}.split .tr{transform:translateX(calc(var(--rx,0)*1px))}
+.split .lg.bg{width:92px;height:92px}.split .lg.no{font-size:30px;border-radius:20px}
+.live{animation:none}
+/* rows open into the two teams' colours */
+@media(min-width:721px){.mo .row{margin-left:-14px;margin-right:-14px;padding-left:14px;padding-right:14px;width:calc(100% + 28px)}}
+.row{position:relative;isolation:isolate;overflow:hidden;cursor:pointer}
+.ro{position:absolute;inset:0;z-index:-1}.ro b{position:absolute;top:0;bottom:0;width:50.2%;transform:scaleX(0);transition:transform calc(var(--k)*.2s) cubic-bezier(.4,0,.7,.2)}.ro b:first-child{left:0;transform-origin:100% 50%}.ro b:last-child{right:0;transform-origin:0 50%}
+.row .lg,.row .f,.row .na,.row .nb{transition:transform calc(var(--k)*.32s) var(--out),opacity .2s}.row .meta,.row .end,.row small,.row .dash,.row .sd i{transition:color .15s,background-color .15s}
+/* .m: a mouse has moved, so nothing sticks after a tap */
+.mo button.row:hover,.mo a.row:hover{background:none}
+.mo .row{box-sizing:border-box}
+.m .row:hover .ro b,.row:focus-visible .ro b{transform:none;transition:transform calc(var(--k)*.36s) var(--out)}.m .row:hover .la,.m .row:hover .na{transform:translateX(-7px)}.m .row:hover .lb,.m .row:hover .nb{transform:translateX(7px)}.m .row:hover .la,.m .row:hover .lb{scale:1.12}.m .row:hover .time,.m .row:hover .pl .dig{transform:scale(1.14)}.m .row:hover .na,.m .row:hover .nb{opacity:1!important}.m .row:hover .meta,.m .row:hover .end,.m .row:hover small,.m .row:hover .dash{color:#fff}.m .tab:not([aria-pressed=true]):hover .bar{transform:scaleX(.42)}.m .ev:hover .gm{transform:translateX(6px)}.m .ev:hover .et{transform:translateX(12px)}.m .ev:hover::before{transform:none}.m .pn:hover .face>*{transform:scale(1.16)}.m .pn:hover .face{transform:scale(1.06)}.m .pn:nth-child(odd):hover .pt{transform:translateX(-8px)}.m .pn:nth-child(even):hover .pt{transform:translateX(8px)}.m .mn:hover{background:var(--lift)}.m .mn:hover>:nth-child(2),.m .mn:hover>:nth-child(3){transform:translateX(-5px)}.m .mn:hover>:nth-child(5),.m .mn:hover>:nth-child(6){transform:translateX(5px)}.m .back:hover svg{transform:translateX(-5px)}.m .more:hover svg{translate:0 3px}.m .brand:hover rect{transform:scale(1.08)}.m .brand:hover path{transform:scaleX(1.12)}.row:active{transform:scaleY(.93)}.row{transition:transform calc(var(--k)*.14s) var(--out)}
+.tab .bar{opacity:1;background:#fff;transform:scaleX(0);transform-origin:50% 50%;transition:transform calc(var(--k)*.24s) var(--out)}.tab[aria-pressed=true] .bar{background:var(--red);transform:none}
+.gp .bar{opacity:0}
+.ev{position:relative;isolation:isolate}.ev::before{content:"";position:absolute;inset:2px -12px;z-index:-1;border-radius:10px;background:var(--lift);transform:scaleX(0);transform-origin:0 50%;transition:transform calc(var(--k)*.3s) var(--out)}.ev .gm,.et{transition:transform calc(var(--k)*.3s) var(--out)}.mo .ev:hover,.mo .ev:hover *,.mo .mn:hover,.mo .pn:hover *{text-decoration:none!important}
+.brand rect,.brand path{transform-origin:16px 16px;transition:transform calc(var(--k)*.3s) var(--out)}
+.fw{position:relative;display:block;overflow:hidden;border-radius:10px}.fw::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:#fff;transform:scaleX(0);transform-origin:0 50%;transition:transform calc(var(--k)*.34s) var(--out);pointer-events:none}.fw:hover::after{transform:scaleX(.06)}.fw:focus-within::after{transform:none}.fw .find:focus-visible{outline:0}
+.strip{position:relative}.gp{transition:transform calc(var(--k)*.16s) var(--out)}
+.screen{overflow:hidden;color:var(--ink)}.screen .play{transform:translate(calc(var(--px,0)*1px),calc(var(--py,0)*1px));transition:transform calc(var(--k)*.22s) var(--out)}.screen:hover .play{transform:translate(calc(var(--px,0)*1px),calc(var(--py,0)*1px)) scale(1.1)}.screen:active .play{transform:translate(calc(var(--px,0)*1px),calc(var(--py,0)*1px)) scale(.92)}
+.film{position:absolute;inset:0;display:grid;place-items:center;background:#000;border-radius:20px;box-shadow:inset 0 0 0 1px var(--line);font-size:15px;font-weight:500;font-stretch:100%;color:var(--soft)}
+.face>*{transition:transform calc(var(--k)*.4s) var(--out)}.face,.pt,.mn>*,.back svg,.more svg{transition:transform calc(var(--k)*.3s) var(--out),translate calc(var(--k)*.3s) var(--out)}.pn:hover{text-decoration:none!important}
+.ghost{position:absolute!important;margin:0!important;z-index:9;pointer-events:none}
+@media(max-width:720px){
+.split .lg.bg{width:58px;height:58px}.split .tl,.split .tr{gap:10px}.demo{padding:8px 16px;gap:8px 6px}.demo button{padding:0 10px}.demo b{width:100%}
+.ro b{left:0!important;right:0;width:auto;height:50.5%;transform:scaleY(0)}.ro b:first-child{bottom:auto;transform-origin:50% 100%}.ro b:last-child{top:auto;transform-origin:50% 0}
+.row:active{transform:none}.row:active .ro b{transform:none;transition-duration:.12s}
+.row{margin:0 -16px!important;padding:9px 16px!important;width:auto;min-width:calc(100% + 32px)}
+.duel .img{width:58px;height:58px}.face .at2{zoom:.75}
+}
+/* live is always a circle: red on the page, white on a team's colour. Its ring grows and fades on a layer of its own. */
+.lv{position:relative;display:inline-block;flex:none;width:9px;height:9px;margin-right:9px;border-radius:50%;background:var(--red);vertical-align:.06em}.lv::after{content:"";position:absolute;inset:0;border-radius:50%;background:inherit;animation:ring 1.9s ease-out infinite}.lv.s::after{content:none}
+@keyframes ring{0%{transform:scale(1);opacity:.55}70%,100%{transform:scale(2.7);opacity:0}}
+.hd .lv,.split .lv{background:#fff}.h .lv{width:13px;height:13px;margin-right:14px;vertical-align:.12em}.gp .lv{width:12px;height:12px;margin:0 4px 0 0}.mn .lv{width:7px;height:7px;margin-right:6px}
+.mo .row .dash{color:#8A8A8A}.sd{align-items:center}.sd i.now{width:8px;height:8px;margin:0 4px;border-radius:50%}.m .row:hover .sd .now{background:#fff!important}
+.m .gp[data-lean]:not([data-lean=""]):hover{transform:translateY(-3px)}
+@media(prefers-reduced-motion:reduce){.lv::after{animation:none!important;content:none}}
+/* ---- event, team and player pages ---- */
+.l3{display:block;flex:none;width:28px;height:28px;background:url(@LOGOS3@) no-repeat;background-size:800% 400%}
+.l3.no{background:#3A3A3A;border-radius:7px;font:700 11px/28px 'Mona Sans',Arial,sans-serif;text-align:center}
+.fc3{display:block;width:64px;height:64px;background:url(@FACES3@) no-repeat;background-size:1200% 700%}
+.fg3{display:block;flex:none;width:16px;height:12px;border-radius:2px;background:url(@FLAGS3@) no-repeat;background-size:1000% 300%}
+/* the header: the page's own colour, and beside it the match that matters now. The seam sits on the page's column gutter. */
+.hd{--seam:calc(66.6667% + 4px);position:relative;display:grid;grid-template-columns:var(--seam) minmax(0,1fr);height:288px;color:#fff;z-index:2;margin-top:12px;border-radius:20px;background:var(--lift)}
+.hd .halves{border-radius:20px;background:var(--lift)}.hd .halves>*{position:absolute;top:0;bottom:0}.pa{left:0;width:calc(var(--seam) + .5px)}.pb{left:var(--seam);right:0;display:grid;grid-template-columns:1fr 1fr}
+.ld{position:absolute;left:var(--seam);top:50%;width:44px;height:24px;margin:-12px 0 0 -22px;background:#fff;opacity:0;pointer-events:none}
+.hl{position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:28px 0 26px 32px;min-width:0}
+.hl h1{margin:0;font-weight:800;font-stretch:125%;letter-spacing:-.025em;line-height:1;width:max-content;max-width:min(520px,68%);text-wrap:balance;overflow-wrap:break-word}.hl>div:first-child{width:100%}
+.hl .fx{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;margin-top:14px;font-weight:600}.hl .fx .fg3{display:inline-block;margin-right:8px}
+.hl u{text-decoration-color:rgba(255,255,255,.45);text-underline-offset:4px}.hl .fx button,.hl .ft a{font-weight:600}
+.tb{display:inline-flex;align-items:center;gap:10px}.tb .l3{width:26px;height:26px}
+.ft{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;font-size:13px;font-weight:600;max-width:62%}
+.em{position:absolute;right:36px;top:50%;width:184px;height:184px;margin-top:-92px;pointer-events:none;transition:scale calc(var(--k)*.4s) var(--out)}
+.em.l3.no{font-size:64px;line-height:184px;border-radius:28px;background:rgba(0,0,0,.25)}.em.svg{fill:#fff}
+.em.cut{right:20px;top:auto;bottom:0;margin:0;width:286px;height:320px;background:url(@CUT3@) no-repeat;background-size:1000% 500%;transform-origin:50% 100%}
+.em.tile{overflow:hidden;border-radius:24px;background:rgba(0,0,0,.25);display:grid;place-items:center;font-size:88px;font-weight:800;font-stretch:125%;font-style:normal}.em.tile .fc3{width:184px;height:184px}
+.m .hl:hover .em{scale:1.05}
+.hr{position:relative;display:grid;grid-template-rows:auto 1fr auto;padding:24px!important;text-align:left;font-weight:600;border-radius:0 20px 20px 0;min-width:0;transition:transform calc(var(--k)*.16s) var(--out)}.hr:active{transform:scale(.98)}
+.hr .tp{display:flex;justify-content:space-between;gap:12px}.hr .md{align-self:center;display:flex;align-items:center;justify-content:center;gap:18px;font-size:92px;transition:transform calc(var(--k)*.32s) var(--out)}
+.hr .md .dash{width:34px;height:20px}.hr .md small{font:600 17px/1 'Mona Sans',Arial,sans-serif;align-self:flex-end;margin:0 0 6px -8px}.hr .md.tm{font-size:68px;font-weight:800}
+.hr .bt2{display:flex;align-items:center;gap:14px;font-size:21px;line-height:1.15;font-weight:700;font-stretch:112%}.hr .bt2 .l3{width:48px;height:48px;transition:transform calc(var(--k)*.32s) var(--out)}.hr .bt2 small{display:block;font-size:13px;line-height:18px;font-weight:500;font-stretch:100%}
+.m .hr:hover .md{transform:scale(1.07)}.m .hr:hover .bt2 .l3{transform:scale(1.18)}
+.vs{display:grid;grid-template-columns:1fr 1fr;text-align:center;font-size:17px;font-weight:700;font-stretch:112%}
+.md.two{display:grid;grid-template-columns:72px 1fr 26px 1fr 72px;gap:6px;font-size:76px;text-align:center}.md.two .l3{width:72px;height:72px;transition:transform calc(var(--k)*.32s) var(--out)}.md.two .dash{width:26px;height:15px}
+.m .hr:hover .two .l3:first-child{transform:translateX(-4px) scale(1.12)}.m .hr:hover .two .l3:last-child{transform:translateX(4px) scale(1.12)}
+/* won and lost keep their green and red, at the same strength as the team colours */
+.wl{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;font-size:13px;font-weight:700;font-style:normal;color:#fff}.wl.w{background:oklch(.5 .115 152)}.wl.l{background:oklch(.48 .165 22)}
+.f5{white-space:nowrap;display:inline-flex;align-items:center;gap:4px}.f5>span:first-child{margin-right:8px}.f5 .wl{background:rgba(0,0,0,.32)}.f5 .wl.w{background:#fff;color:#141414}
+/* stages: the same blocks as the games of a match */
+.stg .gp{background:var(--lift);cursor:pointer}.stg .gp[aria-pressed=true] .bar{opacity:1}.stg .gp .bar{transform-origin:50% 50%;transition:transform calc(var(--k)*.24s) var(--out)}
+.m .stg .gp:hover{transform:translateY(-3px)}.stg .gp:active{transform:scale(.98)}
+/* rows that belong to one team */
+.row .l3{transition:transform calc(var(--k)*.32s) var(--out)}.s1,.s2,.k1{transition:transform calc(var(--k)*.32s) var(--out)}
+.m .row:hover .s1{transform:translateX(7px)}.m .row:hover .l3{transform:translateX(4px) scale(1.14)}.m .row:hover .s2{transform:translateX(-4px)}.m .row:hover .soft{color:#fff}.row .soft{transition:color .15s}
+.sr{grid-template-columns:32px 32px minmax(0,1fr) 116px 60px 72px 24px;grid-template-areas:none;column-gap:14px}.sr.hh{min-height:32px;font-size:13px;font-weight:500;color:var(--soft);cursor:default}.sr .rk{font-size:19px;font-weight:500;color:var(--soft)}.sr>:nth-last-child(-n+3){text-align:right}.sr .rc{font-size:24px}.sr .gs{font-size:17px;font-weight:500}
+.sr .tn,.rs .tn{justify-self:start;max-width:100%;font-weight:600;text-align:left}.m .tn:hover{text-decoration:underline;text-underline-offset:4px}
+.sr .cv{justify-self:end}.sr .cv svg{display:block;transition:transform calc(var(--k)*.3s) var(--out)}
+.rd{display:flex;gap:5px}.rd i{position:relative;width:14px;height:20px}.rd i::before{content:"";position:absolute;left:0;right:0;top:8px;height:4px;background:var(--line)}.rd .w::before{top:0;height:10px;background:#fff}.rd .l::before{top:10px;height:10px;background:#8A8A8A}.rd .now::before{left:50%;right:auto;top:6px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--red)}
+.m .row:hover .rd .now::before{background:#fff}
+.sw{position:relative}.pop{position:absolute;z-index:6;left:-14px;right:-14px;top:calc(100% + 4px);padding:20px 24px 18px;border-radius:16px;color:#fff;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.pop .five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.pop .face{width:100%;height:auto;aspect-ratio:1;background:rgba(0,0,0,.24)!important;margin-bottom:10px}.pop .face{position:relative}.pop .face .fc3{position:absolute;inset:0;width:100%;height:100%}
+.pf{display:block;text-align:left;font-weight:700;line-height:20px;min-width:0}.pf small{display:flex;gap:7px;align-items:baseline;font-size:13px;line-height:17px;font-weight:500}.pf .pt{display:block;overflow-wrap:anywhere}
+.m .pf:hover .face>*{transform:scale(1.14)}.m .pf:hover .pt{transform:translateY(-3px)}
+.dy{margin:26px 0 4px;font-size:15px;line-height:20px;font-weight:700}.dy:first-child{margin-top:12px}
+.mt{display:grid;width:calc(100% + 20px);margin:0 -10px;padding:0 10px!important;box-sizing:border-box;grid-template-columns:minmax(0,1fr) 28px 64px 28px minmax(0,1fr);gap:10px;align-items:center;min-height:44px;font-weight:600;border-radius:10px;column-gap:10px}.mt .l3{width:26px;height:26px}.mt .f{text-align:center;font-size:21px}.mt .f .dash{display:inline-block;width:12px;height:7px;margin:0 6px;vertical-align:.24em}.mt .f.dt{font:500 13px/1 'Mona Sans',Arial,sans-serif;color:var(--soft)}
+.mt .na{grid-area:auto}.mt .nb{grid-area:auto}.mt .la,.mt .lb{grid-area:auto}
+.rs{grid-template-columns:24px 36px minmax(0,1fr) auto 84px;grid-template-areas:none;column-gap:16px;min-height:60px}.rs .l3{width:34px;height:34px}.rs .tn small{display:block;font-size:13px;line-height:18px;font-weight:500}.rs .f{font-size:24px}.rs .f small{font:500 13px/1 'Mona Sans',Arial,sans-serif;margin-left:5px}.rs .f .dash{display:inline-block;width:14px;height:8px;margin:0 8px;vertical-align:.24em}.rs .wn{text-align:right;font-size:13px;font-weight:500}
+.ros{display:grid;gap:12px;margin-top:18px}.ros .pn,.ros .pn:nth-child(odd){flex-direction:row;text-align:left;width:100%}.ros .pn:nth-child(odd) small{flex-direction:row}.ros .ps{margin-left:auto;font-size:13px;font-weight:500;color:var(--soft);white-space:nowrap}.m .ros .pn:nth-child(n):hover .pt{transform:translateX(8px)}
+.face .fc3{transition:transform calc(var(--k)*.4s) var(--out)}
+/* the bracket: four columns of the same grid, winners move right */
+.bk{position:relative;margin-top:14px}.bc{position:absolute;width:calc((100% - 72px)/4);left:calc((100% + 24px)/4*var(--c));top:calc(var(--y)*1px)}
+.bh{display:flex;justify-content:space-between;gap:8px;height:22px;font-size:13px;font-weight:500;color:var(--soft);white-space:nowrap}.bh b{font-weight:600;color:var(--ink)}
+.bb{border-radius:12px;overflow:hidden;background:var(--lift)}.bt{position:relative;isolation:isolate;display:flex;align-items:center;gap:10px;height:40px;padding:0 6px 0 12px;font-weight:600;width:100%;box-sizing:border-box;text-align:left}.bt+.bt{box-shadow:0 -2px 0 var(--ground)}.bt .l3{width:24px;height:24px}.bt .nm3{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bt .f{display:grid;place-items:center;width:32px;height:28px;border-radius:7px;font-size:19px}.bt.wt{font-size:13px;font-weight:500;color:var(--soft)}
+.bt::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--tc,transparent);transform:scaleX(0);transform-origin:0 50%;transition:transform calc(var(--k)*.3s) var(--out)}.bt.hot::before{transform:none}.bt.hot{opacity:1!important}.bt .l3,.bt .nm3{transition:transform calc(var(--k)*.3s) var(--out)}.bt.hot .nm3{transform:translateX(4px)}.bt.hot .l3{transform:scale(1.14)}
+.cn,.cx{position:absolute;box-sizing:border-box;border:0 solid var(--line);transition:border-color .2s,background-color .2s}.cn{width:12px;border-width:2px 2px 2px 0}.cx{width:12px;height:2px;background:var(--line)}.cn.st{border-width:2px 0 0}.cx.hot{background:#fff}.cn.st.hot{border-color:#fff}
+@media(min-width:721px) and (max-width:1240px){.mt{grid-template-columns:minmax(0,1fr) 22px 54px 22px minmax(0,1fr);column-gap:7px;font-size:13px}.mt .l3{width:22px;height:22px}.mt .f{font-size:18px}.mt .f .dash{margin:0 4px}.mt .f.dt{font-size:12px;white-space:nowrap}}
+@media(max-width:720px){
+.gp .lv{margin:7px 0 0 1px;width:10px;height:10px}.h .lv{width:11px;height:11px;margin-right:11px}
+.duel .top{font-size:13px;gap:10px}
+.hd{display:block;height:auto}.hd .halves>.pa{width:auto;right:0;bottom:120px}.hd .halves>.pb{left:0;top:auto;height:120.5px}.ld{left:50%;top:auto;bottom:108px;margin:0 0 0 -22px}
+.hl{min-height:212px;box-sizing:border-box;padding:20px 16px 18px}.hl h1{max-width:calc(100% - 116px)}.hd.ev3 h1{font-size:30px!important}.hl .fx{margin-top:10px;gap:4px 14px;font-size:14px;max-width:calc(100% - 100px)}.ft{max-width:100%;margin-top:18px;gap:8px 20px}
+.em{width:92px;height:92px;top:20px;right:16px;margin:0}.em.cut{width:170px;height:190px;right:0}.em.tile .fc3{width:92px;height:92px}.em.tile{border-radius:16px;font-size:44px}.em.l3.no{line-height:92px;font-size:34px;border-radius:16px}
+.hd.pl3 .hl h1{max-width:calc(100% - 150px)}.hd.pl3 .fx{max-width:calc(100% - 160px)}.hd.pl3 .ft{max-width:calc(100% - 160px)}
+.hr{display:grid;width:100%;height:120px;box-sizing:border-box;padding:14px 16px!important;border-radius:0 0 20px 20px;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr;column-gap:12px}.hr .tp{grid-column:1/-1;font-size:13px}.hr .md{grid-column:2;grid-row:2;font-size:52px;gap:10px}.hr .md.tm{font-size:38px}.hr .md small{margin:0 0 4px -4px;font-size:13px}.hr .md .dash{width:20px;height:12px}.hr .bt2{grid-column:1;grid-row:2;font-size:17px;gap:12px}.hr .bt2 .l3{width:40px;height:40px}
+.hr.ev2{grid-template-columns:1fr;grid-template-rows:auto 1fr auto}.hr.ev2 .md{grid-column:1;grid-row:2;grid-template-columns:44px 1fr 20px 1fr 44px;font-size:46px}.hr.ev2 .l3{width:40px;height:40px}.vs{font-size:13px}
+.stg .gp{height:64px!important}.stg .gp small{display:block!important;line-height:16px}
+.sr{grid-template-columns:28px 26px minmax(0,1fr) auto 46px;column-gap:12px;min-height:50px;padding:0 16px!important}.sr .gs,.sr .cv{display:none}.sr>:nth-last-child(3){text-align:right}.sr .rd{gap:3px}.rd i{width:8px}.sr .rc{font-size:20px}.sr.hh{min-height:28px}.sr.hh .rh{display:none}
+.pop{left:-8px;right:-8px;padding:14px 12px}.pop .five{gap:8px}.pop .face{border-radius:10px;margin-bottom:6px}.pf{font-size:13px;line-height:16px}.pf small{display:none}
+.mt{padding:0 16px!important}.ros .face .fc3{width:48px;height:48px}
+.rs{grid-template-columns:24px 32px minmax(0,1fr) auto;column-gap:12px;min-height:62px}.rs .l3{width:30px;height:30px}.rs .f{font-size:21px;text-align:right}.rs .f .dash{margin:0 5px;width:11px}.rs{grid-template-rows:auto auto;row-gap:0;align-content:center}.rs .k1,.rs .l3,.rs .tn{grid-row:1/3}.rs .f{grid-area:1/4;align-self:end}.rs .wn{grid-area:2/4;align-self:start}.rs .tn small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hd.ev3 .em{width:76px;height:76px}.hd.ev3 .hl h1{max-width:calc(100% - 92px)}
+.bk{height:auto!important;display:grid;gap:14px}.bc{position:static;width:auto}.cn,.cx{display:none}
+}
+@media(prefers-reduced-motion:reduce){.c *,.c *::before,.c *::after{transition:none!important}}
+</style>
+</helmet>
+<div class="c mo" ref="{{root}}" style="min-height: 100%; padding-bottom: 72px; --k: {{k}}">
+@SPRITE@
+<div class="demo"><b>For trying the motion, not part of the site</b><button onClick="{{replay}}">Replay page load</button><button onClick="{{score}}">Win a game</button><button onClick="{{slow}}" aria-pressed="{{isSlow}}">Slow motion</button><button onClick="{{playRound}}">Playoffs, made up: next round</button></div>
+<header class="wrap">
+<div class="g12" style="position: relative; align-items: center; height: 80px">
+<button class="main brand" onClick="{{home}}" aria-label="Scrim, home" style="display: flex; align-items: center; gap: 12px; width: max-content"><svg width="34" height="34" viewBox="-2 -2 36 36" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#E0283C"/><path fill="#ffffff" d="M25 4.75H13A7 7 0 0 0 13 18.75H19A1.5 1.5 0 0 1 19 21.75H7V27.25H19A7 7 0 0 0 19 13.25H13A1.5 1.5 0 0 1 13 10.25H25z"/></svg><span style="font-size: 26px; font-weight: 800; font-stretch: 125%; letter-spacing: -.02em">scrim</span></button>
+<label class="fw side wide"><input class="find" type="search" aria-label="Search" placeholder="Find a team, player or event"></label>
+<button class="narrow" aria-label="Search" style="position: absolute; right: 0; width: 44px; height: 44px"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" style="display: block; margin-left: auto"><path d="M9 3a6 6 0 1 0 0 12A6 6 0 0 0 9 3Zm4.4 10.4L19 19" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></button>
+</div>
+<nav class="tabs" aria-label="Games">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="10"><button class="tab" onClick="{{t.pick}}" aria-pressed="{{t.on}}">{{t.name}}<span class="n">{{t.n}}</span><span class="bar"></span></button></sc-for>
+</nav>
+</header>
+<sc-if value="{{isHome}}" hint-placeholder-val="{{ true }}">
+<main class="wrap g12" style="padding-top: 36px">
+<div class="main">
+<h1 class="h"><sc-if value="{{anyLive}}" hint-placeholder-val="{{ true }}"><em class="lv"></em></sc-if>Live now</h1>
+<sc-for list="{{lead}}" as="m" hint-placeholder-count="1">
+<button class="hero split" data-card="{{m.id}}" onClick="{{m.go}}" aria-label="{{m.label}}" style="margin-top: 18px">
+<span class="halves"><span class="half l" style="background: {{m.ca}}"></span><span class="half r" style="background: {{m.cb}}"></span></span>
+<span class="top" data-late="1"><span style="display: flex; align-items: center; gap: 10px"><svg class="gm" viewBox="0 0 24 24" aria-hidden="true"><use href="{{m.ic}}"></use></svg>{{m.ev}}</span><span>{{m.st}}</span></span>
+<span class="score f"><span class="who"><span class="tl"><sc-if value="{{m.pic}}" hint-placeholder-val="{{ true }}"><img class="big" data-f="la" src="@NAVI@" alt=""></sc-if><sc-if value="{{m.nopic}}" hint-placeholder-val="{{ false }}"><span class="{{m.big1}}" data-f="la" style="background-position: {{m.pa}}">{{m.ia}}</span></sc-if><span data-f="na">{{m.a}}</span></span></span>
+<span class="dig" data-f="sa"><span style="transform: translateY({{m.ya}})"><span>0</span><span>1</span><span>2</span><span>3</span></span></span><span class="dash" data-f="d"></span><span class="dig" data-f="sb"><span style="transform: translateY({{m.yb}})"><span>0</span><span>1</span><span>2</span><span>3</span></span></span>
+<span class="who"><span class="tr"><sc-if value="{{m.pic}}" hint-placeholder-val="{{ true }}"><img class="big" data-f="lb" src="@AUR@" alt=""></sc-if><sc-if value="{{m.nopic}}" hint-placeholder-val="{{ false }}"><span class="{{m.big2}}" data-f="lb" style="background-position: {{m.pb}}">{{m.ib}}</span></sc-if><span data-f="nb">{{m.b}}</span></span></span></span>
+<span class="watch" data-late="1"><sc-for list="{{m.tv}}" as="v" hint-placeholder-count="3"><span>{{v}}</span></sc-for></span>
+<span class="games" data-late="1"><sc-for list="{{m.games}}" as="g" hint-placeholder-count="3"><span><i><b class="{{g.cls}}" style="opacity: {{g.op}}"></b></i><sc-if value="{{g.now}}" hint-placeholder-val="{{ false }}"><em class="lv s"></em></sc-if>{{g.t}}</span></sc-for></span>
+</button>
+</sc-for>
+<div class="lives" style="margin-top: 14px">
+<sc-for list="{{rest}}" as="m" hint-placeholder-count="4">
+<button class="row" data-card="{{m.id}}" onClick="{{m.go}}" aria-label="{{m.label}}"><span class="ro"><b style="background: {{m.ca}}"></b><b style="background: {{m.cb}}"></b></span><span class="meta"><svg class="gm" viewBox="0 0 24 24" aria-hidden="true"><use href="{{m.ic}}"></use></svg><span>{{m.ev}}</span></span>
+<span class="na" data-f="na">{{m.a}}</span><span class="{{m.la}}" data-f="la" style="background-position: {{m.pa}}">{{m.ia}}</span><span class="pl sa f" style="background: {{m.ca}}"><span class="dig" data-f="sa"><span style="transform: translateY({{m.ya}})"><span>0</span><span>1</span><span>2</span><span>3</span></span></span></span><span class="dash d" data-f="d"></span><span class="pl sb f" style="background: {{m.cb}}"><span class="dig" data-f="sb"><span style="transform: translateY({{m.yb}})"><span>0</span><span>1</span><span>2</span><span>3</span></span></span></span><span class="{{m.lb}}" data-f="lb" style="background-position: {{m.pb}}">{{m.ib}}</span><span class="nb" data-f="nb">{{m.b}}</span>
+<span class="end sd"><sc-for list="{{m.games}}" as="g" hint-placeholder-count="3"><i class="{{g.dc}}" style="background: {{g.bg}}"></i></sc-for></span></button>
+</sc-for>
+<sc-if value="{{hasMore}}" hint-placeholder-val="{{ true }}"><button class="more" onClick="{{toggle}}" aria-expanded="{{open}}"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="transform: rotate({{turn}})"><path d="M4 7.5 10 13.5 16 7.5" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>{{moreText}}</button></sc-if>
+<sc-if value="{{quiet}}" hint-placeholder-val="{{ false }}"><p class="soft" style="margin: 18px 0">Nothing is live in {{gameName}} right now.</p></sc-if>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 24px; margin-top: 56px"><h2 class="h">Schedule</h2><div class="tabs" role="group" aria-label="Day"><sc-for list="{{days}}" as="t" hint-placeholder-count="5"><button class="tab" onClick="{{t.pick}}" aria-pressed="{{t.on}}">{{t.name}}<span class="bar"></span></button></sc-for></div></div>
+<div class="sched" style="margin-top: -16px">
+<sc-for list="{{groups}}" as="e" hint-placeholder-count="5">
+<section class="grp"><h3><svg class="gm" viewBox="0 0 24 24" aria-hidden="true"><use href="{{e.ic}}"></use></svg><span><span style="margin-right: 10px">{{e.ev}}</span><span class="soft" style="font-size: 13px; font-weight: 500; white-space: nowrap">{{e.st}}</span></span></h3>
+<sc-for list="{{e.rows}}" as="m" hint-placeholder-count="3">
+<a class="row" tabindex="0"><span class="ro"><b style="background: {{m.ca}}"></b><b style="background: {{m.cb}}"></b></span><span class="na" style="opacity: {{m.oa}}">{{m.a}}</span><span class="{{m.la}}" style="background-position: {{m.pa}}">{{m.ia}}</span><sc-if value="{{m.time}}" hint-placeholder-val="{{ true }}"><span class="time f">{{m.time}}<small>PM</small></span></sc-if><sc-if value="{{m.done}}" hint-placeholder-val="{{ false }}"><span class="time f" style="font-weight: 800">{{m.done}}</span></sc-if><span class="{{m.lb}}" style="background-position: {{m.pb}}">{{m.ib}}</span><span class="nb" style="opacity: {{m.ob}}">{{m.b}}</span><span class="end">{{m.in}}</span></a>
+</sc-for></section>
+</sc-for>
+<sc-if value="{{empty}}" hint-placeholder-val="{{ false }}"><p class="soft" style="margin: 36px 0">No {{gameName}} matches on this day.</p></sc-if>
+</div>
+</div>
+<aside class="side"><h2 class="h">Events</h2><div style="margin-top: 10px">
+<sc-for list="{{events}}" as="e" hint-placeholder-count="5"><a class="ev" tabindex="0" data-to="{{e.to}}" onClick="{{e.go}}"><svg class="gm" data-g="logo" viewBox="0 0 24 24" aria-hidden="true"><use href="{{e.ic}}"></use></svg><span class="et"><span data-g="name">{{e.n}}</span><span class="soft" style="display: block; font-size: 13px; font-weight: 500">{{e.s}}</span></span></a></sc-for>
+</div></aside>
+</main>
+</sc-if>
+<sc-if value="{{isMatch}}" hint-placeholder-val="{{ false }}">
+<main class="wrap">
+<sc-for list="{{match}}" as="m" hint-placeholder-count="1">
+<button class="back" onClick="{{back}}" style="margin-top: 12px"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M9.5 1.5 4 7l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>{{backMatch}}</button>
+<div class="hero duel split" style="cursor: default; z-index: 2">
+<span class="halves"><span class="half l" style="background: {{m.ca}}"></span><span class="half r" style="background: {{m.cb}}"></span></span>
+<span class="top" data-late="1"><span style="display: flex; align-items: center; gap: 10px"><svg class="gm" viewBox="0 0 24 24" aria-hidden="true"><use href="{{m.ic}}"></use></svg><span>{{m.ev}}<span class="wide" style="font-weight: 500; margin-left: 10px">{{m.st}}</span></span></span><span style="white-space: nowrap"><sc-if value="{{m.on}}" hint-placeholder-val="{{ true }}"><em class="lv"></em></sc-if>{{m.status}}</span></span>
+<span class="score f"><span class="who"><span class="tl"><sc-if value="{{m.pic}}" hint-placeholder-val="{{ true }}"><img class="big img" data-f="la" src="@NAVI@" alt=""></sc-if><sc-if value="{{m.nopic}}" hint-placeholder-val="{{ false }}"><span class="{{m.big1}}" data-f="la" style="background-position: {{m.pa}}">{{m.ia}}</span></sc-if><span data-f="na">{{m.a}}</span></span></span>
+<span class="dig" data-f="sa"><span style="transform: translateY({{m.ya}})"><span>0</span><span>1</span><span>2</span><span>3</span></span></span><span class="dash" data-f="d"></span><span class="dig" data-f="sb"><span style="transform: translateY({{m.yb}})"><span>0</span><span>1</span><span>2</span><span>3</span></span></span>
+<span class="who"><span class="tr"><sc-if value="{{m.pic}}" hint-placeholder-val="{{ true }}"><img class="big img" data-f="lb" src="@AUR@" alt=""></sc-if><sc-if value="{{m.nopic}}" hint-placeholder-val="{{ false }}"><span class="{{m.big2}}" data-f="lb" style="background-position: {{m.pb}}">{{m.ib}}</span></sc-if><span data-f="nb">{{m.b}}</span></span></span></span>
+</div>
+<section aria-label="Games" class="{{m.strip}}">
+<sc-for list="{{m.games}}" as="g" hint-placeholder-count="3"><div class="gp {{g.idle}}" data-lean="{{g.lean}}" style="background: {{g.plate}}"><span><small class="gn">{{g.n}}</small>{{g.who}}</span><sc-if value="{{g.min}}" hint-placeholder-val="{{ true }}"><span class="f"><span>{{g.min}}</span><small>min</small></span></sc-if><sc-if value="{{g.now}}" hint-placeholder-val="{{ false }}"><em class="lv"></em></sc-if></div></sc-for>
+</section>
+<div class="g12" style="margin-top: 32px">
+<div class="main">
+<button class="screen" onClick="{{play}}" aria-label="Watch the official stream"><span class="play"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M7 3.5v23L26 15z" fill="#0A0A0A"/></svg></span>Watch the official stream<small>Twitch, in English</small><sc-if value="{{playing}}" hint-placeholder-val="{{ false }}"><span class="film">The Twitch player opens here</span></sc-if></button>
+<div class="under"><span>{{m.also}}</span><span>Scores can run a few minutes behind the stream.</span></div>
+<h2 class="h" style="margin-top: 56px">Lineups</h2>
+<sc-if value="{{hasSquad}}" hint-placeholder-val="{{ true }}"><div class="lu"><sc-for list="{{players}}" as="p" hint-placeholder-count="10"><a class="pn" tabindex="0" data-to="{{p.to}}" onClick="{{p.go}}"><span class="face" data-g="logo" style="background: {{p.bg}}"><sc-if value="{{p.pic}}" hint-placeholder-val="{{ true }}"><i class="{{p.k}}" style="background-position: {{p.pic}}"></i></sc-if><span>{{p.i}}</span></span><span class="pt"><span data-g="name">{{p.n}}</span><small><i class="{{p.kf}}" style="background-position: {{p.f}}"></i>{{p.r}}</small></span></a></sc-for></div></sc-if>
+<sc-if value="{{noSquad}}" hint-placeholder-val="{{ false }}"><p class="soft" style="margin: 16px 0">This match has no players in this drawing.</p></sc-if>
+</div>
+<aside class="side"><h2 class="h">Also in {{m.also2}}</h2><div style="margin-top: 8px">
+<sc-for list="{{more}}" as="x" hint-placeholder-count="6"><a class="mn" tabindex="0"><span><sc-if value="{{x.on}}" hint-placeholder-val="{{ false }}"><em class="lv s"></em></sc-if>{{x.d}}</span><span style="opacity: {{x.oa}}">{{x.a}}</span><i class="{{x.ka}}" style="background-position: {{x.la}}"></i><span class="f">{{x.s}}</span><i class="{{x.kb}}" style="background-position: {{x.lb}}"></i><span style="opacity: {{x.ob}}">{{x.b}}</span></a></sc-for><sc-if value="{{alone}}" hint-placeholder-val="{{ false }}"><p class="soft" style="margin: 10px 0">No other match from here is on now.</p></sc-if></div>
+</aside>
+</div>
+</sc-for>
+</main>
+</sc-if>
+<sc-if value="{{isPage}}" hint-placeholder-val="{{ false }}">
+<main class="wrap">
+<button class="back" onClick="{{goBack}}" style="margin-top: 12px"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M9.5 1.5 4 7l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>{{backTo}}</button>
+<sc-for list="{{heads}}" as="h" hint-placeholder-count="1">
+<div class="hd {{h.kind}}">
+<span class="halves"><span class="pa" style="background: {{h.bg}}"></span><span class="pb"><span style="background: {{h.ba}}"></span><span style="background: {{h.bb}}"></span></span></span>
+<div class="hl"><div><h1 data-g="name" style="font-size: {{h.fs}}">{{h.name}}</h1>
+<div class="fx" data-late="1"><sc-if value="{{h.flag}}" hint-placeholder-val="{{ false }}"><span><i class="fg3" style="background-position: {{h.flag}}"></i>{{h.real}}</span></sc-if><sc-for list="{{h.facts}}" as="x" hint-placeholder-count="2"><span>{{x}}</span></sc-for><sc-if value="{{h.team}}" hint-placeholder-val="{{ false }}"><button class="tb" onClick="{{h.toTeam}}"><span class="{{h.tl}}" data-g="logo" style="background-position: {{h.tp}}"></span><u data-g="name">{{h.team}}</u></button></sc-if></div></div>
+<div class="ft" data-late="1"><sc-if value="{{h.hasForm}}" hint-placeholder-val="{{ true }}"><span class="f5"><span>{{h.last}}</span><sc-for list="{{h.form}}" as="x" hint-placeholder-count="5"><i class="wl {{x.c}}">{{x.t}}</i></sc-for></span></sc-if><a tabindex="0"><u>Full history on Liquipedia</u></a></div>
+<sc-if value="{{h.isMark}}" hint-placeholder-val="{{ false }}"><svg class="em svg" data-g="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="@ESL@"/></svg></sc-if>
+<sc-if value="{{h.isLogo}}" hint-placeholder-val="{{ true }}"><span class="{{h.lc}}" data-g="logo" style="background-position: {{h.lp}}">{{h.li}}</span></sc-if>
+<sc-if value="{{h.isCut}}" hint-placeholder-val="{{ false }}"><i class="em cut" data-g="logo" style="background-position: {{h.cut}}"></i></sc-if>
+<sc-if value="{{h.isTile}}" hint-placeholder-val="{{ false }}"><i class="em tile" data-g="logo"><sc-if value="{{h.face}}" hint-placeholder-val="{{ false }}"><i class="fc3" style="background-position: {{h.face}}"></i></sc-if>{{h.init}}</i></sc-if>
+</div>
+<sc-if value="{{h.one}}" hint-placeholder-val="{{ true }}"><button class="hr" data-card="{{h.card}}" onClick="{{h.go}}"><span class="tp"><span><sc-if value="{{h.on}}" hint-placeholder-val="{{ true }}"><em class="lv"></em></sc-if>{{h.top}}</span><span>{{h.day}}</span></span>
+<sc-if value="{{h.live}}" hint-placeholder-val="{{ true }}"><span class="md f"><span data-f="{{h.fa}}">{{h.sa}}</span><span class="dash" data-f="d"></span><span data-f="{{h.fb}}">{{h.sb}}</span></span></sc-if><sc-if value="{{h.time}}" hint-placeholder-val="{{ false }}"><span class="md tm f">{{h.time}}<small>{{h.ap}}</small></span></sc-if>
+<span class="bt2"><span class="{{h.oc}}" data-f="{{h.fl}}" style="background-position: {{h.op}}">{{h.oi}}</span><span><span data-f="{{h.fn}}">{{h.opp}}</span><small>{{h.sub}}</small></span></span></button></sc-if>
+<sc-if value="{{h.two}}" hint-placeholder-val="{{ false }}"><button class="hr ev2" data-card="{{h.card}}" onClick="{{h.go}}"><span class="tp"><span><sc-if value="{{h.on}}" hint-placeholder-val="{{ true }}"><em class="lv"></em></sc-if>{{h.top}}</span><span>{{h.day}}</span></span>
+<span class="md two f"><span class="{{h.ac}}" data-f="la" style="background-position: {{h.apos}}"></span><span data-f="sa">{{h.sa}}</span><span class="dash" data-f="d"></span><span data-f="sb">{{h.sb}}</span><span class="{{h.oc}}" data-f="lb" style="background-position: {{h.op}}"></span></span><span class="vs"><span data-f="na">{{h.an}}</span><span data-f="nb">{{h.opp}}</span></span></button></sc-if>
+<span class="ld"></span>
+</div>
+</sc-for>
+<sc-if value="{{isEvent}}" hint-placeholder-val="{{ true }}">
+<section class="strip few stg" aria-label="Stages"><sc-for list="{{stages}}" as="t" hint-placeholder-count="2"><button class="gp {{t.idle}}" onClick="{{t.pick}}" aria-pressed="{{t.on}}"><span>{{t.n}}<small>{{t.d}}</small></span><small>{{t.s}}</small><span class="bar"></span></button></sc-for></section>
+<sc-if value="{{isGroup}}" hint-placeholder-val="{{ true }}"><div class="g12" style="margin-top: 48px">
+<div class="main"><h2 class="h">Standings</h2>
+<div class="row sr hh" style="margin-top: 8px"><span></span><span></span><span>Team</span><span class="rh">Rounds</span><span class="rh gs2">Games</span><span class="rh">Matches</span><span class="rh"></span></div>
+<sc-for list="{{table}}" as="r" hint-placeholder-count="24"><div class="sw"><div class="row sr" data-to="{{r.to}}" onClick="{{r.pop}}"><span class="ro"><b style="background: {{r.bg}}"></b><b style="background: {{r.bg}}"></b></span><span class="rk f k1 soft">{{r.k}}</span><span class="{{r.lc}}" data-g="logo" style="background-position: {{r.lp}}">{{r.li}}</span><button class="tn s1" data-g="name" onClick="{{r.go}}">{{r.n}}</button><span class="rd s2" role="img" aria-label="{{r.said}}"><sc-for list="{{r.rd}}" as="x" hint-placeholder-count="6"><i class="{{x}}"></i></sc-for></span><span class="gs f soft s2">{{r.g}}</span><span class="rc f s2">{{r.m}}</span><button class="cv" aria-expanded="{{r.open}}" aria-label="{{r.lab}}"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" style="transform: rotate({{r.turn}})"><path d="M4 7.5 10 13.5 16 7.5" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></button></div>
+<sc-if value="{{r.open}}" hint-placeholder-val="{{ false }}"><div class="pop" style="background: {{r.bg}}"><div class="five"><sc-for list="{{r.five}}" as="p" hint-placeholder-count="5"><button class="pf" data-to="{{p.to}}" onClick="{{p.go}}"><span class="face" data-g="logo"><sc-if value="{{p.f}}" hint-placeholder-val="{{ true }}"><i class="fc3" style="background-position: {{p.f}}"></i></sc-if><span>{{p.i}}</span></span><span class="pt"><span data-g="name">{{p.n}}</span><small><i class="fg3" style="background-position: {{p.fl}}"></i>{{p.r}}</small></span></button></sc-for></div></div></sc-if></div></sc-for>
+</div>
+<aside class="side"><h2 class="h">Matches</h2>
+<sc-for list="{{fixtures}}" as="d" hint-placeholder-count="3"><section><h3 class="dy"><sc-if value="{{d.on}}" hint-placeholder-val="{{ false }}"><em class="lv s"></em></sc-if>{{d.d}}</h3><sc-for list="{{d.m}}" as="x" hint-placeholder-count="6"><button class="row mt" data-card="{{x.card}}" onClick="{{x.go}}"><span class="ro"><b style="background: {{x.ca}}"></b><b style="background: {{x.cb}}"></b></span><span class="na" data-f="na" style="opacity: {{x.oa}}">{{x.a}}</span><span class="{{x.ka}} la" data-f="la" style="background-position: {{x.la}}">{{x.ia}}</span><sc-if value="{{x.s}}" hint-placeholder-val="{{ true }}"><span class="f time2"><span data-f="sa">{{x.x}}</span><span class="dash" data-f="d"></span><span data-f="sb">{{x.y}}</span></span></sc-if><sc-if value="{{x.t}}" hint-placeholder-val="{{ false }}"><span class="f dt time2 soft">{{x.t}}</span></sc-if><span class="{{x.kb}} lb" data-f="lb" style="background-position: {{x.lb}}">{{x.ib}}</span><span class="nb" data-f="nb" style="opacity: {{x.ob}}">{{x.b}}</span></button></sc-for></section></sc-for>
+<sc-if value="{{hasOlder}}" hint-placeholder-val="{{ true }}"><button class="more" onClick="{{older}}" style="margin-top: 12px"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7.5 10 13.5 16 7.5" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>{{olderText}}</button></sc-if>
+</aside></div></sc-if>
+<sc-if value="{{isBracket}}" hint-placeholder-val="{{ false }}"><div style="margin-top: 48px">
+<sc-for list="{{halves}}" as="b" hint-placeholder-count="2"><section style="margin-bottom: 52px"><h2 class="h">{{b.n}}</h2><div class="bk" style="height: {{b.h}}px">
+<sc-for list="{{b.lines}}" as="l" hint-placeholder-count="6"><i class="{{l.c}}" data-bt="{{l.t}}" style="{{l.s}}"></i></sc-for>
+<sc-for list="{{b.m}}" as="x" hint-placeholder-count="7"><div class="bc" data-col="{{x.c}}" style="--c: {{x.c}}; --y: {{x.y}}"><div class="bh"><b>{{x.n}}</b><span>{{x.w}}</span></div><div class="bb"><sc-for list="{{x.t}}" as="t" hint-placeholder-count="2"><button class="bt {{t.k}}" data-bt="{{t.id}}" data-to="{{t.to}}" data-key="{{t.key}}" onClick="{{t.go}}" style="opacity: {{t.o}}; --tc: {{t.tc}}"><sc-if value="{{t.lc}}" hint-placeholder-val="{{ true }}"><span class="{{t.lc}}" data-g="logo" style="background-position: {{t.lp}}">{{t.li}}</span></sc-if><span class="nm3" data-g="name">{{t.n}}</span><sc-if value="{{t.p}}" hint-placeholder-val="{{ false }}"><span class="f" style="background: {{t.pb}}">{{t.s}}</span></sc-if></button></sc-for></div></div></sc-for>
+</div></section></sc-for></div></sc-if>
+</sc-if>
+<sc-if value="{{isRows}}" hint-placeholder-val="{{ false }}"><div class="g12" style="margin-top: 48px">
+<div class="main">
+<sc-for list="{{lists}}" as="l" hint-placeholder-count="2"><section style="margin-bottom: 44px"><h2 class="h" style="margin-bottom: 8px">{{l.n}}</h2>
+<sc-for list="{{l.m}}" as="x" hint-placeholder-count="9"><button class="row rs" data-to="{{x.to}}" onClick="{{x.go}}"><span class="ro"><b style="background: {{x.ca}}"></b><b style="background: {{x.cb}}"></b></span><span class="k1"><sc-if value="{{x.wl}}" hint-placeholder-val="{{ true }}"><i class="wl {{x.wc}}">{{x.wl}}</i></sc-if></span><span class="{{x.lc}}" data-g="logo" style="background-position: {{x.lp}}">{{x.li}}</span><span class="tn s1"><span data-g="name">{{x.n}}</span><small class="soft">{{x.e}}</small></span><span class="f s2"><sc-if value="{{x.wl}}" hint-placeholder-val="{{ true }}">{{x.x}}<span class="dash" style="color: #8A8A8A"></span>{{x.y}}</sc-if><sc-if value="{{x.t}}" hint-placeholder-val="{{ false }}">{{x.t}}<small>{{x.ap}}</small></sc-if></span><span class="wn soft s2">{{x.d}}</span></button></sc-for></section></sc-for>
+<div class="sent"></div>
+</div>
+<aside class="side">
+<sc-if value="{{isTeam}}" hint-placeholder-val="{{ true }}"><section style="margin-bottom: 44px"><h2 class="h">Roster</h2><div class="ros"><sc-for list="{{roster}}" as="p" hint-placeholder-count="5"><button class="pn" data-to="{{p.to}}" onClick="{{p.go}}"><span class="face" data-g="logo" style="background: {{p.bg}}"><sc-if value="{{p.f}}" hint-placeholder-val="{{ true }}"><i class="fc3" style="background-position: {{p.f}}"></i></sc-if><span>{{p.i}}</span></span><span class="pt"><span data-g="name">{{p.n}}</span><small><i class="fg3" style="background-position: {{p.fl}}"></i>{{p.r}}</small></span><span class="ps">{{p.ps}}</span></button></sc-for></div></section></sc-if>
+<h2 class="h">Events</h2><div style="margin-top: 10px"><sc-for list="{{inEvents}}" as="e" hint-placeholder-count="4"><a class="ev" tabindex="0" data-to="{{e.to}}" onClick="{{e.go}}"><svg class="gm" data-g="logo" viewBox="0 0 24 24" aria-hidden="true"><use href="#g-dota2"></use></svg><span class="et"><span data-g="name">{{e.n}}</span><span class="soft" style="display: block; font-size: 13px; font-weight: 500">{{e.s}}</span></span></a></sc-for></div>
+</aside></div></sc-if>
+</main>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1720}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { game: 'all', day: 1, open: false, w: {}, match: null, on: false, k: 1, at: null, trail: [], stage: 0, pop: null, rows: 10, old: 0, br: -1, ...(@START@) }; this.root = { current: null }; this.anims = []; this.springs = new Map(); }
+  /* ---------- plumbing ---------- */
+  componentDidMount() {
+    const r = this.root.current; if (!r) return;
+    this.calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.onMove = (e) => this.move(e); this.onOut = (e) => { const c = e.target.closest && e.target.closest('.split,.strip,.screen'); if (c && !c.contains(e.relatedTarget)) this.leave(c); };
+    r.addEventListener('pointermove', this.onMove); r.addEventListener('pointerout', this.onOut);
+    this.onKey = (e) => { if (e.key === 'Escape' && this.state.pop) this.popUp(this.state.pop); }; this.onDown = (e) => { if (this.state.pop && e.target.closest && !e.target.closest('.sw')) this.popUp(this.state.pop); }; addEventListener('keydown', this.onKey); r.addEventListener('click', this.onDown);
+    if (this.state.at) this.setState({ ready: 1 }); this.intro(); this.watch();
+  }
+  componentWillUnmount() { removeEventListener('keydown', this.onKey); if (this.gio) this.gio.disconnect(); const r = this.root.current; if (r) { r.removeEventListener('pointermove', this.onMove); r.removeEventListener('pointerout', this.onOut); } this.stop(); cancelAnimationFrame(this.raf); }
+  componentDidUpdate() { const f = this.after; this.after = null; if (f) f(); if (this.seen !== `${this.state.rows}${JSON.stringify(this.state.at)}${this.state.match}`) { this.seen = `${this.state.rows}${JSON.stringify(this.state.at)}${this.state.match}`; this.watch(); } }
+  q(s, el) { return [...(el || this.root.current).querySelectorAll(s)]; }
+  zoom() { const r = this.root.current; return r.getBoundingClientRect().width / r.offsetWidth || 1; }
+  stop() { this.anims.forEach((a) => a.cancel()); this.anims = []; if (this.io) this.io.disconnect(); this.io = null; }
+  go(el, frames, d, w = 0, ease = 'cubic-bezier(.16,.84,.24,1)', paused = false) {
+    if (!el || this.calm) return null;
+    const a = el.animate(frames, { duration: d * this.state.k, delay: w * this.state.k, easing: ease, fill: 'backwards' }); if (paused) a.pause(); this.anims.push(a); return a;
+  }
+  /* ---------- the page arrives ---------- */
+  /* A row parts from the centre line: the time or score first, then the names slide out from behind it. */
+  part(row, w, paused) {
+    const small = this.root.current.offsetWidth <= 720, out = [], g = (s, f, d, x) => this.q(s, row).forEach((el) => out.push(this.go(el, f, d, w + x, undefined, paused)));
+    const from = (x) => [{ transform: `translateX(${x}px)`, opacity: 0 }, { opacity: 1, offset: .55 }, { transform: 'none' }];
+    g('.time,.pl,.d', [{ transform: 'scaleX(.3)', opacity: 0 }, { transform: 'none', opacity: 1 }], 320, 0);
+    g('.la,.na', from(small ? -18 : 46), 460, 60); g('.lb,.nb', from(small ? -18 : -46), 460, small ? 90 : 60); g('.meta,.end', [{ opacity: 0 }, { opacity: 1 }], 300, 220);
+    return out;
+  }
+  widen(el, w, paused) { return this.go(el, [{ fontStretch: '75%', opacity: 0 }, { opacity: 1, offset: .3 }, { fontStretch: '125%' }], 560, w, undefined, paused); }
+  /* The card is a dark box with only the dash in it while the match loads. Then the dash pulls the two colours open. */
+  openCard(card, w) {
+    if (!card) return; const small = this.root.current.offsetWidth <= 720, x = small ? 40 : 120, q = (s) => this.q(s, card)[0];
+    if (w) this.go(q('[data-f=d]'), [{ transform: 'scaleX(1)' }, { transform: 'scaleX(.35)' }, { transform: 'scaleX(1)' }], w, 0, 'ease-in-out');
+    this.go(q('.halves'), [{ clipPath: 'inset(0 50%)' }, { clipPath: 'inset(0 0%)' }], 680, w, 'cubic-bezier(.7,0,.15,1)');
+    this.go(q('.tl'), [{ transform: `translateX(${x}px) scale(.8)`, opacity: 0 }, { opacity: 1, offset: .5 }, { transform: 'none' }], 640, w + 180);
+    this.go(q('.tr'), [{ transform: `translateX(${-x}px) scale(.8)`, opacity: 0 }, { opacity: 1, offset: .5 }, { transform: 'none' }], 640, w + 180);
+    this.q('[data-f=sa]>span,[data-f=sb]>span', card).forEach((s, i) => this.go(s, [{ transform: 'translateY(1.1em)' }, { transform: getComputedStyle(s).transform }], 720, w + 150 + i * 90));
+    this.q('[data-late]', card).forEach((s) => this.go(s, [{ opacity: 0 }, { opacity: 1 }], 340, w + 460));
+  }
+  intro() {
+    this.stop(); if (this.calm) return; const W = 420, t0 = performance.now(), R = this.root.current;
+    const bar = this.q('header .tab[aria-pressed=true] .bar')[0]; this.go(bar, [{ transform: 'scaleX(0)' }, { transform: 'none' }], 420, 60);
+    if (this.state.at && !this.state.match) { this.openHead(W); return this.openBody(W + 260); }
+    this.openCard(this.q('.split')[0], W);
+    if (this.state.match) return this.openRest(W + 260);
+    this.widen(this.q('h1')[0], 0); this.widen(this.q('aside .h')[0], 0);
+    this.q('.lives .row').forEach((r, i) => this.part(r, W + 220 + i * 55)); this.go(this.q('.more')[0], [{ opacity: 0 }, { opacity: 1 }], 300, W + 560);
+    this.q('.ev').forEach((e, i) => this.go(e, [{ transform: 'translateX(-28px)', opacity: 0 }, { transform: 'none', opacity: 1 }], 460, W + 160 + i * 55));
+    /* Below the first screen, each event parts as it is scrolled to. Once. */
+    const held = new Map(); this.widen(this.q('.main h2')[0], 0);
+    this.q('.grp').forEach((g) => held.set(g, [this.go(this.q('h3', g)[0], [{ opacity: 0 }, { opacity: 1 }], 260, 0, undefined, true), ...this.q('.row', g).flatMap((r, i) => this.part(r, 60 + i * 50, true))]));
+    const play = (g) => { const l = held.get(g); held.delete(g); if (l) l.forEach((a) => a && a.playState === 'paused' && a.play()); };
+    this.io = new IntersectionObserver((es) => es.filter((e) => e.isIntersecting).forEach((e, i) => { this.io && this.io.unobserve(e.target); setTimeout(() => play(e.target), Math.max(0, (W + 420) * this.state.k - (performance.now() - t0)) + i * 70 * this.state.k); }), { rootMargin: '0px 0px -8% 0px' });
+    held.forEach((_, g) => this.io.observe(g));
+  }
+  /* The match page under its card: the games slide out from beneath it, the stream opens from its middle, rows part. */
+  openRest(w) {
+    const n = this.q('.gp'), mid = (n.length - 1) / 2;
+    n.forEach((g, i) => this.go(g, [{ transform: 'translateY(-84px)', opacity: 0 }, { opacity: 1, offset: .2 }, { transform: 'none' }], 520, w + Math.abs(i - mid) * 60));
+    this.go(this.q('.screen')[0], [{ clipPath: 'inset(0 50% round 20px)' }, { clipPath: 'inset(0 0% round 20px)' }], 620, w + 120, 'cubic-bezier(.7,0,.15,1)');
+    this.q('.main .h,.side .h').forEach((h) => this.widen(h, w + 160));
+    this.q('.mn').forEach((r, i) => [0, 3].forEach((c) => this.go(r.children[c], [{ opacity: 0 }, { opacity: 1 }], 260, w + 160 + i * 45)));
+    this.q('.mn').forEach((r, i) => [[2, 3, 30], [5, 6, -30]].forEach(([a, b, x]) => [a, b].forEach((c) => this.go(r.children[c - 1], [{ transform: `translateX(${x}px)`, opacity: 0 }, { opacity: 1, offset: .6 }, { transform: 'none' }], 440, w + 200 + i * 45))));
+    this.q('.pn').forEach((p, i) => { const x = (i % 2 ? -1 : 1) * 28, d = w + 260 + (i >> 1) * 55; this.go(this.q('.face', p)[0], [{ transform: 'scale(.5)', opacity: 0 }, { transform: 'none', opacity: 1 }], 420, d); this.go(this.q('.pt', p)[0], [{ transform: `translateX(${x}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], 440, d + 50); });
+  }
+  /* ---------- under the mouse ---------- */
+  move(e) {
+    this.root.current.classList.toggle('m', e.pointerType !== 'touch');
+    if (!e.target.closest) return; this.trace(e); if (e.pointerType === 'touch' || this.calm) return; const s = e.target.closest('.split'), g = e.target.closest('.gp'), v = e.target.closest('.screen');
+    if (s) { const b = s.getBoundingClientRect(); this.lean(s, e.clientX < b.left + b.width / 2 ? -1 : 1); }
+    if (g && g.dataset.lean) this.lean(this.q('.duel')[0], Math.sign(+g.dataset.lean));
+    if (v) { const b = v.getBoundingClientRect(), z = this.zoom(); v.style.setProperty('--px', ((e.clientX - b.left - b.width / 2) / z * .1).toFixed(1)); v.style.setProperty('--py', ((e.clientY - b.top - b.height / 2) / z * .1).toFixed(1)); }
+  }
+  leave(c) { if (c.matches('.screen')) { c.style.setProperty('--px', 0); c.style.setProperty('--py', 0); } else this.lean(c.matches('.strip') ? this.q('.duel')[0] : c, 0); }
+  /* Springs: which team is pointed at (x), whether the card is (h), and the push a won game gives the colours (k). */
+  lean(card, x, kick) {
+    if (!card || this.calm) return; let s = this.springs.get(card); if (!s) this.springs.set(card, s = { x: 0, h: 0, k: 0, vx: 0, vh: 0, vk: 0, tx: 0, th: 0, tk: 0 });
+    if (x != null) { s.tx = x; s.th = x ? 1 : 0; } if (kick) s.vk += kick;
+    if (!this.raf) { this.last = performance.now(); this.raf = requestAnimationFrame((t) => this.tick(t)); }
+  }
+  tick(t) {
+    const dt = Math.min(.032, (t - this.last) / 1000) / this.state.k, m = this.root.current && this.root.current.offsetWidth > 720 ? 1 : .4; this.last = t; let busy = false;
+    this.springs.forEach((s, c) => {
+      if (!c.isConnected) return this.springs.delete(c);
+      for (const a of ['x', 'h', 'k']) { const v = 'v' + a, to = s['t' + a]; s[v] += ((to - s[a]) * 170 - s[v] * 18) * dt; s[a] += s[v] * dt; if (Math.abs(s[v]) + Math.abs(to - s[a]) > .004) busy = true; }
+      const p = (k, v) => c.style.setProperty(k, v.toFixed(3)), L = Math.max(0, -s.x), R = Math.max(0, s.x);
+      p('--sx', s.k * -42 * m); p('--ls', 1 + s.h * .03 + L * .11); p('--rs', 1 + s.h * .03 + R * .11); p('--lx', (s.h * -5 - L * 5) * m); p('--rx', (s.h * 5 + R * 5) * m);
+    });
+    this.raf = busy ? requestAnimationFrame((n) => this.tick(n)) : 0;
+  }
+  /* ---------- event, team and player pages ---------- */
+  openHead(w) {
+    const h = this.q('.hd')[0]; if (!h) return; const small = this.root.current.offsetWidth <= 720, q = (s) => this.q(s, h)[0], io = 'cubic-bezier(.7,0,.15,1)';
+    this.go(q('.ld'), [{ opacity: 0, transform: 'scaleX(1)' }, { opacity: 1, transform: 'scaleX(1)', offset: .2 }, { opacity: 1, transform: 'scaleX(.35)', offset: .6 }, { opacity: 1, transform: 'scaleX(1)' }], w, 0, 'ease-in-out');
+    this.go(q('.ld'), [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: small ? 'scaleX(3)' : 'scaleY(3)' }], 260, w);
+    this.go(q('.halves'), [{ clipPath: small ? 'inset(calc(100% - 121px) 0 119px 0)' : 'inset(0 33.3% 0 66.6%)', opacity: 1 }, { clipPath: 'inset(0 0 0 0)', opacity: 1 }], 680, w, io);
+    this.go(q('h1'), [{ fontStretch: '75%', opacity: 0 }, { opacity: 1, offset: .3 }, { fontStretch: '125%' }], 620, w + 200);
+    this.go(q('.em'), [{ transform: `translate${small ? 'Y' : 'X'}(${small ? 50 : 110}px) scale(.8)`, opacity: 0 }, { opacity: 1, offset: .5 }, { transform: 'none' }], 680, w + 140);
+    this.q('.hr>*', h).forEach((e, i) => this.go(e, [{ transform: `translateX(${small ? -20 : -44}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], 480, w + 220 + i * 60));
+    this.q('[data-late]', h).forEach((e) => this.go(e, [{ opacity: 0 }, { opacity: 1 }], 340, w + 460));
+  }
+  /* A row about one team: its mark lands first, then the name slides out from it and the numbers in from the edge. */
+  part1(row, w, paused) {
+    const out = [], g = (s, f, d, x) => this.q(s, row).forEach((el) => out.push(this.go(el, f, d, w + x, undefined, paused))), from = (x) => [{ transform: `translateX(${x}px)`, opacity: 0 }, { opacity: 1, offset: .55 }, { transform: 'none' }];
+    g('.k1', [{ transform: 'scaleX(.3)', opacity: 0 }, { transform: 'none', opacity: 1 }], 300, 0); g('.l3', from(-22), 420, 40); g('.s1', from(-40), 460, 80); g('.s2', from(32), 440, 100); g('.cv', [{ opacity: 0 }, { opacity: 1 }], 260, 240);
+    return out;
+  }
+  openBody(w) {
+    const t0 = performance.now(), held = new Map(), n = this.q('.stg .gp'), side = this.root.current.offsetWidth > 720;
+    n.forEach((g, i) => this.go(g, [{ transform: 'translateY(-70px)', opacity: 0 }, { opacity: 1, offset: .2 }, { transform: 'none' }], 480, w + i * 60));
+    this.q('main h2.h').forEach((h) => this.widen(h, w + 80));
+    this.q('.sr:not(.hh),.rs').forEach((r) => held.set(r, () => this.part1(r, 0, true)));
+    this.q('.mt').forEach((r) => held.set(r, () => this.part(r, 0, true).concat(this.q('.time2', r).map((e) => this.go(e, [{ transform: 'scaleX(.3)', opacity: 0 }, { transform: 'none', opacity: 1 }], 320, 0, undefined, true)))));
+    this.q('.ros .pn').forEach((p) => held.set(p, () => [this.go(this.q('.face', p)[0], [{ transform: 'scale(.5)', opacity: 0 }, { transform: 'none', opacity: 1 }], 420, 0, undefined, true), this.go(this.q('.pt', p)[0], [{ transform: 'translateX(-28px)', opacity: 0 }, { transform: 'none', opacity: 1 }], 440, 50, undefined, true), this.go(this.q('.ps', p)[0], [{ opacity: 0 }, { opacity: 1 }], 300, 200, undefined, true)]));
+    this.q('main .ev').forEach((e) => held.set(e, () => [this.go(e, [{ transform: 'translateX(-28px)', opacity: 0 }, { transform: 'none', opacity: 1 }], 460, 0, undefined, true)]));
+    if (this.calm) return; held.forEach((f, e) => held.set(e, f()));
+    this.io = new IntersectionObserver((es) => { const now = { m: 0, s: 0 }; es.filter((e) => e.isIntersecting).forEach((e) => { this.io && this.io.unobserve(e.target); const k = side && e.target.closest('.side') ? 's' : 'm', l = held.get(e.target); held.delete(e.target); if (l) setTimeout(() => l.forEach((a) => a && a.playState === 'paused' && a.play()), Math.max(0, (w + 120) * this.state.k - (performance.now() - t0)) + now[k]++ * 38 * this.state.k); }); }, { rootMargin: '0px 0px -5% 0px' });
+    held.forEach((_, e) => this.io.observe(e)); this.openTree(w);
+  }
+  /* The bracket fills from the first round to the final. */
+  openTree(w) {
+    this.q('.bk').forEach((b) => { this.q('.bc', b).forEach((c) => { const d = w + 120 + +c.dataset.col * 150; this.go(this.q('.bb', c)[0], [{ clipPath: 'inset(0 100% 0 0 round 12px)' }, { clipPath: 'inset(0 0% 0 0 round 12px)' }], 460, d, 'cubic-bezier(.7,0,.15,1)'); this.go(this.q('.bh', c)[0], [{ opacity: 0 }, { opacity: 1 }], 300, d + 160); }); this.q('.cn,.cx', b).forEach((c) => this.go(c, [{ opacity: 0 }, { opacity: 1 }], 260, w + 520)); });
+  }
+  /* What was pressed becomes the header: its box opens out, and its logo and name fly to their new places. */
+  rects(el) { const g = {}; this.q('[data-g]', el).forEach((e) => { const b = e.getBoundingClientRect(); if (b.width && !g[e.dataset.g]) g[e.dataset.g] = { x: b.left + b.width / 2, y: b.top + b.height / 2, h: b.height, f: parseFloat(getComputedStyle(e).fontSize) }; }); const b = el.getBoundingClientRect(); return { g, b: { l: b.left, r: b.right, t: b.top, h: b.height, y: b.top + b.height / 2 } }; }
+  grow(head, s, back) {
+    const z = this.zoom(), d = this.rects(head), dy = (s.b.y - d.b.y) / z, px = (n) => Math.max(0, n / z).toFixed(1), v = px((d.b.h - s.b.h) / 2), o = { duration: (back ? 400 : 540) * this.state.k, easing: back ? 'cubic-bezier(.5,0,.15,1)' : 'cubic-bezier(.3,.9,.2,1)', fill: 'both', direction: back ? 'reverse' : 'normal' }, all = [], run = (e, f) => e && all.push(e.animate(f, o));
+    run(head, [{ transform: `translateY(${dy}px)`, clipPath: `inset(${v}px ${px(d.b.r - s.b.r)}px ${v}px ${px(s.b.l - d.b.l)}px round 12px)` }, { transform: 'none', clipPath: 'inset(-40px 0px 0px 0px round 20px)' }]);
+    const seen = {}; this.q('[data-g]', head).forEach((e) => { const k = e.dataset.g, a = s.g[k], b = d.g[k]; if (seen[k] || !e.getBoundingClientRect().width) return; seen[k] = 1; if (!a || !b) return run(e, [{ opacity: 0 }, { opacity: 0, offset: .3 }, { opacity: 1 }]); run(e, [{ transform: `translate(${(a.x - b.x) / z}px,${(a.y - b.y) / z - dy}px) scale(${k === 'name' ? a.f / b.f : a.h / b.h})` }, { transform: 'none' }]); });
+    this.q('[data-late],.hr>*', head).forEach((e) => run(e, [{ opacity: 0 }, { opacity: 0, offset: .5 }, { opacity: 1 }]));
+    return all;
+  }
+  nav(at, e) {
+    if (e) e.stopPropagation(); const el = e && (e.currentTarget.closest('.row,.bt') || e.currentTarget), s = el && this.rects(el), o = this.state; this.stop();
+    this.after = () => { window.scrollTo(0, 0); if (this.calm) return; const h = this.q('.hd')[0]; if (!h || !s) return this.intro(); this.grow(h, s).forEach((a) => { a.onfinish = () => a.cancel(); }); this.openBody(260); };
+    this.setState({ at, match: null, on: false, pop: null, rows: 10, old: 0, trail: [...o.trail, { at: o.at, match: o.match, y: window.scrollY, stage: o.stage, rows: o.rows, old: o.old, pop: o.pop }] });
+  }
+  goBack() {
+    const o = this.state, p = o.trail[o.trail.length - 1] || { at: null, match: null, y: 0, stage: 0, rows: 10, old: 0, pop: null }, d = this.q('.hd')[0], key = `${o.at.t}:${o.at.id}`, was = d.getBoundingClientRect(), ghost = d.cloneNode(true), wide = d.offsetWidth, tall = d.offsetHeight; this.stop();
+    this.after = () => {
+      window.scrollTo(0, p.y); if (this.calm) return; const to = this.q(`[data-to="${key}"]`).find((e) => e.offsetWidth); if (!to) return this.intro();
+      const R = this.root.current, r = R.getBoundingClientRect(), z = this.zoom(); ghost.classList.add('ghost'); Object.assign(ghost.style, { left: `${(was.left - r.left) / z}px`, top: `${(was.top - r.top) / z}px`, width: `${wide}px`, height: `${tall}px` }); R.append(ghost);
+      const all = this.grow(ghost, this.rects(to), true); to.style.visibility = 'hidden'; const end = () => { to.style.visibility = ''; ghost.remove(); }; all[0].onfinish = end; setTimeout(end, 460 * this.state.k + 200);
+    };
+    this.setState({ ...p, y: undefined, on: false, trail: o.trail.slice(0, -1) });
+  }
+  /* The lineup opens out of the middle of its row, over the page, so nothing below moves. */
+  popUp(id, e) {
+    if (e) e.stopPropagation(); const on = this.state.pop === id ? null : id;
+    this.after = () => { const p = this.q('.pop')[0]; if (!p || this.calm) return; this.go(p, [{ clipPath: 'inset(0 50% 60% 50% round 16px)' }, { clipPath: 'inset(0 0% 0% 0% round 16px)' }], 380, 0, 'cubic-bezier(.6,0,.15,1)'); this.q('.pf', p).forEach((f, i) => { const d = 90 + Math.abs(i - 2) * 50; this.go(f.children[0], [{ transform: 'scale(.6)', opacity: 0 }, { transform: 'none', opacity: 1 }], 380, d); this.go(f.children[1], [{ transform: 'translateY(-10px)', opacity: 0 }, { transform: 'none', opacity: 1 }], 320, d + 90); }); };
+    this.setState({ pop: on });
+  }
+  /* Results join as the end of the list comes into view: no button. */
+  watch() {
+    const s = this.q('.sent')[0]; if (this.gio) this.gio.disconnect(); this.gio = null; if (!s || this.more <= this.state.rows) return;
+    this.gio = new IntersectionObserver((es) => { if (!es.some((x) => x.isIntersecting)) return; this.gio.disconnect(); this.gio = null; const n = this.q('.rs').length; this.after = () => this.q('.rs').slice(n).forEach((r, i) => this.part1(r, i * 38)); this.setState((o) => ({ rows: o.rows + 10 })); }, { rootMargin: '0px 0px 160px 0px' }); this.gio.observe(s);
+  }
+  /* Point at a team in the bracket and its whole way through lights up. */
+  trace(e) { const t = e.target.closest('[data-bt]'), id = t && e.pointerType !== 'touch' ? t.dataset.bt : ''; if (id === this.lit) return; this.lit = id; this.q('[data-bt]').forEach((x) => x.classList.toggle('hot', !!id && x.dataset.bt === id)); }
+  playRound() {
+    const steps = [-1, 0, 4, 6, 8, 10, 11, 12, 13, 14], i = steps.indexOf(this.state.br), had = new Set(this.q('.bt[data-key]').map((x) => x.dataset.key)); this.lit = null;
+    this.after = () => this.q('.bt[data-key]').filter((x) => x.dataset.key && !had.has(x.dataset.key)).forEach((x, j) => { const p = this.q('.f', x)[0], d = (j % 8) * 45; if (p) this.go(p, [{ transform: 'scaleX(.2)', opacity: 0 }, { transform: 'none', opacity: 1 }], 380, d); else [...x.children].forEach((c) => this.go(c, [{ transform: 'translateX(-46px)', opacity: 0 }, { opacity: 1, offset: .5 }, { transform: 'none' }], 520, 240 + d)); });
+    this.setState({ br: steps[(i + 1) % steps.length], stage: 1 });
+  }
+  slide(e) {
+    const to = e.currentTarget, from = to.parentElement.querySelector('[aria-pressed=true]'), bar = to.querySelector('.bar');
+    if (!from || from === to || this.calm) return;
+    const o = from.querySelector('.bar'), dx = from.offsetLeft - to.offsetLeft, k = from.offsetWidth / to.offsetWidth, span = (Math.abs(dx) + (dx > 0 ? from.offsetWidth : to.offsetWidth)) / to.offsetWidth, t = { duration: 340 * this.state.k, easing: 'cubic-bezier(.3,.7,.2,1)' };
+    o.animate([{ opacity: 0 }, { opacity: 0 }], t);
+    bar.animate([{ transform: `translateX(${dx}px) scaleX(${k})`, transformOrigin: '0 50%', background: '#FF4F5C' }, { transform: `translateX(${Math.min(dx, 0)}px) scaleX(${span})`, transformOrigin: '0 50%', offset: .4 }, { transform: 'none', transformOrigin: '0 50%', background: '#FF4F5C' }], t);
+  }
+  still() { this.q('.half,.dig>span,.pl,.gp').forEach((e) => { e.style.transition = 'none'; e.offsetWidth; requestAnimationFrame(() => { e.style.transition = ''; }); }); }
+  /* Lists that change after a tap part quickly, all at once. */
+  swap(sel) { this.after = () => { if (this.io) this.stop(); this.q(sel).forEach((r) => this.part(r, 0)); }; }
+  /* ---------- a click opens the match: the row or card you pressed becomes the page's header ---------- */
+  boxes(card) { const m = {}; this.q('[data-f]', card).forEach((el) => { const b = el.getBoundingClientRect(); m[el.dataset.f] = { x: b.left + b.width / 2, y: b.top + b.height / 2, h: b.height, f: parseFloat(getComputedStyle(el).fontSize) }; }); const b = card.getBoundingClientRect(); return { m, b: { l: b.left, r: b.right, t: b.top, h: b.height, x: b.left + b.width / 2, y: b.top + b.height / 2 } }; }
+  /* Plays `card` (the big header) from, or back to, the place and size `s` of the small one. */
+  morph(card, s, back) {
+    const z = this.zoom(), d = this.boxes(card), dy = (s.b.y - d.b.y) / z, px = (n) => Math.max(0, n / z).toFixed(1), o = { duration: (back ? 400 : 520) * this.state.k, easing: back ? 'cubic-bezier(.5,0,.15,1)' : 'cubic-bezier(.3,.9,.2,1)', fill: 'both', direction: back ? 'reverse' : 'normal' }, all = [];
+    const run = (el, f, p) => { if (el) { const a = el.animate(f, { ...o, ...p }); all.push(a); } };
+    run(card, [{ transform: `translateY(${dy}px)`, clipPath: `inset(${px((d.b.h - s.b.h) / 2)}px ${px(d.b.r - s.b.r)}px ${px((d.b.h - s.b.h) / 2)}px ${px(s.b.l - d.b.l)}px round 12px)` }, { transform: 'none', clipPath: 'inset(0px 0px 0px 0px round 20px)' }]);
+    run(this.q('.half.r', card)[0], [{ transform: `translateX(${(s.b.x - d.b.x) / z}px)` }, { transform: 'none' }]);
+    /* On a phone a row is stacked and the header is not, so the teams change places by fading, never by crossing. */
+    const stacked = s.m.na && s.m.nb && Math.abs(s.m.na.x - s.m.nb.x) < 60 * z || (s.m.na && Math.abs(s.m.sa.x - s.m.sb.x) < 8);
+    if (stacked) this.q('[data-f]', card).forEach((el) => run(el, [{ opacity: 0, transform: 'scale(.8)' }, { opacity: 0, transform: 'scale(.8)', offset: .25 }, { opacity: 1, transform: 'none' }]));
+    else this.q('[data-f]', card).forEach((el) => { const a = s.m[el.dataset.f], b = d.m[el.dataset.f]; if (!a || !b || !b.h) return; const k = 'nasasb'.includes(el.dataset.f) && el.dataset.f !== 'd' ? a.f / b.f : el.dataset.f === 'nb' ? a.f / b.f : a.h / b.h; run(el, [{ transform: `translate(${(a.x - b.x) / z}px,${(a.y - b.y) / z - dy}px) scale(${k})` }, { transform: 'none' }]); });
+    this.q('[data-late]', card).forEach((el) => run(el, [{ opacity: 0 }, { opacity: 0, offset: .5 }, { opacity: 1 }]));
+    return all;
+  }
+  open(id, e) {
+    const src = this.boxes(e.currentTarget); this.stop(); this.keep = window.scrollY;
+    this.after = () => { window.scrollTo(0, 0); if (this.calm) return; const c = this.q('.duel')[0]; if (!c) return; this.morph(c, src).forEach((a) => { a.onfinish = () => a.cancel(); }); this.openRest(240); };
+    this.setState({ match: id, on: false });
+  }
+  close() {
+    const id = this.state.match, d = this.q('.duel')[0]; if (!id || !d) return; const was = d.getBoundingClientRect(), ghost = d.cloneNode(true), wide = d.offsetWidth, tall = d.offsetHeight; this.stop();
+    this.after = () => {
+      window.scrollTo(0, this.keep || 0); if (this.calm) return; const to = this.q(`[data-card="${id}"]`)[0]; if (!to) return;
+      const R = this.root.current, r = R.getBoundingClientRect(), z = this.zoom(); ghost.classList.add('ghost'); Object.assign(ghost.style, { left: `${(was.left - r.left) / z}px`, top: `${(was.top - r.top) / z}px`, width: `${wide}px`, height: `${tall}px` }); R.append(ghost);
+      const s = this.boxes(to), all = this.morph(ghost, s, true); to.style.visibility = 'hidden';
+      this.q('.lives .row').forEach((x) => x !== to && this.part(x, 60));
+      const end = () => { to.style.visibility = ''; ghost.remove(); }; all[0].onfinish = end; setTimeout(end, 460 * this.state.k + 200);
+    };
+    this.setState({ match: null });
+  }
+  renderVals() {
+@DATA@
+    Object.assign(HUE, { ...@HUES@, ...HUE });
+    const POS = @POS@, A2 = @AT2@;
+@HELPERS@
+    const live = (m) => {
+      const w = this.state.w[m.id] || [m.s[0] > m.s[1] ? 0 : 1], need = (m.bo + 1) / 2, s = [0, 1].map((k) => w.filter((x) => x === k).length), done = Math.max(...s) >= need;
+      const A = logo(m.a), B = logo(m.b), dim = '@LIFT@', col = pair(m.a, m.b), short = (x) => ({ 'Natus Vincere': 'NAVI', 'Aurora Gaming': 'Aurora', 'Nongshim RedForce': 'NS', 'Team Yandex': 'Yandex', 'Team Liquid': 'Liquid', 'Team Nemesis': 'Nemesis', 'Team Tidebound': 'Tidebound', 'Xtreme Gaming': 'Xtreme' }[x] || x), games = Array.from({ length: m.bo }, (_, i) => {
+        const won = i < w.length, now = i === w.length && !done, min = won && i === 0 ? m.min : '';
+        return { cls: '', op: won ? 1 : 0, dc: now ? 'now' : '', bg: won ? '#FFFFFF' : now ? '@RED@' : '@LINE@', t: won ? `${short(w[i] ? m.b : m.a)}${min ? `, ${min} min` : ''}` : now ? 'On now' : '', n: `Game ${i + 1}`, who: won ? short(w[i] ? m.b : m.a) : now ? 'On now' : done ? 'Not needed' : 'If needed', min, now, idle: won || now ? '' : 'idle', plate: won ? col[w[i]] : now ? dim : 'transparent', lean: won ? (w[i] ? .8 : -.8) : '' };
+      });
+      return { id: m.id, ev: m.ev, st: m.st, a: m.a, b: m.b, ic: ic(m.g), la: `${A.c} la`, lb: `${B.c} lb`, big1: `${A.c} bg`, big2: `${B.c} bg`, pa: A.p, pb: B.p, ia: A.i, ib: B.i, ca: done && s[0] < s[1] ? dim : col[0], cb: done && s[1] < s[0] ? dim : col[1], ya: `${s[0] * -1.1}em`, yb: `${s[1] * -1.1}em`, games, tv: m.g === 'cs' ? ['Twitch', 'YouTube', 'Kick'] : ['Twitch'], pic: m.id === 1, nopic: m.id !== 1,
+        also2: String(m.st).split(',')[0], strip: `strip ${m.bo < 5 ? 'few' : ''}`, also: m.g === 'cs' ? 'Also on YouTube and Kick' : '', on: !done, status: done ? 'Final' : `Live, game ${w.length + 1} of ${m.bo}`, label: `${m.a} ${s[0]}, ${m.b} ${s[1]}${done ? ', final' : ', live'}`, go: (e) => this.open(m.id, e), w, done };
+    };
+    const on = LIVE.filter((m) => pick === 'all' || m.g === pick), low = on.slice(1), shown = this.state.open ? low : low.slice(0, 4), cur = this.state.match && LIVE.find((m) => m.id === this.state.match);
+    const mini = (r) => { const d = typeof r[0] === 'number', a = d ? r[2] : r[1], b = d ? r[3] : r[2], A = logo(a), B = logo(b), c = pair(a, b); return { a, b, ca: d && r[0] < r[1] ? '@LIFT@' : c[0], cb: d && r[1] < r[0] ? '@LIFT@' : c[1], la: `${A.c} la`, lb: `${B.c} lb`, pa: A.p, pb: B.p, ia: A.i, ib: B.i, time: d ? '' : r[0], done: d ? `${r[0]}-${r[1]}` : '', oa: d && r[0] < r[1] ? .62 : 1, ob: d && r[1] < r[0] ? .62 : 1, in: d ? '' : r[3] || '' }; };
+    const day = [DONE, TODAY, [TODAY[2], TODAY[4]], [TODAY[1], TODAY[3]], [TODAY[0], TODAY[2]]][this.state.day].map((x, i) => this.state.day > 1 ? { ...x, m: x.m.map((r) => r.slice(0, 3)) } : x).filter((e) => pick === 'all' || e.g === pick);
+    const P = (k) => A2[k] || '', face = (t) => (n, r, f) => ({ n, r, f: P('F' + f), bg: tint(t ? 'Aurora Gaming' : 'Natus Vincere', t), pic: P('P' + n.toLowerCase()), i: P('P' + n.toLowerCase()) ? '' : n[0].toUpperCase() }), [N, U] = [face(0), face(1)];
+    const NV = [N('Aleksib', 'Aleksi Virolainen', 'fi'), N('b1t', 'Valeriy Vakhovskiy', 'ua'), N('iM', 'Ivan Mihai', 'ro'), N('w0nderful', 'Igor Zhdanov', 'ua'), N('makazze', 'Drin Shaqiri', 'xk')], AU = [U('XANTARES', 'Ismailcan Dörtkardeş', 'tr'), U('woxic', 'Özgür Eker', 'tr'), U('Jimpphat', 'Jimi Salo', 'fi'), U('kyxsan', 'Damjan Stoilkovski', 'mk'), U('Wicadia', 'Ali Haydar Yalçın', 'tr')];
+    const sh = (n) => ({ PARIVISION: 'PARI', 'Natus Vincere': 'NAVI', 'Xtreme Gaming': 'Xtreme', 'Team Liquid': 'Liquid', 'Team Yandex': 'Yandex', 'Team Tidebound': 'Tidebound', 'Team Nemesis': 'Nemesis' }[n] || n), lg = (k) => A2['L' + k] ? ['at2', A2['L' + k]] : [logo(k).c, logo(k).p], res = (d, a, ka, x, y, b, kb) => { const [i, j] = [lg(ka), lg(kb)]; return { d, on: d === 'Live', a, b, s: `${x}-${y}`, ka: i[0], la: i[1], kb: j[0], lb: j[1], oa: x < y && d !== 'Live' ? .62 : 1, ob: y < x && d !== 'Live' ? .62 : 1 }; };
+    /* ---- event, team and player pages: DreamLeague Season 30 as it stood during round 5, from the site's saved answers ---- */
+    const D = @D3@, NAME = {}; Object.entries(D.T).forEach(([i, t]) => { NAME[t.n] = +i; const k = key(t.n); if (HUE[k] == null && t.h != null) HUE[k] = t.h; });
+    const at = this.state.match ? null : this.state.at, xy = (i, c, r) => `${((i % c) * 100) / (c - 1)}% ${r > 1 ? (Math.floor(i / c) * 100) / (r - 1) : 0}%`, l3 = (i, x = '') => { const t = D.T[i]; return t.l < 0 ? [`l3 no ${x}`, '0 0', t.n.slice(0, 2).toUpperCase()] : [`l3 ${x}`, xy(t.l, 8, D.LR), '']; };
+    const flag = (c) => c ? xy(D.CC.indexOf(c), 10, 3) : '', facePos = (f) => f < 0 ? '' : xy(f, 12, D.FR), land = (c) => { try { return new Intl.DisplayNames(['en'], { type: 'region' }).of(c.toUpperCase()); } catch (_) { return ''; } };
+    const to = (t, id) => (e) => this.nav({ t, id }, e), colr = (i) => tint(D.T[i].n, 0), EVN = 'DreamLeague Season 30';
+    const onNow = LIVE.filter((m) => m.g === 'dota').map((m) => ({ m, a: NAME[m.a], b: NAME[m.b] })), liveOf = (i) => onNow.find((x) => x.a === i || x.b === i), sc = (m) => { const w = this.state.w[m.id] || [m.s[0] > m.s[1] ? 0 : 1]; return [0, 1].map((k) => w.filter((x) => x === k).length); };
+    const liveG = (g) => onNow.find((x) => (x.a === g[1] && x.b === g[2]) || (x.a === g[2] && x.b === g[1])), clock = (t) => t.split(' ');
+    const done = (g) => g[0] < 5, mineG = (i) => D.G.filter((g) => g[1] === i || g[2] === i);
+    /* one team's matches: coming, then results, own side first */
+    const coming = (i) => mineG(i).filter((g) => !done(g) && !liveG(g)).map((g) => ({ o: g[1] === i ? g[2] : g[1], t: clock(g[5]), d: g[4] === 'Dec 6' ? 'Today' : 'Tomorrow', e: `${EVN}, Group Stage` }));
+    const results = (i) => [...mineG(i).filter(done).reverse().map((g) => { const k = g[1] === i ? 0 : 1; return { o: g[2 - k], x: g[3][k], y: g[3][1 - k], d: g[4] === 'Dec 5' ? 'Yesterday' : g[4], e: `${EVN}, Group Stage`, ev: EVN, st: 'Group Stage' }; }), ...D.H.filter((h) => h[1] === i || h[2] === i).map((h) => { const k = h[1] === i ? 0 : 1; return { o: h[2 - k], x: h[3 + k], y: h[4 - k], d: h[0], e: `${h[5]}, ${h[6]}`, ev: h[5], st: h[6] }; })];
+    const srow = (i) => (r) => { const L = l3(r.o), c = pair(D.T[i].n, D.T[r.o].n), known = r.o in D.T && D.T[r.o].p.length; return { lc: L[0], lp: L[1], li: L[2], n: D.T[r.o].n, e: r.e, d: r.d, wl: r.t ? '' : r.x > r.y ? 'W' : 'L', wc: r.x > r.y ? 'w' : 'l', x: r.x, y: r.y, t: r.t ? r.t[0] : '', ap: r.t ? r.t[1] : '', ca: c[0], cb: c[1], to: '', go: () => {} }; };
+    const person = (p, i) => ({ n: p[1], r: p[2], fl: flag(p[3]), f: facePos(p[5]), i: p[5] < 0 ? p[1][0].toUpperCase() : '', ps: p[4] ? `Position ${p[4]}` : '', bg: colr(i), to: `player:${p[0]}`, go: to('player', p[0]) });
+    const size = (n, a, b, c) => { const small = this.root.current && this.root.current.offsetWidth <= 720, k = Math.max(...n.split(' ').map((x) => x.length)); return `${(n.length > 16 ? c : k <= 8 ? a : k <= 11 ? b : c) * (small ? .56 : 1)}px`; };
+    const formOf = (i) => results(i).slice(0, 5).map((r) => ({ t: r.x > r.y ? 'W' : 'L', c: r.x > r.y ? 'w' : 'l' }));
+    const beside = (i) => {
+      const n = liveOf(i), base = { one: true, two: false, day: '' };
+      if (n) { const me = n.a === i ? 0 : 1, o = me ? n.a : n.b, s = sc(n.m), L = l3(o), c = pair(D.T[i].n, D.T[o].n)[1], fin = Math.max(...s) > 1; return { ...base, top: fin ? 'Final' : `Live now, game ${s[0] + s[1] + 1}`, live: true, time: '', sa: s[me], sb: s[1 - me], fa: me ? 'sb' : 'sa', fb: me ? 'sa' : 'sb', fl: me ? 'la' : 'lb', fn: me ? 'na' : 'nb', oc: L[0], op: L[1], oi: L[2], opp: D.T[o].n, sub: 'Group Stage, best of 3', ba: c, bb: c, card: n.m.id, go: (e) => this.open(n.m.id, e) }; }
+      const g = coming(i)[0]; if (!g) return { ...base, one: false }; const L = l3(g.o), c = pair(D.T[i].n, D.T[g.o].n)[1];
+      return { ...base, top: 'Next match', day: g.d, live: false, time: g.t[0], ap: g.t[1], oc: L[0], op: L[1], oi: L[2], opp: D.T[g.o].n, sub: 'Group Stage, best of 3', ba: c, bb: c, card: '', fl: '', fn: '', go: () => {} };
+    };
+    const who = at && at.t === 'player' ? Object.entries(D.T).flatMap(([i, t]) => t.p.map((p) => ({ p, i: +i }))).find((x) => x.p[0] === at.id) : null, tid = at ? (at.t === 'team' ? at.id : who ? who.i : 0) : 0;
+    const no = { isMark: false, isLogo: false, isCut: false, isTile: false, flag: '', team: '', hasForm: false };
+    const head = () => {
+      if (at.t === 'event') { const n = onNow[0], s = sc(n.m), A = l3(n.a), B = l3(n.b), c = pair(n.m.a, n.m.b); return { ...no, kind: 'ev3', name: EVN, fs: size('xxxxxxxxx', 64, 60, 44), bg: '@LIFT@', isMark: true, facts: ['Dec 2 to 13', 'Online', '$750,000 prize pool'], one: false, two: true, top: Math.max(...s) > 1 ? 'Final' : `Live now, game ${s[0] + s[1] + 1}`, day: '', ac: A[0], apos: A[1], oc: B[0], op: B[1], sa: s[0], sb: s[1], an: 'NAVI', opp: 'Xtreme', ba: c[0], bb: c[1], card: n.m.id, go: (e) => this.open(n.m.id, e) }; }
+      const t = D.T[tid], L = l3(tid, 'em'), form = formOf(tid), base = { ...no, bg: colr(tid), hasForm: form.length > 0, form, last: `Last ${form.length}`, ...beside(tid) };
+      if (at.t === 'team') return { ...base, kind: 'tm3', name: t.n, fs: size(t.n, 76, 60, 44), facts: ['Dota 2', t.c ? land(t.c) : ''].filter(Boolean), isLogo: true, lc: L[0], lp: L[1], li: L[2] };
+      const p = who.p, T3 = l3(tid); return { ...base, kind: 'pl3', name: p[1], fs: size(p[1], 76, 60, 44), flag: flag(p[3]), real: p[2], facts: [], team: t.n, tl: T3[0], tp: T3[1], toTeam: to('team', tid), isCut: p[6] >= 0, cut: p[6] >= 0 ? xy(p[6], 10, D.BR) : '', isTile: p[6] < 0, face: facePos(p[5]), init: p[5] < 0 ? p[1][0].toUpperCase() : '' };
+    };
+    /* the table: after four rounds, with round 5 under way */
+    const table = () => {
+      const R = Object.keys(D.T).map(Number).filter((i) => D.T[i].p.length).map((i) => { const g = mineG(i).filter(done).map((g) => { const k = g[1] === i ? 0 : 1; return [g[3][k], g[3][1 - k]]; }), w = g.filter((x) => x[0] > x[1]).length; return { i, w, l: g.length - w, gw: g.reduce((a, x) => a + x[0], 0), gl: g.reduce((a, x) => a + x[1], 0), rd: g.map((x) => x[0] > x[1] ? 'w' : 'l') }; }).sort((a, b) => b.w - a.w || (b.gw - b.gl) - (a.gw - a.gl) || b.gw - a.gw);
+      return R.map((r) => { const t = D.T[r.i], L = l3(r.i), on = this.state.pop === r.i; return { k: R.findIndex((x) => x.w === r.w) + 1, n: t.n, lc: L[0], lp: L[1], li: L[2], bg: colr(r.i), m: `${r.w}-${r.l}`, g: `${r.gw}-${r.gl}`, rd: [...r.rd, liveOf(r.i) ? 'now' : 'x', 'x'], said: `Rounds: ${r.rd.map((x) => (x === 'w' ? 'won' : 'lost')).join(', ')}${liveOf(r.i) ? ', playing now' : ''}`, open: on, lab: `The players of ${t.n}`, turn: on ? '180deg' : '0deg', to: `team:${r.i}`, go: to('team', r.i), pop: (e) => this.popUp(r.i, e), five: on ? t.p.map((p) => person(p, r.i)) : [] }; });
+    };
+    const fix = (g) => { const n = liveG(g), a = n ? n.a : g[1], b = n ? n.b : g[2], s = n ? sc(n.m) : done(g) ? g[3] : null, A = l3(a), B = l3(b), c = pair(D.T[a].n, D.T[b].n); return { a: D.T[a].s, b: D.T[b].s, ka: A[0], la: A[1], ia: A[2], kb: B[0], lb: B[1], ib: B[2], ca: c[0], cb: c[1], s: !!s, x: s ? s[0] : '', y: s ? s[1] : '', t: s ? '' : g[5], card: n ? n.m.id : '', oa: s && !n && s[0] < s[1] ? .62 : 1, ob: s && !n && s[1] < s[0] ? .62 : 1, go: n ? (e) => this.open(n.m.id, e) : () => {} }; };
+    const old = this.state.old, OLD = [['Yesterday', 4], ['Friday, Dec 4', 3], ['Thursday, Dec 3', 2], ['Wednesday, Dec 2', 1]], fixtures = () => [['Live now', D.G.filter((g) => liveG(g))], ['Later today', D.G.filter((g) => g[0] === 5 && !liveG(g))], ['Tomorrow', D.G.filter((g) => g[0] === 6)], ...OLD.slice(0, old).map(([d, r]) => [d, D.G.filter((g) => g[0] === r)])].filter((x) => x[1].length).map(([d, m]) => ({ d, on: d === 'Live now', m: m.map(fix) }));
+    /* the playoffs: the real dates and shape. Teams and scores only come from the "made up" button. */
+    const tree = () => {
+      const n = this.state.br, I = (x) => NAME[x], N = [['u1', 'Upper quarterfinal 1', 'Dec 9, 3:00 AM', 0, 0, 0, I('Team Yandex'), I('PARIVISION'), 2, 0], ['u2', 'Upper quarterfinal 2', 'Dec 9, 6:30 AM', 0, 0, 1, I('1w Team'), I('OG'), 1, 2], ['u3', 'Upper quarterfinal 3', 'Dec 9, 10:00 AM', 0, 0, 2, I('Natus Vincere'), I('LGD Gaming'), 2, 1], ['u4', 'Upper quarterfinal 4', 'Dec 10, 3:00 AM', 0, 0, 3, I('Team Liquid'), I('Xtreme Gaming'), 2, 0],
+        ['s1', 'Upper semifinal 1', 'Dec 10, 6:30 AM', 0, 1, .5, 'Wu1', 'Wu2', 2, 1], ['s2', 'Upper semifinal 2', 'Dec 10, 10:00 AM', 0, 1, 2.5, 'Wu3', 'Wu4', 0, 2], ['l1', 'Lower round 1, match 1', 'Dec 11, 3:00 AM', 1, 0, 0, 'Lu1', 'Lu2', 2, 1], ['l2', 'Lower round 1, match 2', 'Dec 11, 6:30 AM', 1, 0, 1, 'Lu3', 'Lu4', 1, 2],
+        ['q1', 'Lower quarterfinal 1', 'Dec 11, 10:00 AM', 1, 1, 0, 'Wl1', 'Ls2', 0, 2], ['q2', 'Lower quarterfinal 2', 'Dec 12, 3:00 AM', 1, 1, 1, 'Wl2', 'Ls1', 2, 1], ['uf', 'Upper final', 'Dec 12, 6:30 AM', 0, 2, 1.5, 'Ws1', 'Ws2', 1, 2], ['ls', 'Lower semifinal', 'Dec 12, 10:00 AM', 1, 2, .5, 'Wq1', 'Wq2', 2, 1], ['lf', 'Lower final', 'Dec 13, 3:00 AM', 1, 3, .5, 'Wls', 'Luf', 1, 2], ['gf', 'Grand final', 'Dec 13, 7:00 AM', 0, 3, 1.5, 'Wuf', 'Wlf', 2, 3]];
+      const by = {}, H = 124, get = (x) => typeof x === 'number' ? (n < 0 ? null : x) : by[x.slice(1)][x[0]]; N.forEach((m, k) => { const t = [get(m[6]), get(m[7])], p = k < n; by[m[0]] = { m, t, p, W: p ? t[m[8] > m[9] ? 0 : 1] : null, L: p ? t[m[8] > m[9] ? 1 : 0] : null }; });
+      const nameOf = (x) => typeof x === 'number' ? 'To be decided' : `${x[0] === 'W' ? 'Winner' : 'Loser'} of ${by[x.slice(1)].m[1].replace('Lower round 1, match', 'lower round 1, match').replace(/^U/, 'u').replace(/^L/, 'l')}`;
+      const cell = ({ m, t, p }) => ({ n: m[1], w: p ? 'Final' : m[2], c: m[4], y: m[5] * H, t: [0, 1].map((k) => { const i = t[k], L = i ? l3(i) : null, s = m[8 + k], win = p && s > m[9 - k]; return i ? { id: String(i), key: `${m[0]}${k}${p}`, k: '', n: D.T[i].n, lc: L[0], lp: L[1], li: L[2], p, s, pb: win ? colr(i) : 'transparent', o: p && !win ? .62 : 1, tc: colr(i), to: `team:${i}`, go: to('team', i) } : { id: '', key: '', k: 'wt', n: nameOf(m[6 + k]), lc: '', p: false, o: 1, tc: 'transparent', to: '', go: () => {} }; }) });
+      const line = (a, b, c) => { const X = by[c].m, x = `calc((100% + 24px)/4*${X[4]} - 24px)`, mid = 22 + 41, ya = by[a].m[5] * H + mid, yb = by[b].m[5] * H + mid, yc = X[5] * H + mid, tag = (k) => by[k].W ? String(by[k].W) : ''; return a === b ? [{ c: 'cn st', t: tag(a), s: `left: ${x}; top: ${ya - 1}px; height: 2px` }, { c: 'cx', t: tag(a), s: `left: calc((100% + 24px)/4*${X[4]} - 12px); top: ${yc - 1}px` }] : [{ c: 'cn', t: '', s: `left: ${x}; top: ${ya - 1}px; height: ${yb - ya + 2}px` }, { c: 'cx', t: '', s: `left: calc((100% + 24px)/4*${X[4]} - 12px); top: ${yc - 1}px` }]; };
+      const side = (k) => Object.values(by).filter((x) => x.m[3] === k).map(cell);
+      return [{ n: 'Upper bracket', h: H * 4 - 20, m: side(0), lines: [...line('u1', 'u2', 's1'), ...line('u3', 'u4', 's2'), ...line('s1', 's2', 'uf'), ...line('uf', 'uf', 'gf')] }, { n: 'Lower bracket', h: H * 2 - 20, m: side(1), lines: [...line('l1', 'l1', 'q1'), ...line('l2', 'l2', 'q2'), ...line('q1', 'q2', 'ls'), ...line('ls', 'ls', 'lf')] }];
+    };
+    const isEv = !!at && at.t === 'event', isRows = !!at && !isEv, comes = isRows ? (liveOf(tid) ? coming(tid) : coming(tid).slice(1)) : [], res3 = isRows ? results(tid) : []; this.more = res3.length;
+    const trail = this.state.trail[this.state.trail.length - 1], nameAt = (x) => !x ? 'All matches' : x.match ? 'Back to the match' : !x.at ? 'All matches' : x.at.t === 'event' ? EVN : x.at.t === 'team' ? D.T[x.at.id].n : (Object.values(D.T).flatMap((t) => t.p).find((p) => p[0] === x.at.id) || [])[1];
+    const evs = []; if (isRows) { evs.push({ n: EVN, s: 'Group Stage', to: 'event:1', go: to('event', 1) }); res3.forEach((r) => evs.some((e) => e.n === r.ev) || evs.push({ n: r.ev, s: r.st, to: '', go: () => {} })); }
+    const pages = {
+      isPage: !!at, isEvent: isEv, isTeam: !!at && at.t === 'team', isRows, heads: at ? [head()].map((h) => ({ ...h, on: /^Live/.test(h.top) })) : [], goBack: () => this.goBack(), backTo: nameAt(trail),
+      stages: [['Group Stage', 'Dec 2 to 8', 'Round 5 of 6'], ['Playoffs', 'Dec 9 to 13', this.state.br > 0 ? '' : 'Starts Wednesday']].map(([n, d, s], i) => ({ n, d, s, idle: '', on: this.state.stage === i, pick: (e) => { if (this.state.stage === i) return; this.slide(e); this.stop(); this.after = () => this.openBody(0); this.setState({ stage: i, pop: null }); } })),
+      isGroup: isEv && this.state.stage === 0, isBracket: isEv && this.state.stage === 1, table: isEv && this.state.stage === 0 ? table() : [], fixtures: isEv && this.state.stage === 0 ? fixtures() : [], halves: isEv && this.state.stage === 1 ? tree() : [],
+      hasOlder: old < 4, olderText: old < 4 ? `Results from ${OLD[old][0].replace('Y', 'y')}` : '', older: () => { const n = this.q('.mt').length; this.after = () => this.q('.mt').slice(n).forEach((r, i) => this.part(r, i * 35)); this.setState((o) => ({ old: o.old + 1 })); },
+      lists: isRows ? [...(comes.length ? [{ n: 'After that', m: comes.map(srow(tid)) }] : []), { n: at.t === 'player' ? 'Recent matches' : 'Results', m: res3.slice(0, this.state.rows).map(srow(tid)) }] : [], roster: at && at.t === 'team' ? D.T[tid].p.map((p) => person(p, tid)) : [], inEvents: evs,
+      playRound: () => { if (!at || !isEv) { this.after = () => { window.scrollTo(0, 0); this.intro(); }; return this.setState({ at: { t: 'event', id: 1 }, match: null, stage: 1, trail: [] }); } if (this.state.stage === 0) { this.after = () => this.openBody(0); return this.setState({ stage: 1, br: 0, pop: null }); } this.playRound(); },
+    };
+    const squad = (m) => { const a = NAME[m.a], b = NAME[m.b]; if (m.g !== 'dota' || !a || !b) return []; const [x, y] = [a, b].map((i) => D.T[i].p.map((p) => ({ ...person(p, i), pic: facePos(p[5]), f: flag(p[3]), k: 'fc3', kf: 'fg3' }))); return x.flatMap((p, i) => [p, y[i]].filter(Boolean)); };
+    return {
+      ...pages, root: this.root, k: this.state.k, isSlow: this.state.k > 1, slow: () => this.setState((o) => ({ k: o.k > 1 ? 1 : 5 })), replay: () => { window.scrollTo(0, 0); this.setState({ on: false }); this.intro(); },
+      score: () => { const m = cur || on[0]; if (!m) return; const v = live(m), k = v.done ? 0 : v.w.length % 2 ? 1 : 0, c = this.q('.split')[0]; if (!v.done) this.lean(c, null, k ? 11 : -11); this.setState((o) => ({ w: { ...o.w, [m.id]: v.done ? undefined : [...v.w, k] } })); },
+      isHome: !cur && !at, isMatch: !!cur, match: cur ? [live(cur)] : [], back: () => this.close(), home: () => { if (cur && !this.state.at) return this.close(); this.stop(); this.after = () => { window.scrollTo(0, 0); this.intro(); }; this.setState({ at: null, match: null, trail: [], pop: null, stage: 0 }); },
+      playing: this.state.on, play: () => { if (this.state.on) return this.setState({ on: false }); this.after = () => { const f = this.q('.film')[0], b = f && f.getBoundingClientRect(), z = this.zoom(); if (f && !this.calm) f.animate([{ clipPath: `inset(${b.height / z / 2 - 62}px ${b.width / z / 2 - 38}px ${b.height / z / 2 - 14}px round 21px)` }, { clipPath: 'inset(0px 0px 0px round 20px)' }], { duration: 460 * this.state.k, easing: 'cubic-bezier(.7,0,.15,1)' }); }; this.setState({ on: true }); },
+      tabs: [['all', ['All games']], ...Object.entries(G)].map(([k, v]) => ({ name: v[0], n: k === 'all' ? '' : LIVE.filter((m) => m.g === k).length || '', on: pick === k, pick: (e) => { const away = cur || this.state.at; if (pick === k && !away) return; this.slide(e); this.stop(); if (away) this.after = () => this.intro(); else this.after = () => { this.still(); this.openCard(this.q('.split')[0], 0); this.q('.row').forEach((r) => this.part(r, 0)); }; this.setState({ game: k, open: false, match: null, at: null, trail: [], pop: null }); } })),
+      days: ['Sat 5', 'Today', 'Mon 7', 'Tue 8', 'Wed 9'].map((name, i) => ({ name, on: this.state.day === i, pick: (e) => { if (i === this.state.day) return; this.slide(e); this.swap('.sched .row'); this.setState({ day: i }); } })),
+      lead: on.slice(0, 1).map(live), rest: shown.map(live), hasMore: low.length > 4, open: this.state.open, turn: this.state.open ? '180deg' : '0deg', moreText: this.state.open ? 'Show fewer' : `${low.length - 4} more live`, toggle: () => { if (!this.state.open) this.after = () => this.q('.lives .row').slice(4).forEach((r, i) => this.part(r, i * 28)); this.setState((o) => ({ open: !o.open })); },
+      quiet: !on.length, anyLive: on.length > 0, gameName: pick === 'all' ? '' : G[pick][0], groups: day.map((e) => ({ ev: e.ev, st: e.st, ic: ic(e.g), rows: e.m.map(mini) })), empty: !day.length, events: EVENTS.filter((e) => pick === 'all' || e.g === pick).map((e) => ({ ...e, ic: ic(e.g), to: e.n === EVN ? 'event:1' : '', go: e.n === EVN ? to('event', 1) : () => {} })),
+      alone: !!cur && cur.ev !== LIVE[0].ev && !LIVE.some((x) => x.ev === cur.ev && x.id !== cur.id), players: cur && cur.id !== 1 ? squad(cur) : NV.flatMap((x, i) => [x, AU[i]]).map((p) => ({ ...p, k: 'at2', kf: 'at2 fl', to: '', go: () => {} })), hasSquad: !!cur && (cur.id === 1 || squad(cur).length > 0), noSquad: !!cur && cur.id !== 1 && !squad(cur).length, backMatch: nameAt(this.state.at ? { at: this.state.at } : null), more: cur && cur.ev !== LIVE[0].ev ? LIVE.filter((x) => x.ev === cur.ev && x.id !== cur.id).slice(0, 6).map((x) => res('Live', sh(x.a), x.a, x.s[0], x.s[1], sh(x.b), x.b)) : [res('Live', 'MOUZ', 'mouz', 1, 0, 'Spirit', 'spirit'), res('Dec 5', 'NAVI', 'natus-vincere', 2, 0, 'BB', 'bb-team'), res('Dec 5', 'Aurora', 'aurora-gaming', 2, 1, 'Falcons', 'team-falcons'), res('Dec 5', 'G2', 'g2', 2, 0, 'Spirit', 'spirit'), res('Dec 5', 'THE ONE', 'the-one', 2, 1, 'MOUZ', 'mouz'), res('Dec 5', 'NIP', 'nip', 0, 2, 'Vitality', 'vitality'), res('Dec 5', 'Nemiga', 'nemiga', 0, 2, 'Legacy', 'legacy')],
+    };
+  }
+}
+</script>
+</body>
+</html>

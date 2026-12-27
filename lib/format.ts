@@ -74,3 +74,10 @@ export function dateSpan(a: string, b: string): string {
     ? `${x.toLocaleDateString([], o)} – ${y.getDate()}`
     : `${x.toLocaleDateString([], o)} – ${y.toLocaleDateString([], o)}`;
 }
+
+/** A clock time in two parts, "8:00" and "PM", so the letters can be small. Where the clock has 24 hours there are no letters. */
+export function clockParts(t: Date | string): { time: string; half: string } {
+  const parts = new Intl.DateTimeFormat([], { hour: 'numeric', minute: '2-digit' }).formatToParts(new Date(t));
+  const half = parts.find((p) => p.type === 'dayPeriod')?.value ?? '';
+  return { time: parts.filter((p) => p.type !== 'dayPeriod').map((p) => p.value).join('').trim(), half };
+}

@@ -19,6 +19,8 @@ export interface Competitor {
   logo: string | null;
   logoDark: string | null;
   country: string | null;
+  /** The logo's hue, 0 to 359, from the saved list (lib/team-color.ts). Null: a logo with no colour. Left out: a team not on the list. */
+  hue?: number | null;
 }
 
 export interface Side {

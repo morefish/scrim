@@ -422,57 +422,52 @@ describe('with a follow list', () => {
       ...[15, 16, 17].map((id) => make(id, 'Dota 2', 'd')),
       make(18, 'Valorant', 's'), make(19, 'Valorant', 'c'),
     ];
-    const room = (live: Match[], narrow: boolean, f = NOTHING, game: string | null = null) => {
+    const room = (live: Match[], f = NOTHING, game: string | null = null) => {
       const { top, low } = splitLive(live, game, f);
-      return liveRoom(top, low, f, narrow);
+      return liveRoom(top, low, f);
     };
     const behind = (r: ReturnType<typeof room>) => r.moreCards.length + r.moreRows.length;
 
-    it('shows everything on a desktop when little is live, as before', () => {
-      // The featured card, two more cards, and three lower-tier rows: all of it fits, and there is no line.
-      const few = [make(1, 'Counter-Strike', 's'), make(2, 'Counter-Strike', 'a'), make(3, 'Dota 2', 'b'), ...[4, 5, 6].map((id) => make(id, 'Dota 2', 'c'))];
-      const r = room(few, false);
-      expect([r.cards.map((m) => m.id), r.rows.map((m) => m.id), behind(r), r.byGame]).toEqual([[2, 3], [4, 5, 6], 0, []]);
-      expect(behind(room(few.slice(0, 1), false))).toBe(0);
-      expect(behind(room(few.slice(0, 1), true))).toBe(0);
+    it('shows everything when little is live', () => {
+      // The featured match and four more rows: all of it fits, and there is no line.
+      const few = [make(1, 'Counter-Strike', 's'), make(2, 'Counter-Strike', 'a'), make(3, 'Dota 2', 'b'), ...[4, 5].map((id) => make(id, 'Dota 2', 'c'))];
+      const r = room(few);
+      expect([r.cards.map((m) => m.id), r.rows.map((m) => m.id), behind(r), r.byGame]).toEqual([[2, 3], [4, 5], 0, []]);
+      expect(behind(room(few.slice(0, 1)))).toBe(0);
     });
 
-    it('puts every other match behind the line on a phone, even one', () => {
-      const r = room([make(1, 'Counter-Strike', 's'), make(2, 'Dota 2', 'c')], true);
-      expect([r.cards, r.rows, r.moreRows.map((m) => m.id)]).toEqual([[], [], [2]]);
+    it('caps a busy hour at four rows, the bigger matches first', () => {
+      const r = room(busy);
+      expect([r.cards.length, r.rows.length, behind(r)]).toEqual([4, 0, 14]);
+      // The featured card is the Valorant s-tier match; the rows start with the next biggest, the two Dota 2 a-tier matches.
+      expect(r.cards.map((m) => m.id)).toEqual([13, 14, 1, 2]);
+      expect(r.byGame).toEqual([{ name: 'Counter-Strike', count: 10 }, { name: 'Dota 2', count: 3 }, { name: 'Valorant', count: 1 }]);
     });
 
-    it('caps a busy hour at two cards and three rows on a desktop, and none on a phone', () => {
-      const wide = room(busy, false);
-      expect([wide.cards.length, wide.rows.length, behind(wide)]).toEqual([2, 3, 13]);
-      // The featured card is the Valorant s-tier match; the cards are the next biggest, the two Dota 2 a-tier matches.
-      expect(wide.cards.map((m) => m.id)).toEqual([13, 14]);
-      expect(wide.byGame.reduce((n, g) => n + g.count, 0)).toBe(13);
-      const narrow = room(busy, true);
-      expect([narrow.cards.length, narrow.rows.length, behind(narrow)]).toEqual([0, 0, 18]);
-      expect(narrow.byGame).toEqual([{ name: 'Counter-Strike', count: 12 }, { name: 'Dota 2', count: 5 }, { name: 'Valorant', count: 1 }]);
+    it('gives the rows the bigger matches leave to the smaller ones', () => {
+      const r = room([make(1, 'Counter-Strike', 's'), make(2, 'Counter-Strike', 'a'), ...[3, 4, 5, 6, 7].map((id) => make(id, 'Dota 2', 'c'))]);
+      expect([r.cards.map((m) => m.id), r.rows.map((m) => m.id), r.moreRows.map((m) => m.id)]).toEqual([[2], [3, 4, 5], [6, 7]]);
     });
 
     it('never hides a followed match behind the line', () => {
-      // Two followed matches: one gets the featured card, the other a card of its own, on a phone too.
+      // Two followed matches: one gets the featured card, the other a row of its own.
       const f = toggleTeam(toggleTeam(NOTHING, teamCard(busy[8].sides[0].competitor, 'Counter-Strike')), teamCard(busy[16].sides[1].competitor, 'Dota 2'));
-      for (const narrow of [true, false]) {
-        const { top, low } = splitLive(busy, null, f);
-        const r = liveRoom(top, low, f, narrow);
-        expect(top[0].id).toBe(9);
-        expect(r.cards.map((m) => m.id)).toContain(17);
-        expect([...r.moreCards, ...r.moreRows].map((m) => m.id)).not.toContain(17);
-        expect(r.cards.length + r.rows.length + behind(r)).toBe(18);
-      }
+      const { top, low } = splitLive(busy, null, f);
+      const r = liveRoom(top, low, f);
+      expect(top[0].id).toBe(9);
+      expect(r.cards.map((m) => m.id)).toContain(17);
+      expect([...r.moreCards, ...r.moreRows].map((m) => m.id)).not.toContain(17);
+      expect(r.cards.length + r.rows.length + behind(r)).toBe(18);
     });
 
     it('with a game tab chosen, counts only that game', () => {
-      const r = room(busy, true, NOTHING, 'Dota 2');
-      expect(r.byGame).toEqual([{ name: 'Dota 2', count: 4 }]);
+      const r = room(busy, NOTHING, 'Dota 2');
+      // Five live: the featured card, four rows, nothing behind the line. The whole list has three of them behind it.
+      expect([r.cards.length + r.rows.length, r.byGame]).toEqual([4, []]);
     });
 
     it('lists games with the same count in tab order', () => {
-      const r = room([make(1, 'Valorant', 's'), make(2, 'Valorant', 'c'), make(3, 'Dota 2', 'c')], true);
+      const r = room([make(1, 'Valorant', 's'), ...[2, 3, 4, 5].map((id) => make(id, 'Overwatch', 'b')), make(6, 'Valorant', 'c'), make(7, 'Dota 2', 'c')]);
       expect(r.byGame.map((g) => g.name)).toEqual(['Dota 2', 'Valorant']);
     });
   });
