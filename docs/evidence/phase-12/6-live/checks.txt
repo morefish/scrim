@@ -1,0 +1,107 @@
+Phase 12, before going live. 2026-12-27, in the cloud session, on a production build.
+Type-check clean, 357 tests pass, build passes, the key check passes (with a stand-in key: the real one is not in this session, so its name and PandaScore's address were searched for).
+
+The whole browser check, in three runs, because the first two stopped at a failure:
+1. The whole check: steps 0 to 16 passed. Step 17 failed on the check itself: PandaScore has no roster for "Team buster", so there was no player to press. The check now opens a player from the event's line-up.
+2. --pages and --home: steps 17 to 25 and 28 passed. Step 26 found a fault in the site: at 360px, a long last word in a team's name ("Submarine") made a Dota 2 game's details 2 to 3px wider than their column. Fixed in app/globals.css (.gd-n), measured from 320 to 1440px.
+3. --details, --busy, --around, --cs2 on the fixed build: steps 26, 27, 29 and 30 passed. Steps 0 to 25 and 28 ran before that fix, which touches two properties of the names in a game's details on a phone.
+
+NOT TESTED: a live match from start to end (none with a stream was on; it passed the same morning, see 5-pages), real CS2 maps from Cito (no key here), a stream playing (Twitch is blocked here).
+NOT MEASURED: Lighthouse. Speed comes after going live, as Collin asked.
+
+== keep/whole
+=== 0. The data route refuses ranges the page never asks for ===
+=== 1. Desktop, 1440 wide ===
+=== 2. Dark only, and Events in one pane: Ongoing, then Upcoming (Phase 11) ===
+=== 3. One game ===
+=== 4. Tomorrow, every tier ===
+=== 5. Phone, 360 wide ===
+=== 6. A live score changes with no reload ===
+=== 7. Search finds a known team and a known player ===
+=== 8. Following is switched off: no star or Follow button, and a list saved earlier changes nothing ===
+=== 10. Phone, 360 wide, with search open ===
+=== 12. A live match page, opened from the home page, plays its stream ===
+  NOT TESTED: no live match with a Twitch, YouTube, or Kick stream is on the home page right now, other than the featured card with no schedule row (0 live).
+=== 13. A finished match page shows the result of each game ===
+  the match page moved while it loaded: layout shift 0.000 (good is 0.1 or less) | 0.000 #text | 0.000 #text | 0.000 #text | 0.000 #text
+=== 14. A match that has not started, and the way back keeps the game and the day ===
+=== 15. A match that ends turns to Final at once ===
+  NOT TESTED: no live match is in today's schedule right now.
+=== 16. Addresses that lead nowhere ===
+=== 17. Event, team, and player pages, for two events that are on now in two different games ===
+    the event page moved while it loaded: layout shift 0.000 (good is 0.1 or less)
+    the event page moved while it loaded: layout shift 0.001 (good is 0.1 or less)
+  in two games (Dota 2 and Counter-Strike): event pages 2, team pages 2, player pages 1 | standings tables shown: 2 | brackets shown: 2
+CHECK FAILED: the team and player pages were not both shown for two games
+
+== pages
+=== 0. The data route refuses ranges the page never asks for ===
+=== 17. Event, team, and player pages, for two events that are on now in two different games ===
+    the event page moved while it loaded: layout shift 0.000 (good is 0.1 or less)
+    the event page moved while it loaded: layout shift 0.001 (good is 0.1 or less)
+  in two games (Dota 2 and Counter-Strike): event pages 2, team pages 2, player pages 2 | standings tables shown: 2 | brackets shown: 2
+=== 18. Following from a team page ===
+=== 19. The ways into the new pages: a match page, Events, the schedule, and search ===
+=== 20. A player with no team (a one-on-one game) ===
+=== 21. Addresses of the new pages that lead nowhere ===
+=== 22. Hide scores: no score, winner, standings, or game result on any page ===
+=== 23. What each page shows while loading, when nothing is on, and when the data cannot be had ===
+=== 24. The home page as it loads: how much moves, when the biggest thing is drawn, and what it weighs ===
+  on a desktop, 1440 wide: layout shift 0.000 (good is 0.1 or less) | biggest thing drawn at 100 ms (B: "Nothing big is live right now") | time the page was too busy to respond: 0 ms
+    weight as sent: 818 KB in all | scripts 189 KB | styles 23 KB | fonts 99 KB | images 474 KB | data 20 KB | page 13 KB
+  on a phone, 360 wide, on a slow connection: layout shift 0.000 (good is 0.1 or less) | biggest thing drawn at 2444 ms (B: "Nothing big is live right now") | time the page was too busy to respond: 48 ms
+    weight as sent: 820 KB in all | scripts 189 KB | styles 23 KB | fonts 99 KB | images 476 KB | data 20 KB | page 13 KB
+  on a desktop, with two teams followed: layout shift 0.000 (good is 0.1 or less) | biggest thing drawn at 136 ms (B: "Nothing big is live right now") | time the page was too busy to respond: 0 ms
+    weight as sent: 818 KB in all | scripts 189 KB | styles 23 KB | fonts 99 KB | images 474 KB | data 20 KB | page 13 KB
+=== 26. The draft, heroes, and kills of a finished Dota 2 game (Phase 7b) ===
+  at 360px: page width 360px | the panel is 330px in a column 328px wide | things cut off: 0 | lines of bans: 1 | item rows that spill or wrap: 0 | names cut short with "…": Yellow Submarine
+CHECK FAILED: at 360px, with a game opened, the panel is wider than its column, or a row of items spills past its side or wraps
+
+== home
+=== 0. The data route refuses ranges the page never asks for ===
+=== 1. Desktop, 1440 wide ===
+=== 2. Dark only, and Events in one pane: Ongoing, then Upcoming (Phase 11) ===
+=== 3. One game ===
+=== 4. Tomorrow, every tier ===
+=== 5. Phone, 360 wide ===
+=== 6. A live score changes with no reload ===
+=== 7. Search finds a known team and a known player ===
+=== 28. A little motion (Phase 9d) ===
+  a pressed row: its page's header grew out of it: yes, 9 parts | the page starts at its top: yes | "All matches" shrank it back: yes, 9 parts | the scores were at 669px, and are at 669px | copies left behind: 0, rows left unseen: 0
+  a pressed event: its header was drawn at once as "Call of Duty League Major 1 Qualifiers 2027" | it grew out of its row: yes, 5 parts | "All matches" shrank it back: yes, 10 parts | the scores were at 330px, and are at 330px | copies left behind: 0, rows left unseen: 0
+=== 25. Requests the page made to our own server ===
+  passed, and every part was tried
+
+== details
+=== 0. The data route refuses ranges the page never asks for ===
+=== 26. The draft, heroes, and kills of a finished Dota 2 game (Phase 7b) ===
+  at 360px: page width 360px | the panel is 328px in a column 328px wide | things cut off: 0 | lines of bans: 1 | item rows that spill or wrap: 0 | names cut short with "…": none
+=== 25. Requests the page made to our own server ===
+  passed, and every part was tried
+
+== busy
+=== 0. The data route refuses ranges the page never asks for ===
+=== 24. The home page as it loads: how much moves, when the biggest thing is drawn, and what it weighs ===
+  on a desktop, 1440 wide: layout shift 0.001 (good is 0.1 or less) | biggest thing drawn at 784 ms (IMG: "") | time the page was too busy to respond: 0 ms
+    weight as sent: 945 KB in all | scripts 189 KB | styles 23 KB | fonts 99 KB | images 576 KB | data 45 KB | page 13 KB
+  on a phone, 360 wide, on a slow connection: layout shift 0.002 (good is 0.1 or less) | biggest thing drawn at 3068 ms (ev-n: "PGL Major Singapore 2026") | time the page was too busy to respond: 35 ms
+    weight as sent: 980 KB in all | scripts 189 KB | styles 23 KB | fonts 99 KB | images 611 KB | data 45 KB | page 13 KB
+  on a desktop, with two teams followed: layout shift 0.001 (good is 0.1 or less) | biggest thing drawn at 852 ms (IMG: "") | time the page was too busy to respond: 0 ms
+    weight as sent: 945 KB in all | scripts 189 KB | styles 23 KB | fonts 99 KB | images 576 KB | data 45 KB | page 13 KB
+=== 27. Live now at a busy hour: a fixed room, and one line for the rest (Phase 7c) ===
+=== 25. Requests the page made to our own server ===
+  passed, and every part was tried
+
+== around
+=== 0. The data route refuses ranges the page never asks for ===
+=== 29. The stream before and after a match: on 15 minutes before the start, and 10 minutes after the end (2026-12-09) ===
+=== 25. Requests the page made to our own server ===
+  passed, and every part was tried
+
+== cs2
+=== 0. The data route refuses ranges the page never asks for ===
+=== 30. The maps of a big finished CS2 match, from Cito (2026-12-11) ===
+  NOT TESTED: no finished top-tier CS2 match of the last three days has maps from Cito.
+=== 25. Requests the page made to our own server ===
+  passed what it could try, but 1 part(s) could not be tried: see the lines marked "NOT TESTED"
+

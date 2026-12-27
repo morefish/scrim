@@ -1051,7 +1051,7 @@ main.in-back{--in-x:-24px}
     .tight .gp em{display:none}
     .gd,.gd-wait{margin-top:28px}
     .gd-vs{gap:8px;align-items:start}
-    .gd-n{font-size:15px;line-height:19px}
+    .gd-n{font-size:min(15px,3.9vw);line-height:19px;overflow-wrap:break-word}
     .gd-n small,.gd-k small{line-height:16px}
     .gd-n small{margin-top:2px}
     .gd-k .fig{grid-template-columns:58px 30px 58px;font-size:34px}
