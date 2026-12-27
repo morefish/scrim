@@ -4,7 +4,7 @@
 
 import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { bracketSections, countryName, currentStage, eventsOf, facing, flagOf, form, liquipedia, parseId, prizeText, roleName, splitMatches, stageRefresh, waitingFor } from './page-rules';
+import { bracketRows, bracketSections, countryName, currentStage, daysFor, eventMatch, eventsOf, facing, flagOf, form, headSize, liquipedia, matchName, olderLabel, parseId, prizeText, roleName, splitMatches, stageDays, stageNote, stageOrder, stageRefresh, stageRounds, waitingFor } from './page-rules';
 import { toBracket, toEvents, toMatch } from './pandascore/normalize';
 import type { RawBracketMatch, RawMatch, RawTournament } from './pandascore/raw';
 import type { BracketMatch, Match } from './types';
@@ -243,17 +243,102 @@ describe('a bracket laid out as rounds', () => {
   });
 });
 
-describe('an empty bracket slot', () => {
-  it('says which match its team comes from', () => {
-    expect(waitingFor(named(dota, 'Upper Bracket Semifinal 1'), dota)).toEqual(['Winner of Quarterfinal 2', 'Winner of Quarterfinal 1']);
-    expect(waitingFor(named(cs, 'Semifinal 1'), cs)).toEqual(['Winner of Quarterfinal 1', 'Winner of Quarterfinal 2']);
-    expect(waitingFor(named(cs, '3rd place decider'), cs)).toEqual(['Loser of Semifinal 1', 'Loser of Semifinal 2']);
+describe('a stage, as the event page shows it (Phase 12)', () => {
+  const [a, b, c, d] = [1, 2, 3, 4].map((id) => ({ ...spirit[0].sides[0].competitor, id }));
+  const game = (id: number, x: typeof a, y: typeof a, change: Partial<Match>): Match => ({
+    ...spirit[0], id, status: 'finished', winner: 0, round: undefined, sides: [{ competitor: x, score: 2 }, { competitor: y, score: 0 }], startsAt: `2026-12-0${id}T12:00:00Z`, ...change,
+  });
+  const swiss = [
+    game(1, a, b, { round: 1 }), game(2, c, d, { round: 1, winner: null }),
+    game(3, a, c, { round: 2, status: 'live', winner: null }), game(4, d, b, { round: 3, status: 'upcoming', winner: null }),
+  ];
+
+  it('gives each team a mark for each round', () => {
+    const r = stageRounds(swiss);
+    expect([r.numbered, r.at, r.last]).toEqual([true, 2, 3]);
+    expect([1, 2, 3, 4].map((id) => r.marks.get(`/team/${id}`))).toEqual([['won', 'now', 'none'], ['lost', 'none', 'next'], ['even', 'now', 'none'], ['even', 'none', 'next']]);
   });
 
-  it('names the other half of the bracket when the team crosses over', () => {
-    expect(waitingFor(named(dota, 'Lower Bracket Round 1 Match 1'), dota)).toEqual(['Loser of Upper Quarterfinal 1', 'Loser of Upper Quarterfinal 2']);
-    expect(waitingFor(named(dota, 'Lower Bracket Quarterfinal 1'), dota)).toEqual(['Winner of Round 1 Match 1', 'Loser of Upper Semifinal 2']);
-    expect(waitingFor(named(dota, 'Grand Final'), dota)).toEqual(['Winner of Upper Final', 'Winner of Lower Final']);
+  it('reads the rounds from the names of real matches', () => {
+    const list = load<RawMatch[]>('page-serie-matches-dota2.json').map(toMatch).filter((m) => m.stage.name === 'Group Stage');
+    const r = stageRounds(list);
+    expect(r.numbered).toBe(true);
+    expect(r.last).toBe(3); // the sample holds the first three
+  });
+
+  it('shows matches in the order played when they name no round, and only those played', () => {
+    const r = stageRounds(swiss.map((m) => ({ ...m, round: undefined })));
+    expect([r.numbered, r.at, r.last]).toEqual([false, null, null]);
+    expect(r.marks.get('/team/1')).toEqual(['won', 'now']);
+    expect(r.marks.get('/team/2')).toEqual(['lost', 'none']);
+    // Two matches in one round: the names are not rounds of the whole stage.
+    expect(stageRounds([...swiss, game(5, a, d, { round: 1 })]).numbered).toBe(false);
+  });
+
+  it('keeps a long stage to the rounds around the one being played', () => {
+    const long = Array.from({ length: 14 }, (_, i) => game(1, a, b, { id: i + 1, round: i + 1, status: i < 9 ? 'finished' : 'upcoming', winner: i < 9 ? 0 : null }));
+    expect(stageRounds(long).marks.get('/team/1')).toEqual([...Array(5).fill('won'), ...Array(3).fill('next')]);
+    expect(stageRounds(long.slice(0, 9)).marks.get('/team/1')).toHaveLength(8);
+    expect(stageRounds([]).marks.size).toBe(0);
+  });
+
+  it('says how far a stage is', () => {
+    const dates = (startsAt: string | null, endsAt: string | null) => ({ startsAt, endsAt });
+    const on = dates('2026-12-02T00:00:00Z', '2026-12-08T00:00:00Z');
+    expect(stageNote(on, stageRounds(swiss), true, NOW)).toBe('Round 2 of 3');
+    expect(stageNote(on, stageRounds(swiss.slice(0, 3)), true, NOW)).toBe('Round 2'); // a third may still be drawn
+    expect(stageNote(on, null, false, NOW)).toBe('On now');
+    expect(stageNote(dates('2026-12-09T12:00:00Z', null), null, false, NOW)).toBe('Starts Wednesday');
+    expect(stageNote(dates('2026-11-09T12:00:00Z', '2026-11-19T12:00:00Z'), null, false, NOW)).toBe('Finished');
+    expect(stageNote(dates('2026-11-09T12:00:00Z', '2026-11-19T12:00:00Z'), null, true, NOW)).toBe('On now');
+    expect(stageNote(dates(null, null), null, false, NOW)).toBe('');
+  });
+
+  it('lists live matches first, then today and the days after, and keeps earlier days apart', () => {
+    const at = (id: number, days: number, hours: number, change: Partial<Match>) => game(id, a, b, { startsAt: new Date(NOW.getTime() + days * 86_400_000 + hours * 60_000).toISOString(), ...change });
+    const { ahead, before } = stageDays([at(1, -2, 0, {}), at(2, -1, 0, {}), at(3, 0, -5, {}), at(4, 0, -1, { status: 'live' }), at(5, 0, 5, { status: 'upcoming' }), at(6, 1, 0, { status: 'upcoming' }), game(7, a, b, { status: 'upcoming', startsAt: null })], NOW);
+    expect(ahead.map((g) => [g.title, g.matches.map((m) => m.id)])).toEqual([['Live now', [4]], ['Earlier today', [3]], ['Later today', [5]], ['Tomorrow', [6]], ['Time to be set', [7]]]);
+    expect(before.map((g) => g.matches[0].id)).toEqual([2, 1]);
+    expect(olderLabel(before.slice(0, 1), NOW)).toBe('Results from yesterday');
+    expect(olderLabel(before.slice(1), NOW)).toBe('Results from Fri, Dec 4');
+    expect(olderLabel(before, NOW)).toBe('Earlier results');
+    expect([daysFor(ahead, 1), daysFor(ahead, 3), daysFor(ahead, 99), daysFor([], 3)]).toEqual([1, 3, 5, 0]);
+  });
+
+  it('picks the match for the header: live, then the next with both teams known, then the latest result', () => {
+    expect(eventMatch(swiss)?.id).toBe(3);
+    expect(eventMatch(swiss.filter((m) => m.status !== 'live'))?.id).toBe(4);
+    expect(eventMatch([...swiss.slice(0, 2), game(9, a, b, { status: 'upcoming', sides: [] })])?.id).toBe(eventMatch(swiss.slice(0, 2))?.id);
+    expect(eventMatch([])).toBeNull();
+  });
+
+  it('sets a long name smaller', () => {
+    const size = (name: string) => headSize(name, [76, 60, 44, 32], 520, 152);
+    expect([size('OG'), size('Team Yandex'), size('Inner Circle x Insanity'), size('Arena of Valor International Championship 2026')]).toEqual([76, 76, 60, 32]);
+    expect(size('Averyveryverylongsinglewordname')).toBe(32);
+  });
+
+  it('draws the grand final at the end of the upper bracket, and names matches in plain words', () => {
+    expect(bracketRows(dota).map((s) => [s.title, s.rounds.map((r) => `${r.matches.length} ${r.join}`)])).toEqual([
+      ['Upper bracket', ['4 null', '2 pair', '1 pair', '1 line']], ['Lower bracket', ['2 null', '2 line', '1 pair', '1 line']],
+    ]);
+    expect(bracketRows(cs)).toEqual(bracketSections(cs));
+    expect(['Upper Bracket Quarterfinal 1', 'Lower Bracket Round 1 Match 2', 'Grand Final', 'Round of 16 Match 8', '3rd place decider', ''].map(matchName))
+      .toEqual(['Upper quarterfinal 1', 'Lower round 1, match 2', 'Grand final', 'Round of 16, match 8', '3rd place decider', '']);
+  });
+});
+
+describe('an empty bracket slot', () => {
+  it('says which match its team comes from', () => {
+    expect(waitingFor(named(dota, 'Upper Bracket Semifinal 1'), dota)).toEqual(['Winner of upper quarterfinal 2', 'Winner of upper quarterfinal 1']);
+    expect(waitingFor(named(cs, 'Semifinal 1'), cs)).toEqual(['Winner of quarterfinal 1', 'Winner of quarterfinal 2']);
+    expect(waitingFor(named(cs, '3rd place decider'), cs)).toEqual(['Loser of semifinal 1', 'Loser of semifinal 2']);
+  });
+
+  it('says which half of the bracket the team comes from', () => {
+    expect(waitingFor(named(dota, 'Lower Bracket Round 1 Match 1'), dota)).toEqual(['Loser of upper quarterfinal 1', 'Loser of upper quarterfinal 2']);
+    expect(waitingFor(named(dota, 'Lower Bracket Quarterfinal 1'), dota)).toEqual(['Winner of lower round 1, match 1', 'Loser of upper semifinal 2']);
+    expect(waitingFor(named(dota, 'Grand Final'), dota)).toEqual(['Winner of upper final', 'Winner of lower final']);
   });
 
   it('reads "To be decided" when nothing feeds it, and nothing when both teams are known', () => {
@@ -267,16 +352,16 @@ describe('an empty bracket slot', () => {
     const semi = named(cs, 'Semifinal 1');
     const through = named(cs, 'Quarterfinal 1').match.sides[0];
     const half = { ...semi, match: { ...semi.match, sides: [through] } };
-    expect(waitingFor(half, cs)).toEqual(['Winner of Quarterfinal 2']);
+    expect(waitingFor(half, cs)).toEqual(['Winner of quarterfinal 2']);
     // The same when Quarterfinal 1 was a walkover (canceled), or is over but still reads as live.
     for (const status of ['canceled', 'live', 'finished'] as const) {
       const list = cs.map((b) => (b.label === 'Quarterfinal 1' ? { ...b, match: { ...b.match, status } } : b));
-      expect(waitingFor(half, list)).toEqual(['Winner of Quarterfinal 2']);
+      expect(waitingFor(half, list)).toEqual(['Winner of quarterfinal 2']);
     }
     // A feeder that is over, whose team has not been put in place yet, is still what the slot waits for.
     const decider = named(cod, 'Decider match');
     const open = { ...decider, match: { ...decider.match, sides: [decider.match.sides[0]] } };
-    expect(waitingFor(open, cod)).toEqual(['Winner of Elimination match']);
+    expect(waitingFor(open, cod)).toEqual(['Winner of elimination match']);
   });
 
   it('names an unnamed feeder by its teams', () => {
@@ -331,5 +416,16 @@ describe('a player\'s country as a flag (2026-12-08)', () => {
     const codes = new Set(readdirSync(dir).filter((f) => f.endsWith('.json')).flatMap((f) => [...readFileSync(new URL(f, dir), 'utf8').matchAll(/"nationality":\s*"([A-Za-z]{2})"/g)].map((m) => m[1])));
     expect(codes.size).toBeGreaterThan(5);
     expect([...codes].filter((c) => !flagOf(c))).toEqual([]);
+  });
+});
+
+describe('stageOrder', () => {
+  const s = (name: string, startsAt: string) => ({ name, startsAt });
+  it('keeps the groups by letter, whichever starts first', () => {
+    const list = [s('Group C', '2026-12-26T07:00:00Z'), s('Group A', '2026-12-26T12:00:00Z'), s('Playoffs', '2026-12-28T07:00:00Z'), s('Group B', '2026-12-26T09:00:00Z')];
+    expect(stageOrder(list).map((x) => x.name)).toEqual(['Group A', 'Group B', 'Group C', 'Playoffs']);
+  });
+  it('otherwise goes by the time they start', () => {
+    expect(stageOrder([s('Playoffs', '2'), s('Swiss', '1'), s('Decider stage A', '3')]).map((x) => x.name)).toEqual(['Swiss', 'Playoffs', 'Decider stage A']);
   });
 });

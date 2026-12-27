@@ -5,7 +5,7 @@
 
 import { useState, type CSSProperties } from 'react';
 import { fit, record, thumb, useTone } from '../lib/logo-tone';
-import { css, hueOf, pair } from '../lib/team-color';
+import { css, hueOf, pair, shade } from '../lib/team-color';
 import type { Competitor } from '../lib/types';
 
 export interface LogoSource {
@@ -67,6 +67,16 @@ export function Face({ photo }: { photo: string | null }) {
   return <span className="lg face"><img src={photo} alt="" loading="lazy" onError={() => setGone(true)} /></span>;
 }
 
+/** A player's photo on the team's colour (`--team`). With none, or one that cannot be loaded, the first letter of the name (as drawn, Phase 12). */
+export function Portrait({ of: p }: { of: { handle: string; photo: string | null } }) {
+  const [gone, setGone] = useState(false);
+  return (
+    <span className="face" aria-hidden="true">
+      {p.photo && !gone ? <img src={p.photo} alt="" loading="lazy" onError={() => setGone(true)} /> : <i>{p.handle.charAt(0).toUpperCase()}</i>}
+    </span>
+  );
+}
+
 /** The logo used to pick a team's color. The light-page logo has the most color in it. */
 export const colorSource = (t: LogoSource | null | undefined): string | null => (t ? t.logo ?? t.logoDark ?? null : null);
 
@@ -95,6 +105,9 @@ export function useTeamColors(a: Competitor | null | undefined, b: Competitor | 
   const [c1, c2] = pair(one, two);
   return { '--c1': css(c1), '--c2': css(c2) } as CSSProperties;
 }
+
+/** One team's own colour, for what stands on it alone. */
+export const useTeamColor = (c: Competitor | null | undefined): string => css(shade(useHue(c)));
 
 function useHue(c: Competitor | null | undefined): number | null {
   // The same address the logo on the page has (see Logo).

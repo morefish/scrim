@@ -60,6 +60,8 @@ export interface Match {
   game: Game;
   event: EventRef;
   stage: { id: number; name: string };
+  /** The round of the stage it is played in. Left out when the match's name does not say. */
+  round?: number;
   tier: Tier | null;
   status: MatchStatus;
   /** best_of 5 ends when a side wins 3. first_to 3 also ends at 3 wins. */

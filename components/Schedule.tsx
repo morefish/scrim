@@ -2,7 +2,6 @@
 
 // The schedule: one day at a time, every game together, one group per event.
 
-import Link from 'next/link';
 import { useRef, useState, type CSSProperties } from 'react';
 import { NOTHING, followsEvent, toggleEvent, type Following } from '../lib/following';
 import { DAY_OFFSETS, addDays, dayKey, dayRange, until } from '../lib/format';
@@ -15,6 +14,7 @@ import { GameIcon } from './GameMark';
 import { Logo } from './Logo';
 import { LiveDot, Marks, MatchRow } from './MatchRow';
 import { Glide, useArrive, useGlide, useMoved } from './Motion';
+import { PageLink } from './PageLink';
 
 /** One match. Its left edge names the stage when the event has several that day; its right edge says how it stands. */
 function Row({ m, i, multi, now, following }: { m: Match; i: number; multi: boolean; now: Date; following: Following }) {
@@ -42,7 +42,7 @@ function Group({ g, now, following, picked, opening }: { g: ScheduleGroup; now: 
         <GameIcon game={g.game} />
         {/* The organiser's logo small before the name (Collin, 2026-12-09). On a phone the name may take two lines. */}
         <div className="grp-n">
-          <b><Logo of={{ name: g.league, logo: g.logo }} mini /><Link className="nlink" href={`/event/${g.id}`} prefetch={false}>{g.name}</Link></b>
+          <b><Logo of={{ name: g.league, logo: g.logo }} mini /><PageLink className="nlink" to={{ href: `/event/${g.id}`, name: g.name, league: { name: g.league, logo: g.logo } }}>{g.name}</PageLink></b>
           <span>{sub}</span>
         </div>
         <StarButton on={followsEvent(following, g.id)} name={g.name} onToggle={() => changeFollowing((f) => toggleEvent(f, event))} />

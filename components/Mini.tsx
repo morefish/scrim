@@ -15,7 +15,8 @@ import { LiveDot } from './MatchRow';
 import { Score } from './Motion';
 
 /** `lead` says when: at the row's left edge for a match that has begun, and in the middle, where the score will be, for one to come. */
-export function Mini({ x, lead, i = 0 }: { x: Match; lead: string; i?: number }) {
+/** `bare`: under a heading that says the day already, so nothing stands at the left edge. */
+export function Mini({ x, lead, i = 0, bare = false }: { x: Match; lead: string; i?: number; bare?: boolean }) {
   const [a, b] = [x.sides[0], x.sides[1]];
   const colors = useTeamColors(a?.competitor, b?.competitor);
   // With "Hide scores" on, a match that was played reads like one that was not: "vs", and nobody dimmed.
@@ -23,10 +24,10 @@ export function Mini({ x, lead, i = 0 }: { x: Match; lead: string; i?: number })
   const begun = x.status === 'live' || x.status === 'finished';
   const dim = (k: 0 | 1) => ((!hide && lost(x, k)) || !x.sides[k] ? 'lose' : '');
   return (
-    <div className={cn('mn', x.status === 'live' && 'live')} style={{ ...colors, '--i': i } as CSSProperties} data-match={x.id}>
+    <div className={cn('mn', x.status === 'live' && 'live', bare && 'bare')} style={{ ...colors, '--i': i } as CSSProperties} data-match={x.id}>
       <span className="ro" aria-hidden="true"><b /><b /></span>
       <MatchLink m={x} note={lead} />
-      <span className="mlead">{begun ? <>{x.status === 'live' ? <LiveDot still /> : null}{lead}</> : null}</span>
+      {bare ? null : <span className="mlead">{begun ? <>{x.status === 'live' ? <LiveDot still /> : null}{lead}</> : null}</span>}
       <span className={cn('na', dim(0))}><span>{shortName(a?.competitor)}</span></span>
       <span className="la"><Logo of={a?.competitor} /></span>
       {begun && !hide ? (

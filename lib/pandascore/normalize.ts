@@ -51,6 +51,12 @@ function toStreams(list: RawStream[]): Stream[] {
 
 const side = (index: number): 0 | 1 | null => (index === 0 || index === 1 ? index : null);
 
+/** "Round 5: NAVI vs XG" is a match of round 5. Most stages name their matches in another way, and then there is no round. */
+const roundOf = (name: string | null | undefined): { round?: number } => {
+  const n = Number(name?.match(/^round (\d{1,2})(?=\s*:|\s*$)/i)?.[1]);
+  return n > 0 ? { round: n } : {};
+};
+
 export function toMatch(m: RawMatch): Match {
   const ids = m.opponents.map((o) => o.opponent.id);
   const games: SeriesGame[] = [...m.games]
@@ -67,6 +73,7 @@ export function toMatch(m: RawMatch): Match {
     game: toGame(m.videogame),
     event: { id: m.serie.id, name: `${m.league.name} ${m.serie.full_name}`, league: m.league.name, logo: leagueLogo(m.league) },
     stage: { id: m.tournament.id, name: m.tournament.name },
+    ...roundOf(m.name),
     tier: toTier(m.tournament.tier),
     status: STATUS[m.status] ?? 'upcoming',
     format: { type: m.match_type === 'first_to' ? 'first_to' : 'best_of', games: m.number_of_games },

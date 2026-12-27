@@ -84,6 +84,8 @@ export interface RawStage {
 
 export interface RawMatch {
   id: number;
+  /** "Round 5: NAVI vs XG". Not in every sample. */
+  name?: string | null;
   status: string;
   match_type: string;
   number_of_games: number;

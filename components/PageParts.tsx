@@ -1,25 +1,33 @@
 'use client';
 
-// The pieces the team, player, and event pages share: the frame around a page, what it shows while loading
-// or when it failed, the link out to Liquipedia, and the rows of a list of coming matches or results.
+// The pieces the team, player and event pages share (Phase 12): the frame, the header with the match that matters now beside it,
+// the rows of a list of matches, players and events, and what a page shows while it loads or when it could not be had.
+// The look is in app/globals.css, "Phase 12: the event, team and player pages"; the drawings in docs/design-review/phase-12.
 
 import { useQuery } from '@tanstack/react-query';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import type { ReactNode } from 'react';
+import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react';
 import { useView } from '../app/providers';
+import { useCutout } from '../lib/cutout';
 import { LIVE, LoadError } from '../lib/fetch-json';
 import { dayKey, dayOrDate, fmtTime, shortDate } from '../lib/format';
 import { useHideScores } from '../lib/hide-scores';
-import { formatLabel, liveGame, shortName } from '../lib/home';
-import { facing, liquipedia, pageOf, type Who } from '../lib/page-rules';
-import type { Match } from '../lib/types';
-import { GameTabs } from './GameTabs';
-import { BackIcon, OutIcon } from './icons';
-import { Logo } from './Logo';
-import { MatchLink } from './MatchLink';
-import { Main, goingBack } from './Motion';
+import { formatLabel, liveGame, lost, shortName } from '../lib/home';
+import { countryName, eventsOf, facing, flagOf, form, headSize, liquipedia, roleName, type Who } from '../lib/page-rules';
+import type { Competitor, Match, Player } from '../lib/types';
+import { useGrow } from '../lib/use-grow';
 import { cn } from '../lib/utils';
+import { Flag } from './Flag';
+import { GameIcon } from './GameMark';
+import { GameTabs } from './GameTabs';
+import { growPage, type PageStub } from './grow';
+import { BackIcon } from './icons';
+import { Logo, Portrait, useTeamColor, useTeamColors } from './Logo';
+import { MatchLink } from './MatchLink';
+import { Clock, LiveDot } from './MatchRow';
+import { Main, Score, goingBack, pageArrival, useArrive } from './Motion';
+import { PageLink, eventStub, playerStub } from './PageLink';
 
 /** True when the answer was that there is no such thing. Asking again will not help. */
 export const missing = (err: unknown): boolean => err instanceof LoadError && (err.status === 404 || err.status === 400);
@@ -48,73 +56,130 @@ export function PageFrame({ children }: { children: ReactNode }) {
   );
 }
 
-/* ---------- Phase 11: the home page's look, shared by the match, team, player and event pages ---------- */
-
-// The page's spacing, and its 360px side column (one column at 1120px and under, as before). The side column can be empty
-// (no stage list, no meetings) or missing (a player with no team): the main column then takes the whole width.
-export const PAGE = 'wrap mp pb-16 pt-6 max-md:pb-10 max-md:pt-4';
-export const CRUMBS = 'crumbs mb-5 flex min-w-0 items-center gap-4 text-sm max-md:mb-4 max-md:gap-3';
-export const GRID = 'mgrid mt-6 grid grid-cols-[minmax(0,1fr)_360px] items-start gap-8 max-[1120px]:grid-cols-[minmax(0,1fr)] max-md:mt-4 max-md:gap-4 [&:has(>.mcol:only-child)]:grid-cols-[minmax(0,1fr)] [&:has(>.mrail:empty)]:grid-cols-[minmax(0,1fr)]';
-export const COL = 'grid min-w-0 grid-cols-[minmax(0,1fr)] gap-6 max-md:gap-4';
-// What a page says when there is nothing to show: the home page's empty card.
-export const EMPTY = 'empty rounded-xl px-7 py-8 text-sm text-muted-foreground max-md:px-5 max-md:py-6 [&>b]:mb-1.5 [&>b]:block [&>b]:font-display [&>b]:text-2xl [&>b]:font-bold [&>b]:text-foreground';
-/** The home page's outline button, for a link or a choice: a stream, Liquipedia, a player's team. A long name is cut short
- *  with "…" rather than widening the page (the browser check gives a stream a very long name). */
-export const CHIP = 'chip inline-flex h-8 items-center min-w-0 max-w-full shrink gap-2 rounded-md border border-border bg-card/60 px-3 text-sm font-medium text-foreground/80 shadow-sm transition-colors hover:bg-accent/40 hover:text-foreground [&>svg]:shrink-0 [&_.lg]:[--s:18px]';
-
-// The home page's card (shadcn's Card: a thin edge, a light shadow, 12px corners), its title, and its quiet line.
-export const CARD = 'gap-0 py-0 shadow-sm ring-border';
-export const CardHead = ({ title, note }: { title: string; note?: ReactNode }) => (
-  <header className="card-h flex items-baseline justify-between gap-3 px-5 pb-3 pt-5 max-md:px-4 max-md:pt-4">
-    <h2 className="font-display text-2xl font-bold leading-none">{title}</h2>
-    {note ? <span className="text-right text-sm text-muted-foreground">{note}</span> : null}
-  </header>
-);
-export const Quiet = ({ children }: { children: ReactNode }) => <p className="quiet px-5 pb-4 pt-1 text-sm text-muted-foreground max-md:px-4">{children}</p>;
-/** "Show more": the last line of a card, adding to its list (the event's Matches). No list says "Show all" (Collin, 2026-12-17). */
-export const MORE = 'more block w-full border-t border-border/60 px-5 py-3.5 text-left text-sm font-medium text-muted-foreground transition-colors hover:bg-accent/30 hover:text-foreground max-md:px-4';
-
-// The header of a team, player or event page: the featured card's light, lit rim and weave, its big logo in a halo
-// (the halo is the old rule `.phead > .lg::before`, a layer of its own: never a shadow of the image).
-export const PHEAD = 'phead wash flex items-center gap-7 rounded-2xl px-8 py-7 shadow-sm [--wash:24%] [&>.lg]:[--s:96px] max-md:flex-col max-md:items-start max-md:gap-3.5 max-md:px-4 max-md:py-5 max-md:[&>.lg]:[--s:64px]';
-export const PH_MAIN = 'grid min-w-0 flex-1 gap-2.5';
-export const PH_TITLE = 'font-display text-5xl font-bold leading-[.95] [overflow-wrap:anywhere] max-md:text-[34px]';
-// A dot follows a fact, so a wrapped line never starts with one. The flag, when there is one, comes first.
-export const PH_FACTS = "ph-facts flex flex-wrap items-center text-sm text-muted-foreground [&_.flag]:mr-2 [&>span:not(:last-child)]:after:mx-[.5em] [&>span:not(:last-child)]:after:text-muted-foreground/60 [&>span:not(:last-child)]:after:content-['·']";
-export const PH_ACTS = 'ph-acts mt-1 flex flex-wrap gap-2';
-
-/** The way back to the scores. `onLeave` is the match page's: its header shrinks back into the match's row (./grow.ts). */
+/** The way back to the scores. `onLeave` is the match and event pages': the header shrinks back into its row (./grow.ts). */
 export const Back = ({ onLeave }: { onLeave?: () => void }) => (
   <Link className="back" href="/" scroll={!onLeave} onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; goingBack(); onLeave?.(); }}>
     <BackIcon />All matches
   </Link>
 );
 
-// The line beside the way back: the game's tag, the event, and on a team, player or event page what kind of page it is.
-export const EV = 'ev min-w-0 gap-2.5 overflow-hidden max-md:gap-2';
-export const DIM = 'dim whitespace-nowrap text-muted-foreground';
+/* ---------- the header ---------- */
 
-/** What a page shows before its data has arrived, and when it could not be had. `what` is "team", "player", or "event". */
-export function Waiting({ error, what }: { error: unknown; what: 'team' | 'player' | 'event' }) {
-  const paused = error instanceof LoadError && error.status === 503;
+export type PageKind = 'team' | 'player' | 'event';
+
+interface HeadProps {
+  kind: PageKind;
+  href: string;
+  name: string;
+  /** The page's colour. Left out for an event, whose header stays grey: the colours beside it are the two teams'. */
+  color?: string;
+  /** The big logo or photo: an element with the class `em`. */
+  mark: ReactNode;
+  facts?: ReactNode;
+  foot?: ReactNode;
+  /** The match that matters now (`HeadMatch`). Undefined while it is not known; null when there is none. */
+  match?: ReactNode;
+  box: RefObject<HTMLElement | null>;
+}
+
+/**
+ * The header of a team, player or event page: the subject on its colour, and beside it the match that matters now. The seam between
+ * them stands on the page's column gutter. It opens from that seam, or grows out of the row that was pressed (./grow.ts).
+ */
+export function PageHead({ kind, href, name, color, mark, facts, foot, match, box }: HeadProps) {
+  // How the page arrives. Read once: a refresh must not play it again.
+  const [arrival] = useState(() => pageArrival(href));
+  useLayoutEffect(() => { if (arrival === 'grow' && box.current) growPage(box.current); }, [arrival, box]);
+  const wide = headSize(name, kind === 'event' ? [64, 54, 44, 36, 30] : [76, 60, 44, 36, 30], 500, 152);
+  const small = headSize(name, kind === 'event' ? [30, 26, 22, 18] : [43, 38, 34, 30, 26, 22, 18], kind === 'player' ? 190 : 205, 88);
   return (
-    <div className={PAGE}>
-      <nav className={CRUMBS} aria-label="Breadcrumb"><Back /></nav>
-      {!error ? (
-        // As tall as a page header with a one-line name (PHEAD, measured 2026-12-17): 180px; on a phone 270px for a team or a
-        // player with results (their last-five squares take a line), 170px for an event. Then the two columns under it.
-        <div aria-busy="true">
-          <div className={cn('skel h-[180px] rounded-2xl', what === 'event' ? 'max-md:h-[170px]' : 'max-md:h-[270px]')} />
-          <div className={GRID}><div className="skel h-[420px] rounded-xl" /><div className="skel h-[420px] rounded-xl" /></div>
+    <article
+      ref={box} className={cn('phead', `k-${kind}`, arrival === 'open' && 'open', arrival && 'comes', match === null && 'solo')}
+      style={{ '--own': color, '--team': color, '--fw': `${wide}px`, '--fs': small } as CSSProperties}
+    >
+      <span className="own" aria-hidden="true" />
+      <div className="hl">
+        <div className="hl-t">
+          <h1>{name}</h1>
+          <div className="ph-facts late">{facts}</div>
         </div>
-      ) : missing(error) ? (
-        <div className={EMPTY}><b>There is no {what} with that number</b>The address may be mistyped. Search at the top of the page finds teams, players, and events.</div>
+        <div className="ph-acts late">{foot}</div>
+        {mark}
+      </div>
+      {match === undefined ? <i className="hd-wait" aria-hidden="true" /> : match}
+      <i className="hd-dash" aria-hidden="true" />
+    </article>
+  );
+}
+
+/**
+ * The right side of the header: the match being played, else the next one, else the last. `mine`: on a team's or a player's page
+ * it is told from their side, on the other team's colour. On an event's page both teams stand on their own. The whole of it opens the match.
+ */
+export function HeadMatch({ m, mine, now }: { m: Match; mine: Competitor | null; now: Date }) {
+  const hide = useHideScores();
+  const f = mine ? facing(m, mine) : null;
+  const other = f ? m.sides.findIndex((s) => s.competitor === f.opponent) : -1;
+  const [a, b] = [m.sides[0]?.competitor, m.sides[1]?.competitor];
+  const pairOf = useTeamColors(mine ?? a, mine ? f?.opponent : b) as Record<string, string>;
+  const colors = mine ? { '--c1': pairOf['--c2'], '--c2': pairOf['--c2'] } : pairOf;
+  const [live, over] = [m.status === 'live', m.status === 'finished'];
+  const dash = <i className="dash d" aria-hidden="true" />;
+  const words = live ? <><LiveDot />{hide ? 'Live now' : `Live now, game ${liveGame(m)}`}</> : over ? 'Last result' : 'Next match';
+  const when = live || !(m.startsAt ?? m.endedAt) ? '' : over ? shortDate(m.endedAt ?? m.startsAt ?? now, now) : dayOrDate(m.startsAt as string, now);
+  const scored = (live || over) && !hide;
+  const scores = mine && f ? [f.own, f.their] : [m.sides[0]?.score ?? 0, m.sides[1]?.score ?? 0];
+  const middle = scored
+    ? <><span className="sa"><Score value={scores[0]} of={`${m.id}-head-0`} /></span>{dash}<span className="sb"><Score value={scores[1]} of={`${m.id}-head-1`} /></span></>
+    : live || over ? <span className="word">{live ? 'Playing now' : 'Played'}</span>
+    : m.startsAt ? <span className="time"><Clock at={m.startsAt} /></span>
+    : <span className="word">Time to be set</span>;
+  // The classes that name a match's parts let it grow into its page (./grow.ts). Seen from one side, only the other team is shown.
+  const k = other === 1 ? 'b' : 'a';
+  return (
+    <section className={cn('next hr', mine ? 'one' : 'two')} style={colors as CSSProperties} data-part="next" data-match={m.id} data-live={live ? '' : undefined}>
+      <span className="halves" aria-hidden="true"><i /><i /></span>
+      <MatchLink m={m} />
+      <h2 className="tp"><span>{words}</span><span>{when}</span></h2>
+      {mine ? (
+        <>
+          <div className="md fig">{middle}</div>
+          <div className="bt2">
+            <span className={`l${k}`}><Logo of={f?.opponent} full under /></span>
+            <p className={`n${k}`}><span><b>{f?.opponent?.name ?? 'To be decided'}</b><small>{[m.stage.name, formatLabel(m).toLowerCase()].filter(Boolean).join(', ')}</small></span></p>
+          </div>
+        </>
       ) : (
-        <div className={EMPTY}>
-          <b>This {what} is unavailable right now</b>
-          {paused ? 'Team, player, and event pages are paused for up to an hour. Live scores are not affected.' : 'The page tries again every minute.'}
-        </div>
+        <>
+          <div className="md fig"><span className="la"><Logo of={a} full under /></span>{scored ? middle : <span className="mid">{middle}</span>}<span className="lb"><Logo of={b} full under /></span></div>
+          <p className="vs2"><span className="na"><span>{shortName(a)}</span></span><span className="nb"><span>{shortName(b)}</span></span></p>
+        </>
       )}
+    </section>
+  );
+}
+
+/** A team's or an event's logo, big in the header. */
+export const HeadLogo = ({ of }: { of: Parameters<typeof Logo>[0]['of'] }) => <span className="em"><Logo of={of} full under /></span>;
+
+/** A player in the header. A cut-out photo stands on the card and out above it; any other sits in a frame; with none, the first letter of the name. */
+export function HeadPhoto({ name, photo }: { name: string; photo: string | null }) {
+  const kind = useCutout(photo);
+  if (photo && kind === null) return <span className="em" />;
+  if (photo && kind === 'cut') return <span className="em cut"><img src={photo} alt="" /></span>;
+  return <span className="em tile">{photo && kind === 'framed' ? <img src={photo} alt="" /> : <i>{name.charAt(0).toUpperCase()}</i>}</span>;
+}
+
+/** The last few results as small squares, latest first. */
+export function Form({ results, who, now }: { results: Match[]; who: Who; now: Date }) {
+  const hide = useHideScores();
+  const marks = form(results, who, now);
+  if (hide || !marks.length) return null;
+  const said = marks.map((x) => (x === 'W' ? 'won' : 'lost')).join(', ');
+  return (
+    <div className="form" role="img" aria-label={`Last ${marks.length} results, latest first: ${said}`}>
+      <span>Last {marks.length}</span>
+      {marks.map((x, i) => <i className={cn('wl', x === 'W' ? 'w' : 'l')} key={i}>{x}</i>)}
     </div>
   );
 }
@@ -123,8 +188,30 @@ export function Waiting({ error, what }: { error: unknown; what: 'team' | 'playe
 export function Liquipedia({ game, name }: { game: string | null | undefined; name: string }) {
   const href = liquipedia(game, name);
   if (!href) return null;
-  return <a className={cn(CHIP, 'out')} href={href} target="_blank" rel="noopener noreferrer">Full history on Liquipedia<OutIcon /></a>;
+  return <a className="out" href={href} target="_blank" rel="noopener noreferrer">Full history on Liquipedia</a>;
 }
+
+/* ---------- before the page is in, and when it could not be had ---------- */
+
+/** What stands in the page's place: the header's placeholder, as tall as the header, or why there is no page. */
+export function Waiting({ error, what }: { error: unknown; what: PageKind }) {
+  const paused = error instanceof LoadError && error.status === 503;
+  if (!error) return <div className={cn('skel mskel pg', `k-${what}`)} aria-busy="true" key="wait" />;
+  return missing(error) ? (
+    <div className="empty"><b>There is no {what} with that number</b>The address may be mistyped. Search at the top of the page finds teams, players, and events.</div>
+  ) : (
+    <div className="empty">
+      <b>This {what} is unavailable right now</b>
+      {paused ? 'Team, player, and event pages are paused for up to an hour. Live scores are not affected.' : 'The page tries again every minute.'}
+    </div>
+  );
+}
+
+/** What was pressed to come here, or null: its header can be drawn before the page's own data is in. Read once. */
+export { pagePressed } from './grow';
+export type { PageStub };
+
+/* ---------- lists ---------- */
 
 /** "Live", a time today, or a day and a time: "Tomorrow 3:00 PM", "Dec 12 3:00 PM". */
 export function whenText(m: Match, now: Date): string {
@@ -133,86 +220,110 @@ export function whenText(m: Match, now: Date): string {
   return dayKey(m.startsAt) === dayKey(now) ? fmtTime(m.startsAt) : `${dayOrDate(m.startsAt, now)} ${fmtTime(m.startsAt)}`;
 }
 
-// A win or a loss as a small square, green or red (Collin, 2026-12-17). The Last 5 marks are the same squares.
-export const WL = (won: boolean) =>
-  cn('wl grid size-7 flex-none place-items-center rounded-md text-xs font-bold not-italic ring-1 ring-inset',
-    won ? 'w bg-win/15 text-win ring-win/30' : 'l bg-loss/12 text-loss ring-loss/25');
+export const Quiet = ({ children }: { children: ReactNode }) => <p className="quiet">{children}</p>;
 
-/** A row's second line: the event, which opens its page, and the stage. */
-function EventLine({ m }: { m: Match }) {
-  return (
-    <span className="sev mt-0.5 block truncate text-xs text-muted-foreground">
-      <Link className="relative z-[2] decoration-1 underline-offset-2 hover:text-foreground hover:underline" href={`/event/${m.event.id}`} prefetch={false}>{m.event.name}</Link>
-      {m.stage.name ? <> · {m.stage.name}</> : null}
-    </span>
-  );
+/** A section with its wide title. Its rows open as it scrolls into view (`useArrive`); `moves` is off on a page come back to. */
+export function Part({ name, title, moves, busy, children }: { name: string; title: string; moves: boolean; busy?: boolean; children: ReactNode }) {
+  const box = useRef<HTMLElement>(null);
+  const part = useArrive(box, moves);
+  return <section ref={box} className={part || undefined} data-part={name} aria-busy={busy}><h2 className="ttl">{title}</h2>{children}</section>;
 }
 
 /**
- * One row of a list of results or coming matches, seen from one team or player (Collin, 2026-12-17: one tidy row everywhere).
- * Two lines in three columns. Left: the win or loss, Live, or the day and the time. Middle: the opponent, and under it the
- * event and the stage. Right: the score or the format, and under it the date (or the game being played).
- * A match they are not a side of (a player's match for an earlier team) names both sides, with no win or loss.
+ * One row of a list of results or coming matches, seen from one team or player: won or lost, the opponent, the event and the stage
+ * under them, the score or the time, and the day. A match they are not a side of (a player's match for an earlier team) names both
+ * sides, with no win or loss. Under the mouse the row fills with the two teams' colours.
  */
-export function SideRow({ m, who, now }: { m: Match; who: Who | null; now: Date }) {
+export function SideRow({ m, who, now, i = 0 }: { m: Match; who: Competitor | null; now: Date; i?: number }) {
   // With "Hide scores" on, a result keeps its opponent, event, and date. The win or loss, the score, and the game number go.
   const hide = useHideScores();
   const f = who ? facing(m, who) : null;
-  const over = m.status === 'finished';
-  const live = m.status === 'live';
-  const date = over ? shortDate(m.endedAt ?? m.startsAt ?? now, now) : whenText(m, now);
-  const won = hide || !f ? null : f.won;
-  const lost = over && won === false;
-  const scored = (over || live) && !hide;
+  const [over, live] = [m.status === 'finished', m.status === 'live'];
   const [a, b] = m.sides;
-  const mark = live ? <span className="lv gap-1.5 font-semibold"><i className="pulse s" />Live</span>
-    : over ? (won === null ? '' : won ? 'W' : 'L')
-    : m.startsAt ? <><span className="block font-medium text-foreground/90">{dayOrDate(m.startsAt, now)}</span><span className="block text-xs text-muted-foreground">{fmtTime(m.startsAt)}</span></>
-    : 'To be set';
-  // On a phone "Bo3" leaves the opponent's name more room (2026-12-18). "First to" is rare and keeps its words.
-  const short = m.format.type === 'best_of' ? `Bo${m.format.games}` : formatLabel(m);
-  const score = !scored ? <><span className="max-md:hidden">{formatLabel(m)}</span><span className="md:hidden">{short}</span></>
-    : f ? `${f.own} – ${f.their}` : `${a?.score ?? 0} – ${b?.score ?? 0}`;
-  const under = live ? (hide ? '' : `Game ${liveGame(m)}`) : over ? date : '';
-  // A side that lost a match named on both sides is quieter, as on the home page.
-  const quiet = (i: 0 | 1) => (!hide && over && m.winner !== null && m.winner !== i ? 'lose font-normal text-muted-foreground' : '');
+  const colors = useTeamColors(f ? who : a?.competitor, f ? f.opponent : b?.competitor);
+  const won = hide || !f || !over ? null : f.won;
+  const date = over ? shortDate(m.endedAt ?? m.startsAt ?? now, now) : live ? (hide ? 'Live' : `Game ${liveGame(m)}`) : m.startsAt ? dayOrDate(m.startsAt, now) : '';
+  const score = f ? [f.own, f.their] : [a?.score ?? 0, b?.score ?? 0];
+  const quiet = (k: 0 | 1) => (!hide && lost(m, k) ? 'nm lose' : 'nm');
   return (
-    <div
-      className={cn(
-        'srow relative grid min-h-14 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-4 px-5 py-2.5 text-sm max-md:gap-x-3 max-md:px-4',
-        '[:is(.srow,.mini)+&]:border-t [:is(.srow,.mini)+&]:border-border/60',
-        over ? 'fin' : live ? 'live' : 'up',
-        lost && 'lost',
-        !f && 'both',
-      )}
-      data-match={m.id}
-    >
-      <MatchLink m={m} note={date} />
-      <span className={cn('smark whitespace-nowrap', over ? (won === null ? 'size-7' : WL(won)) : 'w-[88px] text-sm max-md:w-[76px]')}>{mark}</span>
-      <span className="min-w-0">
-        <span className="sopp flex min-w-0 items-center gap-2 font-semibold [&>i]:font-normal [&>i]:not-italic [&>i]:text-muted-foreground [&_.lg]:[--s:22px] [&_.nm]:truncate">
-          {f ? (
-            <><i>vs</i><Logo of={f.opponent} /><span className="nm">{f.opponent?.name ?? 'To be decided'}</span></>
-          ) : (
-            <>
-              <Logo of={a?.competitor} /><span className={cn('nm', quiet(0))}><span className="max-md:hidden">{a?.competitor.name ?? 'To be decided'}</span><span className="md:hidden">{shortName(a?.competitor)}</span></span>
-              <i>vs</i>
-              <Logo of={b?.competitor} /><span className={cn('nm', quiet(1))}><span className="max-md:hidden">{b?.competitor.name ?? 'To be decided'}</span><span className="md:hidden">{shortName(b?.competitor)}</span></span>
-            </>
+    <div className={cn('srow', over ? 'fin' : live ? 'live' : 'up', won === false && 'lost', !f && 'both')} style={{ ...colors, '--i': i } as CSSProperties} data-match={m.id}>
+      <span className="ro" aria-hidden="true"><b /><b /></span>
+      <MatchLink m={m} note={over ? date : whenText(m, now)} />
+      <span className="smark">{live ? <LiveDot /> : won === null ? null : <i className={cn('wl', won ? 'w' : 'l')}>{won ? 'W' : 'L'}</i>}</span>
+      {f ? <Logo of={f.opponent} /> : null}
+      <span className="sinfo">
+        <span className="sopp">
+          {f ? <span className="nm">{f.opponent?.name ?? 'To be decided'}</span> : (
+            <><Logo of={a?.competitor} /><span className={quiet(0)}>{shortName(a?.competitor)}</span><i>vs</i><Logo of={b?.competitor} /><span className={quiet(1)}>{shortName(b?.competitor)}</span></>
           )}
         </span>
-        <EventLine m={m} />
+        <span className="sev"><PageLink to={eventStub(m.event)}>{m.event.name}</PageLink>{m.stage.name ? `, ${m.stage.name}` : ''}</span>
       </span>
-      <span className="grid justify-items-end gap-1 whitespace-nowrap text-right">
-        <span className={cn('ssc num', scored ? 'font-display text-lg font-bold leading-none' : 'text-xs text-muted-foreground',
-          scored && lost && 'text-muted-foreground', hide && (over || live) && 'plain')}>{score}</span>
-        {under ? <span className="sdate num text-xs text-muted-foreground">{under}</span> : null}
-      </span>
+      {(over || live) && !hide ? <span className="ssc fig">{score[0]}<i className="dash" aria-hidden="true" /><span className="vh"> – </span>{score[1]}</span>
+        : over || live ? <span className="ssc plain" />
+        : m.startsAt ? <span className="ssc fig"><Clock at={m.startsAt} /></span> : <span className="ssc plain">Time to be set</span>}
+      <span className="sdate">{date}</span>
     </div>
   );
 }
 
-/** A name that opens a team's or a player's page, from inside a list. */
-export const NameLink = ({ to, children }: { to: Who; children: ReactNode }) => (
-  <Link className="nlink" href={pageOf(to)} prefetch={false}>{children}</Link>
-);
+/**
+ * A list of coming matches or results. A long one starts with `limit` rows, and more join as its end scrolls near:
+ * no "Show all" button (Collin, 2026-12-17). Null means it could not be loaded.
+ */
+export function MatchList({ title, matches, who, now, limit = Infinity, part, none, moves }: {
+  title: string; matches: Match[] | null; who: Competitor | null; now: Date; limit?: number; part: string; none: string; moves: boolean;
+}) {
+  const [count, end] = useGrow(matches?.length ?? 0, limit);
+  const shown = matches ? matches.slice(0, count) : [];
+  return (
+    <Part name={part} title={title} moves={moves}>
+      {!matches ? <Quiet>These matches are unavailable right now.</Quiet>
+        : !matches.length ? <Quiet>{none}</Quiet>
+        : <div className="srows">{shown.map((m, i) => <SideRow m={m} who={who} now={now} i={i} key={m.id} />)}</div>}
+      {matches && count < matches.length ? <div className="grow-end" ref={end} aria-hidden="true" /> : null}
+    </Part>
+  );
+}
+
+/**
+ * Players in a list, each opening their own page. Role first for games that number their positions.
+ * A team's roster leaves out players who are no longer active; an event's lineup (`all`) is everyone the team entered with.
+ */
+export function Roster({ players, team, all = false }: { players: Player[]; team: Competitor; all?: boolean }) {
+  const color = useTeamColor(team);
+  const order = (p: Player) => (p.role && /^\d$/.test(p.role) ? Number(p.role) : 9);
+  const list = [...players].filter((p) => all || p.active).sort((a, b) => order(a) - order(b) || a.handle.localeCompare(b.handle));
+  return (
+    <ul className="roster" style={{ '--team': color } as CSSProperties}>
+      {list.map((p, i) => (
+        <li key={p.id} style={{ '--i': i } as CSSProperties}>
+          <PageLink className="pn" to={playerStub(p, team)}>
+            <Portrait of={p} />
+            <span className="pt"><b data-g="name">{p.handle}</b><small><Flag code={p.country} /><span>{[[p.firstName, p.lastName].filter(Boolean).join(' '), flagOf(p.country) ? null : countryName(p.country)].filter(Boolean).join(', ')}</span></small></span>
+            {p.role ? <span className="prole">{roleName(p.role)}</span> : null}
+          </PageLink>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** The events a list of matches belongs to, each opening its page: the home page's rows. */
+export function EventList({ matches, moves }: { matches: Match[]; moves: boolean }) {
+  const events = eventsOf(matches);
+  if (!events.length) return null;
+  return (
+    <Part name="events" title="Events" moves={moves}>
+      <div className="s-events">
+        {events.map((e, i) => (
+          <div className="erow" key={e.event.id} data-event={e.event.id} data-grow style={{ '--i': i } as CSSProperties}>
+            <PageLink className="mlink" to={eventStub(e.event)} label={`Open ${e.event.name}`} />
+            <GameIcon game={e.game} />
+            <div className="et"><p><Logo of={{ name: e.event.league, logo: e.event.logo }} mini /><b data-g="name">{e.event.name}</b></p><p className="eline">{e.stage}</p></div>
+          </div>
+        ))}
+      </div>
+    </Part>
+  );
+}

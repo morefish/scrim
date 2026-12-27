@@ -4,7 +4,6 @@
 // the other matches of the stage, and earlier meetings of the two teams.
 
 import { useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query';
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode, type RefObject } from 'react';
 import { useView } from '../app/providers';
@@ -14,8 +13,8 @@ import { dayOrDate, fmtTime, shortDate, until } from '../lib/format';
 import { useHideScores } from '../lib/hide-scores';
 import { formatLabel, hostName, languageName, liveGame, lost, overlay, seriesLength, shortName } from '../lib/home';
 import { aroundMatch, detailsRefreshMs, gameRows, gamesNotNeeded, mayHaveDetails, playerAddress, playsHere, refreshMs, streamLanguages, streamNames, type GameRow } from '../lib/match-page';
-import { countryName, flagOf, pageOf } from '../lib/page-rules';
-import type { Lineup, Match, MatchDetails, MatchMore, Player, Side, Stream } from '../lib/types';
+import { countryName, flagOf } from '../lib/page-rules';
+import type { Lineup, Match, MatchDetails, MatchMore, Side, Stream } from '../lib/types';
 import { keepIfOver, useEnded } from '../lib/use-ended';
 import { useFollowing } from '../lib/use-following';
 import { useNow } from '../lib/use-now';
@@ -29,10 +28,11 @@ import { GameTabs } from './GameTabs';
 import { growInto, leave, pressedMatch } from './grow';
 import { MapDetail } from './MapDetail';
 import { BigPlayIcon, OutIcon, SiteIcon, hasSiteIcon } from './icons';
-import { Logo, useTeamColors } from './Logo';
+import { Logo, Portrait, useTeamColors } from './Logo';
 import { Clock, LiveDot } from './MatchRow';
 import { Mini, leadOf } from './Mini';
 import { Glide, Main, Score, arrivalOf, goingBack, lean, useArrive, useGlide } from './Motion';
+import { PageLink, eventStub, playerStub, teamStub } from './PageLink';
 import { Back } from './PageParts';
 
 const OUT = { target: '_blank', rel: 'noopener noreferrer' } as const;
@@ -63,7 +63,7 @@ function HeadSide({ s, i, m, following, grew }: { s: Side | undefined; i: 0 | 1;
   return (
     <div className={`who ${i ? 'wb' : 'wa'}`}>
       <Logo of={c} full under={grew} />
-      <h2 data-long={c?.name.split(/\s+/).some((w) => w.length > 6) ? '' : undefined}>{c ? <Link href={pageOf(c)} prefetch={false}>{c.name}</Link> : sideName(s)}</h2>
+      <h2 data-long={c?.name.split(/\s+/).some((w) => w.length > 6) ? '' : undefined}>{c ? <PageLink to={teamStub(c)}>{c.name}</PageLink> : sideName(s)}</h2>
       {c ? <FollowChip on={starred(following, c)} name={c.name} onToggle={() => toggleSide(c, m.game.name)} /> : null}
     </div>
   );
@@ -110,7 +110,7 @@ function Head({ m, now, following, arrival, box }: { m: Match; now: Date; follow
       <header className="h-top late">
         <span className="ev">
           <GameIcon game={m.game.name} />
-          <span className="ev-n"><Link href={`/event/${m.event.id}`} prefetch={false}>{m.event.name}</Link>{' '}<span className="ev-s">{m.stage.name}</span></span>
+          <span className="ev-n"><PageLink to={eventStub(m.event)}>{m.event.name}</PageLink>{' '}<span className="ev-s">{m.stage.name}</span></span>
         </span>
         <span className="h-end">{m.status === 'live' ? <LiveDot /> : null}{standing(m, now, hide)}</span>
       </header>
@@ -336,16 +336,6 @@ interface PartProps {
   moves: boolean;
 }
 
-/** A player's photo on the team's colour. With none, or one that cannot be loaded, the first letter of the name (as drawn, Phase 12). */
-function Portrait({ p }: { p: Player }) {
-  const [gone, setGone] = useState(false);
-  return (
-    <span className="face" aria-hidden="true">
-      {p.photo && !gone ? <img src={p.photo} alt="" loading="lazy" onError={() => setGone(true)} /> : <i>{p.handle.charAt(0).toUpperCase()}</i>}
-    </span>
-  );
-}
-
 /** One team's players. On a wide page the two teams face each other across the middle, their photos meeting there. */
 function LineupList({ side, lineup, i }: { side: Side; lineup: Lineup | null; i: number }) {
   return (
@@ -355,10 +345,10 @@ function LineupList({ side, lineup, i }: { side: Side; lineup: Lineup | null; i:
         <ul>
           {lineup.players.map((p, n) => (
             <li key={p.id} style={{ '--i': n } as CSSProperties}>
-              <Link className="pn" href={`/player/${p.id}`} prefetch={false}>
-                <Portrait p={p} />
-                <span className="pt"><b>{p.handle}</b><small><Flag code={p.country} /><span>{[[p.firstName, p.lastName].filter(Boolean).join(' '), flagOf(p.country) ? null : countryName(p.country)].filter(Boolean).join(', ')}</span></small></span>
-              </Link>
+              <PageLink className="pn" to={playerStub(p, side.competitor)}>
+                <Portrait of={p} />
+                <span className="pt"><b data-g="name">{p.handle}</b><small><Flag code={p.country} /><span>{[[p.firstName, p.lastName].filter(Boolean).join(' '), flagOf(p.country) ? null : countryName(p.country)].filter(Boolean).join(', ')}</span></small></span>
+              </PageLink>
             </li>
           ))}
         </ul>

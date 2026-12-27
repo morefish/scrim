@@ -65,11 +65,12 @@ export function until(t: Date | string, now: Date): string {
   return h >= 48 ? `in ${Math.floor(h / 24)} days` : h ? `in ${h}h ${mins % 60}m` : `in ${mins}m`;
 }
 
-/** "Dec 4 – 8", or "Nov 28 – Dec 6" across months. */
+/** "Dec 4 – 8", or "Nov 28 – Dec 6" across months, or "Dec 4" for one day. */
 export function dateSpan(a: string, b: string): string {
   const o = { month: 'short', day: 'numeric' } as const;
   const x = new Date(a);
   const y = new Date(b);
+  if (x.toDateString() === y.toDateString()) return x.toLocaleDateString([], o);
   return x.getMonth() === y.getMonth() && x.getFullYear() === y.getFullYear()
     ? `${x.toLocaleDateString([], o)} – ${y.getDate()}`
     : `${x.toLocaleDateString([], o)} – ${y.toLocaleDateString([], o)}`;

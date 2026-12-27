@@ -5,7 +5,6 @@
 // two weeks, each with its start date. Both are asked for with the page. The rules are in lib/home.ts (eventRows,
 // upcomingEvents). Phase 12: a plain list on the page, no card.
 
-import Link from 'next/link';
 import { useState, type CSSProperties, type ReactNode } from 'react';
 import { NOTHING, followsEvent, toggleEvent, type Following } from '../lib/following';
 import { eventRows, eventStage } from '../lib/home';
@@ -15,6 +14,7 @@ import { StarButton } from './Follow';
 import { GameIcon } from './GameMark';
 import { Logo } from './Logo';
 import { enterStyle, useMoved } from './Motion';
+import { PageLink, eventStub } from './PageLink';
 
 /** "Thu, Dec 18". */
 const day = (iso: string | null): string => (iso ? new Date(iso).toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' }) : '');
@@ -64,10 +64,10 @@ export function EventsCard({ events, failed, upcoming, upcomingFailed, live, kno
     return (
       // The game's mark, then the organiser's logo small before the name (Collin, 2026-12-09). The whole row opens the event's page.
       <Slide className={`erow ${motion.className ?? ''}`} i={i} on={opening} key={`${game}-${e.id}`} id={e.id}>
-        <Link className="mlink" href={`/event/${e.id}`} prefetch={false} aria-label={`Open ${e.name}`} />
+        <PageLink className="mlink" to={eventStub(e)} label={`Open ${e.name}`} />
         <GameIcon game={e.game.name} />
         <div className="et">
-          <p><Logo of={{ name: e.league, logo: e.logo }} mini /><b>{e.name}</b></p>
+          <p><Logo of={{ name: e.league, logo: e.logo }} mini /><b data-g="name">{e.name}</b></p>
           <p className="eline">{line}</p>
         </div>
         {/* Draws nothing while following is switched off (lib/use-following.ts). */}
@@ -108,5 +108,5 @@ export function EventsCard({ events, failed, upcoming, upcomingFailed, live, kno
 /** A row that slides in from the left as the page opens. Whether it does is read once, when it is first drawn. */
 function Slide({ className, i, on, id, children }: { className: string; i: number; on: boolean; id: number; children: ReactNode }) {
   const [slides] = useState(on);
-  return <div className={slides ? `${className} slide` : className} style={{ '--i': i } as CSSProperties} data-event={id}>{children}</div>;
+  return <div className={slides ? `${className} slide` : className} style={{ '--i': i } as CSSProperties} data-event={id} data-to={`/event/${id}`} data-grow>{children}</div>;
 }

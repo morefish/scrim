@@ -5,7 +5,7 @@
 // and all of them stop for people who ask for less motion.
 
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode, type RefObject } from 'react';
-import { grows, returns } from './grow';
+import { grows, pageOpened, pagePressed, returns } from './grow';
 
 // Page changes. At first these were view transitions, which animate pictures of the old and new pages. On Collin's
 // screen the new page showed squashed for a moment ("a squished version of the page before it loads normally"), never in
@@ -28,7 +28,7 @@ export function Main({ children }: { children: ReactNode }) {
   // Read once, when this page arrives. (No changes here: React may call this twice while it is being developed.)
   // Not when a pressed match grows into the new page's header, or shrinks back into its row (Phase 12, ./grow.ts): that is the move.
   const [arrive] = useState(() => (shown && !fromHistory ? (back ? (returns() ? undefined : 'in-back') : grows() ? undefined : 'in-fwd') : undefined));
-  useEffect(() => { shown = true; back = false; fromHistory = false; }, []);
+  useEffect(() => { shown = true; back = false; fromHistory = false; pageOpened(); }, []);
   return <main className={arrive}>{children}</main>;
 }
 
@@ -37,6 +37,9 @@ export function Main({ children }: { children: ReactNode }) {
  * or not at all, after the browser's own Back or Forward.
  */
 export const arrivalOf = (id: number): 'grow' | 'open' | null => (fromHistory ? null : grows(id) ? 'grow' : 'open');
+
+/** The same for a team, player or event page, by its address. */
+export const pageArrival = (href: string): 'grow' | 'open' | null => (fromHistory ? null : pagePressed(href) ? 'grow' : 'open');
 
 /**
  * True while the page opens after a full load: until 2.5 seconds after `ready`, when its matches are in. Not after a page change,

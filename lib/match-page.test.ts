@@ -3,7 +3,7 @@
 
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { aroundMatch, byDay, gameRows, gamesNotNeeded, lineupsFor, meetingsOf, nearNow, parseMatchId, playerAddress, playsHere, refreshMs, streamLanguages, streamNames } from './match-page';
+import { aroundMatch, gameRows, gamesNotNeeded, lineupsFor, meetingsOf, nearNow, parseMatchId, playerAddress, playsHere, refreshMs, streamLanguages, streamNames } from './match-page';
 import { toLineups, toMatch } from './pandascore/normalize';
 import type { RawMatch, RawTournament } from './pandascore/raw';
 import type { Match, Stream } from './types';
@@ -207,13 +207,6 @@ describe('more from the stage', () => {
     expect(nearNow(all, now, 20).map((m) => m.id)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
     expect(nearNow([at(8, null), at(4, 0.5)], now, 1).map((m) => m.id)).toEqual([4]);
     expect(nearNow([], now)).toEqual([]);
-  });
-
-  it('puts matches in runs by the local day, those with no time last', () => {
-    const local = (d: number, h: number, id: number): Match => ({ ...match, id, startsAt: new Date(2026, 11, d, h).toISOString() });
-    const runs = byDay([local(18, 9, 3), { ...match, id: 9, startsAt: null }, local(17, 23, 2), local(17, 1, 1), local(19, 0, 4)]);
-    expect(runs.map((r) => [r.key, r.matches.map((m) => m.id)])).toEqual([['2026-12-17', [1, 2]], ['2026-12-18', [3]], ['2026-12-19', [4]], ['tbd', [9]]]);
-    expect(byDay([])).toEqual([]);
   });
 });
 

@@ -1,6 +1,5 @@
 // The match page's rules, worked out from plain match data. No React, no network.
 
-import { dayKey } from './format';
 import { hostName, languageName, seriesLength, streamOn } from './home';
 import type { GameDetails, Lineup, Match, MatchDetails, Stream } from './types';
 
@@ -178,21 +177,6 @@ export function detailsRefreshMs(m: Match, details: MatchDetails | undefined, no
 /** The side that made the first pick of a game's draft. Index into Match.sides. Null when the draft is not known. */
 export function firstPick(d: GameDetails): 0 | 1 | null {
   return d.draft.find((s) => s.pick)?.side ?? null;
-}
-
-/**
- * Matches in start order, in runs by the visitor's day (Collin, 2026-12-17: the event's Matches card by day).
- * Matches with no start time come last, as their own run with the key "tbd".
- */
-export function byDay(matches: Match[]): { key: string; first: string | null; matches: Match[] }[] {
-  const runs = new Map<string, { key: string; first: string | null; matches: Match[] }>();
-  const sorted = [...matches].sort((a, b) => (a.startsAt ?? '9').localeCompare(b.startsAt ?? '9') || a.id - b.id);
-  for (const m of sorted) {
-    const key = m.startsAt ? dayKey(m.startsAt) : 'tbd';
-    if (!runs.has(key)) runs.set(key, { key, first: m.startsAt, matches: [] });
-    runs.get(key)!.matches.push(m);
-  }
-  return [...runs.values()];
 }
 
 /** Up to `limit` matches: the ones that start nearest to now, in start order. A match with no start time counts as far away. */

@@ -1,5 +1,6 @@
 // The rules of the team, player, and event pages, worked out from plain data. No React, no network.
 
+import { addDays, dayHeading, dayKey, dayOrDate } from './format';
 import { isStale } from './pandascore/normalize';
 import type { BracketMatch, Competitor, EventRef, Match } from './types';
 
@@ -100,6 +101,132 @@ export function stageRefresh(stage: { startsAt: string | null; endsAt: string | 
   return 5 * MINUTE;
 }
 
+/* ---------- a stage: its rounds, its days, and the match that matters now (Phase 12) ---------- */
+
+/** One round for one team. `even`: over with no winner. `now`: being played. `next`: to come. `none`: no match in that round. */
+export type RoundMark = 'won' | 'lost' | 'even' | 'now' | 'next' | 'none';
+
+export interface Rounds {
+  /** Whether the matches say which round they belong to. If not, each team's marks are its matches in the order played. */
+  numbered: boolean;
+  /** The round under way, or the next one to start. Null when none is left, or they are not numbered. */
+  at: number | null;
+  /** The last round listed. Null when they are not numbered. */
+  last: number | null;
+  /** Each team's marks, by `pageOf`. All lists are equally long, `limit` at most. */
+  marks: Map<string, RoundMark[]>;
+}
+
+/** Each team's wins and losses in a stage, round by round. */
+export function stageRounds(matches: Match[], limit = 8): Rounds {
+  const list = [...matches].filter((m) => m.status !== 'canceled' && m.status !== 'postponed').sort((a, b) => (a.startsAt ?? '9').localeCompare(b.startsAt ?? '9') || a.id - b.id);
+  const mark = (m: Match, i: number): RoundMark =>
+    m.status === 'live' ? 'now' : m.status !== 'finished' ? 'next' : m.winner === null ? 'even' : m.winner === i ? 'won' : 'lost';
+  const teams = new Map<string, { round: number | undefined; mark: RoundMark }[]>();
+  for (const m of list) {
+    m.sides.forEach((s, i) => {
+      const key = pageOf(s.competitor);
+      teams.set(key, [...(teams.get(key) ?? []), { round: m.round, mark: mark(m, i) }]);
+    });
+  }
+  // Numbered only when every match says its round, and no team has two matches in one round.
+  const numbered = list.length > 0 && list.every((m) => m.round) && [...teams.values()].every((r) => new Set(r.map((x) => x.round)).size === r.length);
+  const marks = new Map<string, RoundMark[]>();
+  if (!numbered) {
+    const played = [...teams].map(([key, r]) => [key, r.filter((x) => x.mark !== 'next').map((x) => x.mark).slice(-limit)] as const);
+    const most = Math.max(0, ...played.map(([, r]) => r.length));
+    for (const [key, r] of played) marks.set(key, [...r, ...Array<RoundMark>(most - r.length).fill('none')]);
+    return { numbered, at: null, last: null, marks };
+  }
+  const last = Math.max(...list.map((m) => m.round as number));
+  const first = (status: Match['status']) => Math.min(...list.filter((m) => m.status === status).map((m) => m.round as number));
+  const at = Math.min(...[first('live'), first('upcoming')].filter(Number.isFinite).slice(0, 1));
+  // A long stage shows the rounds around the one being played.
+  const from = Math.max(0, Math.min(last - limit, (Number.isFinite(at) ? at : last) - limit + 2));
+  const shown = Array.from({ length: Math.min(limit, last) }, (_, i) => from + i + 1);
+  for (const [key, r] of teams) marks.set(key, shown.map((n) => r.find((x) => x.round === n)?.mark ?? 'none'));
+  return { numbered, at: Number.isFinite(at) ? at : null, last, marks };
+}
+
+/**
+ * How far a stage is, for its button: "Starts Wednesday", "Round 5 of 6", "On now", "Finished". Empty when its dates are not known.
+ * "of 6" only while a later round is listed: some stages list each round as it is drawn, and round 5 of 5 may not be the last.
+ */
+export function stageNote(stage: { startsAt: string | null; endsAt: string | null }, rounds: Rounds | null, live: boolean, now: Date): string {
+  const t = now.getTime();
+  if (!live && stage.startsAt && Date.parse(stage.startsAt) > t) {
+    const day = dayOrDate(stage.startsAt, now);
+    return `Starts ${/^To/.test(day) ? day.toLowerCase() : day}`;
+  }
+  if (!live && stage.endsAt && Date.parse(stage.endsAt) < t) return 'Finished';
+  if (rounds?.at && rounds.last) return rounds.last > rounds.at ? `Round ${rounds.at} of ${rounds.last}` : `Round ${rounds.at}`;
+  return live || stage.startsAt ? 'On now' : '';
+}
+
+export interface DayGroup { key: string; title: string; matches: Match[] }
+
+/**
+ * A stage's matches as the event page lists them. `ahead`: live now, earlier today, later today, then day by day; those with no
+ * time last. `before`: the days that are over, latest first. A match that is over counts by the day it was played.
+ */
+export function stageDays(matches: Match[], now: Date): { ahead: DayGroup[]; before: DayGroup[] } {
+  const today = dayKey(now);
+  const sorted = [...matches].sort((a, b) => (a.startsAt ?? '9').localeCompare(b.startsAt ?? '9') || a.id - b.id);
+  const group = (key: string, title: string, list: Match[]): DayGroup[] => (list.length ? [{ key, title, matches: list }] : []);
+  const rest = sorted.filter((m) => m.status !== 'live');
+  const on = (day: string) => rest.filter((m) => m.startsAt && dayKey(m.startsAt) === day);
+  const days = [...new Set(rest.flatMap((m) => (m.startsAt ? [dayKey(m.startsAt)] : [])))].sort();
+  const whole = (day: string) => group(day, dayHeading(on(day)[0].startsAt as string, now), on(day));
+  return {
+    ahead: [
+      ...group('live', 'Live now', sorted.filter((m) => m.status === 'live')),
+      ...group('earlier', 'Earlier today', on(today).filter((m) => m.status === 'finished')),
+      ...group('later', 'Later today', on(today).filter((m) => m.status !== 'finished')),
+      ...days.filter((d) => d > today).flatMap(whole),
+      ...group('tbd', 'Time to be set', rest.filter((m) => !m.startsAt)),
+    ],
+    before: days.filter((d) => d < today).reverse().flatMap(whole),
+  };
+}
+
+/** How many of these days to show: whole days, until at least `least` matches show. */
+export function daysFor(groups: DayGroup[], least: number): number {
+  let [n, sum] = [0, 0];
+  while (n < groups.length && sum < least) sum += groups[n++].matches.length;
+  return n;
+}
+
+/** What the button for more results says: "Results from yesterday" for one day, "Earlier results" for more. */
+export function olderLabel(next: DayGroup[], now: Date): string {
+  if (next.length !== 1) return 'Earlier results';
+  return `Results from ${next[0].key === dayKey(addDays(now, -1)) ? 'yesterday' : next[0].title}`;
+}
+
+/** The match an event's header shows: one that is live (the first of `matches`), else the next with both teams known, else the latest result. */
+export function eventMatch(matches: Match[]): Match | null {
+  const both = matches.filter((m) => m.sides.length === 2);
+  return both.find((m) => m.status === 'live')
+    ?? both.filter((m) => m.status === 'upcoming' && m.startsAt).sort((a, b) => start(a).localeCompare(start(b)))[0]
+    ?? both.filter((m) => m.status === 'finished').sort((a, b) => end(b).localeCompare(end(a)))[0]
+    ?? null;
+}
+
+/**
+ * How big a page's name is set in its header: the first of `sizes` at which it fits `width` in `lines` lines or fewer.
+ * In the wide face a letter takes about 0.72 of the size.
+ */
+export function headSize(name: string, sizes: readonly number[], width: number, tall: number): number {
+  return sizes.find((size) => {
+    const room = width / (size * 0.72);
+    let [lines, used] = [1, 0];
+    for (const word of name.trim().split(/\s+/)) {
+      if (word.length > room) return false;
+      if (used && used + 1 + word.length > room) { lines++; used = word.length; } else used += (used ? 1 : 0) + word.length;
+    }
+    return lines * size <= tall;
+  }) ?? sizes[sizes.length - 1];
+}
+
 /* ---------- brackets ---------- */
 
 export interface BracketRound {
@@ -135,6 +262,11 @@ const numberIn = (label: string): number => Number(label.match(/(\d+)$/)?.[1] ??
 function own(label: string): string {
   const name = label.replace(UPPER, '').replace(LOWER, '').trim();
   return name.charAt(0).toUpperCase() + name.slice(1);
+}
+/** A bracket match's name in plain words: "Upper Bracket Quarterfinal 1" → "Upper quarterfinal 1", "Lower Bracket Round 1 Match 2" → "Lower round 1, match 2". */
+export function matchName(label: string): string {
+  const said = label.trim().toLowerCase().replace(/^(upper|lower) bracket\s*/, '$1 ').replace(/(\d)\s+match (\d+)$/, '$1, match $2').trim();
+  return said.charAt(0).toUpperCase() + said.slice(1);
 }
 const losersOnly = (b: BracketMatch): boolean => b.from.length > 0 && b.from.every((f) => f.takes === 'loser');
 
@@ -207,20 +339,29 @@ export function bracketSections(bracket: BracketMatch[]): BracketSection[] {
   });
 }
 
+/** The same, as the page draws it: the grand final is the last round of the upper bracket's row, with a line to it. */
+export function bracketRows(bracket: BracketMatch[]): BracketSection[] {
+  const sections = bracketSections(bracket);
+  const [upper, grand] = [sections.find((s) => s.title === 'Upper bracket'), sections.find((s) => s.title === 'Grand final')];
+  if (!upper || !grand) return sections;
+  const before = upper.rounds[upper.rounds.length - 1].matches;
+  const joined = { ...upper, rounds: [...upper.rounds, ...grand.rounds.map((r, i) => (i ? r : { ...r, join: joinOf(r.matches, before) }))] };
+  return sections.filter((s) => s !== grand).map((s) => (s === upper ? joined : s));
+}
+
 /**
- * What to write in the slots of a bracket match that have no team yet: "Winner of Semifinal 1".
+ * What to write in the slots of a bracket match that have no team yet: "Winner of semifinal 1".
  * One text for each empty slot. A match fed by nothing reads "To be decided".
  */
 export function waitingFor(b: BracketMatch, all: BracketMatch[]): string[] {
   const byId = new Map(all.map((x) => [x.match.id, x]));
-  const half = (label: string) => (UPPER.test(label) ? 'Upper' : LOWER.test(label) ? 'Lower' : '');
   const text = (f: BracketMatch['from'][number] | undefined): string => {
     const feeder = f && byId.get(f.id);
     if (!f || !feeder) return 'To be decided';
     const sides = feeder.match.sides.map((s) => s.competitor.short ?? s.competitor.name);
-    // In the same half of the bracket, "Quarterfinal 1" is enough. From the other half it is "Upper Semifinal 1".
+    // The name that match has above its own box, in the middle of a sentence.
     const name = feeder.label
-      ? (half(feeder.label) && half(feeder.label) !== half(b.label) ? `${half(feeder.label)} ` : '') + own(feeder.label)
+      ? matchName(feeder.label).toLowerCase()
       : sides.length === 2 ? sides.join(' vs ') : 'an earlier match';
     return `${f.takes === 'winner' ? 'Winner' : 'Loser'} of ${name}`;
   };
@@ -282,4 +423,15 @@ export function prizeText(prize: string | null | undefined): string | null {
   if (!amount) return prize || null;
   const number = Number(amount).toLocaleString('en-US');
   return currency === 'United States Dollar' ? `$${number}` : `${number} ${currency}`;
+}
+
+/** An event's stages in the order they are played. Groups of one kind ("Group A", "Group B") stay together, by letter: they start hours apart. */
+export function stageOrder<S extends { name: string; startsAt: string | null }>(stages: S[]): S[] {
+  const kind = (s: S) => s.name.replace(/\s+\S$/, '').toLowerCase();
+  const first = new Map<string, string>();
+  for (const s of stages) {
+    const at = s.startsAt ?? '';
+    if (!first.has(kind(s)) || at < (first.get(kind(s)) as string)) first.set(kind(s), at);
+  }
+  return [...stages].sort((a, b) => (kind(a) === kind(b) ? a.name.localeCompare(b.name) : (first.get(kind(a)) as string).localeCompare(first.get(kind(b)) as string) || kind(a).localeCompare(kind(b))));
 }

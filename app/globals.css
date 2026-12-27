@@ -352,10 +352,7 @@ a.textlink{font-weight:600;color:var(--tx);text-decoration:underline;text-underl
 
 /* ---------- team, player, and event pages ---------- */
 /* The big logo stands in its team's light, a layer of its own (never a shadow of the image), as on live cards. */
-.phead > .lg{position:relative}
-.phead > .lg::before{content:"";position:absolute;z-index:-1;inset:-34%;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,color-mix(in oklab,var(--c1) 38%,transparent),transparent)}
 /* An event with no logo: two initials on a plate this big read as a missing picture. The name carries the header. */
-[data-event] .phead > .lg.ini{display:none}
 .chip .lg{--s:18px}
 .tinfo b .star{display:inline-grid;margin-left:6px;vertical-align:-2px;color:var(--fav)}
 
@@ -430,40 +427,6 @@ main.in-back{--in-x:-24px}
 @media (prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
 
 } /* end of the site's own rules */
-
-/* ---------- Phase 11: rules for the rebuilt parts that a Tailwind class cannot carry. After the rules above, so they win where both apply. ---------- */
-@layer components {
-  /* The bracket's tree (components/EventView.tsx, Phase 11 step 5): its sections, its columns, and the lines between
-     rounds. Its boxes and type are Tailwind classes; these rules move unchanged from the old styles. */
-  /* A bracket: rounds from left to right. The upper bracket and the grand final share a line, the lower bracket takes the next. */
-  .bk{display:flex;flex-wrap:wrap;align-items:stretch;gap:26px 18px;padding:6px 20px 22px}
-  .bk-sec{display:flex;flex-direction:column;min-width:0;max-width:100%}
-  .bk-sec[data-half="Grand final"]{order:2}
-  .bk-sec[data-half="Lower bracket"]{order:3;flex-basis:100%}
-  .bk-sec[data-under]{order:4;flex-basis:100%}
-  .bk-rounds{flex:1;display:grid;grid-auto-flow:column;grid-auto-columns:236px;gap:18px;overflow-x:auto;scrollbar-width:thin}
-  .bk-round{display:flex;flex-direction:column;min-width:0;position:relative}
-  /* The match for third place, at the foot of the final's column. The final stays in the middle, where its lines meet it. */
-  .bk-below{position:absolute;left:0;right:0;bottom:0}
-  .bk-below .bk-m + .bk-m{margin-top:12px}
-  /* Every match of a round gets an equal share of the height. So a match fed by two sits level with the middle of them. */
-  .bk-col{flex:1;display:flex;flex-direction:column}
-  .bk-cell{flex:1 1 0;display:flex;flex-direction:column;justify-content:center;position:relative;padding:6px 0}
-  /* The lines from the round before. They run through the 18px between two rounds: out of the two feeders, together, and into the match. */
-  .bk-col[data-join] .bk-cell::after{content:"";position:absolute;right:100%;top:50%;width:9px;border-top:1px solid var(--ln2)}
-  .bk-col[data-join="line"] .bk-cell::after{width:18px}
-  .bk-col[data-join="pair"] .bk-cell::before{content:"";position:absolute;right:calc(100% + 9px);top:25%;bottom:25%;width:9px;border:1px solid var(--ln2);border-left:0;border-radius:0 6px 6px 0}
-  @media (max-width:767px){
-    /* One round fills most of the screen. The next one shows at the edge, and a swipe brings it in. */
-    .bk{padding:4px 16px 18px;gap:22px}
-    .bk-sec,.bk-sec[data-half]{order:0;flex-basis:100%}
-    /* On a phone a bracket is a list: round after round, each open slot saying where its team comes from. No lines. */
-    .bk-rounds{display:flex;flex-direction:column;gap:18px;overflow:visible}
-    .bk-cell{flex:none}
-    .bk-below{position:static;margin-top:12px}
-    .bk-col[data-join] .bk-cell::before,.bk-col[data-join] .bk-cell::after{display:none}
-  }
-}
 
 /* ---------- Phase 12: the refined look (docs/design-review/phase-12). ---------- */
 @layer components {
@@ -629,6 +592,7 @@ main.in-back{--in-x:-24px}
   .s-events h3{margin-bottom:2px;font-size:13px;line-height:20px;font-weight:500;color:var(--soft)}
   .s-events .quiet{padding:9px 0;color:var(--soft)}
   .eskel{height:325px}
+  .s-events .erow:not(:has(> .gm)){grid-template-columns:minmax(0,1fr) auto}
   .s-events .erow{position:relative;isolation:isolate;display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:14px;padding:9px 0;line-height:1.3}
   .s-events .erow::before{content:"";position:absolute;inset:1px -12px;z-index:-1;border-radius:10px;background:var(--lift);transform:scaleX(0);transform-origin:0 50%;transition:transform .3s var(--out)}
   .s-events .erow .gm,.et{transition:transform .3s var(--out)}
@@ -1149,5 +1113,402 @@ main.in-back{--in-x:-24px}
     .gd-k .fig{grid-template-columns:48px 26px 48px;font-size:28px}
     .mn{grid-template-columns:40px minmax(0,1fr) 22px 54px 22px minmax(0,1fr);gap:6px;font-size:14px}
     .mn .lg{--s:22px}
+  }
+}
+
+/* ---------- Phase 12: the event, team and player pages (docs/design-review/phase-12/shots/{event,playoffs,team,player}-*.jpg). ---------- */
+@layer components {
+  /* ----- the header: the subject on its colour, and beside it the match that matters now ----- */
+  /* The seam stands on the page's column gutter. Header and placeholder are as tall as each other: 288px, on phones 348px, an event 332px, a player 360px. */
+  .phead{--seam:calc(66.6667% + 4px);position:relative;isolation:isolate;display:grid;grid-template-columns:var(--seam) minmax(0,1fr);height:288px;color:#fff}
+  .phead.solo{--seam:100%;grid-template-columns:minmax(0,1fr)}
+  .own{position:absolute;inset:0;z-index:-1;border-radius:20px;background:var(--own,var(--lift));transition:background-color .5s}
+  .phead:has(> .hr) .own{right:auto;width:calc(var(--seam) + .5px);border-radius:20px 0 0 20px}
+  .hl{position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;min-width:0;padding:28px 0 26px 32px}
+  .hl-t{width:100%}
+  .phead h1{width:max-content;max-width:min(520px,66%);font-size:var(--fw);font-weight:800;font-stretch:125%;letter-spacing:-.025em;line-height:1;text-wrap:balance;overflow-wrap:break-word;transform-origin:0 50%}
+  .ph-facts{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;max-width:66%;margin-top:14px;font-weight:600;line-height:20px}
+  .ph-facts .flag{margin-right:8px}
+  .pteam{display:inline-flex;align-items:center;gap:10px;min-width:0}
+  .pteam .lg{--s:26px}
+  .pteam b{font-weight:600}
+  .ph-acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;max-width:64%;font-size:13px;font-weight:600;line-height:24px}
+  .phead :is(.pteam a,.out){position:relative;z-index:2;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:oklch(1 0 0 / .45);text-underline-offset:4px;transition:text-decoration-color .15s}
+  .phead :is(.pteam a,.out):hover{text-decoration-color:#fff}
+  .form{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+  .form > span{margin-right:8px}
+  /* Won and lost keep their green and red, at the same strength as the teams' colours. In the header they stand on a colour: white and dark. */
+  .wl{display:inline-grid;place-items:center;flex:none;width:24px;height:24px;border-radius:6px;font-size:13px;line-height:1;font-weight:700;font-style:normal;color:#fff}
+  .wl.w{background:oklch(.5 .115 152)}
+  .wl.l{background:oklch(.48 .165 22)}
+  .form .wl{background:oklch(0 0 0 / .32)}
+  .form .wl.w{background:#fff;color:#141414}
+  .em{position:absolute;right:36px;top:50%;width:184px;height:184px;margin-top:-92px;pointer-events:none;transition:scale .4s var(--out)}
+  .em .lg{--s:184px}
+  .em .lg.ini{border-radius:28px;background:oklch(0 0 0 / .25);box-shadow:none;font-size:64px;color:#fff}
+  :is(.phead:not(.k-event) .em,.hr,.tpop) .lg.flat img{filter:brightness(0) invert(1)}
+  /* A cut-out stands on the card and out above it. */
+  .em.cut{top:auto;right:20px;bottom:0;width:300px;height:324px;margin:0;border-radius:0 0 0 20px;overflow:hidden;transform-origin:50% 100%}
+  .em.cut img{width:100%;height:100%;object-fit:contain;object-position:50% 100%}
+  .em.tile{display:grid;place-items:center;overflow:hidden;border-radius:24px;background:oklch(0 0 0 / .25)}
+  .em.tile img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+  .em.tile i{font-size:88px;font-weight:800;font-stretch:125%;font-style:normal;line-height:1}
+  /* While the match beside it is not known, only a dash waits there. */
+  .hd-wait{align-self:center;justify-self:center;width:34px;height:20px;background:oklch(1 0 0 / .4);animation:dash-wait 1.2s ease-in-out infinite}
+  .hd-dash{position:absolute;left:var(--seam);top:50%;width:44px;height:24px;margin:-12px 0 0 -22px;background:#fff;opacity:0;pointer-events:none}
+  .phead.solo .hd-dash{display:none}
+
+  .hr{position:relative;isolation:isolate;display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-width:0;padding:24px;border-radius:0 20px 20px 0;font-weight:600;transition:transform .16s var(--out)}
+  .hr .tp{display:flex;justify-content:space-between;gap:12px;font-size:15px;font-weight:600;line-height:20px}
+  .hr .tp .lv-dot{margin-right:9px;background:#fff}
+  .hr > .mlink:hover{background:none}
+  .hr .md{display:flex;align-items:center;justify-content:center;gap:18px;font-size:92px;transition:transform .32s var(--out)}
+  .hr .md .dash{width:34px;height:20px}
+  .hr .time{font-size:68px;white-space:nowrap}
+  .hr .time small{margin-left:-6px;font-size:17px;font-weight:600;color:#fff}
+  .hr .word{font:800 26px/1.1 var(--font),sans-serif;font-stretch:125%;text-align:center}
+  .bt2{display:flex;align-items:center;gap:14px;min-width:0}
+  .bt2 .lg{--s:48px;transition:transform .32s var(--out)}
+  .bt2 p{min-width:0}
+  .bt2 b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:21px;line-height:1.15;font-weight:700;font-stretch:112%}
+  .bt2 small{display:block;font-size:13px;line-height:18px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .hr .lg.ini{background:oklch(0 0 0 / .25);box-shadow:none;color:#fff}
+  .hr.two .md{display:grid;grid-template-columns:72px minmax(0,1fr) 26px minmax(0,1fr) 72px;gap:6px;font-size:76px;text-align:center}
+  .hr.two .md .dash{width:26px;height:15px}
+  .hr.two .lg{--s:72px;transition:transform .32s var(--out)}
+  .hr.two .mid{grid-column:2/5}
+  .hr.two .time{font-size:44px}
+  .hr.two .time small{margin-left:-4px;font-size:15px}
+  .hr.two .word{font-size:19px}
+  .vs2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);text-align:center;font-size:17px;line-height:20px;font-weight:700;font-stretch:112%}
+  .vs2 > span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+  .match .mcol section[data-part] + section[data-part],.stage section[data-part=teams]{margin-top:44px}
+  .match .phead ~ .mgrid,.stage .mgrid{margin-top:48px}
+  .match .phead ~ .empty{margin-top:24px}
+
+  /* ----- won, lost and coming matches, seen from one side ----- */
+  .srows{margin-top:8px}
+  .srow{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:24px 36px minmax(0,1fr) auto 84px;column-gap:16px;align-items:center;min-height:60px;margin:0 -14px;padding:0 14px;border-radius:10px;font-weight:600;transition:transform .14s var(--out)}
+  .srow > .mlink:hover{background:none}
+  .srow > .lg{--s:34px;transition:transform .32s var(--out)}
+  .smark{display:grid;place-items:center;transition:transform .32s var(--out)}
+  /* Above the row's own link, which it lets through: a transform makes a layer, and its links would be stuck under that link. */
+  .sinfo{position:relative;z-index:2;min-width:0;pointer-events:none;transition:transform .32s var(--out)}
+  .sinfo a{pointer-events:auto}
+  .srow.both .sinfo{grid-column:2/4}
+  .sopp{display:flex;align-items:center;gap:8px;line-height:20px}
+  .sopp .lg{--s:20px}
+  .sopp .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sopp i{font-style:normal;font-weight:500;color:var(--soft)}
+  .sopp .lose{opacity:.62}
+  .sev{display:block;font-size:13px;line-height:18px;font-weight:500;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:color .15s}
+  .sev a{position:relative;z-index:2}
+  .sev a:hover{text-decoration:underline;text-underline-offset:3px}
+  .ssc{font-size:24px;white-space:nowrap;text-align:right;transition:transform .32s var(--out)}
+  .ssc .dash{display:inline-block;width:14px;height:8px;margin:0 8px;vertical-align:.24em;color:#8a8a8a}
+  .ssc small{margin-left:1px;font-size:13px}
+  .ssc.plain{font:500 13px/18px var(--font),sans-serif;color:var(--soft)}
+  .sdate{font-size:13px;font-weight:500;text-align:right;white-space:nowrap;color:var(--soft);transition:color .15s,transform .32s var(--out)}
+
+  /* ----- players and events at the side ----- */
+  .roster{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:18px}
+  .prole{margin-left:auto;font-size:13px;font-weight:500;line-height:18px;white-space:nowrap;color:var(--soft);transition:color .15s}
+  .mrail .s-events{margin-top:10px}
+
+  /* ----- the stages ----- */
+  .stg .gp{width:100%;transition:transform .16s var(--out)}
+  .stg .sn{display:flex;align-items:center;flex:none;font-size:13px;font-weight:500;line-height:18px;color:#fff}
+  .stg .sn .lv-dot{width:9px;height:9px;margin-right:8px}
+  .stg{row-gap:16px}
+  .stg:is([data-n="3"],[data-n="4"],[data-n="5"]) .gp{padding:0 16px}
+  .stskel{height:calc(80px + var(--rows) * 52px);margin-top:48px;border-radius:0;animation:none;background:repeating-linear-gradient(var(--lift) 0 12px,transparent 12px 52px) 0 100px/min(38%,420px) 100% no-repeat}
+  .stage.empty{margin-top:24px}
+
+  /* ----- standings ----- */
+  .stab,.stab :is(thead,tbody){display:block}
+  .stab{margin-top:8px}
+  .sr{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) var(--rd,150px) 60px 72px 24px;column-gap:14px;align-items:center;min-height:52px;margin:0 -14px;padding:0 14px;border-radius:10px;font-weight:600;text-align:left;transition:transform .14s var(--out)}
+  .stab thead .sr{min-height:32px}
+  .stab th{font-size:13px;font-weight:500;color:var(--soft)}
+  .stab th:first-child{padding-left:92px}
+  .stab th:nth-child(n+3){text-align:right}
+  .sr > td{display:block;min-width:0;padding:0}
+  .sr > .st-t{display:grid;grid-template-columns:32px 32px minmax(0,1fr);column-gap:14px;align-items:center}
+  .sr .ro{border-radius:10px;overflow:hidden}
+  .sr .rk{font-size:19px;font-weight:500;color:var(--soft);transition:color .15s}
+  .sr .lg{--s:28px;transition:transform .32s var(--out)}
+  .tn{position:relative;z-index:2;justify-self:start;max-width:100%;line-height:1.2;transition:transform .32s var(--out)}
+  .tn a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+  .tn b{font-weight:600;white-space:normal;overflow-wrap:anywhere}
+  .sr :is(.gs,.rc){white-space:nowrap}
+  .sr .gs{font-size:17px;font-weight:500;text-align:right;color:var(--soft)}
+  .sr .rc{font-size:24px;text-align:right}
+  .sr > td > .dash{display:inline-block;width:.4em;height:.22em;margin:0 .12em;vertical-align:.26em}
+  .sr :is(.gs,.rc,.rd){transition:transform .32s var(--out),color .15s}
+  .tchev{display:grid!important;justify-items:end;color:#fff}
+  .tchev svg{width:16px;height:16px;transition:transform .3s var(--out)}
+  :is(.sr,.tm):has(> .mlink[data-popup-open],> td > .mlink[data-popup-open]) .tchev svg{transform:rotate(180deg)}
+  :is(.sr,.tm):has(.mlink[data-popup-open]) .ro b{transform:none}
+  .sr .mlink:hover,.tm > .mlink:hover{background:none}
+  /* Each round of a team: a white block up for won, a grey one down for lost, a circle for the one being played, a line for the rest. */
+  .rd > span{display:flex;gap:5px}
+  .rd i{position:relative;width:14px;height:20px}
+  .rd i::before{content:"";position:absolute;left:0;right:0;top:8px;height:4px;background:var(--line)}
+  .rd .won::before{top:0;height:10px;background:#fff}
+  .rd .lost::before{top:10px;height:10px;background:#8a8a8a}
+  .rd .even::before{top:5px;height:10px;background:#8a8a8a}
+  .rd .now::before{left:50%;right:auto;top:6px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--live)}
+
+  /* ----- a team's players, over the page ----- */
+  .tpop{width:calc(var(--anchor-width) + 0px);min-width:min(520px,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:var(--available-height);overflow-y:auto;padding:20px 24px 18px;border-radius:16px;background:var(--team);color:#fff;box-shadow:0 24px 60px oklch(0 0 0 / .6)}
+  .tpop[data-side=top]{box-shadow:0 -20px 60px oklch(0 0 0 / .6)}
+  .tpop[data-open]{animation:pop-open .4s var(--out)}
+  .tpop[data-closed]{animation:show .12s linear reverse forwards}
+  @keyframes pop-open{from{clip-path:inset(0 50% 60% round 16px)}to{clip-path:inset(0 0 0 round 16px)}}
+  .five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px 12px}
+  .pf{display:block;min-width:0;font-weight:700;line-height:20px}
+  .pf .face{width:100%;height:auto;aspect-ratio:1;margin-bottom:10px;background:oklch(0 0 0 / .24)}
+  .pf .face img{aspect-ratio:1}
+  .pf .pt{display:block}
+  .pf .pt b{white-space:normal;overflow-wrap:anywhere}
+  .pf .pt small{color:#fff;line-height:17px;align-items:baseline}
+  .pf .pt small span{white-space:normal}
+  .tpop[data-open] .pf{--from:-18px;animation:slide-out .4s var(--out) calc(80ms + var(--i) * 35ms) backwards}
+
+  /* ----- the teams of a stage with no table ----- */
+  .teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 24px;margin-top:10px}
+  .trow.tm{display:grid;grid-template-columns:32px minmax(0,1fr) 24px;gap:14px;min-height:52px;padding:0;font-weight:600}
+  .trow.tm .lg{--s:30px;transition:transform .32s var(--out)}
+
+  /* ----- a stage's matches, day by day ----- */
+  .match .mday{margin-top:26px}
+  .match .ttl + .mday{margin-top:12px}
+  .mday h3{display:flex;align-items:center;gap:9px;margin-bottom:4px;font-size:15px;line-height:20px;font-weight:700}
+  .mn.bare{grid-template-columns:minmax(0,1fr) 28px 64px 28px minmax(0,1fr);height:44px}
+  .mn.bare .lg{--s:26px}
+  .match .more{display:flex;align-items:center;gap:12px;width:calc(100% + 24px);height:48px;margin:12px -12px 0;padding:0 12px;border-radius:10px;font-weight:600;text-align:left}
+  .more svg{width:20px;height:20px;transition:translate .3s var(--out)}
+  .match .more:active{transform:scale(.99)}
+  .match .quiet.still{font-size:13px}
+
+  /* ----- the bracket: the columns of the same grid, winners move right ----- */
+  .bk{margin-top:48px}
+  .bk > section + section{margin-top:52px}
+  .bk-sec{margin:14px -24px 0;padding:0 24px;overflow-x:auto;scrollbar-width:thin}
+  .bk-rounds{display:grid;grid-template-columns:repeat(var(--n),minmax(210px,1fr));gap:24px}
+  .bk-rounds[style*="--n: 1;"],.bk-rounds[style*="--n: 2;"],.bk-rounds[style*="--n: 3;"]{grid-template-columns:repeat(var(--n),minmax(210px,calc((100% - 72px) / 4)))}
+  .bk-round{position:relative;display:flex;flex-direction:column;min-width:0}
+  .bk-col{flex:1;display:flex;flex-direction:column}
+  .bk-cell{position:relative;flex:1 1 0;display:flex;flex-direction:column;justify-content:center;padding:7px 0}
+  .bk-below{position:absolute;left:0;right:0;bottom:7px}
+  .bk-m{position:relative}
+  .bk-top{display:flex;justify-content:space-between;gap:8px;height:22px;font-size:13px;line-height:18px;font-weight:500;white-space:nowrap;color:var(--soft)}
+  .bk-l{min-width:0;overflow:hidden;text-overflow:ellipsis;font-weight:600;color:#fff}
+  .bk-w{flex:none}
+  .bk-w .lv-dot{width:8px;height:8px;margin-right:7px}
+  .bb{position:relative;border-radius:12px;overflow:hidden;background:var(--lift)}
+  .bb > .mlink:hover{background:none}
+  .bk-s{position:relative;isolation:isolate;display:flex;align-items:center;gap:10px;height:40px;padding:0 6px 0 12px;font-weight:600}
+  .bk-s + .bk-s{height:42px;border-top:2px solid var(--bg)}
+  .bk-s .lg{--s:24px}
+  .bk-s :is(.lg,.nm){transition:transform .3s var(--out)}
+  .bk-s .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bk-s .nm b{font-weight:600}
+  .bk-s a:hover{text-decoration:underline;text-underline-offset:3px}
+  /* Its name opens the team; the rest of the box opens the match. */
+  .bk-s{z-index:2;pointer-events:none}
+  .bk-s a{pointer-events:auto}
+  .bk-s > .fig{display:grid;place-items:center;width:32px;height:28px;border-radius:7px;font-size:19px}
+  .bk-s > .fig.won{background:var(--tc)}
+  .bk-s.lose > *{opacity:.62}
+  .bk-s.wait{font-size:13px;font-weight:500;color:var(--soft)}
+  .bk-s::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--tc,transparent);transform:scaleX(0);transform-origin:0 50%;transition:transform .3s var(--out)}
+  .bk-s.hot::before{transform:none}
+  .bk-s.hot > *{opacity:1}
+  .bk-s.hot .nm{transform:translateX(4px)}
+  .bk-s.hot .lg{transform:scale(1.14)}
+  .bk-s.hot .lg.flat img{filter:brightness(0) invert(1)}
+  /* The lines: out of a box to the middle of the gutter, along it, and into the next box. A box's middle is 11px under its cell's. */
+  .ln{position:absolute;width:12px;border:0 solid var(--line);transition:border-color .2s}
+  .ln.in{right:100%;top:calc(50% + 10px);border-top-width:2px}
+  .ln.out{left:100%;top:calc(50% + 10px);border-top-width:2px}
+  .ln.pair{height:50%;border-right-width:2px}
+  .bk-cell:nth-child(even) > .ln.pair{top:auto;bottom:calc(50% - 12px);border-top-width:0;border-bottom-width:2px}
+  .ln.hot{z-index:1;border-color:#fff}
+
+  /* ----- the page opens from its seam, or a row grows into its header ----- */
+  .phead.open .hd-dash{animation:dash-part .5s linear}
+  @keyframes dash-part{0%,30%{opacity:1;transform:none}100%{opacity:0;transform:scaleX(2.4)}}
+  .phead.open .own{animation:from-seam .68s var(--open) backwards}
+  @keyframes from-seam{from{clip-path:inset(0 0 0 100% round 20px)}to{clip-path:inset(0 0 0 0 round 20px)}}
+  .phead.open h1{animation:widen .7s var(--out) .12s backwards,show .24s linear .16s backwards}
+  .phead.open .em{--from:120px;animation:step-out .64s var(--out) .18s backwards}
+  .phead.open .em.cut{animation:stand-up .6s var(--out) .22s backwards}
+  .phead.comes:not(.open) .em.cut{animation:stand-up .5s var(--out) backwards}
+  @keyframes stand-up{from{transform:translateY(60px);opacity:0}}
+  .phead.comes .late > *{animation:show .34s linear .3s backwards}
+  .phead.comes .hr > .halves{animation:part-right .6s var(--open) backwards}
+  @keyframes part-right{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+  .phead.comes .hr > :not(.halves,.mlink){--from:-44px;animation:slide-out .5s var(--out) .22s backwards}
+  .phead.comes .hr > .md{animation-delay:.28s}
+  .phead.comes .hr > :is(.bt2,.vs2){animation-delay:.34s}
+  .part .srow .smark{animation:face-in .36s var(--out) calc(60ms + min(var(--i),9) * 45ms) backwards}
+  .part .srow > .lg{--from:-22px;animation:slide-out .44s var(--out) calc(90ms + min(var(--i),9) * 45ms) backwards}
+  .part .srow .sinfo{--from:-40px;animation:slide-out .44s var(--out) calc(.11s + min(var(--i),9) * 45ms) backwards}
+  .part .srow :is(.ssc,.sdate){--from:32px;animation:slide-out .44s var(--out) calc(.11s + min(var(--i),9) * 45ms) backwards}
+  .part .roster li{--i:inherit}
+  .part .erow{animation:slide-in .46s var(--out) calc(.1s + min(var(--i),8) * 55ms) backwards}
+  .part tbody .st-t > :not(.ro,.mlink){--from:-32px;animation:slide-out .44s var(--out) calc(80ms + min(var(--i),14) * 32ms) backwards}
+  .part tbody :is(.gs,.rc,.tchev){--from:32px;animation:slide-out .44s var(--out) calc(80ms + min(var(--i),14) * 32ms) backwards}
+  .part tbody .rd{animation:show .3s linear calc(.24s + min(var(--i),14) * 32ms) backwards}
+  .part .mday .mn .msc{animation-delay:calc(.1s + min(var(--i),8) * 35ms)}
+  .part .teams > li > :not(.mlink){--from:-22px;animation:slide-out .44s var(--out) calc(80ms + min(var(--i),14) * 32ms) backwards}
+  .part .bk-round{animation:column-open .5s var(--open) calc(var(--i) * 150ms) backwards}
+  @keyframes column-open{from{clip-path:inset(0 100% 0 -14px)}to{clip-path:inset(0 -26px 0 -14px)}}
+  .hold :is(.srow > *,.erow,.stab td,.stab .st-t > *,.teams > li > *,.bk-round){animation-play-state:paused!important}
+
+  @media (hover:hover) and (pointer:fine){
+    .hl:hover .em{scale:1.05}
+    .hr:hover .md{transform:scale(1.07)}
+    .hr:hover .bt2 .lg{transform:scale(1.18)}
+    /* The score and the dash hold still between two teams; the teams step out from them. */
+    .hr.two:hover .md{transform:none}
+    .hr.two:hover .la .lg{transform:translateX(-4px) scale(1.12)}
+    .hr.two:hover .lb .lg{transform:translateX(4px) scale(1.12)}
+    :is(.srow,.sr,.tm):hover .ro b{transform:none;transition:transform .36s var(--out)}
+    .srow:hover :is(.sev,.sdate,.sopp i,small){color:#fff}
+    .srow:hover .sinfo{transform:translateX(7px)}
+    .srow:hover > .lg{transform:translateX(4px) scale(1.14)}
+    .srow:hover :is(.ssc,.sdate){transform:translateX(-4px)}
+    .srow:hover .dash{color:#fff}
+    :is(.srow,.sr):hover .lg.flat img{filter:brightness(0) invert(1)}
+    .srow:hover .lv-dot,.sr:hover .now::before{background:#fff}
+    .roster .pn:hover .pt{transform:translateX(8px)}
+    .stab tbody .sr:hover :is(.rk,.gs){color:#fff}
+    .sr:hover .tn,.tm:hover .tn{transform:translateX(7px)}
+    :is(.sr,.tm):hover .lg{transform:translateX(4px) scale(1.14)}
+    .sr:hover :is(.gs,.rc,.rd){transform:translateX(-4px)}
+    .pf:hover .face img{transform:scale(1.14)}
+    .pf:hover .pt{transform:translateY(-3px)}
+    .match .more:hover{background:var(--lift)}
+    .match .more:hover svg{translate:0 3px}
+    .mrail .erow:hover::before{transform:none}
+  }
+  .hr:has(> .mlink:active){transform:scale(.98)}
+  .srow:has(> .mlink:active){transform:scaleY(.95)}
+  .srow:has(> .mlink:focus-visible) .ro b,.sr:has(.mlink:focus-visible) .ro b{transform:none}
+
+  @media (min-width:768px) and (max-width:1120px){
+    .phead h1{font-size:calc(var(--fw) * .74)}
+    .em{right:24px;width:140px;height:140px;margin-top:-70px}
+    .em .lg{--s:140px}
+    .em.cut{right:8px;width:240px;height:280px}
+    .hr{padding:20px}
+    .hr .md{font-size:68px;gap:12px}
+    .hr .md .dash{width:26px;height:15px}
+    .hr .time{font-size:46px}
+    .hr.two .md{grid-template-columns:48px minmax(0,1fr) 18px minmax(0,1fr) 48px;gap:4px;font-size:52px}
+    .hr.two .md .dash{width:18px;height:10px}
+    .hr.two .lg{--s:48px}
+    .hr.two .time{font-size:32px}
+    .bt2 b{font-size:17px}
+    .bt2 .lg{--s:40px}
+    .roster{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 32px}
+  }
+  @media (min-width:1121px) and (max-width:1240px){
+    .mn.bare{grid-template-columns:minmax(0,1fr) 22px 56px 22px minmax(0,1fr);gap:7px;font-size:14px}
+    .mn.bare .lg{--s:22px}
+  }
+  @media (max-width:767px){
+    .mskel.pg{height:348px}
+    .mskel.pg.k-event{height:332px}
+    .mskel.pg.k-player{height:360px}
+    .phead,.phead.solo{--seam:50%;display:block;height:auto}
+    .phead:not(:has(> .hr),.solo){padding-bottom:120px}
+    .phead:has(> .hr) .own{right:0;bottom:119.5px;width:auto;border-radius:20px 20px 0 0}
+    .hl{min-height:228px;padding:20px 16px 18px}
+    .k-event .hl{min-height:212px}
+    /* Sized for 390px, and smaller on a narrower phone. */
+    .phead h1{max-width:calc(100% - 116px);font-size:min(var(--fs) * 1px,var(--fs) * 100vw / 390)}
+    .phead.k-event h1{max-width:calc(100% - 92px)}
+    .ph-facts{max-width:calc(100% - 100px);margin-top:10px;gap:4px 14px;font-size:14px}
+    .phead.k-event .ph-facts{max-width:none}
+    .phead.k-event:has(.em) .ph-facts{max-width:calc(100% - 84px)}
+    .ph-acts{max-width:none;margin-top:18px;gap:8px 20px}
+    .em{top:20px;right:16px;width:92px;height:92px;margin:0}
+    .em .lg{--s:92px}
+    .em .lg.ini{border-radius:16px;font-size:34px}
+    .phead.k-event .em{width:76px;height:76px}
+    .phead.k-event .em .lg{--s:76px}
+    .em.cut{right:0;width:min(170px,100vw - 220px);height:192px;border-radius:0}
+    .em.tile{border-radius:16px}
+    .em.tile i{font-size:44px}
+    /* The same room beside a cut-out and a framed photo: which one it is, is only known once it has loaded. */
+    .k-player .hl{min-height:240px}
+    .phead.k-player h1{position:relative;z-index:1;max-width:calc(100% - 130px);font-size:min(var(--fs) * 1px,var(--fs) * (100vw - 194px) / 196)}
+    .phead.k-player :is(.ph-facts,.ph-acts){position:relative;z-index:1;max-width:calc(100% - 150px)}
+    .phead.k-player .ph-facts{flex-direction:column;align-items:flex-start;gap:6px}
+    .hd-wait{position:absolute;left:50%;bottom:50px;margin-left:-17px}
+    .hd-dash{top:auto;bottom:108px}
+    .hr{height:120px;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr);column-gap:12px;padding:14px 16px;border-radius:0 0 20px 20px}
+    .hr .tp{grid-column:1/-1;font-size:13px;line-height:18px}
+    .hr .md{grid-area:2/2;gap:10px;font-size:52px}
+    .hr .md .dash{width:20px;height:12px}
+    .hr .time{font-size:38px}
+    .hr .time small{margin-left:-3px;font-size:13px}
+    .hr .word{max-width:130px;font-size:17px}
+    .bt2{grid-area:2/1;gap:12px}
+    .bt2 .lg{--s:40px}
+    .bt2 b{font-size:17px}
+    .bt2 small{line-height:16px}
+    .hr.two{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;padding-bottom:12px}
+    .hr.two .md{grid-area:2/1;grid-template-columns:44px minmax(0,1fr) 20px minmax(0,1fr) 44px;font-size:46px}
+    .hr.two .md .dash{width:20px;height:12px}
+    .hr.two .lg{--s:40px}
+    .hr.two .time{font-size:34px}
+    .vs2{font-size:13px;line-height:16px}
+    .phead.open .own{animation-name:from-foot}
+    @keyframes from-foot{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+
+    .match .phead ~ .mgrid,.stage .mgrid,.bk{margin-top:40px}
+    .srow{grid-template-columns:24px 30px minmax(0,1fr) auto;grid-template-rows:auto auto;gap:0 12px;align-content:center;min-height:62px;margin:0 -16px;padding:0 16px;border-radius:0}
+    .srow > :is(.smark,.lg,.sinfo){grid-row:1/3}
+    .srow > .lg{--s:30px}
+    .srow .ssc{grid-area:1/4;align-self:end;font-size:21px}
+    .srow .sdate{grid-area:2/4;align-self:start}
+    .srow .ssc.plain:empty{display:none}
+    .ssc .dash{width:11px;height:7px;margin:0 5px}
+    .strip.stg{grid-template-columns:repeat(min(var(--n),2),minmax(0,1fr));gap:14px 6px;padding-bottom:0}
+    .stg[data-n="3"]{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+    .stg .gp,.stg:is([data-n="3"],[data-n="4"],[data-n="5"]) .gp{height:auto;min-height:64px;padding:7px 10px}
+    .stg .gp .g-t > small{line-height:16px;white-space:normal}
+    .stg .sn{font-size:13px;line-height:16px}
+    .stg .sn:empty{display:none}
+    .stg .sn .lv-dot{width:8px;height:8px;margin:0 6px 0 0}
+    .sr{grid-template-columns:minmax(0,1fr) var(--rd,auto) 50px;column-gap:12px;min-height:50px;margin:0 -16px;padding:0 16px;border-radius:0}
+    .stab thead .sr{min-height:28px}
+    .stab :is(th:nth-child(3),th:nth-child(4),th:nth-child(5),.gs,.tchev){display:none!important}
+    .stab th:nth-child(2){visibility:hidden}
+    .stab th:first-child{padding-left:78px}
+    .sr > .st-t{grid-template-columns:28px 26px minmax(0,1fr);column-gap:12px}
+    .sr .lg{--s:26px}
+    .sr .rc{font-size:20px}
+    .rd > span{gap:3px}
+    .rd i{width:8px}
+    .tpop{padding:14px 12px}
+    .five{gap:12px 8px}
+    .pf{font-size:13px;line-height:16px}
+    .pf .face{margin-bottom:6px;border-radius:10px}
+    .pf .pt small{display:none}
+    .teams{grid-template-columns:minmax(0,1fr)}
+    .mn.bare{grid-template-columns:minmax(0,1fr) 26px 64px 26px minmax(0,1fr);height:44px}
+    .match .more{width:calc(100% + 32px);margin:12px -16px 0;padding:0 16px}
+    .bk-sec{margin:14px 0 0;padding:0;overflow:visible}
+    .bk-rounds,.bk-rounds[style]{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+    .bk-cell{flex:none}
+    .bk-below{position:static;margin-top:7px}
+    .ln{display:none}
+    .part .bk-round{animation-name:show;animation-duration:.3s}
   }
 }

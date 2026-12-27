@@ -22,7 +22,7 @@ Read `docs/BRIEF.md` first. Work one phase at a time. Stop at every gate.
 
 **Phase 11 is CLOSED (2026-12-27, with Collin's OK of the Phase 12 plan).** Its last open item, a phone score of 90 on the live address, moved into Phase 12.
 
-**Phase 12 (the refined look): the match page is BUILT and waits at its gate (2026-12-27).** The home page's gate is passed (Collin, 2026-12-27: "Build the match page"). Speed (step 1) moves to just before going live (Collin: "Start the build now and we can address the other issues like speed later"). All on the branch `claude/vigilant-euler-e802qd`; `main` and the live site keep the Phase 11 look. The event, team and player pages still have their old layout, in the new colours and type, until step 5. The records are under "Steps 2 and 3, as built" and "Step 4, as built" in the plan below.
+**Phase 12 (the refined look): the event, team and player pages are BUILT and wait at their gate (2026-12-27).** So every page now has the new look. The match page's gate is passed (Collin, 2026-12-27: "Build the other pages"). Next, after Collin's OK: speed (step 1, moved here: "we can address the other issues like speed later"), then step 6, going live. All on the branch `claude/vigilant-euler-e802qd`; `main` and the live site keep the Phase 11 look. The records are under "Steps 2 and 3, as built", "Step 4, as built" and "Step 5, as built" in the plan below.
 
 ## Phase 12 plan (2026-12-26): the refined look (OK'd by Collin, 2026-12-26: "Start the build")
 
@@ -105,6 +105,18 @@ Collin, 2026-12-26: "I want to redesign this site, but with a better design sens
 - **Without a drawing:** a match that has not started, a pre-show, called off, forfeit, no stream, a replay (one line with a play button), the CS2 maps, four to seven games (on a phone the winner is their logo, six or more take two lines), loading, not found, unavailable.
 - **Different from before:** no start time for each game (as planned); a player with no photo has their initial on the team's colour, as drawn (a blank picture since 2026-12-08).
 - **Checks:** the results are in `docs/evidence/phase-12/4-match/checks.txt`. New: `--match` (steps 12 to 16), and step 28 checks the page move both ways. Not tried: a real live match from start to end (none with a stream was on), a stream playing (this machine may not open Twitch), and real CS2 maps from Cito (no key here; the pictures use made-up numbers).
+- **Not measured yet:** Lighthouse. For the speed step.
+
+### Step 5, as built (2026-12-27)
+
+- **One header for the three** (`PageHead` in `components/PageParts.tsx`): the subject on the left (a team or player on the team's colour), the match that matters now on the right, opening from the line between them. Live, else next, else "Last result".
+- **Event** (`components/EventView.tsx`): the stages are blocks under the header, in the order played, groups by letter. The standings show each team's rounds as marks (only where match names give the round; otherwise in the order played, under "Played"). A row opens the team's players over the page. The matches come in whole days, what is on and next first, results behind a button.
+- **Bracket**: a team under the mouse, or the keyboard, lights its whole way through. The grand final joins the upper bracket's row. Empty slots say whose winner they wait for.
+- **Team and player** (`TeamView.tsx`, `PlayerView.tsx`): results that grow on scrolling, the roster on the team's colour, Events at the side. A cut-out photo stands out of the top of the player's header (`lib/cutout.ts` finds out which ones are); others sit in a frame; with none, a letter.
+- **The page move** now works for these pages too (`components/PageLink.tsx`, `grow.ts`): a pressed row or name grows into the header, drawn at once from what the list knew. "All matches" shrinks an event back into its row on the home page. A result of the search simply opens.
+- **Found and fixed on the way:** names in the standings could not be pressed once the mouse was on the row (the row's own button covered them); the Events list fell into one narrow column for games without a tile; a stage of one day read "Dec 27 to 27".
+- **Without a drawing:** a bracket with groups, a stage with no table yet (its teams are listed), one-on-one players, nothing coming up, not found, unavailable, loading, and the widths between.
+- **Checks:** the results are in `docs/evidence/phase-12/5-pages/checks.txt`. Steps 17 to 23 now read the new pages; new in them: a team's way through the bracket, a name pressed with the mouse resting on its row, every match listed once all buttons are pressed. Step 28 presses an event, there and back.
 - **Not measured yet:** Lighthouse. For the speed step.
 
 ### Built without a drawing, and shown at the gates
