@@ -754,8 +754,9 @@ try {
     if (!hero) return null;
     const edge = hero.getBoundingClientRect();
     // Only what is drawn: since Phase 11 the stream icons are in the card twice, one copy for a phone and one for a wider screen,
-    // and the hidden copy measures as an empty box at the page's left edge.
-    const out = [...hero.querySelectorAll('.watch, h3, .starbtn')].filter((e) => { if (!e.getClientRects().length) return false; const r = e.getBoundingClientRect(); return r.right > edge.right - 4 || r.left < edge.left + 4; });
+    // and the hidden copy measures as an empty box at the page's left edge. A name is measured by its words: with a long word its box
+    // is wider than its column, up to the card's edge, and draws nothing there.
+    const out = [...hero.querySelectorAll('.watch, h3, .starbtn')].filter((e) => { if (!e.getClientRects().length) return false; const words = document.createRange(); words.selectNodeContents(e); const r = (e.tagName === 'H3' ? words : e).getBoundingClientRect(); return r.right > edge.right - 4 || r.left < edge.left + 4; });
     const tops = [...hero.querySelectorAll('.who h3')].map((h) => Math.round(h.getBoundingClientRect().top));
     return { buttons: [...hero.querySelectorAll('.watch')].filter((e) => e.getClientRects().length).length, cutOff: out.map((e) => e.innerText.trim() || e.getAttribute('aria-label') || e.className), namesLevel: tops[0] === tops[1] };
   })()`);
