@@ -22,7 +22,7 @@ Read `docs/BRIEF.md` first. Work one phase at a time. Stop at every gate.
 
 **Phase 11 is CLOSED (2026-12-27, with Collin's OK of the Phase 12 plan).** Its last open item, a phone score of 90 on the live address, moved into Phase 12.
 
-**Phase 12 (the refined look) goes LIVE before the speed work (Collin, 2026-12-27: "Can we push this to live first before we begin on speed").** Every page has the new look. The last gate, the event, team and player pages, is passed with that. The whole browser check ran before the merge into `main` (`docs/evidence/phase-12/6-live/checks.txt`). STILL OPEN: speed (step 1: a phone score of 90 or more, the old look last scored 87; the home page was about 1.1 MB against 327 KB when last looked at, mostly team logos), and the clean-up of old styles from step 6. The records are under "Steps 2 and 3, as built", "Step 4, as built" and "Step 5, as built" in the plan below.
+**Phase 12 (the refined look) goes LIVE before the speed work (Collin, 2026-12-27: "Can we push this to live first before we begin on speed").** Every page has the new look. The last gate, the event, team and player pages, is passed with that. The whole browser check ran before the merge into `main` (`docs/evidence/phase-12/6-live/checks.txt`). Speed (step 1) is done and live since 2026-12-28: phone 96. STILL OPEN: the clean-up of old styles from step 6, and a score of the live address while a match is live. The records are under "Steps 2 and 3, as built", "Step 4, as built" and "Step 5, as built" in the plan below.
 
 ## Phase 12 plan (2026-12-26): the refined look (OK'd by Collin, 2026-12-26: "Start the build")
 
@@ -70,12 +70,12 @@ Collin, 2026-12-26: "I want to redesign this site, but with a better design sens
 - Done when: a slowed phone scores 90 or more (the middle of three runs) with the opening on, once with a live match and once with none. If it cannot: the opening gets shorter, then the score shows at once and only the colours open. The layout is not what gives.
 - **GATE: the numbers.**
 
-**Step 1, as built (2026-12-27, on the new look; on the work branch, not live; WAITING at the gate).** Numbers: `docs/evidence/phase-12/1-speed/`. The middle of three runs on a slowed phone:
+**Step 1, as built (2026-12-27, on the new look; gate passed and LIVE 2026-12-28, Collin: "Check and go live").** The live address, nothing live: phone 96 (96, 95, 96; it was 91), desktop 98, 620 KB (it was 940). Numbers: `docs/evidence/phase-12/1-speed/`. The middle of three runs on a slowed phone:
 - Busy hour (19 live, a saved list): 77 before, 90 after, with the list sent uncompressed both times; 92 with it compressed, as the live address sends it. Nothing live: 92 after; before, 84 and 92 here (two runs) and 91 on the live address.
 - The page weighs 575 KB with nothing live (937 before) and 707 KB in a busy hour (1,131 before; 23 KB of that is the compression). The plan's 327 KB plus 10% is NOT met: scripts are 189 KB, fonts 99 KB, and PandaScore's smallest logos are 200px pictures of up to 44 KB, drawn at 17 to 24px. Making them smaller ourselves would use Vercel's 5,000 pictures a month: Collin's call, not needed for the bar.
 - What changed: the live list and today's are asked for by the script in the head (`lib/early.ts`); Vercel keeps them 10 seconds and the events 60 (`lib/share.ts`), and the server keeps the live list 20 seconds, not 30, so scores stay within 60; logos load only near the screen (`lib/use-near.ts`); the big card's top line shows at once, not faded in; the logo in the header no longer loads the home page a second time.
 - The opening stays whole: nothing in it was shortened but that line.
-- Checked: types, 361 tests, build, `check-bundle`, `--home`, `--busy`, `--pages`, `--match`. NOT TESTED: a live match (none was on), Cito's maps (no key here). NOT MEASURED: the live address with these changes.
+- Checked: types, 361 tests, build, `check-bundle`, `--home`, `--busy`, `--pages`, `--match`. The whole browser check passed in one run before the merge. NOT TESTED: a live match (none was on), Cito's maps (no key here). NOT MEASURED: the live address with a match live.
 
 **2. The parts every page shares.**
 - Colours, Mona Sans, Scrim Figures, the grid, the dash, the live circle, score plates, section headings. Fonts go from 88 KB to about 100 KB: Mona Sans (98 KB, with its widths) and the numerals (2 KB) replace both of today's.

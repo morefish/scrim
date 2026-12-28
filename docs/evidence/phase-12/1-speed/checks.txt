@@ -9,3 +9,9 @@
   NOT TESTED: no live match with a Twitch, YouTube, or Kick stream is on the home page right now, other than the featured card with no schedule row (0 live).
   NOT TESTED: no live match is in today's schedule right now.
   passed what it could try, but 2 part(s) could not be tried: see the lines marked "NOT TESTED"
+
+== The whole check, before going live (2026-12-28): exit 2
+  NOT TESTED: no live match with a Twitch, YouTube, or Kick stream is on the home page right now, other than the featured card with no schedule row (0 live).
+  NOT TESTED: no live match is in today's schedule right now.
+  NOT TESTED: no finished top-tier CS2 match of the last three days has maps from Cito.
+  passed what it could try, but 3 part(s) could not be tried: see the lines marked "NOT TESTED"

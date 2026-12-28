@@ -33,3 +33,12 @@ m3.json 92 FCP 911 LCP 3174 SI 1877 TBT 147 CLS 0.002 | observed LCP 330 FCP 130
 == AFTER. Desktop, busy hour (1 run)
 m1.json 98 FCP 252 LCP 1112 SI 508 TBT 0 CLS 0.001 | observed LCP 1457 FCP 119 | bench 2929.5 | reqs 52 KB 984 img 32 bad 0
 
+
+== LIVE. The live address with the speed work (1ceac53), nothing live, 2026-12-28
+m1.json 96 FCP 925 LCP 2777 SI 1579 TBT 72 CLS 0.000 | observed LCP 1033 FCP 284 | bench 2938 | reqs 34 KB 620 img 14 bad 0
+m2.json 95 FCP 930 LCP 2785 SI 1501 TBT 75 CLS 0.000 | observed LCP 809 FCP 376 | bench 2935.5 | reqs 34 KB 620 img 14 bad 0
+m3.json 96 FCP 992 LCP 2693 SI 1711 TBT 68 CLS 0.000 | observed LCP 922 FCP 290 | bench 2837 | reqs 33 KB 616 img 13 bad 0
+
+== LIVE. Desktop, nothing live (1 run)
+m1.json 98 FCP 466 LCP 1061 SI 578 TBT 0 CLS 0.000 | observed LCP 930 FCP 431 | bench 2954 | reqs 37 KB 639 img 17 bad 0
+
