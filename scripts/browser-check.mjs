@@ -241,6 +241,8 @@ try {
   // A real mouse click in the middle of an element. The browser treats it as the visitor's own action,
   // and it lands on whatever is on top there, so it also proves nothing covers the thing being clicked.
   const tap = async (selector) => {
+    // While a page opens, a part not drawn yet cannot be pressed (the stream's screen, for a third of a second). Two seconds at most.
+    for (let i = 0; i < 20 && !(await js(`(() => { const e = document.querySelector(${JSON.stringify(selector)}); if (!e) return true; e.scrollIntoView({ block: 'center' }); const r = e.getBoundingClientRect(); return e.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)); })()`)); i++) await wait(100);
     const at = await js(`(() => { const e = document.querySelector(${JSON.stringify(selector)}); if (!e) return null; e.scrollIntoView({ block: 'center' }); const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; })()`);
     if (!at) throw new Error(`nothing on the page matches ${selector}`);
     for (const type of ['mousePressed', 'mouseReleased']) await send('Input.dispatchMouseEvent', { type, x: at.x, y: at.y, button: 'left', clickCount: 1 });

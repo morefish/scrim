@@ -1,0 +1,28 @@
+Checks of Collin's notes, 2026-12-28 (type-check clean, 362 tests, build). Browser check, by part:
+== match
+  recordings in the data: 0 of 2 streams | offered: none | the place for the stream: not there
+  passed, and every part was tried
+== home
+  rows drawn as the page scrolls down: 3 | the data has 3
+  passed, and every part was tried
+== load
+  passed, and every part was tried
+== pages
+    matches drawn as the page scrolls down: 10 → 20 → 30 → 40 → 42
+      results drawn as the page scrolls down: 10 → 20 → 30 → 39 | the data has 39
+      flags: 2 of 2 players whose country has one (Ukraine, Russia) | photos: 0 | blank pictures: 2
+      matches drawn as the page scrolls down: 10 → 20 → 30 → 40 | the data has 40
+      country: the flag of Ukraine | picture: the blank picture
+      results drawn as the page scrolls down: 10 → 20 → 30 → 39 | the data has 39
+      flags: 5 of 5 players whose country has one (Denmark, Denmark, Denmark, Denmark, Denmark) | photos: 0 | blank pictures: 5
+      matches drawn as the page scrolls down: 10 → 20 → 28 | the data has 28
+      country: the flag of Denmark | picture: the blank picture
+  NOT TESTED: no finished top-tier CS2 match of the last three days has maps from Cito.
+  passed what it could try, but 1 part(s) could not be tried: see the lines marked "NOT TESTED"
+== around
+  passed, and every part was tried
+== details
+  passed, and every part was tried
+
+Home schedule, yesterday (22 matches), scrolled by a script: 1440px 10, 15, 20, 22; 390px 10, 15, 20, 22. The browser's Back returned to the same place with all 22 rows.
+--match failed on its first run: it pressed play before the opening had drawn the button (the live site did the same). The check now waits for what it presses to show, and passed.
