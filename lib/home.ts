@@ -23,7 +23,6 @@ const GAME = new Map(GAMES.map((g) => [g.name, g]));
 /** True for a game the site shows, and for something with no game. The data routes leave out the rest. */
 export const shownGame = (name: string | null | undefined): boolean => !name || GAME.has(name);
 export const gameLabel = (name: string): string => GAME.get(name)?.label ?? name;
-export const gameCode = (name: string): string => GAME.get(name)?.code ?? name;
 /** What a game's tile shows, or null for a game the site does not know. */
 export const gameMark = (name: string): { tile: string; logo?: string; code: string } | null => GAME.get(name) ?? null;
 
@@ -35,8 +34,6 @@ export const regionName = (region: string): string => REGION[region] ?? region;
 export function languageName(code: string): string {
   try { return new Intl.DisplayNames(['en'], { type: 'language' }).of(code) ?? code; } catch { return code; }
 }
-/** "Twitch · English" for the best stream, or "" when there is none. */
-export const streamText = (m: Match): string => (m.streams[0] ? `${hostName(m.streams[0].host)} · ${languageName(m.streams[0].language)}` : '');
 
 /**
  * The streams to offer for a match. `main` is the official one when there is one.

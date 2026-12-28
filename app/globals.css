@@ -1,10 +1,9 @@
-/* Styles for the whole site. The look approved in Phase 9 (docs/design-review/phase-9/home-3.html):
-   a cool ink page, live cards lit by their teams' colours through a fine weave, and a tile in each game's colour.
-   Two typefaces, set by next/font in app/layout.tsx: Big Shoulders Display (--font-d) for the name, titles and every score,
-   Instrument Sans (--font) for everything you read. The contrast ratios are in docs/design-review/phase-9/notes.md. */
+/* Styles for the whole site, in the look of Phase 12 (docs/design-review/phase-12): a neutral near-black page, team colours as whole
+   areas, and motion that opens from the line between the two teams. Two typefaces, set by next/font in app/layout.tsx: Mona Sans
+   (--font) for everything you read, and the site's own numerals (--font-f) for scores and times. */
 /* ---------- Tailwind CSS v4 and shadcn/ui (Phase 11) ----------
-   The pages are drawn with Tailwind's classes. The site's own rules that a class cannot carry (the team light and weave,
-   logos, game tiles, the pulse, placeholders, the bracket's tree, the motion) are in the layer "components", below the
+   The pages are drawn with Tailwind's classes. The site's own rules that a class cannot carry (logos,
+   placeholders, the bracket's tree, the motion, and the parts of switched-off features) are in the layer "components", below the
    classes: a class on an element always wins over them. Layers decide before weight does, and CSS outside any layer beats
    every layer, so every rule here sits in a layer. (Until step 6, 2026-12-18, the rules from before Phase 11 had a layer of
    their own, "legacy", while the pages were rebuilt.) */
@@ -97,30 +96,29 @@
 }
 
 
-/* ---------- the old styles (Phase 9 onwards) ---------- */
+/* ---------- the site's own rules ---------- */
 @property --c1{syntax:'<color>';inherits:true;initial-value:#7f8799}
 @property --c2{syntax:'<color>';inherits:true;initial-value:#7f8799}
 @layer components {
-/* ---------- the site's own rules, from before Phase 11 and still in use ---------- */
+/* ---------- shared parts, and the parts of switched-off features (stars, Your teams, the Hide scores switch), kept so those come back whole ---------- */
 :root{
   /* A true neutral ground (Collin, 2026-12-26: "something neutral that works with all the different logo colors"): a tint would
      shift every logo on it. --lift is what is raised, --line a mark or a rule, --soft the quiet text (8.7 to 1 on the ground). */
   --bg:#0a0a0a;--lift:#1e1e1e;--line:#3a3a3a;--soft:#ababab;
-  --sf:#141414;--sf2:#1e1e1e;--sf3:#3a3a3a;
+  --sf:#141414;--sf3:#3a3a3a;
   --ln:oklch(1 0 0 / .1);--ln2:oklch(1 0 0 / .19);
   --tx:#fff;--t2:#cfcfcf;--t3:#ababab;
   /* Red is only for live and for where you are. --out is how everything comes to rest. */
   --live:#ff4f5c;--fav:oklch(.85 .15 84);--focus:#fff;
   --out:cubic-bezier(.16,.84,.24,1);--open:cubic-bezier(.7,0,.15,1);
   --plate:oklch(.93 .008 240);
-  /* Team light on live cards, the lit rim, the weave, the top highlight, the light from the top of the page, shadows. */
-  --wash:38%;--rim:34%;--weave:oklch(1 0 0 / .05);--hi:oklch(1 0 0 / .055);--sky:oklch(.42 .05 235 / .24);
-  --sh:0 1px 2px oklch(.08 .02 240 / .5),0 18px 40px -22px oklch(.06 .03 240 / .85);--shb:0 6px 16px -8px oklch(.05 .02 240 / .8);
+  /* A card's top highlight and its shadow. */
+  --hi:oklch(1 0 0 / .055);
+  --sh:0 1px 2px oklch(.08 .02 240 / .5),0 18px 40px -22px oklch(.06 .03 240 / .85);
   /* The red of the mark (a white S on it: 4.6 to 1), and the two marks a game tile can carry. */
   --brand:#E0283C;--gk:oklch(.2 .03 258);--gw:#fff;
   color-scheme:dark;
 }
-/* The light theme's colours stood here. The site is dark only since 2026-12-16 (Collin). */
 *{box-sizing:border-box}
 html{background:var(--bg)}
 body{margin:0;font:400 15px/1.35 var(--font),system-ui,sans-serif;color:var(--tx);-webkit-font-smoothing:antialiased;background:var(--bg)}
@@ -131,15 +129,12 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 svg{display:block;flex:none}
 :focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:10px}
 .wrap{max-width:1280px;margin:0 auto;padding:0 24px}
-.dim{color:var(--t2)}
 .num{font-variant-numeric:tabular-nums}
 
 /* ---------- header ---------- */
 /* Phase 11: the header row, search, and the game tabs are drawn with Tailwind (components/Header.tsx, Search.tsx, GameTabs.tsx).
-   Left here: the result rows' logo sizes, the small headings (shared with the player page), and the Hide scores switch. */
-/* The header sits above the sticky game tabs, so search results can drop down over them. */
+   Left here: the result rows' logo sizes, the small headings, and the Hide scores switch. */
 .results .trow .lg{--s:36px}
-.results .trow > .gi{--g:36px}
 .res-h{padding:14px 20px 4px;font-weight:650;font-size:13px;letter-spacing:.01em;color:var(--t3)}
 .sw{display:flex;align-items:center;gap:10px;height:44px;padding:0 6px;border-radius:12px;font-weight:600;font-size:14px;color:var(--t2);transition:color .2s}
 .sw:hover{color:var(--tx)}
@@ -151,7 +146,6 @@ svg{display:block;flex:none}
 .sw[aria-checked=true] i::after,[data-noscores] .top .sw i::after{transform:translateX(16px);background:var(--bg)}
 .sw b{font-weight:inherit;white-space:nowrap}
 
-/* ---------- game tabs: in components/GameTabs.tsx since Phase 11 ---------- */
 
 /* ---------- shared bits ---------- */
 .pulse{position:relative;display:inline-block;flex:none;width:8px;height:8px;border-radius:50%;background:var(--live)}
@@ -165,9 +159,7 @@ svg{display:block;flex:none}
    whenever that name is used, and it would win over this one. 2.75 and 3.33 take an 8px and a 6px dot to 7px past their edge. */
 @keyframes live-ring{0%{transform:scale(1);opacity:.6}70%,100%{transform:scale(2.75);opacity:0}}
 @keyframes live-ring-s{0%{transform:scale(1);opacity:.6}70%,100%{transform:scale(3.33);opacity:0}}
-.livetag{display:inline-flex;align-items:center;gap:7px;height:24px;padding:0 9px 0 8px;border-radius:8px;background:color-mix(in oklab,var(--live) 13%,var(--sf));font-weight:700;font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--live);white-space:nowrap}
-.tag{display:inline-flex;align-items:center;gap:6px;flex:none;height:24px;padding:0 9px 0 3px;border-radius:8px;background:color-mix(in oklab,var(--tx) 9%,var(--sf));box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--tx) 6%,transparent);font-weight:650;font-size:13px;color:var(--t2);white-space:nowrap}
-.tag:not(:has(.gi)){padding-left:9px} /* a label with no game tile: "Radiant", "First pick", a game the site does not know */
+.livetag{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
 /* The game's tile: a rounded square in the game's own colour, beside the game's name. Five games draw their logo,
    the rest their code. --gc is the tile, --gg the mark. Light tiles (.lite) take a dark mark. */
 .gi{--g:18px;--gc:var(--sf3);--gg:var(--tx);--gr:transparent;flex:none;display:inline-grid;place-items:center;width:var(--g);height:var(--g);border-radius:30%;background:linear-gradient(oklch(1 0 0 / .14),oklch(1 0 0 / 0) 55%),var(--gc);color:var(--gg);fill:currentColor;box-shadow:inset 0 0 0 1px var(--gr),inset 0 -1px 0 oklch(0 0 0 / .2)}
@@ -219,96 +211,29 @@ svg{display:block;flex:none}
 .lnk{font-weight:600;padding:6px 10px;margin:-6px -10px;border-radius:10px}
 .lnk:hover,.editing .lnk{color:var(--tx)}
 .quiet{padding:4px 20px 14px;font-size:14px;color:var(--t2)}
-/* A placeholder breathes slowly, so it reads as "coming" and not as an empty card. Still for people who ask for less motion (end of file). */
-@keyframes breathe{50%{opacity:.55}}
 
-/* Team-colored light. --c1 and --c2 are sampled from the two logos. */
-.wash{position:relative;isolation:isolate;overflow:hidden;border:1px solid transparent;background:linear-gradient(var(--sf),var(--sf)) padding-box,linear-gradient(100deg,color-mix(in oklab,var(--c1) var(--rim),var(--ln2)),var(--ln) 34% 66%,color-mix(in oklab,var(--c2) var(--rim),var(--ln2))) border-box;box-shadow:inset 0 1px 0 var(--hi),var(--sh);transition:--c1 .9s ease,--c2 .9s ease,transform .25s ease,box-shadow .25s ease}
-.wash::before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background:
-  radial-gradient(58% 95% at 12% 42%,color-mix(in oklab,var(--c1) var(--wash),transparent),transparent 72%),
-  radial-gradient(58% 95% at 88% 58%,color-mix(in oklab,var(--c2) var(--wash),transparent),transparent 72%),
-  linear-gradient(100deg,color-mix(in oklab,var(--c1) calc(var(--wash) * .3),transparent),transparent 42% 58%,color-mix(in oklab,var(--c2) calc(var(--wash) * .3),transparent))}
-.wash.v::before{background:
-  radial-gradient(62% 58% at 0% 37%,color-mix(in oklab,var(--c1) var(--wash),transparent),transparent 72%),
-  radial-gradient(62% 58% at 0% 65%,color-mix(in oklab,var(--c2) var(--wash),transparent),transparent 72%)}
-.wash::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(90deg,var(--weave) 0 1px,transparent 1px 4px),repeating-linear-gradient(0deg,var(--weave) 0 1px,transparent 1px 4px);-webkit-mask-image:radial-gradient(62% 85% at 50% 50%,transparent 25%,#000 100%);mask-image:radial-gradient(62% 85% at 50% 50%,transparent 25%,#000 100%)}
-.wash.v{background:linear-gradient(var(--sf),var(--sf)) padding-box,linear-gradient(180deg,color-mix(in oklab,var(--c1) var(--rim),var(--ln2)),var(--ln) 45% 55%,color-mix(in oklab,var(--c2) var(--rim),var(--ln2))) border-box}
-.wash.v::after{-webkit-mask-image:linear-gradient(90deg,#000,transparent 60%);mask-image:linear-gradient(90deg,#000,transparent 60%)}
-
-/* ---------- home layout ---------- */
-.sec-h{display:flex;align-items:center;justify-content:space-between;gap:14px 18px;flex-wrap:wrap;margin:0 2px 16px}
-.sec-h h2{display:flex;align-items:center;gap:12px;font-family:var(--font),sans-serif;font-weight:900;font-size:36px;letter-spacing:.06em;line-height:1;text-transform:uppercase}
-.sec-h .note{font-size:14px;color:var(--t3)}
-/* The scores on screen are no longer being refreshed. */
-.sec-h .note.stale{color:var(--tx)}
-
-/* featured live match */
-/* The card holds one height in every state: live, live with scores hidden, and "Up next". Its placeholder has the same height, so the schedule under it does not move when the data arrives. 413px is a live card with its row of games and a team name
-   on two lines (Phase 9's bigger names wrap: "Spirit Academy Green", 2026-12-08). With one line it is 388px, and the extra room goes between its rows. Since 2026-12-11 the bottom line holds only links to stream sites, and is left out without them: the card keeps its height. */
-/* "Up next": the next match to come, in the place of the live one. Quieter light, and a clock time where the score will be. */
 .ev{display:flex;align-items:center;gap:10px;min-width:0;font-size:14px}
 .ev-n{font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ev .dim{white-space:nowrap}
-/* Lined up from the top: when one name wraps onto two lines, the logos and the names still sit level. */
-.duel{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:start;gap:16px;padding:10px 0 2px}
-.duel{--lh:108px}
-.side,.mid{display:grid;grid-template-rows:var(--lh) auto;justify-items:center;align-items:center;gap:16px;text-align:center;min-width:0}
-.side .lg{--s:var(--lh)}
-/* Each big logo stands in its own team's light: a soft disc behind it and a pool under it. Layers of their own,
-   never a shadow cast by the image (a shadowed logo counts as a much bigger picture). */
-.duel .side .lg{position:relative}
-.duel .side .lg::before,.duel .side .lg::after{content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none;--c:var(--c1)}
-.duel .side:last-child .lg::before,.duel .side:last-child .lg::after{--c:var(--c2)}
-.duel .side .lg::before{inset:-34%;background:radial-gradient(closest-side,color-mix(in oklab,var(--c) 38%,transparent),transparent)}
-.duel .side .lg::after{left:-8%;right:-8%;bottom:-15%;height:20%;background:radial-gradient(closest-side,color-mix(in oklab,var(--c) 60%,transparent),transparent)}
-.side h3{display:flex;align-items:center;justify-content:center;gap:4px;font-family:var(--font),sans-serif;font-weight:800;font-size:27px;letter-spacing:.01em;line-height:25px}
-.side .starbtn{width:30px;height:30px;margin:-6px -8px -6px 0}
-.big{display:flex;align-items:center;justify-content:center;gap:16px;font-family:var(--font),sans-serif;font-weight:900;font-size:148px;line-height:.73;letter-spacing:0;font-variant-numeric:tabular-nums}
-.big b{font-weight:inherit;min-width:.58em;text-align:center}
-.big span{font-weight:500;font-size:60px;color:color-mix(in oklab,var(--tx) 38%,transparent)}
-/* "Hide scores" is on: the place of a big score says "vs", in the wide face. Dashes there looked like a page still loading. */
-.big.vs{font-size:76px;letter-spacing:.04em;color:var(--t3)}
-.mid p{display:flex;align-items:center;justify-content:center;align-self:start;font-weight:600;font-size:14px;line-height:25px;color:var(--t2);white-space:nowrap}
-.mid p span + span::before{content:"·";margin:0 .32em}
-/* "Game 1" takes the pill's own grey. The fainter one is 4.1 to 1 on a pill, under the 4.5 that small text needs. */
-.acts{display:flex;gap:10px}
-
 /* other live matches */
-/* A lower-tier card left alone on its row takes the whole row. */
 #live-rest > *{animation:rise .3s ease-out both}
 #live-rest > :nth-child(2){animation-delay:.04s}
 #live-rest > :nth-child(n+3){animation-delay:.08s}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}}
-/* The line that holds the rest of Live now (Phase 7c): "18 more live · CS2 11 · Dota 2 5". One height whatever it says,
-   so a busy hour pushes the page down by one line, not by every card. The game counts are cut short on a narrow screen. */
-/* The game counts give way first. Only with very large text is "18 more live" cut short too, so the line keeps its height and width. */
-/* The rest of an "Also live" list, opened under the line. Its heading is on the first part, above the line. */
-.mini{display:grid;grid-template-columns:62px minmax(0,1fr) 52px minmax(0,1fr);align-items:center;gap:8px;min-height:46px;padding:0 20px;font-weight:600;font-size:15px}
-.mini + .mini{background:linear-gradient(var(--ln),var(--ln)) 20px 0 / calc(100% - 40px) 1px no-repeat}
 .mlead{display:flex;align-items:center;gap:6px;font-weight:600;font-size:13px;color:var(--t3);white-space:nowrap}
-.mt{display:flex;align-items:center;gap:8px;min-width:0}
-.mt .lg{--s:24px}
-.mt span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.m0{justify-content:flex-end}
 .msc{text-align:center;font-family:var(--font),sans-serif;font-weight:900;font-size:22px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .empty{padding:34px 28px;border-radius:26px;border:1px dashed var(--ln2);color:var(--t2)}
 .empty b{display:block;margin-bottom:6px;font-family:var(--font),sans-serif;font-weight:850;font-size:24px;color:var(--tx)}
 
 /* schedule */
 .grp-h .starbtn,.erow .starbtn,.trow .starbtn{margin:-4px -9px -4px 0}
-.t .star{margin-left:-3px}
 .lv{display:inline-flex;align-items:center;gap:7px;font-weight:700;color:var(--live)}
-.t{display:flex;align-items:center;gap:10px;min-width:0;font-weight:620;font-size:15px}
-.t .lg{--s:28px}
 .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.t.lose{color:var(--t3);font-weight:500}
-.t.none{color:var(--t3);font-weight:500}
 .more{display:block;width:100%;padding:14px 20px;border-top:1px solid var(--ln);margin:0;text-align:left;font-weight:600;font-size:14px;color:var(--t2);transition:color .2s,background .2s}
 button.more:hover{color:var(--tx);background:color-mix(in oklab,var(--tx) 3.5%,transparent)}
 .more.still{font-weight:500;color:var(--t3)}
 
 /* side column */
-.card > .trow:last-child,.card > .erow:last-child,.card > .mini:last-child{margin-bottom:8px}
+.card > .trow:last-child,.card > .erow:last-child{margin-bottom:8px}
 .trow{display:flex;align-items:center;gap:14px;padding:11px 20px}
 .trow .lg{--s:40px}
 .trow > .gi{--g:40px}
@@ -333,28 +258,17 @@ button.more:hover{color:var(--tx);background:color-mix(in oklab,var(--tx) 3.5%,t
 /* ---------- opening a match ---------- */
 /* A whole row or card opens its match page. An empty link is laid over it, and the buttons inside sit above the link. */
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.mini,.row,.trow,.erow{position:relative}
+.row,.trow,.erow{position:relative}
 /* Its name must stay its own. The search box already uses "open" for itself. */
 .mlink{position:absolute;inset:0;z-index:1;border-radius:inherit;transition:background .15s}
 .mlink:hover{background:color-mix(in oklab,var(--tx) 4.5%,transparent)}
 .mlink:focus-visible{outline-offset:-2px}
-.wash > .mlink:hover,.row > .mlink:hover,.hero > .mlink:hover,.s-events .mlink:hover{background:none}
-.wash:has(> .mlink:hover){--rim:62%}
+.row > .mlink:hover,.hero > .mlink:hover,.s-events .mlink:hover{background:none}
 .hero .starbtn,.hero .acts,.trow .starbtn,.trow .chip,.erow .starbtn{position:relative;z-index:2}
 a.textlink{font-weight:600;color:var(--tx);text-decoration:underline;text-underline-offset:3px}
 /* A name that opens a page of its own: a team, a player, an event. Inside a row it sits above the link that covers the row. */
 .nlink{position:relative;z-index:2}
 .nlink:hover,.st-t a:hover .nm{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-
-/* ---------- match page ---------- */
-.mt.lose{color:var(--t3);font-weight:500}
-.msc i{font-style:normal;font-family:var(--font),sans-serif;font-weight:400;font-size:13px;color:var(--t3)}
-
-/* ---------- team, player, and event pages ---------- */
-/* The big logo stands in its team's light, a layer of its own (never a shadow of the image), as on live cards. */
-/* An event with no logo: two initials on a plate this big read as a missing picture. The name carries the header. */
-.chip .lg{--s:18px}
-.tinfo b .star{display:inline-grid;margin-left:6px;vertical-align:-2px;color:var(--fav)}
 
 /* ---------- smaller screens ---------- */
 @media (max-width:1120px){
@@ -366,41 +280,12 @@ a.textlink{font-weight:600;color:var(--tx);text-decoration:underline;text-underl
 }
 @media (max-width:720px){
   .wrap{padding-left:16px;padding-right:16px}
-  .mini + .mini{background-position:16px 0;background-size:calc(100% - 32px) 1px}
-  .wash::after{-webkit-mask-image:radial-gradient(75% 60% at 50% 45%,transparent 30%,#000 100%);mask-image:radial-gradient(75% 60% at 50% 45%,transparent 30%,#000 100%)}
   .top .sw{order:1;margin-left:auto}
   /* The switch keeps its name on a phone, in smaller type. Below 360px there is no room for it. */
   .top .sw{gap:8px;padding:0 4px;font-size:13px}
-  .sec-h h2{font-size:30px}
-  /* A live card on a phone, with its games and two buttons, is 421px when a team name takes one line and its star a second,
-     and 439px when the name takes two (Phase 7c: "Aurora Gaming" at a Major), and 457px when it takes three (since Phase 9's
-     bigger names: "Spirit Academy Green", 2026-12-08, now that smaller matches can take this card too). 458px holds all three.
-     The placeholder and the "Up next" card take the same. */
-  /* The glow under the two logos is its own layer here, not a shadow cast by the logo. As a shadow it made a 64px logo count
-     as a 181px picture when a browser times "the biggest thing drawn", and that picture arrives late, after the match data. */
-  /* A row of a small match: on a narrow screen the bigger text of wider screens would cut five-letter team names short. */
-  .mini{font-size:14px}.mt .lg{--s:20px}
-  .duel{gap:6px;padding-top:4px}
-  .duel{--lh:64px}
-  .side,.mid{gap:10px}
-  /* A long one-word name may run 12px past its column. Anything longer breaks instead of hitting the score. */
-  .side h3{font-size:19px;line-height:.95;margin:0 -12px;overflow-wrap:anywhere;display:flex;flex-direction:column;align-items:center;gap:2px}
-  /* The star sits under the name on both sides, so the two names stay level. */
-  .side .starbtn{width:30px;height:28px;margin:0}
-  .big{font-size:84px;gap:8px}
-  .big span{font-size:34px}
-  .big.vs,.mhead .big.vs{font-size:42px}
-  .uptag{font-size:13px}
-  .mid p{font-size:13px;line-height:18px;flex-direction:column}
-  .mid p span + span::before{display:none}
-  /* Raised above the link that covers the card, or a swipe along the games would land on the link and scroll nothing. */
-  .acts{flex-wrap:wrap}
   .mhead .chip{height:28px;padding:0 10px;gap:5px;font-size:13px}
-  /* With several stream sites the line under a live card can run out of room. It wraps instead of squeezing. */
   .days{overflow-x:auto;scrollbar-width:none;max-width:100%}
-  /* The five days share the full width, so none is cut off. An event's name may take two lines. */
-  .t .lg{--s:24px}
-  .grp-h,.card-h,.trow,.erow,.mini,.more,.res-h,.quiet,.livemore{padding-left:16px;padding-right:16px}
+  .grp-h,.card-h,.trow,.erow,.more,.res-h,.quiet,.livemore{padding-left:16px;padding-right:16px}
 }
 @media (max-width:359px){.top .sw b{display:none}}
 
@@ -413,7 +298,7 @@ a.textlink{font-weight:600;color:var(--tx);text-decoration:underline;text-underl
 .star-ring{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;box-shadow:0 0 0 2px var(--fav);pointer-events:none;opacity:0;animation:ring .6s ease-out}
 @keyframes ring{0%{opacity:.85;transform:scale(.35)}100%{opacity:0;transform:scale(1.25)}}
 .lg{transition:transform .2s ease}
-:is(.trow,.mini):has(> .mlink:hover) .lg{transform:scale(1.08)}
+.trow:has(> .mlink:hover) .lg{transform:scale(1.08)}
 .day:active,.chip:active{transform:scale(.96)}
 /* What arrives after a pick fades up, one after another. It is held back only until its turn comes. */
 .enter{animation:rise .36s cubic-bezier(.2,.7,.3,1) backwards;animation-delay:calc(min(var(--i,0),8) * 40ms)}
@@ -514,7 +399,7 @@ main.in-back{--in-x:-24px}
   .h-top .ev-n{font-weight:600;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1}
   .h-end{flex:none;max-width:45%;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .score{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;min-height:154px;margin-top:44px;padding:0 24px;font-size:138px}
-  .hero .big{display:grid;grid-template-columns:116px 88px 116px;align-items:center;gap:0;font:inherit;letter-spacing:0}
+  .hero .big{display:grid;grid-template-columns:116px 88px 116px;align-items:center;justify-content:center;gap:0;font:inherit;letter-spacing:0}
   .hero .big b{min-width:0;text-align:center;font-weight:inherit;overflow:hidden}
   .hero .big .dash{justify-self:center;width:52px;height:30px}
   .hero .big.time{display:block;padding:0 28px;font-size:84px;font-weight:800;white-space:nowrap}
@@ -534,8 +419,6 @@ main.in-back{--in-x:-24px}
   .hero .watch{display:grid;place-items:center;min-width:36px;height:36px;padding:0 6px;border-radius:8px;font-size:13px;font-weight:600;opacity:.85;transition:opacity .15s,transform .2s var(--out)}
   .hero .watch svg{width:20px;height:20px;fill:#fff}
   .h-foot{margin:auto auto 24px;padding:0 24px;text-align:center;font-size:13px;font-weight:600;line-height:16px}
-  .hero .livetag{height:auto;padding:0;background:none;color:inherit;font:inherit;letter-spacing:0;text-transform:none}
-  .home .livetag{height:auto;padding:0;background:none;color:inherit;font:inherit;letter-spacing:0;text-transform:none}
 
   /* ----- a match on one row ----- */
   .lives{margin-top:14px}
@@ -712,7 +595,7 @@ main.in-back{--in-x:-24px}
     .who h3[data-long]{max-width:none;width:calc(100% + 16px);font-size:13px;font-stretch:100%}
     .who .lg{--s:58px}
     .who .lg.ini{border-radius:14px}
-    .hero .acts{position:relative;right:auto;bottom:auto;justify-content:center;margin:2px 0 -6px}
+    .hero .acts{position:relative;right:auto;bottom:auto;flex-wrap:wrap;justify-content:center;margin:2px 0 -6px}
     .gms{width:min(calc(var(--n) * 104px - 8px),calc(100% - 32px));margin-bottom:16px;padding-top:8px}
     .gms[data-long] .len{display:none}
     .gms[data-long]{gap:5px}
@@ -725,7 +608,7 @@ main.in-back{--in-x:-24px}
     .row .nm > span:first-child{-webkit-line-clamp:1}
     .row .d,.row .end,.m-ev{display:none}
     .sched .row .meta{display:none}
-    .row .t .lg,.row .lg{--s:24px}
+    .row .lg{--s:24px}
     .row .sa,.row .sb{margin:0}
     .pl{width:42px;height:27px;border-radius:6px;font-size:18px}
     .row .time{grid-column:-2;grid-row:1/3;justify-self:end;align-self:center;font-size:20px}
@@ -1176,7 +1059,7 @@ main.in-back{--in-x:-24px}
   .hr.two .md{display:grid;grid-template-columns:72px minmax(0,1fr) 26px minmax(0,1fr) 72px;gap:6px;font-size:76px;text-align:center}
   .hr.two .md .dash{width:26px;height:15px}
   .hr.two .lg{--s:72px;transition:transform .32s var(--out)}
-  .hr.two .mid{grid-column:2/5}
+  .hr.two .mid{grid-column:2/5;display:grid;justify-items:center;align-items:center;min-width:0}
   .hr.two .time{font-size:44px}
   .hr.two .time small{margin-left:-4px;font-size:15px}
   .hr.two .word{font-size:19px}

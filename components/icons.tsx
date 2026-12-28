@@ -2,10 +2,6 @@
 
 const line = { fill: 'none', stroke: 'currentColor', strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
 
-export const PlayIcon = () => (
-  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M7.5 4.6v14.8L20 12z" /></svg>
-);
-
 export const BigPlayIcon = () => (
   <svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><path fill="currentColor" d="M8.2 4.8v14.4L20 12z" /></svg>
 );

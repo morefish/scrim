@@ -38,7 +38,7 @@ export function Logo({ of: t, full = false, mini = false, under = false }: { of:
 }
 
 function Picture({ url, full, mini, under, fallback }: { url: string; full: boolean; mini: boolean; under: boolean; fallback: string }) {
-  const tone = useTone(url, false);
+  const tone = useTone(url);
   // 0: the small copy. 1: the full-size image. 2: no image could be loaded.
   const [step, setStep] = useState(full ? 1 : 0);
   const [waits, setWaits] = useState(under);
@@ -79,23 +79,6 @@ export function Portrait({ of: p }: { of: { handle: string; photo: string | null
   );
 }
 
-/** The logo used to pick a team's color. The light-page logo has the most color in it. */
-export const colorSource = (t: LogoSource | null | undefined): string | null => (t ? t.logo ?? t.logoDark ?? null : null);
-
-/**
- * Sets the two team colors that the glow on live cards is drawn with. Working a color out downloads the logo again (to read it).
- * With `fetch` off, only colors already known are used (worked out for Live now): the schedule's live rows ask for none of their own,
- * which doubled the images the home page downloads (Phase 11, 2026-12-17).
- */
-export function useWash(a: LogoSource | null | undefined, b: LogoSource | null | undefined, fetch = true): CSSProperties {
-  const one = useTone(colorSource(a), fetch);
-  const two = useTone(colorSource(b), fetch);
-  const style: Record<string, string> = {};
-  if (one?.color) style['--c1'] = one.color;
-  if (two?.color) style['--c2'] = two.color;
-  return style as CSSProperties;
-}
-
 /**
  * The two colours a match is painted in (Phase 12, lib/team-color.ts), as `--c1` and `--c2`. The server sends each known team's
  * hue with it. For a team not on that list the colour is read from its logo once that has loaded in the page: nothing is
@@ -113,7 +96,7 @@ export const useTeamColor = (c: Competitor | null | undefined): string => css(sh
 
 function useHue(c: Competitor | null | undefined): number | null {
   // The same address the logo on the page has (see Logo).
-  const tone = useTone(c && c.hue === undefined ? c.logoDark ?? c.logo : null, false);
+  const tone = useTone(c && c.hue === undefined ? c.logoDark ?? c.logo : null);
   if (c?.hue !== undefined) return c.hue;
   const rgb = tone?.color?.match(/\d+/g)?.map(Number);
   return rgb && rgb.length === 3 ? hueOf(rgb[0], rgb[1], rgb[2]) : null;

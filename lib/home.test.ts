@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { NOTHING, teamCard, toggleEvent, togglePlayer, toggleTeam, type Following } from './following';
 import { addDays, dayKey, dayName, dayOrDate, dayRange, shortDate, until } from './format';
-import { GAMES, eventRows, eventStage, followRows, formatLabel, gameCode, gameLabel, gameMark, isTop, justEnded, languageName, liveCounts, liveGame, liveRoom, lost, nextUp, onAir, overlay, scheduleGroups, seriesLength, shownGame, splitLive, stageLabel, streamOn, streamText, suggestTeams, tabOrder, upcomingEvents, watchLinks } from './home';
+import { GAMES, eventRows, eventStage, followRows, formatLabel, gameLabel, gameMark, isTop, justEnded, languageName, liveCounts, liveGame, liveRoom, lost, nextUp, onAir, overlay, scheduleGroups, seriesLength, shownGame, splitLive, stageLabel, streamOn, suggestTeams, tabOrder, upcomingEvents, watchLinks } from './home';
 import { seriesToEvents, toMatch } from './pandascore/normalize';
 import type { RawMatch, RawSerieFull } from './pandascore/raw';
 import type { EventSummary, Match } from './types';
@@ -34,7 +34,6 @@ const teamLast = load<RawMatch[]>('teams-past.json').map(toMatch);
 describe('labels', () => {
   it('names games the way the tabs do, and leaves unknown games alone', () => {
     expect(gameLabel('Counter-Strike')).toBe('CS2');
-    expect(gameCode('Call of Duty')).toBe('CoD');
     expect(gameLabel('Some New Game')).toBe('Some New Game');
   });
 
@@ -59,7 +58,6 @@ describe('labels', () => {
     const { main, more } = watchLinks(major);
     expect(main).toMatchObject({ official: true, host: 'twitch.tv', language: 'en' });
     expect(more.map((s) => [s.host, s.language])).toEqual([['youtube.com', 'en']]);
-    expect(streamText(major)).toBe('Twitch · English');
     // Several English channels on one site are not repeated.
     const many = [...upcoming, ...day].find((m) => m.streams.filter((s) => s.host === 'twitch.tv' && s.language === 'en').length > 2) as Match;
     expect(watchLinks(many).more.some((s) => s.host === 'twitch.tv')).toBe(false);

@@ -22,7 +22,7 @@ Read `docs/BRIEF.md` first. Work one phase at a time. Stop at every gate.
 
 **Phase 11 is CLOSED (2026-12-27, with Collin's OK of the Phase 12 plan).** Its last open item, a phone score of 90 on the live address, moved into Phase 12.
 
-**Phase 12 (the refined look) goes LIVE before the speed work (Collin, 2026-12-27: "Can we push this to live first before we begin on speed").** Every page has the new look. The last gate, the event, team and player pages, is passed with that. The whole browser check ran before the merge into `main` (`docs/evidence/phase-12/6-live/checks.txt`). Speed (step 1) is done and live since 2026-12-28: phone 96. STILL OPEN: the clean-up of old styles from step 6, and a score of the live address while a match is live. The records are under "Steps 2 and 3, as built", "Step 4, as built" and "Step 5, as built" in the plan below.
+**Phase 12 (the refined look) goes LIVE before the speed work (Collin, 2026-12-27: "Can we push this to live first before we begin on speed").** Every page has the new look. The last gate, the event, team and player pages, is passed with that. The whole browser check ran before the merge into `main` (`docs/evidence/phase-12/6-live/checks.txt`). Speed (step 1) is done and live since 2026-12-28: phone 96. The old styles are out since 2026-12-28 (step 6, on the work branch). STILL OPEN: a score of the live address while a match is live. The records are under "Steps 2 and 3, as built", "Step 4, as built" and "Step 5, as built" in the plan below.
 
 ## Phase 12 plan (2026-12-26): the refined look (OK'd by Collin, 2026-12-26: "Start the build")
 
@@ -94,6 +94,9 @@ Collin, 2026-12-26: "I want to redesign this site, but with a better design sens
 - Done when: they match the drawings; `--pages` passes in two games. **GATE.**
 
 **6. Out with the old, and live.** Old styles and fonts removed; `CLAUDE.md`, the brief and this file made true; the whole browser check, the one run kept for before going live; page weight against today's 327 KB (limit +10%). **GATE**, then merged into `main`. After that: `--load` and Lighthouse on the live address, once while a match is live, so the pulse is measured at last. If the live site breaks, Vercel's previous version goes back up at once.
+
+**The clean-up, as built (2026-12-28, on the work branch, not live).** Out: the rules of the old cards (`.wash`, `.duel`, `.side`, `.mini`, `.sec-h`, `.tag` and the like), the old clock-and-score sizes, rules the new look overrode in full, `useWash` and the code that fetched a logo to read it, `LIVE_BADGE`, `GAME_BADGE`, `PlayIcon`, `gameCode`, `streamText`, and shadcn's unused `components/ui/card.tsx` (`npx shadcn add card` brings it back). `app/globals.css` went from 1,514 lines to 1,397; 2.4 KB less is sent. Kept: every part of the switched-off features (stars, Your teams, the Hide scores switch).
+- **Proved:** 88 saved pages (home, match, event, team, player, search, loading, errors, 19 live, and the switched-off features switched on) drawn with the old styles and the new, at 1440, 1000, 700 and 360px: every element's final styles compared, 136,056 sets. Two differ, neither to be seen: the font of an empty dash, and the gap in a box with one thing in it. No box moved. `docs/evidence/phase-12/6-cleanup/`.
 
 ### Steps 2 and 3, as built (2026-12-27)
 

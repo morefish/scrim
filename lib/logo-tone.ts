@@ -1,10 +1,10 @@
 'use client';
 
 // Reads a logo's pixels in the browser to find two things:
-// its main color (for the team-colored glow), and how dark it is (to flip dark one-color logos on a dark page).
+// its main color (for a team with no saved hue), and how dark it is (to flip dark one-color logos on a dark page).
 // PandaScore's image host allows this (it sends Access-Control-Allow-Origin: *).
 
-import { useEffect, useSyncExternalStore } from 'react';
+import { useSyncExternalStore } from 'react';
 
 export interface Tone {
   /** The logo's main vivid color, or null for a logo with no real color. */
@@ -19,13 +19,11 @@ export interface Tone {
 
 const FLAT: Tone = { color: null, lum: 0.5, vivid: 0, flat: false };
 const tones = new Map<string, Tone>();
-const pending = new Map<string, Promise<Tone>>();
 const listeners = new Set<() => void>();
 const subscribe = (fn: () => void) => { listeners.add(fn); return () => { listeners.delete(fn); }; };
-function put(url: string, tone: Tone): Tone {
+function put(url: string, tone: Tone): void {
   tones.set(url, tone);
   for (const fn of listeners) fn();
-  return tone;
 }
 
 /**
@@ -36,16 +34,6 @@ export function thumb(url: string): string {
   if (!/^https:\/\/cdn(-api)?\.pandascore\.co\//.test(url)) return url;
   const i = url.lastIndexOf('/');
   return url.slice(i + 1).startsWith('thumb_') ? url : `${url.slice(0, i + 1)}thumb_${url.slice(i + 1)}`;
-}
-
-function load(src: string): Promise<HTMLImageElement> {
-  return new Promise((done, fail) => {
-    const im = new Image();
-    im.crossOrigin = 'anonymous';
-    im.onload = () => done(im);
-    im.onerror = () => fail(new Error('image failed'));
-    im.src = src;
-  });
 }
 
 function measure(im: HTMLImageElement): Tone {
@@ -90,20 +78,6 @@ function measure(im: HTMLImageElement): Tone {
   return { color, lum: lum / count, vivid: vivid / count, flat: px > 40 && near / px > 0.93 && count < n * n * 0.8 };
 }
 
-/** Measures one logo. Tries the small copy first, then the full one. Never rejects. */
-export function analyse(url: string): Promise<Tone> {
-  let p = pending.get(url);
-  if (!p) {
-    p = load(thumb(url))
-      .catch(() => load(url))
-      .then(measure)
-      .catch(() => FLAT)
-      .then((tone) => tones.get(url) ?? put(url, tone));
-    pending.set(url, p);
-  }
-  return p;
-}
-
 /** Measures a logo from an image that is already on the page, so it is not downloaded twice. */
 export function record(url: string, img: HTMLImageElement): void {
   if (tones.has(url)) return;
@@ -111,15 +85,10 @@ export function record(url: string, img: HTMLImageElement): void {
 }
 
 /**
- * The measured tone of a logo, or null until it is known.
- * With `fetch` off, it waits for `record` to be called by the image on the page.
+ * The measured tone of a logo, or null until it is known: `record` is called by the image on the page. Nothing is downloaded for it.
  */
-export function useTone(url: string | null | undefined, fetch = true): Tone | null {
-  const tone = useSyncExternalStore(subscribe, () => (url ? tones.get(url) ?? null : null), () => null);
-  useEffect(() => {
-    if (fetch && url && !tones.has(url)) void analyse(url);
-  }, [url, fetch]);
-  return tone;
+export function useTone(url: string | null | undefined): Tone | null {
+  return useSyncExternalStore(subscribe, () => (url ? tones.get(url) ?? null : null), () => null);
 }
 
 /** On the dark page (the only one since 2026-12-16): "inv" flips a dark one-color logo to light. "plate" puts a very dark logo on a light tile. */

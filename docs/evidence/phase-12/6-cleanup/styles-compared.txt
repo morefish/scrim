@@ -1,0 +1,13 @@
+Every element's final styles under the old stylesheet and the new, on saved pages. 2026-12-28.
+Pages saved at 1440px, drawn at 1440 and 1000:
+44 pages, 67880 style sets compared, 90 differ
+80 mcs@1440.html 1440 I.dash d | font-family:"Mona Sans", "Mona Sans Fallback", sans-serif => figures, "Mona Sans", "Mona Sans Fallback", sans-serif ; font-size:13px => 21px ; font-style:normal => italic ; font-weight:400 => 800 ; line-height:13px => 21px
+10 event2@1440.html 1000 SPAN.mid | column-gap:16px => normal ; row-gap:16px => normal
+Pages saved at 390px, drawn at 700 and 360:
+44 pages, 68176 style sets compared, 90 differ
+80 mcs@390.html 700 I.dash d | font-family:"Mona Sans", "Mona Sans Fallback", sans-serif => figures, "Mona Sans", "Mona Sans Fallback", sans-serif ; font-size:13px => 21px ; font-style:normal => italic ; font-weight:400 => 800 ; line-height:13px => 21px
+10 event2@390.html 360 SPAN.mid | column-gap:10px => normal ; row-gap:10px => normal
+
+Pages:
+event2@1440 event@1440 eventlineup@1440 evload@1440 home@1440 homebusy@1440 homebusyopen@1440 homefail@1440 homegame@1440 homeload@1440 hometomorrow@1440 mcs@1440 mdota@1440 mlive2@1440 mlive@1440 mload@1440 mnone@1440 mup@1440 nowhere@1440 search@1440 searchnone@1440 team@1440 teamload@1440 new-event@1440 new-home@1440 new-homebusy@1440 new-hometomorrow@1440 new-mdota@1440 new-mlive@1440 new-mup@1440 new-player@1440 new-search@1440 new-team@1440 on-event@1440 on-home@1440 on-homebusy@1440 on-hometomorrow@1440 on-mdota@1440 on-mineedit@1440 on-mlive@1440 on-mup@1440 on-player@1440 on-search@1440 on-team@1440 
+(on-: following, Your teams and Hide scores switched on, with teams followed; new-: the same for a first visit)
