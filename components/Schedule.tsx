@@ -6,9 +6,10 @@ import { useRef, useState, type CSSProperties } from 'react';
 import { NOTHING, followsEvent, toggleEvent, type Following } from '../lib/following';
 import { DAY_OFFSETS, addDays, dayKey, dayRange, until } from '../lib/format';
 import { useHideScores } from '../lib/hide-scores';
-import { gameLabel, scheduleGroups, stageLabel, type ScheduleGroup } from '../lib/home';
+import { firstRows, gameLabel, rowsOf, scheduleGroups, stageLabel, type ScheduleGroup } from '../lib/home';
 import type { Match } from '../lib/types';
 import { changeFollowing } from '../lib/use-following';
+import { useGrow } from '../lib/use-grow';
 import { StarButton } from './Follow';
 import { GameIcon } from './GameMark';
 import { Logo } from './Logo';
@@ -47,7 +48,6 @@ function Group({ g, now, following, picked, opening }: { g: ScheduleGroup; now: 
         </div>
         <StarButton on={followsEvent(following, g.id)} name={g.name} onToggle={() => changeFollowing((f) => toggleEvent(f, event))} />
       </header>
-      {/* Every match, with no "Show all" (Collin, 2026-12-17). */}
       {g.matches.map((m, i) => <Row m={m} i={i} multi={multi} now={now} following={following} key={m.id} />)}
       {g.undecided ? (
         <p className="more still">
@@ -55,6 +55,18 @@ function Group({ g, now, following, picked, opening }: { g: ScheduleGroup; now: 
         </p>
       ) : null}
     </section>
+  );
+}
+
+/** A day's events: the first 10 matches, and more as the end scrolls near. */
+function Day({ id, groups, ...rest }: Omit<Parameters<typeof Group>[0], 'g'> & { id: string; groups: ScheduleGroup[] }) {
+  const total = rowsOf(groups);
+  const [count, end] = useGrow(total, id);
+  return (
+    <div>
+      {firstRows(groups, count).map((g) => <Group g={g} {...rest} key={g.id} />)}
+      {count < total ? <div ref={end} aria-hidden="true" /> : null}
+    </div>
   );
 }
 
@@ -113,9 +125,7 @@ export function Schedule({ now, day, onDay, game, matches, failed, following = N
           {[4, 3].map((n) => <div className="skel grp" style={{ '--rows': n } as CSSProperties} key={n} />)}
         </div>
       ) : groups.length ? (
-        <div key="day">
-          {groups.map((g) => <Group g={g} now={now} following={following} picked={moved} opening={opening} key={`${day}-${game}-${g.id}`} />)}
-        </div>
+        <Day id={`${day}-${game}`} groups={groups} now={now} following={following} picked={moved} opening={opening} key={`${day}-${game}`} />
       ) : (
         <div className="empty">
           <b>No {game ? `${gameLabel(game)} ` : ''}matches on {label}</b>

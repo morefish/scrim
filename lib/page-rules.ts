@@ -1,6 +1,6 @@
 // The rules of the team, player, and event pages, worked out from plain data. No React, no network.
 
-import { addDays, dayHeading, dayKey, dayOrDate } from './format';
+import { dayHeading, dayKey, dayOrDate } from './format';
 import { isStale } from './pandascore/normalize';
 import type { BracketMatch, Competitor, EventRef, Match } from './types';
 
@@ -166,10 +166,10 @@ export function stageNote(stage: { startsAt: string | null; endsAt: string | nul
 export interface DayGroup { key: string; title: string; matches: Match[] }
 
 /**
- * A stage's matches as the event page lists them. `ahead`: live now, earlier today, later today, then day by day; those with no
- * time last. `before`: the days that are over, latest first. A match that is over counts by the day it was played.
+ * A stage's matches as the event page lists them: live now, earlier today, later today, then day by day, those with no time, and
+ * last the days that are over, latest first. A match that is over counts by the day it was played.
  */
-export function stageDays(matches: Match[], now: Date): { ahead: DayGroup[]; before: DayGroup[] } {
+export function stageDays(matches: Match[], now: Date): DayGroup[] {
   const today = dayKey(now);
   const sorted = [...matches].sort((a, b) => (a.startsAt ?? '9').localeCompare(b.startsAt ?? '9') || a.id - b.id);
   const group = (key: string, title: string, list: Match[]): DayGroup[] => (list.length ? [{ key, title, matches: list }] : []);
@@ -177,29 +177,14 @@ export function stageDays(matches: Match[], now: Date): { ahead: DayGroup[]; bef
   const on = (day: string) => rest.filter((m) => m.startsAt && dayKey(m.startsAt) === day);
   const days = [...new Set(rest.flatMap((m) => (m.startsAt ? [dayKey(m.startsAt)] : [])))].sort();
   const whole = (day: string) => group(day, dayHeading(on(day)[0].startsAt as string, now), on(day));
-  return {
-    ahead: [
-      ...group('live', 'Live now', sorted.filter((m) => m.status === 'live')),
-      ...group('earlier', 'Earlier today', on(today).filter((m) => m.status === 'finished')),
-      ...group('later', 'Later today', on(today).filter((m) => m.status !== 'finished')),
-      ...days.filter((d) => d > today).flatMap(whole),
-      ...group('tbd', 'Time to be set', rest.filter((m) => !m.startsAt)),
-    ],
-    before: days.filter((d) => d < today).reverse().flatMap(whole),
-  };
-}
-
-/** How many of these days to show: whole days, until at least `least` matches show. */
-export function daysFor(groups: DayGroup[], least: number): number {
-  let [n, sum] = [0, 0];
-  while (n < groups.length && sum < least) sum += groups[n++].matches.length;
-  return n;
-}
-
-/** What the button for more results says: "Results from yesterday" for one day, "Earlier results" for more. */
-export function olderLabel(next: DayGroup[], now: Date): string {
-  if (next.length !== 1) return 'Earlier results';
-  return `Results from ${next[0].key === dayKey(addDays(now, -1)) ? 'yesterday' : next[0].title}`;
+  return [
+    ...group('live', 'Live now', sorted.filter((m) => m.status === 'live')),
+    ...group('earlier', 'Earlier today', on(today).filter((m) => m.status === 'finished')),
+    ...group('later', 'Later today', on(today).filter((m) => m.status !== 'finished')),
+    ...days.filter((d) => d > today).flatMap(whole),
+    ...group('tbd', 'Time to be set', rest.filter((m) => !m.startsAt)),
+    ...days.filter((d) => d < today).reverse().flatMap(whole),
+  ];
 }
 
 /** The match an event's header shows: one that is live (the first of `matches`), else the next with both teams known, else the latest result. */

@@ -140,6 +140,7 @@ const follow = {
 /**
  * The stream: a big screen with a play button while it can be watched, and one slim line when it cannot (a match that is over, or
  * not on yet). Nothing is loaded from a stream site until the visitor presses play.
+ * Once a match is over only a recording is offered, never the channel it was on; with none, there is nothing here (Collin, 2026-12-28).
  */
 function Watch({ m, now }: { m: Match; now: Date }) {
   // The stream being played. It keeps playing when the match ends, until the visitor leaves the page.
@@ -153,9 +154,10 @@ function Watch({ m, now }: { m: Match; now: Date }) {
   const over = m.status === 'finished';
   // The stream is on around the match (Collin, 2026-12-09): from 15 minutes before the start, and for 10 minutes after the end.
   const on = aroundMatch(m, now);
-  const names = streamNames(m.streams);
-  const languages = streamLanguages(m.streams);
-  const name = (s: Stream) => names[m.streams.findIndex((x) => x.url === s.url)] ?? `${hostName(s.host)} · ${languageName(s.language)}`;
+  const offered = over && !on ? here : m.streams;
+  const names = streamNames(offered);
+  const languages = streamLanguages(offered);
+  const name = (s: Stream) => names[offered.findIndex((x) => x.url === s.url)] ?? `${hostName(s.host)} · ${languageName(s.language)}`;
 
   // "Watch live" on the home page leaves a note of the match it was pressed for. The visitor has already asked to watch,
   // so the stream starts as the page opens. The note is read once, here, and cleared.
@@ -169,6 +171,8 @@ function Watch({ m, now }: { m: Match; now: Date }) {
   useEffect(() => {
     if (playing && document.activeElement === document.body) frame.current?.focus({ preventScroll: true });
   }, [playing]);
+
+  if (over && !on && !playing && !best) return null;
 
   // Nothing is loaded from a stream site until the visitor presses play.
   const src = playing ? playerAddress(playing, window.location.hostname) : null;
@@ -188,7 +192,7 @@ function Watch({ m, now }: { m: Match; now: Date }) {
     );
   } else if (m.status === 'canceled') screen = say('This match was called off', 'It will not be played.');
   else if (m.status === 'postponed') screen = say('This match was postponed', 'A new time has not been set yet.');
-  else if (!first) screen = say('No stream listed', over ? 'None was listed for this match.' : 'This event has not listed one yet.');
+  else if (!first) screen = say('No stream listed', 'This event has not listed one yet.');
   else if (m.status === 'live' || on) {
     screen = best ? (
       <button className="playbtn" type="button" aria-label={`Play the stream: ${name(best)}`} onClick={() => setPlaying(best)} {...follow}>
@@ -198,12 +202,12 @@ function Watch({ m, now }: { m: Match; now: Date }) {
       </button>
     ) : say(`This stream plays on ${hostName(first.host)}`, 'It cannot be shown inside this page. The link opens it.');
   } else if (over) {
-    screen = best ? (
+    screen = best && (
       <button className="playbtn" type="button" aria-label={`Play the replay: ${name(best)}`} onClick={() => setPlaying(best)}>
         <span className="play"><BigPlayIcon /></span>
         <span><b>Watch the replay</b><small>The {hostName(best.host)} recording of the broadcast. It can start before this match does.</small></span>
       </button>
-    ) : say('This match has ended', `${hostName(first.host)} shows the channel, not a replay of this match.`);
+    );
   } else {
     screen = playerAddress(first, 'localhost')
       ? say(`The ${first.official ? 'official ' : ''}stream plays here once the match is live`, place(first))
@@ -214,9 +218,9 @@ function Watch({ m, now }: { m: Match; now: Date }) {
     // One tree whichever it is, so a stream that is playing goes on when the match ends.
     <div className={cn('watchbox', !big && 'slim')}>
       <section className={cn('player', src ? 'on' : !big && 'idle')} aria-label="Stream">{screen}</section>
-      {m.streams.length ? (
+      {offered.length ? (
         <div className="pl-bar">
-          {m.streams.map((s, i) => {
+          {offered.map((s, i) => {
             // The language beside the site's icon (Collin, 2026-12-17); a site with no icon is named. The spoken name and the
             // tooltip keep the site.
             const text = hasSiteIcon(s.host) ? languages[i] : name(s);

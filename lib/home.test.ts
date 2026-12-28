@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { NOTHING, teamCard, toggleEvent, togglePlayer, toggleTeam, type Following } from './following';
 import { addDays, dayKey, dayName, dayOrDate, dayRange, shortDate, until } from './format';
-import { GAMES, eventRows, eventStage, followRows, formatLabel, gameLabel, gameMark, isTop, justEnded, languageName, liveCounts, liveGame, liveRoom, lost, nextUp, onAir, overlay, scheduleGroups, seriesLength, shownGame, splitLive, stageLabel, streamOn, suggestTeams, tabOrder, upcomingEvents, watchLinks } from './home';
+import { GAMES, eventRows, eventStage, firstRows, followRows, formatLabel, gameLabel, gameMark, isTop, justEnded, languageName, liveCounts, liveGame, liveRoom, lost, nextUp, onAir, overlay, rowsOf, scheduleGroups, seriesLength, shownGame, splitLive, stageLabel, streamOn, suggestTeams, tabOrder, upcomingEvents, watchLinks } from './home';
 import { seriesToEvents, toMatch } from './pandascore/normalize';
 import type { RawMatch, RawSerieFull } from './pandascore/raw';
 import type { EventSummary, Match } from './types';
@@ -245,6 +245,16 @@ describe('schedule', () => {
     expect(order([one(1, 'upcoming', 'd', '2026-12-08T12:00:00Z'), one(2, 'upcoming', 's', '2026-12-08T18:00:00Z')])).toEqual([2, 1]);
     // Only the smaller one is on now: it leads until the bigger one starts.
     expect(order([one(1, 'live', 'c', '2026-12-08T12:00:00Z'), one(2, 'upcoming', 'a', '2026-12-08T18:00:00Z')])).toEqual([1, 2]);
+  });
+
+  it('draws the first rows of a day, cutting an event short, and all of them once there is room', () => {
+    const groups = [{ id: 1, matches: day.slice(0, 3), undecided: 2 }, { id: 2, matches: [], undecided: 4 }, { id: 3, matches: day.slice(3, 5), undecided: 0 }];
+    const shape = (n: number) => firstRows(groups, n).map((g) => [g.id, g.matches.length, g.undecided]);
+    expect(rowsOf(groups)).toBe(6);
+    expect(shape(2)).toEqual([[1, 2, 0]]);
+    expect(shape(3)).toEqual([[1, 3, 2]]);
+    expect(shape(5)).toEqual([[1, 3, 2], [2, 0, 4], [3, 1, 0]]);
+    expect(firstRows(groups, 6)).toEqual(groups);
   });
 
   it('lists every match of the day, and only one game\'s when a tab is chosen', () => {

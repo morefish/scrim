@@ -4,7 +4,7 @@
 
 import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { bracketRows, bracketSections, countryName, currentStage, daysFor, eventMatch, eventsOf, facing, flagOf, form, headSize, liquipedia, matchName, olderLabel, parseId, prizeText, roleName, splitMatches, stageDays, stageNote, stageOrder, stageRefresh, stageRounds, waitingFor } from './page-rules';
+import { bracketRows, bracketSections, countryName, currentStage, eventMatch, eventsOf, facing, flagOf, form, headSize, liquipedia, matchName, parseId, prizeText, roleName, splitMatches, stageDays, stageNote, stageOrder, stageRefresh, stageRounds, waitingFor } from './page-rules';
 import { toBracket, toEvents, toMatch } from './pandascore/normalize';
 import type { RawBracketMatch, RawMatch, RawTournament } from './pandascore/raw';
 import type { BracketMatch, Match } from './types';
@@ -294,15 +294,10 @@ describe('a stage, as the event page shows it (Phase 12)', () => {
     expect(stageNote(dates(null, null), null, false, NOW)).toBe('');
   });
 
-  it('lists live matches first, then today and the days after, and keeps earlier days apart', () => {
+  it('lists live matches first, then today and the days after, and earlier days last', () => {
     const at = (id: number, days: number, hours: number, change: Partial<Match>) => game(id, a, b, { startsAt: new Date(NOW.getTime() + days * 86_400_000 + hours * 60_000).toISOString(), ...change });
-    const { ahead, before } = stageDays([at(1, -2, 0, {}), at(2, -1, 0, {}), at(3, 0, -5, {}), at(4, 0, -1, { status: 'live' }), at(5, 0, 5, { status: 'upcoming' }), at(6, 1, 0, { status: 'upcoming' }), game(7, a, b, { status: 'upcoming', startsAt: null })], NOW);
-    expect(ahead.map((g) => [g.title, g.matches.map((m) => m.id)])).toEqual([['Live now', [4]], ['Earlier today', [3]], ['Later today', [5]], ['Tomorrow', [6]], ['Time to be set', [7]]]);
-    expect(before.map((g) => g.matches[0].id)).toEqual([2, 1]);
-    expect(olderLabel(before.slice(0, 1), NOW)).toBe('Results from yesterday');
-    expect(olderLabel(before.slice(1), NOW)).toBe('Results from Fri, Dec 4');
-    expect(olderLabel(before, NOW)).toBe('Earlier results');
-    expect([daysFor(ahead, 1), daysFor(ahead, 3), daysFor(ahead, 99), daysFor([], 3)]).toEqual([1, 3, 5, 0]);
+    const days = stageDays([at(1, -2, 0, {}), at(2, -1, 0, {}), at(3, 0, -5, {}), at(4, 0, -1, { status: 'live' }), at(5, 0, 5, { status: 'upcoming' }), at(6, 1, 0, { status: 'upcoming' }), game(7, a, b, { status: 'upcoming', startsAt: null })], NOW);
+    expect(days.map((g) => [g.title, g.matches.map((m) => m.id)])).toEqual([['Live now', [4]], ['Earlier today', [3]], ['Later today', [5]], ['Tomorrow', [6]], ['Time to be set', [7]], ['Yesterday', [2]], ['Fri, Dec 4', [1]]]);
   });
 
   it('picks the match for the header: live, then the next with both teams known, then the latest result', () => {

@@ -17,7 +17,7 @@ import { useTitle } from '../lib/use-title';
 import { FollowChip } from './Follow';
 import { useTeamColor } from './Logo';
 import { pageArrival } from './Motion';
-import { Back, EventList, Form, HeadLogo, HeadMatch, Liquipedia, MatchList, PAGE_QUERY, PageFrame, PageHead, Part, Quiet, Roster, Waiting, pagePressed } from './PageParts';
+import { Back, EventList, Form, HeadLogo, HeadMatch, Liquipedia, MatchLists, PAGE_QUERY, PageFrame, PageHead, Part, Quiet, Roster, Waiting, pagePressed } from './PageParts';
 
 export function TeamView({ id }: { id: number }) {
   const clock = useNow();
@@ -77,10 +77,8 @@ export function TeamView({ id }: { id: number }) {
         {page ? (
           <div className="mgrid">
             <div className="mcol">
-              {/* All of them: a list that grew as it scrolled would keep the results below out of reach. */}
-              {later.length ? <MatchList title="After that" matches={later} who={team} now={now} part="upcoming" none="" moves={moves} /> : null}
-              <MatchList
-                title="Results" matches={lists ? lists.results : null} who={team} now={now} limit={10} part="results" moves={moves}
+              <MatchLists
+                id={href} later={later} results={lists ? lists.results : null} title="Results" who={team} now={now} moves={moves} key={href}
                 none={lists && !next ? 'No matches are listed for this team.' : 'No results are listed yet.'}
               />
             </div>

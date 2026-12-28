@@ -191,7 +191,7 @@ svg{display:block;flex:none}
 .lg.face img{border-radius:50%;object-fit:cover;background:var(--sf3)}
 /* A player with no photo: a blank profile picture (2026-12-08). Its shoulders are drawn inside the circle, not clipped to it,
    so nothing hides the team light behind the big one on a player's page. */
-.lg.face.blank{background:var(--sf3);border-radius:50%;box-shadow:inset 0 0 0 1px var(--ln)}
+.lg.face.blank{overflow:hidden;background:var(--sf3);border-radius:50%;box-shadow:inset 0 0 0 1px var(--ln)}
 .lg.face.blank svg{width:100%;height:100%;fill:color-mix(in oklab,var(--t3),var(--sf3) 30%)}
 /* A country's flag in a line of text (flag-icons, 4:3), in place of the country's name. A faint edge keeps white flags visible. */
 .flag{width:1.333em;height:1em;flex:none;border-radius:2px;box-shadow:inset 0 0 0 1px oklch(0 0 0 / .14);vertical-align:-.15em;margin-right:.45em}
@@ -804,7 +804,7 @@ main.in-back{--in-x:-24px}
   .slim .pl-bar{margin:0 -10px}
 
   /* ----- lineups: the two teams face each other across the middle of the column ----- */
-  .lineups{margin-top:56px}
+  .lineups:not(:first-child){margin-top:56px}
   .lu-wait{height:392px}
   .lus{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:20px}
   .lu{min-width:0}
@@ -820,7 +820,7 @@ main.in-back{--in-x:-24px}
   .pt .flag{margin-right:7px;font-size:12px}
   .face{display:grid;place-items:center;flex:none;width:64px;height:64px;border-radius:14px;overflow:hidden;background:var(--team);transition:transform .3s var(--out)}
   .face img{width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:transform .4s var(--out)}
-  .face i{font-style:normal;font-size:28px;font-weight:800;font-stretch:125%;color:oklch(1 0 0 / .85)}
+  .face svg{width:100%;height:100%;fill:oklch(1 0 0 / .5);transition:transform .4s var(--out)}
 
   /* ----- the other matches: the home page's row, for a narrow column ----- */
   .mns{margin-top:8px}
@@ -873,7 +873,7 @@ main.in-back{--in-x:-24px}
     .playbtn:active .play{transform:scale(.92)!important}
     .chan:hover{color:#fff;background:var(--lift)}
     .slim .chan:hover{background:#2a2a2a}
-    .pn:hover .face img{transform:scale(1.1)}
+    .pn:hover .face :is(img,svg){transform:scale(1.1)}
     .lu .pn:hover .pt{transform:translateX(6px)}
     .lu:first-child .pn:hover .pt{transform:translateX(-6px)}
     .mn:hover .ro b{transform:none;transition:transform .36s var(--out)}
@@ -965,7 +965,7 @@ main.in-back{--in-x:-24px}
     .play svg{width:34px;height:34px}
     .pl-bar .note{width:100%;margin:2px 10px 0}
     .watchbox.slim{padding:14px 16px;border-radius:14px}
-    .lineups,.match .mrail{margin-top:44px}
+    .lineups:not(:first-child),.match .mrail{margin-top:44px}
     .lu-wait{height:312px}
     .lus{gap:16px;margin-top:16px}
     .pn,.lu:first-child .pn{flex-direction:row;gap:10px;text-align:left;font-size:15px;line-height:19px}
@@ -973,7 +973,6 @@ main.in-back{--in-x:-24px}
     .lu:first-child .pt small{justify-content:flex-start}
     .pt small{line-height:17px}
     .face{width:48px;height:48px;border-radius:11px}
-    .face i{font-size:21px}
     .part .lu .pt,.part .lu:first-child .pt{--from:-18px}
     .mn{grid-template-columns:44px minmax(0,1fr) 26px 58px 26px minmax(0,1fr);gap:8px;margin:0 -16px;padding:0 16px;border-radius:0}
     .mn .lg{--s:26px}
@@ -1035,7 +1034,7 @@ main.in-back{--in-x:-24px}
   .em.cut img{width:100%;height:100%;object-fit:contain;object-position:50% 100%}
   .em.tile{display:grid;place-items:center;overflow:hidden;border-radius:24px;background:oklch(0 0 0 / .25)}
   .em.tile img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
-  .em.tile i{font-size:88px;font-weight:800;font-stretch:125%;font-style:normal;line-height:1}
+  .em.tile svg{width:100%;height:100%;fill:oklch(1 0 0 / .5)}
   /* While the match beside it is not known, only a dash waits there. */
   .hd-wait{align-self:center;justify-self:center;width:34px;height:20px;background:oklch(1 0 0 / .4);animation:dash-wait 1.2s ease-in-out infinite}
   .hd-dash{position:absolute;left:var(--seam);top:50%;width:44px;height:24px;margin:-12px 0 0 -22px;background:#fff;opacity:0;pointer-events:none}
@@ -1170,9 +1169,6 @@ main.in-back{--in-x:-24px}
   .mday h3{display:flex;align-items:center;gap:9px;margin-bottom:4px;font-size:15px;line-height:20px;font-weight:700}
   .mn.bare{grid-template-columns:minmax(0,1fr) 28px 64px 28px minmax(0,1fr);height:44px}
   .mn.bare .lg{--s:26px}
-  .match .more{display:flex;align-items:center;gap:12px;width:calc(100% + 24px);height:48px;margin:12px -12px 0;padding:0 12px;border-radius:10px;font-weight:600;text-align:left}
-  .more svg{width:20px;height:20px;transition:translate .3s var(--out)}
-  .match .more:active{transform:scale(.99)}
   .match .quiet.still{font-size:13px}
 
   /* ----- the bracket: the columns of the same grid, winners move right ----- */
@@ -1272,10 +1268,8 @@ main.in-back{--in-x:-24px}
     .sr:hover .tn,.tm:hover .tn{transform:translateX(7px)}
     :is(.sr,.tm):hover .lg{transform:translateX(4px) scale(1.14)}
     .sr:hover :is(.gs,.rc,.rd){transform:translateX(-4px)}
-    .pf:hover .face img{transform:scale(1.14)}
+    .pf:hover .face :is(img,svg){transform:scale(1.14)}
     .pf:hover .pt{transform:translateY(-3px)}
-    .match .more:hover{background:var(--lift)}
-    .match .more:hover svg{translate:0 3px}
     .mrail .erow:hover::before{transform:none}
   }
   .hr:has(> .mlink:active){transform:scale(.98)}
@@ -1326,7 +1320,6 @@ main.in-back{--in-x:-24px}
     .phead.k-event .em .lg{--s:76px}
     .em.cut{right:0;width:min(170px,100vw - 220px);height:192px;border-radius:0}
     .em.tile{border-radius:16px}
-    .em.tile i{font-size:44px}
     /* The same room beside a cut-out and a framed photo: which one it is, is only known once it has loaded. */
     .k-player .hl{min-height:240px}
     .phead.k-player h1{position:relative;z-index:1;max-width:calc(100% - 130px);font-size:min(var(--fs) * 1px,var(--fs) * (100vw - 194px) / 196)}
@@ -1386,7 +1379,6 @@ main.in-back{--in-x:-24px}
     .pf .pt small{display:none}
     .teams{grid-template-columns:minmax(0,1fr)}
     .mn.bare{grid-template-columns:minmax(0,1fr) 26px 64px 26px minmax(0,1fr);height:44px}
-    .match .more{width:calc(100% + 32px);margin:12px -16px 0;padding:0 16px}
     .bk-sec{margin:14px 0 0;padding:0;overflow:visible}
     .bk-rounds,.bk-rounds[style]{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
     .bk-cell{flex:none}

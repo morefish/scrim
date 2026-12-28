@@ -808,6 +808,8 @@ Today's layout with its own identity: a neutral near-black ground, team colours 
 - **Changed with the speed step (2026-12-27):** the server keeps the live list 20 seconds (it was 30) and Vercel's network 10 more, so visitors share it; the page still asks every 30. The sum stays within the 60 seconds of section 2, rule 2.
 - **STOP** after the speed step, the home page, the match page, the other pages, and before going live.
 
+**Changed after it went live (Collin, 2026-12-28):** a player with no picture has a generic silhouette; long lists of matches start with 10 rows and grow by 5 as they scroll; a finished match offers only a recording, never the channel it was on, and nothing when there is none. This replaces "Channel" links after a match (Phase 5) and the schedule showing a whole day at once.
+
 ### Later (not scheduled, not approved)
 Installable (home-screen) app. Push notifications. Accounts and favorite sync. Fighting games and battle royales via start.gg (Street Fighter 6 and Tekken 8 were built as Phase 10, then shelved before the deploy, maybe for a separate fighting-game site: Collin, 2026-12-08; the work is on the local branch `fighting-games`). Deadlock (Collin, 2026-12-08: "eventually it will be added"). Player photos where PandaScore has none (Collin, 2026-12-08). Both were planned through Liquipedia's data API, which refused us free access on 2026-12-10, so neither has a source now. Dota 2 deep stats via OpenDota. Calendar export. Public launch and licensing review.
 

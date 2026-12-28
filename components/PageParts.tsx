@@ -23,7 +23,7 @@ import { GameIcon } from './GameMark';
 import { GameTabs } from './GameTabs';
 import { growPage, type PageStub } from './grow';
 import { BackIcon } from './icons';
-import { Logo, Portrait, useTeamColor, useTeamColors } from './Logo';
+import { Logo, Portrait, Silhouette, useTeamColor, useTeamColors } from './Logo';
 import { MatchLink } from './MatchLink';
 import { Clock, LiveDot } from './MatchRow';
 import { Main, Score, goingBack, pageArrival, useArrive } from './Motion';
@@ -162,12 +162,12 @@ export function HeadMatch({ m, mine, now }: { m: Match; mine: Competitor | null;
 /** A team's or an event's logo, big in the header. */
 export const HeadLogo = ({ of }: { of: Parameters<typeof Logo>[0]['of'] }) => <span className="em"><Logo of={of} full under /></span>;
 
-/** A player in the header. A cut-out photo stands on the card and out above it; any other sits in a frame; with none, the first letter of the name. */
-export function HeadPhoto({ name, photo }: { name: string; photo: string | null }) {
+/** A player in the header. A cut-out photo stands on the card and out above it; any other sits in a frame; with none, the blank profile picture. */
+export function HeadPhoto({ photo }: { photo: string | null }) {
   const kind = useCutout(photo);
   if (photo && kind === null) return <span className="em" />;
   if (photo && kind === 'cut') return <span className="em cut"><img src={photo} alt="" /></span>;
-  return <span className="em tile">{photo && kind === 'framed' ? <img src={photo} alt="" /> : <i>{name.charAt(0).toUpperCase()}</i>}</span>;
+  return <span className="em tile">{photo && kind === 'framed' ? <img src={photo} alt="" /> : <Silhouette />}</span>;
 }
 
 /** The last few results as small squares, latest first. */
@@ -267,22 +267,35 @@ export function SideRow({ m, who, now, i = 0 }: { m: Match; who: Competitor | nu
   );
 }
 
-/**
- * A list of coming matches or results. A long one starts with `limit` rows, and more join as its end scrolls near:
- * no "Show all" button (Collin, 2026-12-17). Null means it could not be loaded.
- */
-export function MatchList({ title, matches, who, now, limit = Infinity, part, none, moves }: {
-  title: string; matches: Match[] | null; who: Competitor | null; now: Date; limit?: number; part: string; none: string; moves: boolean;
+/** A list of coming matches or results. Null means it could not be loaded. */
+function MatchList({ title, matches, who, now, part, none, moves }: {
+  title: string; matches: Match[] | null; who: Competitor | null; now: Date; part: string; none?: string; moves: boolean;
 }) {
-  const [count, end] = useGrow(matches?.length ?? 0, limit);
-  const shown = matches ? matches.slice(0, count) : [];
   return (
     <Part name={part} title={title} moves={moves}>
       {!matches ? <Quiet>These matches are unavailable right now.</Quiet>
         : !matches.length ? <Quiet>{none}</Quiet>
-        : <div className="srows">{shown.map((m, i) => <SideRow m={m} who={who} now={now} i={i} key={m.id} />)}</div>}
-      {matches && count < matches.length ? <div className="grow-end" ref={end} aria-hidden="true" /> : null}
+        : <div className="srows">{matches.map((m, i) => <SideRow m={m} who={who} now={now} i={i} key={m.id} />)}</div>}
     </Part>
+  );
+}
+
+/**
+ * A team's or a player's matches: those to come, then `results`. The two grow as one list (`useGrow`), so the results wait
+ * until every coming match is drawn, and are never pushed down the screen. `id` is the page's address.
+ */
+export function MatchLists({ id, later, results, title, none, ...rest }: {
+  id: string; later: Match[]; results: Match[] | null; title: string; none: string; who: Competitor; now: Date; moves: boolean;
+}) {
+  const total = later.length + (results?.length ?? 0);
+  const [count, end] = useGrow(total, id);
+  const left = count - later.length;
+  return (
+    <>
+      {later.length ? <MatchList title="Upcoming" matches={later.slice(0, count)} part="upcoming" {...rest} /> : null}
+      {left > 0 || (left === 0 && !results?.length) ? <MatchList title={title} matches={results && results.slice(0, left)} part="results" none={none} {...rest} /> : null}
+      {count < total ? <div ref={end} aria-hidden="true" /> : null}
+    </>
   );
 }
 

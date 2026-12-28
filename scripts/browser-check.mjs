@@ -206,6 +206,21 @@ try {
     console.log(`  saved ${name}.png`);
   };
   const settle = () => wait(2500); // images, logo colors, and the color fade
+  // A long list starts with 10 rows and grows by 5 as its end comes near (Collin, 2026-12-28). Scrolls down a screen at a time to the page's end
+  // and gives the rows counted after each change.
+  const scrollToEnd = async (rows) => {
+    const seen = [await js(rows)];
+    await js('scrollTo(0, 0)');
+    for (let i = 0; i < 80; i++) {
+      await js('scrollBy(0, 700)');
+      await wait(300);
+      const n = await js(rows);
+      if (n !== seen[seen.length - 1]) seen.push(n);
+      if (await js('innerHeight + scrollY >= document.documentElement.scrollHeight - 2')) { await wait(600); const last = await js(rows); if (last === seen[seen.length - 1]) break; seen.push(last); }
+    }
+    await js('scrollTo(0, 0)');
+    return seen;
+  };
   // The word "tier" is kept off the site (Collin, 2026-12-09: "I don't think it's necessary for users to see"). The data keeps it for ordering.
   // Looks at the words on the page and at the names read out to screen readers.
   const noTier = async (where) => {
@@ -389,6 +404,15 @@ try {
   await until(`!!document.querySelector('.sched .grp:not(.skel), .sched .empty')`, 'tomorrow to load');
   await settle();
   console.log(`  day: ${await js(`document.querySelector('.day[aria-pressed=true]').innerText`)} | events: ${await js(`document.querySelectorAll('.sched .grp').length`)} | rows: ${await js(`document.querySelectorAll('.sched .row').length`)} | rows with a start time: ${await js(`document.querySelectorAll('.sched .row.up').length`)}`);
+  // The first rows only, then more as the page scrolls, to the last match of the day.
+  {
+    const from = new Date(); from.setHours(0, 0, 0, 0); from.setDate(from.getDate() + 1); const to = new Date(from); to.setDate(to.getDate() + 1);
+    const want = (await api(`/api/matches?from=${from.toISOString()}&to=${to.toISOString()}`)).matches.filter((m) => m.sides.length && m.status !== 'canceled' && m.status !== 'postponed').length;
+    const grown = await scrollToEnd(`document.querySelectorAll('.sched .row').length`);
+    console.log(`  rows drawn as the page scrolls down: ${grown.join(' → ')} | the data has ${want}`);
+    if (grown.at(-1) !== want) throw new Error(`scrolled to its end, tomorrow shows ${grown.at(-1)} of ${want} matches`);
+    if (want > 25 && grown[0] > 20) throw new Error(`tomorrow drew ${grown[0]} rows before the page was scrolled`);
+  }
   await noTier("tomorrow's schedule");
   await shot('home-desktop-tomorrow-full', true);
   await js(`document.querySelectorAll('.day')[1].click()`);
@@ -1021,6 +1045,13 @@ try {
     if (shown.join() !== expected.join()) throw new Error('the games under the score do not match the data');
     if (p.score.join() !== finished.sides.map((s) => s.score).join() || p.dimmed[finished.winner] || !p.dimmed[1 - finished.winner]) throw new Error('the final score is wrong, or the wrong side has lost its colour');
     if (!/Final/.test(p.middle)) throw new Error('a finished match does not say Final');
+    // Only a recording is offered, never the channel it was on, and nothing at all when there is none (Collin, 2026-12-28).
+    // Not so in the 10 minutes after the end, when the stream is still on.
+    if (Date.now() - Date.parse(finished.endedAt) > 11 * 60_000) {
+      const replays = finished.streams.filter((s) => /^https:\/\/www\.youtube\.com\/embed\//.test(s.embedUrl ?? '')).length;
+      console.log(`  recordings in the data: ${replays} of ${finished.streams.length} streams | offered: ${p.chips.join(', ') || 'none'} | the place for the stream: ${p.screen ?? 'not there'}`);
+      if (p.chips.length !== replays || p.chips.some((c) => c.includes('link out')) || !!p.screen !== replays > 0) throw new Error('a finished match offers something other than its recordings');
+    }
     await shot('match-finished-desktop');
     await shot('match-finished-desktop-full', true);
     if (await js(`!!document.querySelector('.playbtn')`)) {
@@ -1217,21 +1248,6 @@ try {
   const text = (selector) => js(`${tidy}(document.querySelector(${JSON.stringify(selector)}))`);
   // One row of results in words: "W | Opponent | 2 – 0 | event · stage | date". Read part by part, so a logo drawn as initials adds nothing.
   const rowWords = `((r) => ['.smark', '.sopp .nm', '.ssc', '.sev', '.sdate'].map((s) => r.querySelector(s)?.innerText.replace(/\\s+/g, ' ').trim() ?? '').filter(Boolean).join(' | '))`;
-  // A long list of results grows as its end comes near (Collin, 2026-12-17). Scrolls down a screen at a time to the page's end
-  // and gives the rows counted after each change.
-  const scrollToEnd = async (rows) => {
-    const seen = [await js(rows)];
-    await js('scrollTo(0, 0)');
-    for (let i = 0; i < 80; i++) {
-      await js('scrollBy(0, 700)');
-      await wait(300);
-      const n = await js(rows);
-      if (n !== seen[seen.length - 1]) seen.push(n);
-      if (await js('innerHeight + scrollY >= document.documentElement.scrollHeight - 2')) { await wait(600); const last = await js(rows); if (last === seen[seen.length - 1]) break; seen.push(last); }
-    }
-    await js('scrollTo(0, 0)');
-    return seen;
-  };
   // Nothing in the top right of any section on these pages (Collin, 2026-12-17): its title stands alone.
   const notes = `[...document.querySelectorAll('main [data-part] > h2.ttl')].filter((h) => h.children.length || h.previousElementSibling).map((h) => h.innerText.replace(/\\s+/g, ' ').trim())`;
   const onPhone = async (what, name) => {
@@ -1245,8 +1261,8 @@ try {
     if (w.page > w.screen) throw new Error(`${what} scrolls sideways on a phone`);
   };
   const eventReady = (id) => until(`document.querySelector('.mp')?.dataset.event === '${id}' && !!document.querySelector('.stage[data-stage] [data-part]')`, `the page of event ${id}`, 30_000);
-  const teamReady = (id) => until(`document.querySelector('.mp')?.dataset.team === '${id}' && !!document.querySelector('[data-part=results] :is(.srow, .mini, .quiet)')`, `the page of team ${id}`, 30_000);
-  const playerReady = (id) => until(`document.querySelector('.mp')?.dataset.player${id ? ` === '${id}'` : ''} && !!document.querySelector('[data-part=results] :is(.srow, .mini, .quiet)')`, 'the player page', 30_000);
+  const teamReady = (id) => until(`document.querySelector('.mp')?.dataset.team === '${id}' && !!document.querySelector('[data-part=results] :is(.srow, .quiet), [data-part=upcoming] .srow')`, `the page of team ${id}`, 30_000);
+  const playerReady = (id) => until(`document.querySelector('.mp')?.dataset.player${id ? ` === '${id}'` : ''} && !!document.querySelector('[data-part=results] :is(.srow, .quiet), [data-part=upcoming] .srow')`, 'the player page', 30_000);
   const openStage = async (e, stage) => {
     // The blocks stand in the order played, groups by letter; found by its name, and by its number among stages of the same name.
     const nth = e.stages.filter((s) => s.name === stage.name).findIndex((s) => s.id === stage.id);
@@ -1332,21 +1348,13 @@ try {
       if (JSON.stringify(t.rows) !== JSON.stringify(want)) throw new Error(`the standings of ${e.name} do not match the data`);
       if (t.notes.length) throw new Error(`a card on the event page of ${e.name} has a note in its top right`);
       if (/\bteams?\b/.test(`${t.facts} ${t.stageLine}`)) throw new Error(`the event page of ${e.name} still gives its number of teams`);
-      // Whole days at a time: what is on and next first, results behind a button (Phase 12). Pressed to the end, every match shows.
-      const total = (data.matches ?? []).filter((m) => m.status === 'live' || m.status === 'finished').length;
+      // What is on and next first, then what has been: the first 10, and more as the page scrolls (Collin, 2026-12-28). At its end every match shows.
+      const total = data.matches?.length ?? 0;
       if (total && (!t.matches || !t.days.length)) throw new Error(`the Matches of ${e.name} are empty, for ${total} in the data`);
-      const presses = [];
-      let listed = t.matches;
-      while (presses.length < 40) {
-        const label = await js(`document.querySelector('[data-part=matches] button.more')?.innerText.trim() ?? null`);
-        if (!label) break;
-        await js(`document.querySelector('[data-part=matches] button.more').click()`);
-        await until(`document.querySelectorAll('[data-part=matches] .mn').length !== ${listed}`, 'more matches to show', 5_000);
-        listed = await js(`document.querySelectorAll('[data-part=matches] .mn').length`);
-        presses.push(`"${label}" ${listed}`);
-      }
-      console.log(`    the buttons under the matches: ${presses.join(', ') || 'none'} | played or being played in the data: ${total}`);
-      if (listed < total) throw new Error(`with every button pressed, the Matches of ${e.name} show ${listed}, and ${total} have been played`);
+      const listed = await scrollToEnd(`document.querySelectorAll('[data-part=matches] .mn').length`);
+      console.log(`    matches drawn as the page scrolls down: ${listed.join(' → ')}`);
+      if (listed.at(-1) < total) throw new Error(`scrolled to its end, the Matches of ${e.name} show ${listed.at(-1)} of ${total}`);
+      if (await js(`!!document.querySelector('[data-part=matches] button')`)) throw new Error(`the Matches of ${e.name} still have a button`);
       // The table names every team, so a list of teams stands beside it only when there is no table.
       if (t.teams !== (t.rows.length ? 0 : table.lineups.length)) throw new Error(`${table.name} lists ${t.teams} teams, with a table of ${t.rows.length}`);
       if (t.rows.length) seen.tables++;
@@ -1500,12 +1508,12 @@ try {
     const grown = await scrollToEnd(`document.querySelectorAll('[data-part=results] .srow').length`);
     console.log(`      results drawn as the page scrolls down: ${grown.join(' → ')} | the data has ${teamData.results?.length ?? 'none'}`);
     if (grown[grown.length - 1] < (teamData.results?.length ?? 0)) throw new Error(`scrolled to its end, the team page of ${teamData.team.name} shows ${grown[grown.length - 1]} of ${teamData.results.length} results`);
-    // Each player's country is a flag, named on hover, in place of its name; a player with no photo has the first letter of their name (Phase 12).
-    const people = await js(`[...document.querySelectorAll('[data-part=roster] .roster li')].map((li) => ({ flag: li.querySelector('.flag')?.getAttribute('aria-label') ?? null, line: li.querySelector('.pt small')?.innerText ?? '', photo: !!li.querySelector('.face img'), letter: li.querySelector('.face i')?.innerText.trim() ?? '' }))`);
+    // Each player's country is a flag, named on hover, in place of its name; a player with no photo has the blank profile picture (Collin, 2026-12-28).
+    const people = await js(`[...document.querySelectorAll('[data-part=roster] .roster li')].map((li) => ({ flag: li.querySelector('.flag')?.getAttribute('aria-label') ?? null, line: li.querySelector('.pt small')?.innerText ?? '', photo: !!li.querySelector('.face img'), blank: !!li.querySelector('.face svg') }))`);
     const flags = people.filter((p) => p.flag);
     const flagged = teamData.team.players.filter((p) => p.active && hasFlag(p.country)).length;
-    console.log(`      flags: ${flags.length} of ${flagged} players whose country has one (${flags.map((p) => p.flag).join(', ') || 'none'}) | photos: ${people.filter((p) => p.photo).length} | first letters: ${people.filter((p) => p.letter).length}`);
-    if (people.some((p) => !p.photo && !p.letter)) throw new Error('a player in the roster has neither a photo nor a letter');
+    console.log(`      flags: ${flags.length} of ${flagged} players whose country has one (${flags.map((p) => p.flag).join(', ') || 'none'}) | photos: ${people.filter((p) => p.photo).length} | blank pictures: ${people.filter((p) => p.blank).length}`);
+    if (people.some((p) => !p.photo && !p.blank)) throw new Error('a player in the roster has neither a photo nor the blank picture');
     if (flags.some((p) => p.line.includes(p.flag))) throw new Error('a roster line shows its country both as a flag and in words');
     if (flags.length !== flagged) throw new Error(`the roster shows ${flags.length} flags where the data has ${flagged} countries with a flag`);
     const last = teamData.results?.[0];
@@ -1559,9 +1567,9 @@ try {
       const played = await scrollToEnd(`document.querySelectorAll('[data-part=results] :is(.srow, .mini)').length`);
       console.log(`      matches drawn as the page scrolls down: ${played.join(' → ')} | the data has ${playerData.results?.length ?? 'none'}`);
       if (played[played.length - 1] < (playerData.results?.length ?? 0)) throw new Error(`scrolled to its end, the player page of ${pp.name} shows ${played[played.length - 1]} of ${playerData.results.length} matches`);
-      const pf = await js(`({ flag: document.querySelector('.ph-facts .flag')?.getAttribute('aria-label') ?? null, photo: !!document.querySelector('.phead .em img'), blank: !!document.querySelector('.phead .em i')?.innerText.trim() })`);
-      console.log(`      country: ${pf.flag ? `the flag of ${pf.flag}` : `no flag (the data says ${playerData.player.country ?? 'nothing'})`} | picture: ${pf.photo ? 'a photo' : pf.blank ? 'the first letter of the name' : 'NONE'}`);
-      if (!pf.photo && !pf.blank) throw new Error('the player page has neither a photo nor a letter');
+      const pf = await js(`({ flag: document.querySelector('.ph-facts .flag')?.getAttribute('aria-label') ?? null, photo: !!document.querySelector('.phead .em img'), blank: !!document.querySelector('.phead .em.tile svg') })`);
+      console.log(`      country: ${pf.flag ? `the flag of ${pf.flag}` : `no flag (the data says ${playerData.player.country ?? 'nothing'})`} | picture: ${pf.photo ? 'a photo' : pf.blank ? 'the blank picture' : 'NONE'}`);
+      if (!pf.photo && !pf.blank) throw new Error('the player page has neither a photo nor the blank picture');
       if (hasFlag(playerData.player.country) !== !!pf.flag) throw new Error(`the player page ${pf.flag ? 'shows a flag the data does not give' : 'shows no flag for a country that has one'}`);
       if (pf.flag && pp.facts.includes(pf.flag)) throw new Error('the player page shows the country both as a flag and in words');
       seen.players++;

@@ -18,7 +18,7 @@ import { FollowChip } from './Follow';
 import { Logo, useTeamColor } from './Logo';
 import { pageArrival } from './Motion';
 import { PageLink, teamStub } from './PageLink';
-import { Back, EventList, Form, HeadMatch, HeadPhoto, Liquipedia, MatchList, PAGE_QUERY, PageFrame, PageHead, Waiting, pagePressed } from './PageParts';
+import { Back, EventList, Form, HeadMatch, HeadPhoto, Liquipedia, MatchLists, PAGE_QUERY, PageFrame, PageHead, Waiting, pagePressed } from './PageParts';
 
 export function PlayerView({ id }: { id: number }) {
   const clock = useNow();
@@ -76,7 +76,7 @@ export function PlayerView({ id }: { id: number }) {
         <nav aria-label="Breadcrumb"><Back /></nav>
         <PageHead
           kind="player" href={href} name={name} color={color} box={head}
-          mark={<HeadPhoto name={name} photo={photo} />}
+          mark={<HeadPhoto photo={photo} />}
           facts={player ? (
             <>
               {facts.length || flagOf(player.country) ? <span><Flag code={player.country} />{facts.join(', ')}</span> : null}
@@ -100,8 +100,7 @@ export function PlayerView({ id }: { id: number }) {
         {page ? (
           <div className="mgrid">
             <div className="mcol">
-              {later.length ? <MatchList title="After that" matches={later} who={mine} now={now} part="upcoming" none="" moves={moves} /> : null}
-              <MatchList title="Recent matches" matches={results} who={mine} now={now} limit={10} part="results" none="No matches are listed for this player." moves={moves} />
+              <MatchLists id={href} later={later} results={results} title="Recent matches" none="No matches are listed for this player." who={mine} now={now} moves={moves} key={href} />
             </div>
             <aside className="mrail">
               <EventList matches={[...(upcoming ?? []), ...(results ?? [])]} moves={moves} />

@@ -279,6 +279,20 @@ export function scheduleGroups(matches: Match[], opts: { game: string | null; fo
   );
 }
 
+/** How many rows these groups are: their matches, and one line for a group with no team known yet. */
+export const rowsOf = (groups: { matches: Match[] }[]): number => groups.reduce((n, g) => n + (g.matches.length || 1), 0);
+
+/** The first `n` rows of a list in groups. A group that is cut short leaves its "teams to be decided" line for later. */
+export function firstRows<G extends { matches: Match[]; undecided?: number }>(groups: G[], n: number): G[] {
+  const out: G[] = [];
+  for (const g of groups) {
+    if (n <= 0) break;
+    out.push(g.matches.length > n ? { ...g, matches: g.matches.slice(0, n), undecided: 0 } : g);
+    n -= g.matches.length || 1;
+  }
+  return out;
+}
+
 /** Where an event is right now: "4 groups", "Group Stage", or "Playoffs from Thu, Dec 10" when it is between stages. */
 export function eventStage(e: EventSummary, now: Date): string {
   const t = now.getTime();

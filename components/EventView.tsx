@@ -9,11 +9,12 @@ import { LIVE, getJson } from '../lib/fetch-json';
 import { followsEvent, starred, toggleEvent, type Following } from '../lib/following';
 import { dateSpan, fmtTime } from '../lib/format';
 import { useHideScores } from '../lib/hide-scores';
-import { liveGame, lost, overlay, regionName } from '../lib/home';
-import { bracketRows, countryName, currentStage, daysFor, eventMatch, matchName, olderLabel, pageOf, prizeText, stageDays, stageNote, stageOrder, stageRefresh, stageRounds, waitingFor, type BracketRound, type DayGroup, type RoundMark, type Rounds } from '../lib/page-rules';
+import { firstRows, liveGame, lost, overlay, regionName } from '../lib/home';
+import { bracketRows, countryName, currentStage, eventMatch, matchName, pageOf, prizeText, stageDays, stageNote, stageOrder, stageRefresh, stageRounds, waitingFor, type BracketRound, type DayGroup, type RoundMark, type Rounds } from '../lib/page-rules';
 import type { BracketMatch, Competitor, Event, Lineup, Match, Side, Stage, StagePage, StandingRow } from '../lib/types';
 import { useEnded } from '../lib/use-ended';
 import { changeFollowing, useFollowing } from '../lib/use-following';
+import { useGrow } from '../lib/use-grow';
 import { useNow } from '../lib/use-now';
 import { useTitle } from '../lib/use-title';
 import { cn } from '../lib/utils';
@@ -192,25 +193,17 @@ const Days = ({ groups, now }: { groups: DayGroup[]; now: Date }) => groups.map(
   </section>
 ));
 
-/** The stage's matches: what is on, what is next, and behind a button a day at a time what has been. */
-function StageMatches({ matches, now }: { matches: Match[]; now: Date }) {
-  const [more, setMore] = useState(0);
-  const [older, setOlder] = useState(0);
-  const { ahead, before } = stageDays(matches, now);
-  const shown = ahead.slice(0, daysFor(ahead, 16 + more * 16));
-  // A stage that is over opens with its last matches.
-  const open = ahead.length ? 0 : daysFor(before, 10);
-  const past = before.slice(0, open + older);
-  const left = before.slice(past.length);
+/** The stage's matches: what is on, what is next, then what has been. The first 10, and more as the end scrolls near. */
+function StageMatches({ id, matches, now }: { id: number; matches: Match[]; now: Date }) {
+  const days = stageDays(matches, now);
+  const [count, end] = useGrow(matches.length, `stage-${id}`);
   return (
     <>
       {matches.length ? null : <Quiet>No matches are listed for this stage yet.</Quiet>}
-      <Days groups={shown} now={now} />
-      {shown.length < ahead.length ? <button className="more" type="button" onClick={() => setMore((n) => n + 1)}><DownIcon />Later matches</button> : null}
-      <Days groups={past} now={now} />
-      {left.length ? <button className="more" type="button" onClick={() => setOlder((n) => n + 1)}><DownIcon />{olderLabel(left.slice(0, 1), now)}</button> : null}
+      <Days groups={firstRows(days, count)} now={now} />
+      {count < matches.length ? <div ref={end} aria-hidden="true" /> : null}
       {/* The data source is read up to 300 matches a stage. */}
-      {matches.length >= 300 ? <p className="quiet still">This stage is long. Only its first 300 matches are listed.</p> : null}
+      {count >= 300 ? <p className="quiet still">This stage is long. Only its first 300 matches are listed.</p> : null}
     </>
   );
 }
@@ -348,7 +341,7 @@ function StageBody({ eventId, stage, now, following, moves }: { eventId: number;
         </div>
         <aside className="mrail">
           <Part name="matches" title="Matches" moves={moves}>
-            {matches ? <StageMatches matches={matches} now={now} /> : <Quiet>The matches are unavailable right now.</Quiet>}
+            {matches ? <StageMatches id={stage.id} matches={matches} now={now} /> : <Quiet>The matches are unavailable right now.</Quiet>}
           </Part>
         </aside>
       </div>

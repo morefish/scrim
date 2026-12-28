@@ -3,18 +3,24 @@
 // A team or event logo. Handles the three cases the data throws at us:
 // a logo that is too dark for a dark page, a team with no logo, and a side that is not decided yet.
 
-import { useRef, useState, type CSSProperties } from 'react';
+import { useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { fit, record, thumb, useTone } from '../lib/logo-tone';
 import { css, hueOf, pair, shade } from '../lib/team-color';
 import type { Competitor } from '../lib/types';
 import { useNear } from '../lib/use-near';
 
 export interface LogoSource {
+  /** A side of a match can be a player, in a one-on-one game. */
+  kind?: string;
   name: string;
   short?: string | null;
   logo: string | null;
   logoDark?: string | null;
 }
+
+/** The blank profile picture: a head and shoulders, cut off by the edge of the picture. */
+export const Silhouette = () => <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="15.5" r="7.5" /><circle cx="20" cy="41" r="15" /></svg>;
+const Blank = () => <span className="lg face blank" aria-hidden="true"><Silhouette /></span>;
 
 function initials(t: LogoSource): string {
   const words = String(t.short ?? t.name).replace(/[^\p{L}\p{N} ]/gu, '').trim().split(/\s+/);
@@ -33,18 +39,19 @@ export function Logo({ of: t, full = false, mini = false, under = false }: { of:
   if (!t) return mini ? null : <span className="lg tbd" aria-hidden="true" />;
   // The page is always dark (2026-12-16): a logo made for a dark background comes first.
   const url = t.logoDark ?? t.logo;
-  if (!url) return mini ? null : <span className="lg ini" aria-hidden="true">{initials(t)}</span>;
-  return <Picture key={url} url={url} full={full} mini={mini} under={under} fallback={initials(t)} />;
+  const none = mini ? null : t.kind === 'player' ? <Blank /> : <span className="lg ini" aria-hidden="true">{initials(t)}</span>;
+  if (!url) return none;
+  return <Picture key={url} url={url} full={full} mini={mini} under={under} none={none} />;
 }
 
-function Picture({ url, full, mini, under, fallback }: { url: string; full: boolean; mini: boolean; under: boolean; fallback: string }) {
+function Picture({ url, full, mini, under, none }: { url: string; full: boolean; mini: boolean; under: boolean; none: ReactNode }) {
   const tone = useTone(url);
   // 0: the small copy. 1: the full-size image. 2: no image could be loaded.
   const [step, setStep] = useState(full ? 1 : 0);
   const [waits, setWaits] = useState(under);
   const box = useRef<HTMLSpanElement>(null);
   const near = useNear(box, url, full);
-  if (step > 1) return mini ? null : <span className="lg ini" aria-hidden="true">{fallback}</span>;
+  if (step > 1) return none;
   return (
     <span ref={box} className={`lg${mini ? ' org' : ''}${tone?.flat ? ' flat' : ''} ${fit(tone)}`}>
       <img
@@ -65,16 +72,16 @@ function Picture({ url, full, mini, under, fallback }: { url: string; full: bool
  */
 export function Face({ photo }: { photo: string | null }) {
   const [gone, setGone] = useState(false);
-  if (!photo || gone) return <span className="lg face blank" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="15.5" r="7.5" /><path d="M6.4 34.67A15 15 0 0 1 33.6 34.67A20 20 0 0 1 6.4 34.67z" /></svg></span>;
+  if (!photo || gone) return <Blank />;
   return <span className="lg face"><img src={photo} alt="" loading="lazy" onError={() => setGone(true)} /></span>;
 }
 
-/** A player's photo on the team's colour (`--team`). With none, or one that cannot be loaded, the first letter of the name (as drawn, Phase 12). */
-export function Portrait({ of: p }: { of: { handle: string; photo: string | null } }) {
+/** A player's photo on the team's colour (`--team`), or the blank profile picture (Collin, 2026-12-28; it was the first letter of the name). */
+export function Portrait({ of: p }: { of: { photo: string | null } }) {
   const [gone, setGone] = useState(false);
   return (
     <span className="face" aria-hidden="true">
-      {p.photo && !gone ? <img src={p.photo} alt="" loading="lazy" onError={() => setGone(true)} /> : <i>{p.handle.charAt(0).toUpperCase()}</i>}
+      {p.photo && !gone ? <img src={p.photo} alt="" loading="lazy" onError={() => setGone(true)} /> : <Silhouette />}
     </span>
   );
 }
