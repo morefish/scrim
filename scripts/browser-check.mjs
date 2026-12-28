@@ -61,7 +61,8 @@ const counted = (n) => (REMOTE ? 'not visible from here (they are in the host\'s
 const DEBUG_PORT = 9333;
 const EDGE = process.env.EDGE_PATH ?? 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-const killTree = (pid) => { try { execFileSync('taskkill', ['/PID', String(pid), '/T', '/F'], { stdio: 'ignore' }); } catch { /* already gone */ } };
+// A browser left open after a failure is the one the next run would talk to, with this run's errors still in it.
+const killTree = (pid) => { if (process.platform !== 'win32') { try { process.kill(pid); } catch { /* already gone */ } return; } try { execFileSync('taskkill', ['/PID', String(pid), '/T', '/F'], { stdio: 'ignore' }); } catch { /* already gone */ } };
 // The site's rule for showing a country as a flag (`flagOf` in lib/page-rules.ts, its NO_FLAG too), to check pages against the data.
 const REGION = new Intl.DisplayNames(['en'], { type: 'region' });
 const NO_FLAG = new Set(['AC', 'AN', 'BU', 'CQ', 'CS', 'DD', 'DY', 'EA', 'EZ', 'FX', 'HV', 'NH', 'QO', 'RH', 'SU', 'TA', 'TP', 'UK', 'VD', 'XA', 'XB', 'YD', 'YU', 'ZR', 'ZZ']);
